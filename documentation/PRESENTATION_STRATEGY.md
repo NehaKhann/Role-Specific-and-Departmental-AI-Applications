@@ -12,7 +12,7 @@ The programme has five departmental projects and 250 reference slides, 50 per da
 | 4. My Custom Software Development | 35–47 | Demonstrate requirements, architecture, frontend and backend, data, APIs, integrations, all ten modules and actual app workflows. |
 | 5. Business Value and Conclusion | 48–50 | Summarise measured evidence, operational trade-offs, limitations and decisions that need human review. |
 
-Preserve demand forecasting, inventory and replenishment, warehouse operations, supplier performance, shipment visibility, route optimisation, and predictive maintenance, as well as the original requirements for responsible automation and evaluating business value. The earlier slide titles and ordering are superseded. The exact topic-to-slide matrix will follow the supplied detailed plan.
+Prioritise the four original mandatory topics: demand forecasting, route optimization, inventory control automation, and predictive maintenance. Give each dedicated theory, independent tool evidence, custom application evidence and an essential live slot. Treat warehouse analytics, supplier performance, logistics visibility and the assistant as complementary. Use the [mandatory requirements traceability matrix](DAY_01_MANDATORY_REQUIREMENTS.md) for the nine acceptance checks per topic and provisional mappings. Preserve the other agreed coverage and assign exact slide IDs from the consolidated plan.
 
 Part 3 allocation is fixed. n8n 21–24, Ollama 25–27, Google OR-Tools 28–30, scikit-learn 31–33, commercial enterprise solutions 34. Third-party references and SupplyChain IQ captures do not establish independent tool execution. Use prominent part labels and distinct transitions for theory, independent evidence and custom software. Retain the Industrial Intelligence palette while varying visual composition. Prioritise editable architecture diagrams, illustrated operational handoffs, readable chart scales and units, and cropped or annotated screenshots with provenance.
 
@@ -22,12 +22,13 @@ Use only the essential slide or exhibit from each listed range. Exact slide IDs 
 
 | Clock | Essential exhibit | Speaking and transition |
 |---|---|---|
-| 00:00–00:40 | Part 1, slides 1–7 | Establish the operational decision and its consequence. Move from the business risk to how it is measured. |
-| 00:40–01:10 | Part 2, slides 8–20 | Separate a forecast, a reorder rule and human approval. Introduce the independent implementation. |
-| 01:10–02:25 | Part 3, n8n slides 21–24 | Show one independently verified replenishment run and its review outcome if supplied and validated. Move from the tool result to the application boundary. |
-| 02:25–04:25 | Part 4, slides 35–47 | Show the architecture boundary briefly. Open the glove case, point out forecast evidence and draft quantity, and show the simulated approval state. |
-| 04:25–05:00 | Part 5, slides 48–50 | State the synthetic result and limitation, then transition to the next department. |
+| 00:00–00:25 | Business setup | Name the four decisions in one supply-chain story and introduce the glove demand signal. |
+| 00:25–01:30 | Demand forecasting | Show baseline versus ML on the same synthetic origins. Transition from expected demand to reorder policy. |
+| 01:30–02:35 | Inventory control automation | Demonstrate the glove trigger, 150-unit simulated draft and approval review. If ready, briefly show a verified independent n8n step and label it as separate evidence. Transition from ordering to delivery. |
+| 02:35–03:25 | Route optimization | Show conventional versus constrained routing and identify the engine used. Use native results only if independently verified. Transition from delivery reliability to equipment reliability. |
+| 03:25–04:15 | Predictive maintenance | Show a scored anomaly and explain false alerts and technician review. |
+| 04:15–05:00 | Business value and handoff | Recap the four decisions and evidence limitations, then transition to the next department. |
 
-**Backup.** Use the validated workflow export and execution screenshots if an independently verified tool run cannot be shown live. If independent evidence is still unavailable, explain the intended workflow and mark execution pending. Use captured application screens and the recorded simulated approval for a local-app outage. Move to the next section at its scheduled time.
+**Backup.** Use the validated workflow export and execution screenshots if an independently verified tool run cannot be shown live. If independent evidence is still unavailable, explain the intended workflow and mark execution pending. Use captured application screens and the recorded simulated approval for a local-app outage. Use the forecast chart, approval capture, route map and maintenance exhibit as a timed backup so all four topics remain represented. Move to the next section at its scheduled time.
 
 Reuse architecture, code and slide components across the remaining projects where practical. Keep Day 01 within its agreed functionality and panel objectives.
