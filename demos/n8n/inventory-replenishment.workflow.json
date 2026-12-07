@@ -1,0 +1,601 @@
+{
+  "name": "SupplyChain IQ - Intelligent Inventory Replenishment",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        380
+      ],
+      "id": "484a219f-ce05-4fa7-9e49-c909158f312d",
+      "name": "Manual Trigger"
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst inventory = [\n  {\n    sku: \"SKU-001\",\n    product: \"Industrial Safety Gloves\",\n    stock: 120,\n    dailyDemand: 20,\n    leadTime: 7,\n    safetyStock: 40,\n    reviewPeriod: 5\n  },\n  {\n    sku: \"SKU-002\",\n    product: \"Safety Helmets\",\n    stock: 350,\n    dailyDemand: 25,\n    leadTime: 4,\n    safetyStock: 50,\n    reviewPeriod: 10\n  },\n  {\n    sku: \"SKU-003\",\n    product: \"Protective Goggles\",\n    stock: 45,\n    dailyDemand: 10,\n    leadTime: 7,\n    safetyStock: 30,\n    reviewPeriod: 10\n  },\n  {\n    sku: \"SKU-004\",\n    product: \"Safety Boots\",\n    stock: 220,\n    dailyDemand: 15,\n    leadTime: 6,\n    safetyStock: 30,\n    reviewPeriod: 12\n  },\n  {\n    sku: \"SKU-005\",\n    product: \"Reflective Vests\",\n    stock: 60,\n    dailyDemand: 10,\n    leadTime: 6,\n    safetyStock: 30,\n    reviewPeriod: 9\n  }\n];\n\nreturn inventory.map(product => ({\n  json: product\n}));\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        190,
+        380
+      ],
+      "id": "92320af4-c501-4559-a176-bbd32093ffb4",
+      "name": "Inventory Data"
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(({json: row}) => ({json: row.branchMarker ? row : {\n  ...row, orderQuantity:0, riskStatus:row.dailyDemand === 0 ? 'NO DEMAND' : 'HEALTHY STOCK'\n}}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        800,
+        490
+      ],
+      "id": "65fd4bed-4c4d-4e4d-80f0-223ba5aed23b",
+      "name": "Healthy Stock"
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(({json: row}) => ({json: row.branchMarker ? row : {\n  ...row, orderQuantity: Math.max(0,row.targetStock-row.stock), riskStatus:'LOW STOCK'\n}}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        800,
+        280
+      ],
+      "id": "1cedee18-024e-4e9e-9c14-f420ae68ece3",
+      "name": "Replenishment Recommendations"
+    },
+    {
+      "parameters": {
+        "mode": "append"
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        1020,
+        380
+      ],
+      "id": "1af6895d-d14d-4d73-bf44-988feffd4dfe",
+      "name": "Consolidated Inventory Report"
+    },
+    {
+      "parameters": {
+        "jsCode": "const inventory = $input.all().map(({json})=>json).filter(row=>!row.branchMarker).sort((a,b)=>a.sku.localeCompare(b.sku));\nconst recommendations = inventory.filter(row=>row.orderQuantity>0);\nconst lowStockProducts = inventory.filter(row=>row.isLowStock).length;\nconst totalProducts = inventory.length;\nconst healthyProducts = totalProducts-lowStockProducts;\nconst totalOrderQuantity = recommendations.reduce((sum,row)=>sum+row.orderQuantity,0);\nif (!Number.isSafeInteger(totalOrderQuantity)) throw new Error('Order total exceeds safe integer range.');\nconst report = { reportId:'SIM-INV-'+$execution.id, reportDate:new Date().toISOString(), inventory,\n  totalProducts, lowStockProducts, healthyProducts, totalOrderQuantity, recommendations, simulationMode:true };\nconst summary = ['Standalone synthetic inventory. No real order will be sent.',\n  'Products: '+totalProducts+' | Low stock: '+lowStockProducts+' | Healthy: '+healthyProducts+' | Suggested units: '+totalOrderQuantity,\n  ...recommendations.map(row=>row.sku+' — '+row.product+': '+row.orderQuantity+' units')].join('\\n');\nreturn [{json:{...report,summary}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1220,
+        380
+      ],
+      "id": "b6f8f1b9-7377-43a9-a15c-b8caf7afc13c",
+      "name": "Management Summary"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "cf97ec45-22fc-4e41-8181-e9ddbf84e1bc",
+              "leftValue": "={{ $json.isLowStock }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        580,
+        380
+      ],
+      "id": "91e12091-adc4-4171-a196-09c76732bc4e",
+      "name": "Stock Risk Detection"
+    },
+    {
+      "parameters": {
+        "jsCode": "const seen = new Set();\nconst rows = $input.all().map(({json: row}) => {\n  const numeric = ['stock','dailyDemand','leadTime','safetyStock','reviewPeriod'];\n  if (typeof row.sku !== 'string' || !/^[A-Z0-9-]{1,32}$/.test(row.sku) || seen.has(row.sku) ||\n      typeof row.product !== 'string' || !/^[A-Za-z0-9 .()-]{1,80}$/.test(row.product) ||\n      !numeric.every(key => typeof row[key] === 'number' && Number.isFinite(row[key]) && row[key] >= 0) ||\n      !Number.isSafeInteger(row.stock)) throw new Error('Invalid or duplicate standalone inventory input.');\n  seen.add(row.sku);\n  const reorderPoint = Math.ceil(row.dailyDemand * row.leadTime + row.safetyStock);\n  const targetStock = Math.ceil(row.dailyDemand * (row.leadTime + row.reviewPeriod) + row.safetyStock);\n  if (!Number.isSafeInteger(reorderPoint) || !Number.isSafeInteger(targetStock)) throw new Error('Inventory calculation exceeds safe integer range.');\n  return {json: {...row, reorderPoint, targetStock,\n    daysOfStockRemaining: row.dailyDemand === 0 ? null : Number((row.stock / row.dailyDemand).toFixed(2)),\n    isLowStock: row.dailyDemand > 0 && row.stock <= reorderPoint}};\n});\nreturn [...rows, {json:{branchMarker:true,isLowStock:true}}, {json:{branchMarker:true,isLowStock:false}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        380,
+        380
+      ],
+      "id": "ee447bb0-3300-4ce4-8af3-593db346727b",
+      "name": "Dynamic Inventory Calculation"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:11434/api/generate",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n    model: 'qwen2.5:3b', stream: false, format: 'json',\n    prompt: 'You are reviewing synthetic inventory. Copy the numeric facts exactly. Return one JSON object with keys totalProducts, lowStockProducts, healthyProducts, totalOrderQuantity, orders, urgentSkus and managementAction. orders is an array of {sku, quantity}; urgentSkus must be copied exactly from calculatedUrgentSkus. managementAction is one of \"Review supplier lead times\", \"Prioritise urgent stock\", or \"Review replenishment with manager\". Return no other prose. Source: ' +\n      JSON.stringify({\n        totalProducts: $json.totalProducts, lowStockProducts: $json.lowStockProducts,\n        healthyProducts: $json.healthyProducts, totalOrderQuantity: $json.totalOrderQuantity,\n        calculatedUrgentSkus: $json.recommendations.filter(row => row.daysOfStockRemaining !== null && row.daysOfStockRemaining < row.leadTime).map(row => row.sku),\n        recommendations: $json.recommendations.map(row => ({\n          sku: row.sku, quantity: row.orderQuantity, coverageDays: row.daysOfStockRemaining, leadTime: row.leadTime\n        }))\n      }), options: {temperature: 0, num_ctx: 2048, num_predict: 240}\n  }) }}",
+        "options": {
+          "timeout": 45000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1610,
+        380
+      ],
+      "id": "fea7a5c4-9f3d-4903-a251-ad43637cdb5b",
+      "name": "Ollama AI Analysis",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const report = $('Management Summary').first().json;\nconst response = $input.first().json;\nconst keys = ['totalProducts','lowStockProducts','healthyProducts','totalOrderQuantity'];\nconst orders = report.recommendations.map(row=>[row.sku,row.orderQuantity]).sort();\nconst urgentSkus = report.recommendations.filter(row=>row.daysOfStockRemaining < row.leadTime).map(row=>row.sku).sort();\nconst allowedActions = ['Review supplier lead times','Prioritise urgent stock','Review replenishment with manager'];\nlet aiAnalysis = null;\ntry {\n  const candidate = JSON.parse(response.response);\n  if (response.model === 'qwen2.5:3b' && keys.every(key=>Number.isSafeInteger(candidate[key]) && candidate[key] === report[key]) &&\n    JSON.stringify(candidate.orders.map(row=>[row.sku,row.quantity]).sort()) === JSON.stringify(orders) &&\n    JSON.stringify(candidate.urgentSkus.slice().sort()) === JSON.stringify(urgentSkus) &&\n    allowedActions.includes(candidate.managementAction)) {\n    aiAnalysis = { ...Object.fromEntries(keys.map(key=>[key,candidate[key]])),\n      orders:candidate.orders.map(({sku,quantity})=>({sku,quantity})), urgentSkus:candidate.urgentSkus,\n      managementAction:candidate.managementAction };\n  }\n} catch {\n  // An unavailable or invalid model leaves the inventory calculation intact.\n}\nconst aiStatus = aiAnalysis ? 'VERIFIED' : 'DETERMINISTIC_FALLBACK';\nconst aiModel = aiAnalysis ? response.model : null;\nconst review = aiAnalysis ? 'Ollama ('+aiModel+'): '+aiAnalysis.managementAction :\n  'Deterministic fallback: review calculated stock risks and supplier lead times.';\nreturn [{json:{...report, aiStatus, aiModel, aiAnalysis, review, urgentSkus, approvalStatus:'PENDING_APPROVAL'}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1820,
+        380
+      ],
+      "id": "0c5e3344-7ca4-40ec-8f60-c8785e058ce4",
+      "name": "Prepare Approval Report"
+    },
+    {
+      "parameters": {
+        "resume": "form",
+        "formTitle": "SupplyChain IQ – Simulated Replenishment Review",
+        "formDescription": "={{ $json.summary + '\\n\\n' + $json.review + '\\nUrgent before supplier lead time: ' + ($json.urgentSkus.join(', ') || 'None') + '\\n\\nLocal demonstration only. Enter a fictional manager name. This does not authenticate the reviewer or issue a real purchase order.' }}",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Manager Name",
+              "fieldType": "text",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Decision",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Approve"
+                  },
+                  {
+                    "option": "Reject"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Comments",
+              "fieldType": "textarea",
+              "requiredField": false
+            }
+          ]
+        },
+        "limitWaitTime": true,
+        "limitType": "afterTimeInterval",
+        "resumeAmount": 15,
+        "resumeUnit": "minutes",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.2,
+      "position": [
+        2020,
+        380
+      ],
+      "id": "c74fa603-f98d-4632-88ce-844facb1d585",
+      "name": "Manager Approval",
+      "webhookId": "eb3f4a33-8a2e-4f8c-9d8c-bca84161cc3e"
+    },
+    {
+      "id": "5eb6ac4f-5ee7-41cb-8b7c-8c21842fe136",
+      "name": "Any Reorder Required?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "18450a30-bc6f-402f-b4e6-c7cdbec71021",
+              "leftValue": "={{ $json.totalOrderQuantity > 0 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "position": [
+        1410,
+        380
+      ]
+    },
+    {
+      "id": "b3dae7b9-e7ef-4bec-b512-82dd9152fb0d",
+      "name": "Approval Decision",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "edbc3a7b-2939-47a3-8fb2-0904770dba59",
+              "leftValue": "={{ $json.Decision === 'Approve' && typeof $json['Manager Name'] === 'string' && $json['Manager Name'].trim().length > 0 && $json['Manager Name'].trim().length <= 80 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "position": [
+        2220,
+        380
+      ]
+    },
+    {
+      "id": "a86037ae-9c04-4cca-9c44-55c4ec04f349",
+      "name": "Approved Replenishment",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "const submission = $input.first().json;\nconst report = $('Prepare Approval Report').first().json;\nconst managerName = typeof submission['Manager Name'] === 'string' ? submission['Manager Name'].trim() : '';\nconst managerValid = managerName.length > 0 && managerName.length <= 80;\nconst comments = typeof submission.Comments === 'string' ? submission.Comments.slice(0,500) : '';\nconst decisionTimestamp = new Date().toISOString();\nif (submission.Decision !== 'Approve' || !managerValid || report.simulationMode !== true ||\n    !report.recommendations.length) throw new Error('Valid human simulation approval is required.');\nconst lines = report.recommendations.map(row=>({sku:row.sku,product:row.product,quantity:row.orderQuantity}));\nconst totalQuantity = lines.reduce((sum,line)=>sum+line.quantity,0);\nif (totalQuantity !== report.totalOrderQuantity) throw new Error('Authoritative quantity mismatch.');\nreturn [{json:{report, managerDecision:'APPROVED', managerName, decisionTimestamp, comments,\n  simulatedPurchaseOrder:{orderId:'SIM-PO-'+$execution.id, totalQuantity, lines},\n  finalExecutionStatus:'APPROVED_SIMULATED'}}];"
+      },
+      "position": [
+        2460,
+        280
+      ]
+    },
+    {
+      "id": "21ed91d8-6879-4532-a5e6-8ae486272d63",
+      "name": "Rejected Replenishment",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "const submission = $input.first().json;\nconst report = $('Prepare Approval Report').first().json;\nconst managerName = typeof submission['Manager Name'] === 'string' ? submission['Manager Name'].trim() : '';\nconst managerValid = managerName.length > 0 && managerName.length <= 80;\nconst comments = typeof submission.Comments === 'string' ? submission.Comments.slice(0,500) : '';\nconst decisionTimestamp = new Date().toISOString();\nconst rejected = submission.Decision === 'Reject' && managerValid;\nreturn [{json:{report, managerDecision:rejected?'REJECTED':'EXPIRED_OR_INVALID',\n  managerName:managerValid?managerName:null, decisionTimestamp, comments, simulatedPurchaseOrder:null,\n  finalExecutionStatus:rejected?'REJECTED':'EXPIRED_OR_INVALID'}}];"
+      },
+      "position": [
+        2460,
+        490
+      ]
+    },
+    {
+      "id": "cab171d2-0639-4f77-9272-e7f01dc7e63c",
+      "name": "Record No Reorder Needed",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "const report = $input.first().json;\nreturn [{json:{report, managerDecision:'NOT_REQUIRED', managerName:null, decisionTimestamp:null,\n  comments:'', simulatedPurchaseOrder:null, finalExecutionStatus:'NO_REORDER'}}];"
+      },
+      "position": [
+        1610,
+        650
+      ]
+    },
+    {
+      "id": "b28b98f3-aad0-4c00-995b-ce835502c150",
+      "name": "Final Execution Report",
+      "position": [
+        2710,
+        380
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "const result = $input.first().json;\nconst report = result.report;\nconst {totalProducts,lowStockProducts,healthyProducts,totalOrderQuantity} = report;\nreturn [{json:{\n  executionId:$execution.id, reportId:report.reportId, executionTimestamp:new Date().toISOString(),\n  reportDate:report.reportDate, inventorySummary:{totalProducts,lowStockProducts,healthyProducts},\n  calculatedInventory:report.inventory, recommendations:report.recommendations,\n  totalRecommendedQuantity:totalOrderQuantity, aiAnalysis:report.aiAnalysis ?? null,\n  aiModel:report.aiModel ?? null, aiStatus:report.aiStatus ?? 'NOT_RUN',\n  managerDecision:result.managerDecision, managerName:result.managerName,\n  decisionTimestamp:result.decisionTimestamp, comments:result.comments,\n  simulatedPurchaseOrder:result.simulatedPurchaseOrder, finalExecutionStatus:result.finalExecutionStatus,\n  simulationMode:true, externalOrderSent:false\n}}];"
+      }
+    },
+    {
+      "id": "cb5d7846-435e-41ed-8487-56c4034df782",
+      "name": "Inventory math",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        55
+      ],
+      "parameters": {
+        "content": "# 1 / Inventory math\nSynthetic inputs, stock thresholds, coverage and authoritative quantities.",
+        "width": 750,
+        "height": 140,
+        "color": 6
+      }
+    },
+    {
+      "id": "b5c825d6-b17a-4ccc-9d97-8ec9e5752afb",
+      "name": "Automation",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        780,
+        55
+      ],
+      "parameters": {
+        "content": "# 2 / Stock-risk automation\nClassify all items, reconcile branches and calculate management totals.",
+        "width": 760,
+        "height": 140,
+        "color": 5
+      }
+    },
+    {
+      "id": "caee9407-44f5-45de-8c94-00f76df8e9c6",
+      "name": "Ollama boundary",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1560,
+        55
+      ],
+      "parameters": {
+        "content": "# 3 / Local Ollama\nNumerical checks gate the model report. The calculated inventory never changes.",
+        "width": 440,
+        "height": 140,
+        "color": 4
+      }
+    },
+    {
+      "id": "8f9d5b3f-b447-48f5-bc85-650464182691",
+      "name": "Human review",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2020,
+        55
+      ],
+      "parameters": {
+        "content": "# 4 / Human decision\nOnly an explicit valid approval yields a simulated order. All paths converge into one final report.",
+        "width": 820,
+        "height": 140,
+        "color": 3
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Inventory Data",
+            "index": 0,
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Inventory Data": {
+      "main": [
+        [
+          {
+            "node": "Dynamic Inventory Calculation",
+            "index": 0,
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Dynamic Inventory Calculation": {
+      "main": [
+        [
+          {
+            "node": "Stock Risk Detection",
+            "index": 0,
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stock Risk Detection": {
+      "main": [
+        [
+          {
+            "node": "Replenishment Recommendations",
+            "index": 0,
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "node": "Healthy Stock",
+            "index": 0,
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Replenishment Recommendations": {
+      "main": [
+        [
+          {
+            "node": "Consolidated Inventory Report",
+            "index": 0,
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Healthy Stock": {
+      "main": [
+        [
+          {
+            "node": "Consolidated Inventory Report",
+            "index": 1,
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Consolidated Inventory Report": {
+      "main": [
+        [
+          {
+            "node": "Management Summary",
+            "index": 0,
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Management Summary": {
+      "main": [
+        [
+          {
+            "node": "Any Reorder Required?",
+            "index": 0,
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Any Reorder Required?": {
+      "main": [
+        [
+          {
+            "node": "Ollama AI Analysis",
+            "index": 0,
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "node": "Record No Reorder Needed",
+            "index": 0,
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Ollama AI Analysis": {
+      "main": [
+        [
+          {
+            "node": "Prepare Approval Report",
+            "index": 0,
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Prepare Approval Report": {
+      "main": [
+        [
+          {
+            "node": "Manager Approval",
+            "index": 0,
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Manager Approval": {
+      "main": [
+        [
+          {
+            "node": "Approval Decision",
+            "index": 0,
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Approval Decision": {
+      "main": [
+        [
+          {
+            "node": "Approved Replenishment",
+            "index": 0,
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "node": "Rejected Replenishment",
+            "index": 0,
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Approved Replenishment": {
+      "main": [
+        [
+          {
+            "node": "Final Execution Report",
+            "index": 0,
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Rejected Replenishment": {
+      "main": [
+        [
+          {
+            "node": "Final Execution Report",
+            "index": 0,
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Record No Reorder Needed": {
+      "main": [
+        [
+          {
+            "node": "Final Execution Report",
+            "index": 0,
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "saveManualExecutions": true
+  }
+}

@@ -1,20 +1,20 @@
 # SupplyChain IQ feature evidence by slide
 
-The exhibits are captures from the local Batch 01 application serving a freshly seeded disposable synthetic SQLite database. They are placed near the relevant concept. Each slide identifies the image as the custom software implementation.
+These are actual captures from the local custom application on a disposable synthetic database. They remain separate from the independent n8n and Ollama evidence on slides 21–27.
 
-| Module | Exhibit slide | Evidence file under presentation/evidence | Related explanation |
-|---|---:|---|---|
-| Executive dashboard | 45 | dashboard.png | 38, 39, 49 |
-| Demand forecasting | 18 | forecasting.png | 14–17, 19, 42 |
-| Inventory intelligence | 20 | inventory.png | 21, 22, 46 |
-| Reorder recommendations and approvals | 23 | approvals.png | 22, 37, 41, 46 |
-| Warehouse intelligence | 24 | warehouse.png | 25, 26, 36 |
-| Route optimisation | 29 | routing.png | 11, 27, 28, 42 |
-| Predictive maintenance | 35 | maintenance.png | 32–34, 37, 42 |
-| Supplier performance | 31 | suppliers.png | 30, 36, 40, 49 |
-| Logistics visibility | 30 | shipments.png | 24, 36, 39, 45 |
-| AI operations assistant | 47 | assistant.png | 9, 13, 43, 44 |
+| Module | Interim slide | File under presentation/evidence |
+|---|---:|---|
+| Executive dashboard | 40 | dashboard.png |
+| Demand forecasting | 40 | forecasting.png |
+| Inventory intelligence | 41 | inventory.png |
+| Reorder recommendations and approvals | 42 | approvals.png |
+| Warehouse intelligence | 43 | warehouse.png |
+| Supplier performance | 43 | suppliers.png |
+| Route optimisation | 44 | routing.png |
+| Logistics visibility | 44 | shipments.png |
+| Predictive maintenance | 45 | maintenance.png |
+| AI operations assistant | 46 | assistant.png |
 
-All ten are actual UI captures with synthetic business records. The approval is simulated, routing result is exact enumeration and the assistant shows offline facts. Native OR-Tools, Ollama and n8n verification are independent future evidence slots.
+App approval is simulated, the route result uses exact enumeration, and the assistant shows verified offline facts. The native Windows OR-Tools restriction remains documented. The independent local model run does not establish live inference from the website.
 
-`presentation/source/capture-evidence.cjs` reproduces the captures and measured inputs. Use installed Playwright and Chromium and a fresh disposable database with both local services running. The script records a simulated approval and refuses to do so when existing proposals are present.
+`presentation/source/capture-evidence.cjs` reproduces captures and metrics using a disposable local database and installed Chromium. Use the [mandatory requirements traceability matrix](DAY_01_MANDATORY_REQUIREMENTS.md) for the four required topics.

@@ -1,6 +1,6 @@
 # Batch 02 independent tool evidence and integration plan
 
-The presenter is implementing the following tools independently. Wait for the consolidated Batch 02 prompt and its materials before building demonstrations, changing the application or regenerating the canonical deck. Retain the existing tool directories under [demos](../demos/README.md).
+The interim deck shows the existing independent n8n workflow and actual Ollama output. The presenter continues the independent OR-Tools and scikit-learn work. Wait for the consolidated Batch 02 instructions before changing the application or adding unverified demonstrations. Retain the existing tool directories under [demos](../demos/README.md).
 
 | Final reference slides | Tool | Independent implementation scope | SupplyChain IQ relationship and current status |
 |---|---|---|---|
@@ -19,3 +19,5 @@ The presenter will supply instructions, workflow exports, screenshots, source an
 Once authorised, use [the canonical presentation strategy](PRESENTATION_STRATEGY.md) to integrate approved implementations, test interfaces and failure paths, document limitations, and update the existing 50-slide deck with editable diagrams, readable charts and annotated evidence. Keep the application demonstration in slides 35–47. Mark the approximately five-minute live selection once the detailed slide plan is supplied, and keep the remaining slides as supporting or technical reference. Push verified milestones to the same private GitHub repository.
 
 Use the [mandatory requirements traceability matrix](DAY_01_MANDATORY_REQUIREMENTS.md) to verify the four original topics individually. Give both scikit-learn use cases distinct evidence and trace n8n and Ollama separately to inventory automation.
+
+The standalone evidence is in [demos/n8n](../demos/n8n/README.md) and [demos/ollama](../demos/ollama/README.md). Final live form executions and dedicated captures remain outstanding.

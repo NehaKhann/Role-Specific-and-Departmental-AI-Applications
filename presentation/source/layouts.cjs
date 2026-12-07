@@ -1,6 +1,6 @@
 const path = require('node:path');
 const fs = require('node:fs');
-const { evidence, screenshots, toolDestinations } = require('./refinement.cjs');
+const { evidence, screenshots, standalone, workflow, pairs: capturePairs } = require('./refinement.cjs');
 
 const palette = { graphite:'191D20', slate:'303638', ivory:'F5F0E6', paper:'FFFCF5',
   copper:'B77950', bronze:'854C2C', lime:'C3DD78', green:'617B2C', muted:'5A584E', line:'D9D0C1' };
@@ -85,9 +85,9 @@ function layouts(deck) {
       text(s,item.takeaway,.80,3.67,6.55,.90,{color:'D9D5C9',fontSize:21});
     }
     const entries=item.entries.map(entry=>entry.split('=')[0]);
-    const base=item.n===1?4.76:3.42;
+    const base=item.n===1?4.54:3.42;
     entries.forEach((entry,i)=>{
-      const y=base+i*.57;
+      const y=base+i*(item.n===1?.51:.57);
       rect(s,.80,y+.24,.17,.028,lime);
       text(s,entry,1.12,y,6.21,.51,{color:ivory,fontSize:18,bold:i===0});
     });
@@ -235,11 +235,87 @@ function layouts(deck) {
       text(s,detail,3.56,y+.04,8.72,.56,{fontSize:17});
     });
   }
-  function independent(s,item,dark) {
+  function pairedCapture(s,item) {
+    capturePairs[item.n].forEach(([name,label],i)=>{
+      const x=.78+i*6.02;
+      rect(s,x,2.87,5.75,3.68,paper);
+      text(s,label,x+.14,2.98,5.47,.39,{fontSize:16,bold:true,color:bronze});
+      rule(s,x+.15,3.42,x+5.59,3.42,copper);
+      const file=media(name);
+      s.addImage({path:file,...picture(file,x+.14,3.53,5.45,2.79,
+        ['dashboard','shipments','routing','forecasting'].includes(name)),
+        altText:'Actual SupplyChain IQ '+name+' module on synthetic data'});
+    });
+  }
+  function technicalFlow(s,item) {
+    const stages=item.n===23 ? [
+      ['Inventory',['Manual Trigger','Inventory Data','Dynamic Inventory Calculation']],
+      ['Automation',['Stock Risk Detection','Replenishment Recommendations','Healthy Stock','Consolidated Inventory Report','Management Summary']],
+      ['Local inference',['Ollama AI Analysis','Prepare Approval Report']],
+      ['Human decision',['Manager Approval','Approval Decision','Approved Replenishment','Rejected Replenishment','Final Execution Report']],
+    ] : [
+      ['Calculate',['Reorder point, target and coverage','Classify low stock and healthy rows']],
+      ['Consolidate',['Merge classifications and total quantities','No draft → final no-order report']],
+      ['Reconcile',['POST the synthetic summary to Ollama','Validate counts, quantities and urgency']],
+      ['Review',['Only a valid approval creates a SIM-PO','All decision paths reach the final report']],
+    ];
+    stages.forEach(([title,rows],i)=>{
+      const x=.81+i*3.01;
+      rect(s,x,3.02,2.73,.47,i%2?slate:graphite);
+      text(s,title,x+.12,3.06,2.49,.39,{color:lime,fontSize:16,bold:true});
+      if(i<3) rule(s,x+2.73,3.25,x+3.01,3.25,bronze,1.3,true);
+      rows.forEach((row,j)=>{
+        if(item.n===23 && !workflow.nodes.some(node=>node.name===row)) throw new Error('Unverified workflow node '+row);
+        text(s,row,x+.05,3.68+j*.43,2.65,.35,{fontSize:13,bold:j===0});
+      });
+    });
+    text(s,item.n===23?
+      workflow.nodes.length+' exported nodes including 4 sticky notes · actual workflow JSON, visualised as editable stages':
+      'Deterministic quantities → optional generative advice → explicit local human decision',
+      .81,6.06,11.79,.45,{fontSize:15,color:bronze,bold:true});
+  }
+  function n8nResult(s) {
+    rect(s,.78,2.91,4.17,3.62,graphite);
+    display(s,String(standalone.authoritative.totalOrderQuantity),1.02,3.18,3.61,1.00,{fontSize:53,color:lime});
+    text(s,'Standalone units recommended',1.04,4.21,3.55,.49,{fontSize:16,color:ivory,bold:true});
+    text(s,'5 products  /  3 low  /  2 healthy',1.04,4.82,3.55,.42,{fontSize:15,color:ivory});
+    text(s,'Isolated workflow tests',1.04,5.53,3.52,.35,{fontSize:14,color:lime});
+    const blocks=[
+      ['Approval','A SIM-PO contains 160, 155 and 120 units.'],
+      ['Rejection or invalid submission','A final report is written with no simulated order.'],
+      ['Live form status','Earlier form submission reached a no-order path. Final branch tests in n8n remain pending.'],
+    ];
+    blocks.forEach(([label,detail],i)=>{
+      const y=2.99+i*1.16;
+      rule(s,5.32,y,12.51,y,line);
+      text(s,label,5.36,y+.09,6.98,.32,{color:bronze,fontSize:15,bold:true});
+      text(s,detail,5.36,y+.48,6.98,.60,{fontSize:16});
+    });
+  }
+  function modelOutput(s) {
+    const parsed=JSON.parse(standalone.output);
+    const excerpt=[
+      '{',
+      '  "totalProducts": '+parsed.totalProducts+', "lowStockProducts": '+parsed.lowStockProducts+',',
+      '  "healthyProducts": '+parsed.healthyProducts+', "totalOrderQuantity": '+parsed.totalOrderQuantity+',',
+      '  "orders": [',
+      ...parsed.orders.map(({sku,quantity},i)=>'    '+JSON.stringify({sku,quantity})+(i===parsed.orders.length-1?'':',')),
+      '  ],',
+      '  "urgentSkus": '+JSON.stringify(parsed.urgentSkus)+',',
+      '  "managementAction": '+JSON.stringify(parsed.managementAction),
+      '}',
+    ].join('\n');
+    rect(s,.78,2.90,8.12,3.64,graphite);
+    text(s,excerpt,1.00,3.08,7.65,3.18,{fontFace:'Consolas',fontSize:15,color:ivory,valign:'top'});
+    text(s,standalone.model,9.19,3.12,3.26,.49,{fontSize:23,color:bronze,bold:true});
+    text(s,'Actual saved response\nOrigin: local Ollama API',9.19,3.83,3.23,.73,{fontSize:17});
+    text(s,'Reconciled counts, order quantities and urgent SKUs. An earlier response was rejected.',9.19,4.84,3.23,1.31,{fontSize:16,color:muted});
+  }
+  function rest(s,item,dark) {
     spine(s,item,dark);
-    rect(s,.78,6.04,11.78,.52,dark?slate:'E9E0D1');
-    text(s,toolDestinations[item.n]+' / Independent implementation evidence pending',.94,6.10,11.45,.34,
-      {fontSize:14,bold:true,color:dark?lime:bronze});
+    rect(s,.79,5.89,11.78,.65,graphite);
+    text(s,'POST  /api/generate    { model: "qwen2.5:3b", stream: false, format: "json", prompt: evidence }',
+      .96,6.02,11.40,.37,{fontFace:'Consolas',fontSize:13,color:lime});
   }
   function closing(s,item) {
     display(s,item.title,.78,1.04,11.55,2.26,{fontSize:48,color:ivory,objectName:'Title'});
@@ -284,20 +360,22 @@ function layouts(deck) {
       text(s,detail,7.34,y+.08,5.15,.66,{fontSize:15,color:ivory});
     });
   }
-  const special = {
-    1:(s,i)=>imageSlide(s,i,'warehouse-editorial'), 3:handoffs, 12:independent, 19:forecast,
-    22:equations, 28:independent, 32:(s,i)=>imageSlide(s,i,'conveyor-editorial'),
-    34:maintenance, 38:transition, 39:architecture, 42:pipelines, 43:assistant, 46:equations, 50:closing,
+  const exhibits={
+    cover:['Industrial editorial image',(s,i)=>imageSlide(s,i,'warehouse-editorial')],
+    machinery:['Conveyor editorial detail',(s,i)=>imageSlide(s,i,'conveyor-editorial')],
+    handoffs:['Native illustrated handoff map',handoffs], workflow:['Editable workflow architecture',technicalFlow],
+    n8ngraph:['Editable exported workflow exhibit',technicalFlow], n8nresult:['Standalone evidence and approval paths',n8nResult],
+    model:['Recorded API response excerpt',modelOutput], rest:['REST request and validation path',rest],
+    forecast:['Editable app forecast chart',forecast], maintenance:['App anomaly evaluation table',maintenance],
+    transition:['Application section transition',transition], architecture:['Editable systems architecture',architecture],
+    pipelines:['Parallel processing lanes',pipelines], close:['Editorial close',closing],
+    panels:['Editorial comparison columns',panels], ladder:['Stepped sequence',ladder],
+    spine:['Connected decision timeline',spine], bands:['Ruled evidence rows',bands],
+    dual:['Two actual application captures',pairedCapture], screenshot:['Annotated actual application capture',screenshot],
   };
-  const panelSlides=new Set([2,5,8,10,11,17,21,25,27,33,36,49]);
-  const ladderSlides=new Set([7,16,26,37,48]);
   function design(item) {
-    if (screenshots[item.n]) return ['Annotated actual screenshot',screenshot];
-    if (special[item.n]) return ['Custom exhibit',special[item.n]];
-    if (ladderSlides.has(item.n)) return ['Stepped process timeline',ladder];
-    if (panelSlides.has(item.n)) return ['Editorial comparison columns',panels];
-    if (item.layout==='flow') return ['Connected decision timeline',spine];
-    return ['Ruled evidence rows',bands];
+    if (!exhibits[item.layout]) throw new Error('Unknown layout: '+item.layout);
+    return exhibits[item.layout];
   }
   return {text,display,rect,rule,design};
 }

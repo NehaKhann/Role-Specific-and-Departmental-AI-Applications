@@ -4,53 +4,53 @@ PNG exhibits are actual local application captures or clearly identified generat
 
 | Slide | Title | Current visual | Current evidence or provenance | Reserved replacement |
 |---|---|---|---|---|
-| 1 | Industrial Intelligence — From Operations to Autonomous Decisions | Custom exhibit | Original generated industrial illustration: presentation/evidence/warehouse-editorial.png | — |
-| 2 | Business Context — Why Supply Chain Efficiency Matters | Editorial comparison columns | Native editable PowerPoint | — |
-| 3 | End-to-End Supply Chain | Custom exhibit | Native editable PowerPoint | — |
-| 4 | Where Operations Break Down | Ruled evidence rows | Native editable PowerPoint | — |
-| 5 | Cost of Poor Operational Decisions | Editorial comparison columns | Native editable PowerPoint | — |
-| 6 | AI Opportunity Map | Ruled evidence rows | Native editable PowerPoint | — |
-| 7 | From Reactive to Predictive Operations | Stepped process timeline | Native editable PowerPoint | — |
-| 8 | Not All AI Is the Same | Editorial comparison columns | Native editable PowerPoint | — |
-| 9 | Generative AI in Supply Chains | Connected decision timeline | Native editable PowerPoint | Future verified Ollama evidence. See Batch 02 map. |
-| 10 | Predictive Machine Learning | Editorial comparison columns | Native editable PowerPoint | Future verified scikit-learn evidence. See Batch 02 map. |
-| 11 | Optimisation Algorithms | Editorial comparison columns | Native editable PowerPoint | Future verified Google OR-Tools evidence. See Batch 02 map. |
-| 12 | Intelligent Workflow Automation | Custom exhibit | Native editable PowerPoint | Future verified n8n evidence. See Batch 02 map. |
-| 13 | AI Agents and Human Oversight | Ruled evidence rows | Native editable PowerPoint | Future verified Ollama / n8n evidence. See Batch 02 map. |
-| 14 | Demand Forecasting | Connected decision timeline | Native editable PowerPoint | Future verified scikit-learn evidence. See Batch 02 map. |
-| 15 | Data Behind a Forecast | Ruled evidence rows | Native editable PowerPoint | Future verified scikit-learn evidence. See Batch 02 map. |
-| 16 | Forecasting Pipeline | Stepped process timeline | Native editable PowerPoint | Future verified scikit-learn evidence. See Batch 02 map. |
-| 17 | Baseline Forecasting | Editorial comparison columns | Native editable PowerPoint | Future verified scikit-learn evidence. See Batch 02 map. |
-| 18 | Machine Learning Forecasting | Annotated actual screenshot | Actual app capture: presentation/evidence/forecasting.png | Future verified scikit-learn evidence. See Batch 02 map. |
-| 19 | Baseline versus ML Comparison | Custom exhibit | Native exhibit using Batch 01 API evidence | Future verified scikit-learn evidence. See Batch 02 map. |
-| 20 | Inventory Intelligence | Annotated actual screenshot | Actual app capture: presentation/evidence/inventory.png | — |
-| 21 | Stockout and Overstock Detection | Editorial comparison columns | Native editable PowerPoint | — |
-| 22 | Safety Stock and Reorder Point | Custom exhibit | Native exhibit using Batch 01 API evidence | — |
-| 23 | Automated Replenishment Recommendations with Human Approval | Annotated actual screenshot | Actual app capture: presentation/evidence/approvals.png | Future verified n8n evidence. See Batch 02 map. |
-| 24 | Intelligent Warehouse | Annotated actual screenshot | Actual app capture: presentation/evidence/warehouse.png | — |
-| 25 | Warehouse Process Optimisation | Editorial comparison columns | Native editable PowerPoint | — |
-| 26 | Warehouse Automation | Stepped process timeline | Native editable PowerPoint | Future verified n8n evidence. See Batch 02 map. |
-| 27 | Route Optimisation and Vehicle Routing Problem | Editorial comparison columns | Native editable PowerPoint | Future verified Google OR-Tools evidence. See Batch 02 map. |
-| 28 | Google OR-Tools in Practice | Custom exhibit | Native editable PowerPoint | Future verified Google OR-Tools evidence. See Batch 02 map. |
-| 29 | Delivery Planning Example | Annotated actual screenshot | Actual app capture: presentation/evidence/routing.png | Future verified Google OR-Tools evidence. See Batch 02 map. |
-| 30 | Real-Time Logistics Visibility | Annotated actual screenshot | Actual app capture: presentation/evidence/shipments.png | — |
-| 31 | Supplier Risk and Performance | Annotated actual screenshot | Actual app capture: presentation/evidence/suppliers.png | — |
-| 32 | Why Equipment Failure Matters | Custom exhibit | Original generated industrial illustration: presentation/evidence/conveyor-editorial.png | Future verified scikit-learn evidence. See Batch 02 map. |
-| 33 | Predictive Maintenance | Editorial comparison columns | Native editable PowerPoint | Future verified scikit-learn evidence. See Batch 02 map. |
-| 34 | Failure Prediction Pipeline | Custom exhibit | Native exhibit using Batch 01 API evidence | Future verified scikit-learn evidence. See Batch 02 map. |
-| 35 | Anomaly Detection | Annotated actual screenshot | Actual app capture: presentation/evidence/maintenance.png | Future verified scikit-learn evidence. See Batch 02 map. |
-| 36 | Optimising Operational Resources | Editorial comparison columns | Native editable PowerPoint | Future verified Google OR-Tools evidence. See Batch 02 map. |
-| 37 | Human-in-the-Loop Operations | Stepped process timeline | Native editable PowerPoint | Future verified n8n evidence. See Batch 02 map. |
-| 38 | Introducing SupplyChain IQ | Custom exhibit | Native editable PowerPoint | — |
-| 39 | End-to-End System Architecture | Custom exhibit | Native editable PowerPoint | — |
-| 40 | Data Architecture | Ruled evidence rows | Native editable PowerPoint | — |
-| 41 | Backend and API Design | Ruled evidence rows | Native editable PowerPoint | — |
-| 42 | Machine Learning Architecture | Custom exhibit | Native editable PowerPoint | Future verified scikit-learn evidence. See Batch 02 map. |
-| 43 | AI Assistant Architecture | Custom exhibit | Native editable PowerPoint | Future verified Ollama evidence. See Batch 02 map. |
-| 44 | Security and Governance | Ruled evidence rows | Native editable PowerPoint | — |
-| 45 | SupplyChain IQ Product Walkthrough | Annotated actual screenshot | Actual app capture: presentation/evidence/dashboard.png | — |
-| 46 | Practical Stockout Scenario | Custom exhibit | Native exhibit using Batch 01 API evidence | Future verified n8n evidence. See Batch 02 map. |
-| 47 | Operational AI Assistant | Annotated actual screenshot | Actual app capture: presentation/evidence/assistant.png | Future verified Ollama evidence. See Batch 02 map. |
-| 48 | Implementation Roadmap | Stepped process timeline | Native editable PowerPoint | — |
-| 49 | Measuring Business Value | Editorial comparison columns | Native editable PowerPoint | — |
-| 50 | Closing — From Reactive Operations to Intelligent Supply Chains | Custom exhibit | Native editable PowerPoint | — |
+| 1 | Industrial Intelligence: Supply Chain, Warehouse & Logistics | Industrial editorial image | Original generated industrial illustration: presentation/evidence/warehouse-editorial.png | — |
+| 2 | Presentation Roadmap: Theory, Existing AI Tools and My Custom Software | Editorial comparison columns | Native editable PowerPoint | — |
+| 3 | End-to-End Supply Chain Ecosystem | Native illustrated handoff map | Native editable PowerPoint | — |
+| 4 | Operational Challenges and Business Impact | Ruled evidence rows | Native editable PowerPoint | — |
+| 5 | Traditional Supply Chain Management | Editorial comparison columns | Native editable PowerPoint | — |
+| 6 | AI Opportunity Map Across Departments | Ruled evidence rows | Native editable PowerPoint | — |
+| 7 | From Reactive to Predictive Operations | Stepped sequence | Native editable PowerPoint | — |
+| 8 | Different Types of AI | Editorial comparison columns | Native editable PowerPoint | — |
+| 9 | Generative AI and AI Agents | Connected decision timeline | Native editable PowerPoint | — |
+| 10 | Predictive Machine Learning | Editorial comparison columns | Native editable PowerPoint | — |
+| 11 | Mathematical Optimisation and Intelligent Automation | Editorial comparison columns | Native editable PowerPoint | — |
+| 12 | AI Demand Forecasting | Ruled evidence rows | Native editable PowerPoint | — |
+| 13 | Forecasting Data Pipeline and Evaluation | Stepped sequence | Native editable PowerPoint | — |
+| 14 | Inventory Intelligence: Stockouts and Overstock | Editorial comparison columns | Native editable PowerPoint | — |
+| 15 | Dynamic Reorder Points, Safety Stock and Replenishment | Ruled evidence rows | Native editable PowerPoint | — |
+| 16 | Intelligent Warehouse Management and Automation | Editorial comparison columns | Native editable PowerPoint | — |
+| 17 | Logistics and Vehicle Route Optimisation | Editorial comparison columns | Native editable PowerPoint | — |
+| 18 | Real-Time Logistics Visibility and Supplier Risk | Ruled evidence rows | Native editable PowerPoint | — |
+| 19 | Predictive Maintenance and Anomaly Detection | Conveyor editorial detail | Original generated industrial illustration: presentation/evidence/conveyor-editorial.png | — |
+| 20 | Resource Optimisation, Governance and Human Oversight | Stepped sequence | Native editable PowerPoint | — |
+| 21 | n8n: Introduction, Capabilities and Business Use Cases | Editorial comparison columns | Native editable PowerPoint | — |
+| 22 | Intelligent Inventory Replenishment Workflow Architecture | Editable workflow architecture | Native editable PowerPoint | — |
+| 23 | Actual n8n Workflow Implementation | Editable exported workflow exhibit | Exported n8n workflow and isolated decision tests | Dedicated captures and final live approval evidence pending |
+| 24 | Execution Results, Management Reporting and Human Approval | Standalone evidence and approval paths | Exported n8n workflow and isolated decision tests | Dedicated captures and final live approval evidence pending |
+| 25 | Ollama: Local LLM Capabilities and Enterprise Use Cases | Editorial comparison columns | Native editable PowerPoint | — |
+| 26 | Independent AI Supply Chain Analyst | Recorded API response excerpt | Actual local Ollama API evidence | Dedicated captures and final live approval evidence pending |
+| 27 | Actual Ollama Inference and n8n REST API Integration | REST request and validation path | Actual local Ollama API evidence | Dedicated captures and final live approval evidence pending |
+| 28 | Google OR-Tools: Capabilities and Business Use Cases | Editorial comparison columns | Native editable PowerPoint | Independent evidence pending |
+| 29 | Independent Vehicle Routing Implementation | Ruled evidence rows | Native editable PowerPoint | Independent evidence pending |
+| 30 | Route Visualisation, Constraints and Optimisation Results | Editorial comparison columns | Native editable PowerPoint | Independent evidence pending |
+| 31 | Scikit-learn: Capabilities and Business Use Cases | Editorial comparison columns | Native editable PowerPoint | Independent evidence pending |
+| 32 | Demand Forecasting Implementation and Model Comparison | Editable app forecast chart | Native exhibit using Batch 01 app API evidence | Independent evidence pending |
+| 33 | Predictive Maintenance and Anomaly Detection Results | App anomaly evaluation table | Native exhibit using Batch 01 app API evidence | Independent evidence pending |
+| 34 | Commercial Enterprise AI Solutions | Ruled evidence rows | Native editable PowerPoint | — |
+| 35 | Introducing My Custom Application: SupplyChain IQ | Application section transition | Native editable PowerPoint | — |
+| 36 | Application Requirements and Ten-Module Overview | Ruled evidence rows | Native editable PowerPoint | — |
+| 37 | Complete System Architecture | Editable systems architecture | Native editable PowerPoint | — |
+| 38 | Frontend, Backend, REST API and Database Development | Ruled evidence rows | Native editable PowerPoint | — |
+| 39 | Machine Learning and Supporting Tool Integration | Parallel processing lanes | Native editable PowerPoint | — |
+| 40 | Executive Dashboard and Demand Forecasting | Two actual application captures | Actual app captures: presentation/evidence/dashboard.png, presentation/evidence/forecasting.png | — |
+| 41 | Inventory Intelligence and Dynamic Reorder Calculations | Annotated actual application capture | Actual app captures: presentation/evidence/inventory.png | — |
+| 42 | Replenishment Automation and Human Approval | Annotated actual application capture | Actual app captures: presentation/evidence/approvals.png | — |
+| 43 | Warehouse Analytics and Supplier Performance | Two actual application captures | Actual app captures: presentation/evidence/warehouse.png, presentation/evidence/suppliers.png | — |
+| 44 | Route Optimisation and Logistics Visibility | Two actual application captures | Actual app captures: presentation/evidence/routing.png, presentation/evidence/shipments.png | — |
+| 45 | Predictive Maintenance and Equipment Monitoring | Annotated actual application capture | Actual app captures: presentation/evidence/maintenance.png | — |
+| 46 | AI Operations Assistant | Annotated actual application capture | Actual app captures: presentation/evidence/assistant.png | — |
+| 47 | End-to-End Application Demonstration | Stepped sequence | Native editable PowerPoint | — |
+| 48 | Measuring Business Value and Verified Results | Ruled evidence rows | Native editable PowerPoint | — |
+| 49 | Enterprise Implementation Roadmap, Security and Limitations | Stepped sequence | Native editable PowerPoint | — |
+| 50 | Conclusion: From AI Knowledge to Practical Implementation | Editorial close | Native editable PowerPoint | — |

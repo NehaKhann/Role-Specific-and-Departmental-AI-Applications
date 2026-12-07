@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Restructured the 50-slide Day 01 deck into the five agreed parts. Added independent n8n and Ollama evidence and a five-slide, five-minute live sequence.
+
 - Established the private GitHub repository as the canonical project location and added the current PDF alongside the editable deck.
 
 - Refined the 50-slide Day 01 deck with all ten application captures, verified synthetic results and independent tool evidence slots. Updated presenter notes, panel timing, provenance and Batch 02 evidence mappings.

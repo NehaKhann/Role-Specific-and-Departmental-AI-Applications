@@ -2,27 +2,25 @@ const fs = require('node:fs');
 const path = require('node:path');
 const pptxgen = require('pptxgenjs');
 const {layouts,palette} = require('./layouts.cjs');
-const {screenshots,changes,category,cues,toolDestinations} = require('./refinement.cjs');
+const {screenshots,pairs,category,essential} = require('./refinement.cjs');
 
 const root = path.resolve(__dirname, '../..');
 const sources = {
-  12: ['n8n Wait node','https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.wait/'],
-  14: ['SAP Integrated Business Planning','https://www.sap.com/products/scm/integrated-business-planning.html'],
-  18: ['scikit-learn lagged features','https://scikit-learn.org/1.8/auto_examples/applications/plot_time_series_lagged_features.html'],
-  20: ['Oracle Fusion Cloud Supply Chain Planning','https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25d/faips/scp-about-oracle-fusion-cloud-supply-chain-planning.html'],
-  24: ['Blue Yonder Warehouse Management','https://blueyonder.com/solutions/warehouse-management/warehouse-management-operations'],
+  13: ['scikit-learn lagged features','https://scikit-learn.org/1.8/auto_examples/applications/plot_time_series_lagged_features.html'],
+  16: ['Blue Yonder Warehouse Management','https://blueyonder.com/solutions/warehouse-management/warehouse-management-operations'],
+  18: ['project44','https://www.project44.com/'],
+  19: ['IBM Maximo predictive maintenance','https://www.ibm.com/docs/en/ma-pmis?topic=analyzing-predictive-maintenance-data'],
+  21: ['n8n Wait node','https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.wait/'],
+  25: ['Ollama model tags','https://ollama.com/library/qwen2.5/tags'],
   28: ['Google OR-Tools vehicle routing','https://developers.google.com/optimization/routing'],
-  30: ['project44','https://www.project44.com/'],
-  31: ['Oracle Supplier Qualification Management','https://docs.oracle.com/en/cloud/saas/readiness/scm/25d/proc25d/25D-procurement-wn-f39514.htm'],
-  33: ['IBM Maximo predictive maintenance','https://www.ibm.com/docs/en/ma-pmis?topic=analyzing-predictive-maintenance-data'],
-  43: ['Ollama model tags','https://ollama.com/library/qwen2.5/tags'],
+  34: ['SAP Integrated Business Planning','https://www.sap.com/products/scm/integrated-business-planning.html'],
 };
 const slides = fs.readFileSync(path.join(__dirname,'slides.txt'),'utf8').trim().split(/\r?\n/)
   .map((line,index)=>{
-    const [title,takeaway,exhibit,layout,talk,question]=line.split('|');
+    const [title,takeaway,exhibit,layout,talk]=line.split('|');
     const n=index+1;
-    if(!question || !cues[index]) throw new Error('Incomplete notes for slide '+n);
-    return {n,title,takeaway,entries:exhibit.split('~'),layout,talk,question,...changes[n]};
+    if(!talk) throw new Error('Incomplete notes for slide '+n);
+    return {n,title,takeaway,entries:exhibit.split('~'),layout,talk};
   });
 
 const deck=new pptxgen();
@@ -36,25 +34,32 @@ const {graphite,ivory,lime,bronze,line,muted}=palette;
 const notes=['# SupplyChain IQ presenter notes',''];
 const manifest=['# Visual asset manifest','','PNG exhibits are actual local application captures or clearly identified generated editorial images. Text, chart data, callouts and technical diagrams are editable PowerPoint objects. The tool integration map lists assets still pending.','',
   '| Slide | Title | Current visual | Current evidence or provenance | Reserved replacement |','|---|---|---|---|---|'];
-const changeLog=['# Batch 01.5 slide-by-slide changes','','| Slide | Topic | Treatment |','|---|---|---|'];
+const liveCues={
+  6:'00:00–00:35. Introduce one decision per mandatory topic, then move to the inventory control demonstration.',
+  24:'00:35–02:00. Explain the three standalone order quantities and show saved evidence or the tested local calculator. State which decision tests were isolated.',
+  32:'02:00–03:00. Compare the app MAE values using the same four held-out periods. Flag the independent notebook as pending.',
+  44:'03:00–03:55. Show the app route and comparable synthetic distance. Identify the exact fallback and the blocked native host.',
+  45:'03:55–05:00. Point to the inspection alert and false alerts, summarise the four decisions and transition to the next department.',
+};
 
 function header(slide,item,dark) {
   const ink=dark?ivory:graphite, accent=dark?lime:bronze;
   slide.background={color:dark?graphite:ivory};
   rect(slide,.76,.43,.26,.052,accent);
-  text(slide,'DAY 01 / '+category(item.n).toUpperCase(),1.16,.29,11.12,.35,
+  text(slide,'DAY 01 / '+category(item.n),1.16,.29,11.12,.35,
     {fontSize:11,bold:true,color:accent,charSpacing:1.5});
   if (![1,50].includes(item.n)) {
-    const width=item.n===32?6.70:11.79;
+    const width=item.layout==='machinery'?6.70:11.79;
     display(slide,item.title,.76,.76,width,1.23,
       {fontSize:item.title.length>57?31:39,color:ink,objectName:'Title'});
     text(slide,item.takeaway,.79,2.09,width,.62,
       {fontSize:19,color:dark?'D9D5C9':muted,objectName:'Subtitle'});
   }
   rule(slide,.76,6.84,12.58,6.84,dark?'515753':line);
-  const synthetic=[19,22,29,34,46].includes(item.n);
-  const footer=screenshots[item.n]?'SUPPLYCHAIN IQ / ACTUAL CAPTURE / SYNTHETIC DATA':
-    synthetic?'SUPPLYCHAIN IQ / VERIFIED SYNTHETIC EXAMPLE':'SUPPLYCHAIN IQ / INDUSTRIAL INTELLIGENCE';
+  const footer=screenshots[item.n]||pairs[item.n]?'SUPPLYCHAIN IQ / ACTUAL CAPTURE / SYNTHETIC DATA':
+    [23,24,26,27].includes(item.n)?'STANDALONE IMPLEMENTATION / SYNTHETIC DATA':
+    [28,29,30,31,32,33].includes(item.n)?'INDEPENDENT EXECUTION EVIDENCE PENDING':
+    'SUPPLYCHAIN IQ / INDUSTRIAL INTELLIGENCE';
   text(slide,footer,.76,6.99,7.2,.24,{fontSize:10,color:accent,bold:true,charSpacing:.8});
   if(sources[item.n]){
     const [name,url]=sources[item.n];
@@ -65,7 +70,7 @@ function header(slide,item,dark) {
 }
 for (const item of slides) {
   const slide=deck.addSlide();
-  const dark=[1,8,12,14,28,32,38,50].includes(item.n);
+  const dark=[1,8,19,21,35,48,50].includes(item.n);
   const [style,draw]=design(item);
   header(slide,item,dark);
   draw(slide,item,dark);
@@ -73,27 +78,26 @@ for (const item of slides) {
   const paragraphs=[
     'Main point — '+item.takeaway,
     'Discussion — '+item.talk,
-    'Panel cue — '+cues[item.n-1],
-    'Panel Q&A — '+item.question,
+    'Panel cue — '+(liveCues[item.n]??'Reference slide. Open if the panel asks for detail on '+item.title+'.'),
     next?'Transition — Next, introduce '+next.title+'.':'Transition — Invite panel questions.',
   ];
   if(sources[item.n]) paragraphs.push('Reference — '+sources[item.n][1]);
   slide.addNotes(paragraphs.join('\n\n'));
   notes.push('## '+item.n+'. '+item.title,'',...paragraphs.flatMap(value=>[value,'']));
-  const exhibit=screenshots[item.n]?.[0];
-  const imageName=item.n===1?'warehouse-editorial':item.n===32?'conveyor-editorial':null;
-  const provenance=exhibit?'Actual app capture: presentation/evidence/'+exhibit+'.png':
+  const captures=screenshots[item.n]?[screenshots[item.n][0]]:pairs[item.n]?.map(([name])=>name);
+  const imageName=item.n===1?'warehouse-editorial':item.n===19?'conveyor-editorial':null;
+  const provenance=captures?'Actual app captures: '+captures.map(name=>'presentation/evidence/'+name+'.png').join(', '):
     imageName?'Original generated industrial illustration: presentation/evidence/'+imageName+'.png':
-    [19,22,34,46].includes(item.n)?'Native exhibit using Batch 01 API evidence':'Native editable PowerPoint';
-  const replacement=toolDestinations[item.n]?'Future verified '+toolDestinations[item.n]+' evidence. See Batch 02 map.':'—';
+    [32,33].includes(item.n)?'Native exhibit using Batch 01 app API evidence':
+    [23,24].includes(item.n)?'Exported n8n workflow and isolated decision tests':
+    [26,27].includes(item.n)?'Actual local Ollama API evidence':'Native editable PowerPoint';
+  const replacement=item.n>=28&&item.n<=33?'Independent evidence pending': [23,24,26,27].includes(item.n)?'Dedicated captures and final live approval evidence pending':'—';
   manifest.push('| '+[item.n,item.title,style,provenance,replacement].join(' | ')+' |');
-  changeLog.push('| '+[item.n,item.title,style+(exhibit?' / '+exhibit:toolDestinations[item.n]?' / '+toolDestinations[item.n]+' mapping':'')].join(' | ')+' |');
 }
 function save(name,rows) {
   fs.writeFileSync(path.join(root,name),rows.join('\n').trimEnd()+'\n');
 }
 save('presentation/notes/PRESENTER_NOTES.md',notes);
 save('documentation/VISUAL_ASSET_MANIFEST.md',manifest);
-save('documentation/BATCH_01_PRESENTATION_SLIDE_CHANGES.md',changeLog);
 deck.writeFile({fileName:path.join(root,'presentation/output/Day_01_SupplyChain_IQ.pptx')})
   .catch(error=>{console.error(error);process.exitCode=1;});

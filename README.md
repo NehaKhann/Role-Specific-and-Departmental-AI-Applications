@@ -8,7 +8,7 @@ SupplyChain IQ explores how a planner can act on demand, stock and operational s
 
 ## Status
 
-The refined editable 50-slide deck includes actual captures from all ten local modules and verified synthetic forecast, inventory, route and maintenance evidence. The panel runbook separates technical theory, independent tool practice and the custom SupplyChain IQ application. Windows signing policy blocked native OR-Tools on the tested host. The route view identifies its exact three-stop enumeration fallback. Live model inference and n8n execution are pending.
+The refined editable 50-slide deck includes actual captures from all ten local modules and verified synthetic forecast, inventory, route and maintenance evidence. The panel runbook separates technical theory, independent tool practice and the custom SupplyChain IQ application. Windows signing policy blocked native OR-Tools on the tested host. The route view identifies its exact three-stop enumeration fallback. The independent n8n workflow and recorded local Ollama response appear in the interim deck. Final live form-branch checks and full website integration are pending.
 
 ## Application modules
 
@@ -102,7 +102,7 @@ Pending implementation, rehearsal and approval to share.
 
 - [Strategy](documentation/PROJECT_STRATEGY.md) and [checklist](documentation/PROJECT_CHECKLIST.md)
 - [Requirements](documentation/APPLICATION_REQUIREMENTS.md) and [architecture](documentation/TECHNICAL_ARCHITECTURE.md)
-- [Canonical presentation strategy and five-minute Day 01 live plan](documentation/PRESENTATION_STRATEGY.md) and [presenter notes](presentation/notes/PRESENTER_NOTES.md)
+- [Canonical presentation strategy](documentation/PRESENTATION_STRATEGY.md) and [five-minute Day 01 live sequence](documentation/PRESENTATION_SEQUENCE.md) and [presenter notes](presentation/notes/PRESENTER_NOTES.md)
 - [Visual manifest](documentation/VISUAL_ASSET_MANIFEST.md), [QA](documentation/QUALITY_ASSURANCE.md) and [references](documentation/REFERENCES.md)
 - [Batch 01 handover](documentation/BATCH_01_HANDOVER.md)
 

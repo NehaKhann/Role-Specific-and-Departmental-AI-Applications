@@ -1,16 +1,13 @@
-# 30-minute Day 01 panel sequence
+# Day 01 live panel sequence
 
-> Historical Batch 01.5 deck-validation baseline. For the final Day 01 five-minute live plan and revised section ranges, use [Canonical presentation strategy](PRESENTATION_STRATEGY.md).
+Use these five essential slides from the canonical 50-slide deck. The other 45 slides remain supporting or technical reference. Day 01 takes five minutes of the 30-minute programme across five departments.
 
-The core selects 18 of the 50 slides. Explain the concepts, give independent tool practice an explicit slot, then transition to the custom software. Reserve the other slides for questions.
+| Clock | Slide | Speaker action and transition |
+|---|---|---|
+| 00:00–00:35 | 6 | Name the four decisions: forecast demand, control stock, route deliveries, and inspect equipment. Follow the inventory exception into the standalone implementation. |
+| 00:35–02:00 | 24 | Show 5 products, 3 low-stock products and 435 standalone units. Run the isolated workflow test or show the saved result. Explain the approved SIM-PO and no-order rejection outcomes in the tested logic. Separate the earlier live no-order observation from pending final live branch tests. |
+| 02:00–03:00 | 32 | Compare forecast MAE of 6.61 and 9.16 units across the same held-out origins. Identify this as application evidence and the independent notebook as pending. Shift from the demand decision to delivery. |
+| 03:00–03:55 | 44 | Explain the app’s 30-to-29 synthetic-km comparison and identify the engine as exact enumeration. Transition from delivery reliability to equipment reliability. |
+| 03:55–05:00 | 45 | Show the app asset flag and explain seven detections and six false alerts. Name the human inspection decision. Recap the four topics and transition by five minutes. |
 
-| Clock | Slides | Segment | Presenter action |
-|---|---|---|---|
-| 00:00–05:00 | 1, 3, 8 | Business context and theory | Follow the supplier-to-customer chain, distinguish AI and computation, and ask what makes a route feasible. |
-| 05:00–10:00 | 12, 16, 19, 28 | Demo 1 / independent tool evidence slot | Present an approved, independently verified n8n or OR-Tools run if supplied. Current fallback is an exhibit-led walkthrough of the inputs, constraints, expected evidence and validation, followed by the separate verified app forecast chart. Keep the provenance of each explicit. |
-| 10:00–14:00 | 22, 38, 39 | Policy and custom software | Explain the trigger versus target, then show where the custom UI, API, state and integrations sit. |
-| 14:00–22:00 | 45, 46, 23 | Demo 2 / glove stock and approval | Open the local dashboard, check the forecast evidence, change on-hand stock to 220 and confirm suppression. Restore a fresh fixture to 120, create the 150-unit proposal and record a simulated approval. Explain the pre-receipt coverage gap. |
-| 22:00–27:00 | 34, 43, 47 | Demo 3 / factual assistant | Compare injected anomalies and false alerts, then ask the assistant about gloves and an unknown SKU. Show the verified offline facts and missing-data response. Use a verified independent Ollama run only when available. |
-| 27:00–30:00 | 49, 50 | Measurement, close and questions | Use one minute to name operational comparison measures, then take two minutes of questions. |
-
-Allow for transitions inside each window. If time is tight, summarise slide 3 in a sentence. Use a disposable scenario database for the live approval, and use the captured slides if either local service is unavailable. Keep independent executions distinct from the SupplyChain IQ software demonstrations.
+**Backup.** Use slide 23 for exported workflow structure and slide 26 for the saved Ollama response. If there is no usable editor or form, show the isolated decision tests and state that final live form validation remains pending. Keep route and maintenance captures on screen when the custom site is unavailable. Keep the standalone quantities separate from the custom application’s 150-unit glove draft.

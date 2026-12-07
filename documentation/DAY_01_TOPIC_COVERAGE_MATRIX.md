@@ -1,5 +1,7 @@
 # Day 01 topic coverage matrix
 
+This records the Batch 01.5 reference deck. For the restructured interim deck use the [mandatory requirements matrix](DAY_01_MANDATORY_REQUIREMENTS.md), [tool map](BATCH_02_TOOL_INTEGRATION_MAP.md), and [application feature map](SLIDE_APPLICATION_FEATURE_MAPPING.md).
+
 Checked against the original Day 01 brief and the Batch 01.5 slide plan. All seven operational topics and all ten custom modules have assigned slides. Independent execution evidence remains pending.
 
 | Original topic and panel requirement | Slides | Technique and implementation | Existing industry context | Value, evaluation and oversight |

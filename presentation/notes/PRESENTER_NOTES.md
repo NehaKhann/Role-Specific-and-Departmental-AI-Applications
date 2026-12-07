@@ -1,621 +1,517 @@
 # SupplyChain IQ presenter notes
 
-## 1. Industrial Intelligence — From Operations to Autonomous Decisions
+## 1. Industrial Intelligence: Supply Chain, Warehouse & Logistics
 
-Main point — Supply Chain, Warehouse & Logistics — Applying AI to Transform Operations
+Main point — Four operating decisions across one supply chain
 
-Discussion — Open with the glove stock decision: a planner needs to know whether to act today. Define autonomy as bounded handling of routine signals, with explicit authority for commitments.
+Discussion — Open with four decisions: how much stock to expect, how to deliver it, when to replenish and when to inspect equipment. Day 01 is one five-minute contribution to the 30-minute programme.
 
-Panel cue — Start by naming the three strands. Say which evidence comes from the app and which tool results are still to be supplied.
+Panel cue — Reference slide. Open if the panel asks for detail on Industrial Intelligence: Supply Chain, Warehouse & Logistics.
 
-Panel Q&A — How autonomous is the concept? Forecasts and drafts can run automatically, while procurement approval stays with an authorised person.
+Transition — Next, introduce Presentation Roadmap: Theory, Existing AI Tools and My Custom Software.
 
-Transition — Next, introduce Business Context — Why Supply Chain Efficiency Matters.
+## 2. Presentation Roadmap: Theory, Existing AI Tools and My Custom Software
 
-## 2. Business Context — Why Supply Chain Efficiency Matters
+Main point — Follow the evidence from a business question to a working decision.
 
-Main point — Service, working capital and operational capacity compete for the same resources.
+Discussion — Tell the panel which artefacts substantiate each claim. The route and scikit-learn independent slots remain pending.
 
-Discussion — Use gloves to explain why excess stock can coexist with stockouts at a different site. Compare choices at SKU-site level and review customer service and inventory together.
+Panel cue — Reference slide. Open if the panel asks for detail on Presentation Roadmap: Theory, Existing AI Tools and My Custom Software.
 
-Panel cue — Ask whether the panel would carry more gloves or accept a longer lead time. Return to the service and capital trade-off.
+Transition — Next, introduce End-to-End Supply Chain Ecosystem.
 
-Panel Q&A — What is the first business outcome? Lower avoidable shortage exposure at comparable inventory investment.
-
-Transition — Next, introduce End-to-End Supply Chain.
-
-## 3. End-to-End Supply Chain
+## 3. End-to-End Supply Chain Ecosystem
 
 Main point — Each handoff creates a record the next team can use.
 
-Discussion — Walk an order line from supplier confirmation to proof of delivery. Link PO line, receipt, lot, pick and shipment event with stable identifiers and event timestamps.
+Discussion — Follow a purchase order through receipt and pick completion to a shipment event and proof of delivery.
 
-Panel cue — Follow one purchase order and identify where the next team can check the last handoff.
+Panel cue — Reference slide. Open if the panel asks for detail on End-to-End Supply Chain Ecosystem.
 
-Panel Q&A — Where do returns fit? Add a reverse flow and reconcile condition before returning stock to availability.
+Transition — Next, introduce Operational Challenges and Business Impact.
 
-Transition — Next, introduce Where Operations Break Down.
+## 4. Operational Challenges and Business Impact
 
-## 4. Where Operations Break Down
+Main point — Forecast errors, route violations and failures spread across teams.
 
-Main point — Exceptions become expensive when teams discover them after the action window closes.
+Discussion — Use glove demand, van capacity and a conveyor as examples of decisions that constrain downstream service.
 
-Discussion — Describe how a missing scan and a late supplier confirmation can produce the same dashboard symptom. Assign ownership and record freshness before escalating.
+Panel cue — Reference slide. Open if the panel asks for detail on Operational Challenges and Business Impact.
 
-Panel cue — Ask the panel what evidence distinguishes a missing receiving scan from a genuinely delayed supplier.
+Transition — Next, introduce Traditional Supply Chain Management.
 
-Panel Q&A — Can AI fix missing records? A reconciliation workflow and explicit missing-data state are required.
+## 5. Traditional Supply Chain Management
 
-Transition — Next, introduce Cost of Poor Operational Decisions.
+Main point — Manual checks and fixed targets are easy to deploy and can lag changing conditions.
 
-## 5. Cost of Poor Operational Decisions
+Discussion — Explain where simple baselines still work. Compare them with data-driven decisions under the same constraints.
 
-Main point — Compare the cost of intervention with the cost of waiting.
+Panel cue — Reference slide. Open if the panel asks for detail on Traditional Supply Chain Management.
 
-Discussion — Illustrate a cost ledger per incident: avoid double-counting a lost sale and a backorder for the same unit. Label assumptions and keep customer impact visible.
+Transition — Next, introduce AI Opportunity Map Across Departments.
 
-Panel cue — Use a single missed order and separate rush freight from delayed revenue and additional stock.
+## 6. AI Opportunity Map Across Departments
 
-Panel Q&A — How would you quantify impact? Compare like periods and capture expediting, holding and downtime costs separately.
+Main point — Assign a method and an owner to each decision.
 
-Transition — Next, introduce AI Opportunity Map.
+Discussion — Rank opportunities by cost of the present decision and quality of evidence. Complementary supplier and warehouse analytics give operators context.
 
-## 6. AI Opportunity Map
-
-Main point — Choose the method by the decision and the evidence available.
-
-Discussion — Map all seven topics to operational decisions. Warehouse analysis may only need SQL, while routing uses an optimisation solver and the assistant uses a language model.
-
-Panel cue — Point to the technique that changes each decision. Item availability also needs conventional analytics.
-
-Panel Q&A — Why use multiple techniques? Their outputs, failure modes and validation methods differ.
+Panel cue — 00:00–00:35. Introduce one decision per mandatory topic, then move to the inventory control demonstration.
 
 Transition — Next, introduce From Reactive to Predictive Operations.
 
 ## 7. From Reactive to Predictive Operations
 
-Main point — Use earlier signals to give the decision owner time to respond.
+Main point — An earlier signal creates room for a better decision.
 
-Discussion — Contrast a phone call after a shelf empties with a lead-time shortage alert. Review the alert queue daily and record whether a shortage actually followed.
+Discussion — Contrast an alert after a shelf empties with an alert before the next receipt cutoff. Measure false alerts as well as warning lead time.
 
-Panel cue — Compare an alert arriving with enough lead time and the same alert arriving after the shelf is empty.
+Panel cue — Reference slide. Open if the panel asks for detail on From Reactive to Predictive Operations.
 
-Panel Q&A — How do you avoid alert fatigue? Track precision and snooze or group repeated alerts by SKU-site.
+Transition — Next, introduce Different Types of AI.
 
-Transition — Next, introduce Not All AI Is the Same.
+## 8. Different Types of AI
 
-## 8. Not All AI Is the Same
+Main point — The type of output determines how it should be validated.
 
-Main point — Matching the tool to the task makes the output testable.
+Discussion — Use numeric comparison for forecasts, route feasibility for optimisation, and cited factual consistency for generated outputs.
 
-Discussion — Ask the panel to classify a reorder approval. The recommendation uses inventory policy and may consume an ML forecast, while notifying and waiting are workflow automation.
+Panel cue — Reference slide. Open if the panel asks for detail on Different Types of AI.
 
-Panel cue — Use a forecast, a feasible route, a SQL summary and a workflow notification to anchor the vocabulary.
+Transition — Next, introduce Generative AI and AI Agents.
 
-Panel Q&A — Does a rule count as ML? A deterministic threshold executes policy and can be tested without training.
+## 9. Generative AI and AI Agents
 
-Transition — Next, introduce Generative AI in Supply Chains.
+Main point — Limit model authority and validate its evidence.
 
-## 9. Generative AI in Supply Chains
+Discussion — A language model predicts text. An agent can choose tools across steps; scoped permissions and review constrain what it can do. The standalone model has no authority to buy.
 
-Main point — An assistant explains records the operator is authorised to see.
-
-Discussion — Ask why gloves are flagged. The app supplies SKU/site, as-of timestamp, forecast version and policy fields. Require explicit missing-data responses and validate returned record references.
-
-Panel cue — Use a dated glove record as context. An independent Ollama capture will replace the explanatory exhibit when verified.
-
-Panel Q&A — Why not ask the model to calculate stock? The application computes authoritative quantities deterministically.
+Panel cue — Reference slide. Open if the panel asks for detail on Generative AI and AI Agents.
 
 Transition — Next, introduce Predictive Machine Learning.
 
 ## 10. Predictive Machine Learning
 
-Main point — A trained model estimates a future quantity or event from available features.
+Main point — Historical features are evaluated against genuinely later outcomes.
 
-Discussion — Explain the difference between a label and a feature. A failure flag after the prediction cutoff is a label and cannot become an input feature.
+Discussion — Distinguish supervised failure prediction from an Isolation Forest flag. Failure labels and matched cutoffs are essential.
 
-Panel cue — Show features before the cutoff and labels after it. The independent notebook can show exactly where those windows fall.
+Panel cue — Reference slide. Open if the panel asks for detail on Predictive Machine Learning.
 
-Panel Q&A — What if labels are rare? Use the appropriate metrics and retain an anomaly or rule baseline.
+Transition — Next, introduce Mathematical Optimisation and Intelligent Automation.
 
-Transition — Next, introduce Optimisation Algorithms.
+## 11. Mathematical Optimisation and Intelligent Automation
 
-## 11. Optimisation Algorithms
+Main point — Choose between calculating a plan and coordinating an existing rule.
 
-Main point — The solver searches for a plan that respects constraints and improves a defined objective.
+Discussion — Explain why a solver tests alternatives, while n8n follows a specified process. A human remains accountable for accepting the outcome.
 
-Discussion — Describe objective trade-offs such as mileage versus unserved stops. Set a solve time limit and report feasibility and any skipped stops.
+Panel cue — Reference slide. Open if the panel asks for detail on Mathematical Optimisation and Intelligent Automation.
 
-Panel cue — Name a hard constraint before describing the objective. A shorter route outside the shift is infeasible.
+Transition — Next, introduce AI Demand Forecasting.
 
-Panel Q&A — Can you guarantee global optimality? A feasible incumbent within a time limit is the practical target.
+## 12. AI Demand Forecasting
 
-Transition — Next, introduce Intelligent Workflow Automation.
+Main point — Predict demand early enough to review replenishment.
 
-## 12. Intelligent Workflow Automation
+Discussion — Demand forecasting is mandatory. Compare both models on the same held-out origins and retain the simpler method when it wins.
 
-Main point — n8n is a workflow platform. Independent replenishment evidence is pending.
+Panel cue — Reference slide. Open if the panel asks for detail on AI Demand Forecasting.
 
-Discussion — Use a webhook or schedule, authenticate the event and use one idempotency key per proposal revision. n8n can pause for a response, while the API owns state transitions. Route retryable errors to a bounded retry and permanent ones to a review queue.
+Transition — Next, introduce Forecasting Data Pipeline and Evaluation.
 
-Panel cue — Walk five steps independently of the website. Later evidence should include the n8n editor, JSON and execution trace.
+## 13. Forecasting Data Pipeline and Evaluation
 
-Panel Q&A — What if the webhook repeats? A unique event ID and version check keep the outcome idempotent.
+Main point — Freeze the information available at each test origin.
 
-Transition — Next, introduce AI Agents and Human Oversight.
+Discussion — Discuss missing observations versus zero demand, rolling features, chronological splitting, MAE and limited confidence in a small synthetic evaluation.
 
-Reference — https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.wait/
+Panel cue — Reference slide. Open if the panel asks for detail on Forecasting Data Pipeline and Evaluation.
 
-## 13. AI Agents and Human Oversight
-
-Main point — Separate information access, recommendations and authority to act.
-
-Discussion — Explain how tools can retrieve data within an allowlist. Keep write capabilities out of the assistant and require explicit role and state checks on approval.
-
-Panel cue — Describe an agent that proposes an action. Give the panel the point where an approver can reject it.
-
-Panel Q&A — What if text retrieved by the assistant contains instructions? Treat it as untrusted data and keep it outside system authority.
-
-Transition — Next, introduce Demand Forecasting.
-
-## 14. Demand Forecasting
-
-Main point — Estimate demand over the time window that drives replenishment.
-
-Discussion — A forecast aggregates demand over the planning window. SAP IBP provides a commercial example of demand planning. For SupplyChain IQ, compare moving average and regression on identical chronological origins, then review bias and error by SKU-site.
-
-Panel cue — Ask how the replenishment horizon changes if a supplier needs more time.
-
-Panel Q&A — What changes with seasonal items? Include calendar features and inspect errors across seasonal regimes.
-
-Transition — Next, introduce Data Behind a Forecast.
-
-Reference — https://www.sap.com/products/scm/integrated-business-planning.html
-
-## 15. Data Behind a Forecast
-
-Main point — Demand history needs timestamps and stock availability to be usable.
-
-Discussion — Explain why sales can understate demand when stock is unavailable. Distinguish zeros from missing dates, retain corrections and evaluate stockout-censored periods separately.
-
-Panel cue — Explain how a missing date differs from zero sales and why a stockout can censor observed demand.
-
-Panel Q&A — Can promotions be added? Use only the schedule known at each forecast origin.
-
-Transition — Next, introduce Forecasting Pipeline.
-
-## 16. Forecasting Pipeline
-
-Main point — Freeze the evidence at each forecast origin.
-
-Discussion — Use direct 12-day demand totals as targets. Ensure the entire target window for every training origin ends before the validation origin. Choose settings with walk-forward splits before the final holdout.
-
-Panel cue — Trace one test origin. The lag features and all completed training outcomes precede its prediction.
-
-Panel Q&A — What gets versioned? Dataset snapshot, cutoff, features, parameters and split definitions.
-
-Transition — Next, introduce Baseline Forecasting.
-
-## 17. Baseline Forecasting
-
-Main point — A recent historical mean provides a benchmark in units the planner understands.
-
-Discussion — Show how a 17.5-unit daily rate gives 210 units for 12 days. This is example arithmetic. Explain how a simple mean lags step changes or smears weekday patterns.
-
-Panel cue — Show how 490 units across 28 days gives 17.5 units per day and a 210-unit 12-day baseline.
-
-Panel Q&A — When would you keep the baseline? When ML gains are inconsistent or too small to justify added maintenance.
-
-Transition — Next, introduce Machine Learning Forecasting.
-
-## 18. Machine Learning Forecasting
-
-Main point — A scikit-learn regressor learns from demand observed before each forecast origin.
-
-Discussion — Use HistGradientBoostingRegressor as a proposed candidate. Evaluate each origin with the same available data as the baseline. For intervals, calibrate on earlier holdout residuals and report later coverage.
-
-Panel cue — Point to the four dated origins in the real interface. Save model-code evidence from the independent notebook separately.
-
-Panel Q&A — What prevents leakage? Feature and target windows are checked against the forecast origin and fold cutoff.
-
-Transition — Next, introduce Baseline versus ML Comparison.
+Transition — Next, introduce Inventory Intelligence: Stockouts and Overstock.
 
 Reference — https://scikit-learn.org/1.8/auto_examples/applications/plot_time_series_lagged_features.html
 
-## 19. Baseline versus ML Comparison
+## 14. Inventory Intelligence: Stockouts and Overstock
 
-Main point — The trailing average was more accurate on the four held-out synthetic origins.
+Main point — A stock level only becomes actionable when interpreted against demand and lead time.
 
-Discussion — This chart uses Batch 01 results from the running forecast endpoint. Four non-overlapping origins compare 12-day actual totals, a 28-day moving average multiplied by 12, and HistGradientBoostingRegressor. Lower MAE is better. The latest prospective forecasts are 210 and 214.90 units. This synthetic sample does not establish broad performance.
+Discussion — Traditional fixed min/max limits can miss demand changes. Separate physical stock coverage from inventory position used in the application.
 
-Panel cue — Compare the actual MAE values. No inference about industrial forecast performance follows from four synthetic origins.
+Panel cue — Reference slide. Open if the panel asks for detail on Inventory Intelligence: Stockouts and Overstock.
 
-Panel Q&A — Why retain the simple baseline? It scored 6.61 units MAE against 9.16, and it is the policy forecast. Broader data is needed before promoting ML.
+Transition — Next, introduce Dynamic Reorder Points, Safety Stock and Replenishment.
 
-Transition — Next, introduce Inventory Intelligence.
+## 15. Dynamic Reorder Points, Safety Stock and Replenishment
 
-## 20. Inventory Intelligence
+Main point — Use the trigger to decide when to review and the target to calculate quantity.
 
-Main point — Stock position drives reorder policy. Physical stock drives estimated coverage.
+Discussion — These are the standalone workflow formulas; the application has a separate policy and dataset. Undefined coverage at zero demand remains null.
 
-Discussion — For gloves assume no open receipts or backorders, so both on hand and position equal 120. Oracle Fusion Cloud Supply Planning is an enterprise example of matching inventory and supply requirements to demand.
+Panel cue — Reference slide. Open if the panel asks for detail on Dynamic Reorder Points, Safety Stock and Replenishment.
 
-Panel cue — Point to stock, position, and coverage in that order. Ask which field changes when an inbound order is created.
+Transition — Next, introduce Intelligent Warehouse Management and Automation.
 
-Panel Q&A — Why distinguish the two counts? Inbound orders affect replenishment decisions before they become physically available.
+## 16. Intelligent Warehouse Management and Automation
 
-Transition — Next, introduce Stockout and Overstock Detection.
+Main point — Storage, picks and exceptions share a warehouse event trail.
 
-Reference — https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25d/faips/scp-about-oracle-fusion-cloud-supply-chain-planning.html
+Discussion — Warehouse management supports the four mandatory topics. Blue Yonder illustrates picking and fulfilment workflows.
 
-## 21. Stockout and Overstock Detection
+Panel cue — Reference slide. Open if the panel asks for detail on Intelligent Warehouse Management and Automation.
 
-Main point — Flag shortfalls before the next receipt and excess against policy targets.
-
-Discussion — Use a daily projected balance with time-phased receipts instead of relying solely on average coverage. On-hand balances may hide inbound delays or allocations.
-
-Panel cue — Contrast excess capital with shortage risk. Mention delayed receipts can change urgency without an on-hand edit.
-
-Panel Q&A — How do you evaluate alerts? Compare precision, missed events and lead time to intervention.
-
-Transition — Next, introduce Safety Stock and Reorder Point.
-
-## 22. Safety Stock and Reorder Point
-
-Main point — The reorder point triggers review. The target determines the draft quantity.
-
-Discussion — In the synthetic glove case, 210 units over 12 days gives 17.5 units per day. At an 8-day lead time, expected demand is 140. Safety stock of 60 gives a reorder point of 200. A 12-day order-up-to target is 270.
-
-Panel cue — Say aloud that the 200-unit trigger and 270-unit target serve different decisions.
-
-Panel Q&A — How would you set the buffer in practice? Calibrate against service targets and empirical demand and lead-time variation.
-
-Transition — Next, introduce Automated Replenishment Recommendations with Human Approval.
-
-## 23. Automated Replenishment Recommendations with Human Approval
-
-Main point — The application saved a simulated approval against the 150-unit proposal.
-
-Discussion — The app proposes up to target at position at or below trigger. It stores actor, reason, revision and audit event. A changed SKU revision marks pending drafts stale. The n8n preview endpoint exposes an event and idempotency key. An independent n8n editor and successful execution are future evidence.
-
-Panel cue — Show the approval status and reason. If a future n8n run is supplied, use it to explain routing into the existing review step.
-
-Panel Q&A — Does approval fix the pre-arrival shortage? Coverage is about 6.9 days against eight days lead time. Consider escalation for an earlier receipt.
-
-Transition — Next, introduce Intelligent Warehouse.
-
-## 24. Intelligent Warehouse
-
-Main point — Use scan timestamps to locate throughput loss across zones and shifts.
-
-Discussion — Measure receiving-to-available and pick-to-pack times. Blue Yonder WMS is an industry example covering picking and loading. The planned Warehouse Intelligence module surfaces queue age by zone.
-
-Panel cue — Point to actual zone p90 and utilisation. Read the recommendation as an operating hypothesis for the supervisor.
-
-Panel Q&A — What if scans are missing? Report scan coverage and avoid deriving precise cycle times for incomplete records.
-
-Transition — Next, introduce Warehouse Process Optimisation.
+Transition — Next, introduce Logistics and Vehicle Route Optimisation.
 
 Reference — https://blueyonder.com/solutions/warehouse-management/warehouse-management-operations
 
-## 25. Warehouse Process Optimisation
+## 17. Logistics and Vehicle Route Optimisation
 
-Main point — Use observed queues to target congestion and test changes.
+Main point — A shorter delivery route still has to meet operational constraints.
 
-Discussion — Illustrate a late picking wave causing packing backlog. Use a capacity model only once the queue evidence is reliable. Require supervisor approval for slotting or staffing changes.
+Discussion — Contrast entry-order routing with a feasible alternative. Verify no stops were dropped before claiming improvement.
 
-Panel cue — Compare a crowded shift with a normal shift. Investigate scan quality before attributing causes.
+Panel cue — Reference slide. Open if the panel asks for detail on Logistics and Vehicle Route Optimisation.
 
-Panel Q&A — Is a faster median enough? Check p90 lag and pick errors to identify hidden cost.
+Transition — Next, introduce Real-Time Logistics Visibility and Supplier Risk.
 
-Transition — Next, introduce Warehouse Automation.
+## 18. Real-Time Logistics Visibility and Supplier Risk
 
-## 26. Warehouse Automation
+Main point — Missed events and unreliable inputs change planning decisions.
 
-Main point — A scan can trigger a deterministic exception sequence for a supervisor.
+Discussion — The application uses simulated events. project44 and Oracle provide industry context for visibility and supplier data.
 
-Discussion — Explain event deduplication and handling out-of-order scans. A damaged lot should enter a quarantine or discrepancy workflow according to local policy.
+Panel cue — Reference slide. Open if the panel asks for detail on Real-Time Logistics Visibility and Supplier Risk.
 
-Panel cue — Explain how a duplicate scan is different from a retry. Independent n8n evidence can show the branch and retry handling.
-
-Panel Q&A — How does this differ from warehouse robotics? This phase proposes software tasks and event handling.
-
-Transition — Next, introduce Route Optimisation and Vehicle Routing Problem.
-
-## 27. Route Optimisation and Vehicle Routing Problem
-
-Main point — Assign stops to vehicles under time and capacity limits.
-
-Discussion — A conventional route might follow order-entry sequence with the same vehicles and constraints. Model time windows separately from distances and validate each route independently.
-
-Panel cue — Explain the one-van teaching case, then describe how a real fleet adds multiple vehicles and delivery windows.
-
-Panel Q&A — What makes the problem hard? Assignment and ordering interact, especially with time windows and capacity.
-
-Transition — Next, introduce Google OR-Tools in Practice.
-
-## 28. Google OR-Tools in Practice
-
-Main point — The independent OR-Tools run will show feasibility and results in an approved runtime.
-
-Discussion — Use the routing index manager, transit callbacks, capacity and time dimensions and a time limit. Application source contains that adapter. Windows Code Integrity blocked the native module during Batch 01. An independently verified result, dataset and reproducible run remain pending.
-
-Panel cue — Present the solver workflow as an independent exercise with evidence pending. Do not treat the fallback as a native solver run.
-
-Panel Q&A — Can the solver use live traffic? Only when a trustworthy time matrix is supplied and timestamped.
-
-Transition — Next, introduce Delivery Planning Example.
-
-Reference — https://developers.google.com/optimization/routing
-
-## 29. Delivery Planning Example
-
-Main point — Exact enumeration improved the fixed three-stop route by one synthetic kilometre.
-
-Discussion — The API reported 30 km and 75 min for the baseline and 29 km and 73 min for exact enumeration. There were 9 crates, one 10-crate van, a 120-minute shift and three stops at five service minutes each. Capacity 8 and a 70-minute shift failed feasibility checks. Native OR-Tools was blocked by Windows Code Integrity.
-
-Panel cue — Read the caption and constraints before comparing distances. Change capacity to 8 in the live app if time permits.
-
-Panel Q&A — How are capacity and windows held constant? Use one van, 3+2+4 crates, capacity 10, and the same broad windows for both sequences.
-
-Transition — Next, introduce Real-Time Logistics Visibility.
-
-## 30. Real-Time Logistics Visibility
-
-Main point — Use dated milestones and an explicit clock to identify shipment delays.
-
-Discussion — Ingest carrier or simulated milestones with event time, receipt time and stable keys. project44 is a visibility industry example. Show the last update and avoid presenting stale ETA as live.
-
-Panel cue — Use the visible exception and promise time. The tracking timeline uses a simulated clock rather than carrier GPS.
-
-Panel Q&A — What is success? Measure event coverage, event latency and actionable exception time.
-
-Transition — Next, introduce Supplier Risk and Performance.
+Transition — Next, introduce Predictive Maintenance and Anomaly Detection.
 
 Reference — https://www.project44.com/
 
-## 31. Supplier Risk and Performance
+## 19. Predictive Maintenance and Anomaly Detection
 
-Main point — Use consistent denominators to make supplier trends comparable.
+Main point — Condition readings can trigger an inspection earlier than a calendar schedule.
 
-Discussion — Tie receipts to purchase order lines and agreed due windows. Show the denominator and decide how partial and disputed receipts count. Oracle Supplier Qualification Management offers dashboards and qualification KPI visualisation as industry context. SupplyChain IQ computes the separate synthetic OTIF-based risk score. The buyer reviews any follow-up.
+Discussion — Contrast rule checks, reactive service and anomaly scores. The model does not identify the root cause or replace the technician.
 
-Panel cue — Compare two suppliers on OTIF and sample count. Weights reflect demonstration policy rather than universal procurement rules.
+Panel cue — Reference slide. Open if the panel asks for detail on Predictive Maintenance and Anomaly Detection.
 
-Panel Q&A — Why avoid a single supplier score at first? Weighting can hide trade-offs and small sample sizes.
-
-Transition — Next, introduce Why Equipment Failure Matters.
-
-Reference — https://docs.oracle.com/en/cloud/saas/readiness/scm/25d/proc25d/25D-procurement-wn-f39514.htm
-
-## 32. Why Equipment Failure Matters
-
-Main point — Unexpected downtime can constrain the whole operation.
-
-Discussion — Connect a conveyor stoppage to late picks and departures. Review downtime hours and buffer capacity before assigning a monetary impact.
-
-Panel cue — Use the conveyor image to connect equipment monitoring to downstream pick capacity.
-
-Panel Q&A — Would you predict every failure? Prioritise critical assets with usable signals and a practical intervention.
-
-Transition — Next, introduce Predictive Maintenance.
-
-## 33. Predictive Maintenance
-
-Main point — Estimate failure risk early enough to schedule a safe inspection.
-
-Discussion — Propose a seven-day risk horizon for equipment with labels. IBM Maximo offers an enterprise example of using asset health insights to guide maintenance follow-up actions.
-
-Panel cue — Define failure prediction and anomaly detection. Position the implemented model as anomaly detection.
-
-Panel Q&A — What value is measurable? Compare downtime and false alarms with the current inspection regime.
-
-Transition — Next, introduce Failure Prediction Pipeline.
+Transition — Next, introduce Resource Optimisation, Governance and Human Oversight.
 
 Reference — https://www.ibm.com/docs/en/ma-pmis?topic=analyzing-predictive-maintenance-data
 
-## 34. Failure Prediction Pipeline
+## 20. Resource Optimisation, Governance and Human Oversight
 
-Main point — Three Isolation Forest evaluations use 45 training days and 25 held-out days per asset.
+Main point — Review decisions at the point where the consequence becomes material.
 
-Discussion — The app fits vibration, temperature and load separately per asset on the first 45 days. On 75 held-out observations, models caught 7 injected anomalies and raised 6 false alerts. The injections were deliberately pronounced. Use the asset-specific precision and recall to discuss who investigates and at what cost. Real failure prediction would need proper failure labels and operational evaluation.
+Discussion — Discuss which constraints are hard, who can approve a draft, and which operational metric should be tracked after intervention.
 
-Panel cue — Compare CV-12 false alerts with the other assets. Use the independent notebook later to reproduce the split and counts.
+Panel cue — Reference slide. Open if the panel asks for detail on Resource Optimisation, Governance and Human Oversight.
 
-Panel Q&A — What about maintenance effects? Track interventions and retrain only after reviewing shifts in observation and failure rates.
+Transition — Next, introduce n8n: Introduction, Capabilities and Business Use Cases.
 
-Transition — Next, introduce Anomaly Detection.
+## 21. n8n: Introduction, Capabilities and Business Use Cases
 
-## 35. Anomaly Detection
+Main point — A workflow orchestrator connects inventory records, local inference and human review.
 
-Main point — An unusual reading opens an inspection decision, with a documented human check.
+Discussion — n8n follows configured steps. The independent implementation uses a manual trigger and a local Wait form; the manager is not authenticated as an enterprise user.
 
-Discussion — A high vibration score may reflect heavier load or loose instrumentation. Compare model alerts against simple bands and log review verdicts.
+Panel cue — Reference slide. Open if the panel asks for detail on n8n: Introduction, Capabilities and Business Use Cases.
 
-Panel cue — Point to CV-12 and ask whether sensor mounting or increased load might explain the reading.
+Transition — Next, introduce Intelligent Inventory Replenishment Workflow Architecture.
 
-Panel Q&A — Can anomaly scores predict time to failure? The score measures unusual behaviour relative to its reference.
+Reference — https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.wait/
 
-Transition — Next, introduce Optimising Operational Resources.
+## 22. Intelligent Inventory Replenishment Workflow Architecture
 
-## 36. Optimising Operational Resources
+Main point — Deterministic stock maths and verified model context meet at a bounded approval step.
 
-Main point — Allocate scarce capacity using operational constraints.
+Discussion — The Merge joins stock classifications only. Approval and rejection are mutually exclusive and converge into one report without another waiting Merge. No reorder has its own no-order route.
 
-Discussion — Show a dock schedule adjusted around an inspection. A simple priority rule is a useful baseline. Apply optimisation only when capacity and constraints can be represented consistently.
+Panel cue — Reference slide. Open if the panel asks for detail on Intelligent Inventory Replenishment Workflow Architecture.
 
-Panel cue — Discuss which repairs compete for maintenance resources and when dispatch should revise a route constraint.
+Transition — Next, introduce Actual n8n Workflow Implementation.
 
-Panel Q&A — Which metrics matter? Missed windows, overtime, utilisation and service impact.
+## 23. Actual n8n Workflow Implementation
 
-Transition — Next, introduce Human-in-the-Loop Operations.
+Main point — The installed workflow was backed up, updated in place and exported.
 
-## 37. Human-in-the-Loop Operations
+Discussion — Show the canonical JSON structure rendered as an editable diagram. It is not an editor screenshot. The local re-export confirmed the same inactive workflow ID and 21 nodes including four annotations.
 
-Main point — Every material decision has an owner, a review window and an audit trail.
+Panel cue — Reference slide. Open if the panel asks for detail on Actual n8n Workflow Implementation.
 
-Discussion — For inventory, dispatch and maintenance use distinct role permissions. Design for rejection, expiry and escalation. Preserve the version of the evidence considered by the approver.
+Transition — Next, introduce Execution Results, Management Reporting and Human Approval.
 
-Panel cue — Connect approval roles with traceable history. The independent n8n run should show a rejected or expired review path.
+## 24. Execution Results, Management Reporting and Human Approval
 
-Panel Q&A — How are overrides handled? Require a reason and include overrides in evaluation.
+Main point — The standalone fixture recommends 435 units across three products.
 
-Transition — Next, introduce Introducing SupplyChain IQ.
+Discussion — Baseline and both decisions passed isolated tests. Valid approval produces a SIM-PO with three original line items; rejection, expiry or invalid input produces no order. The completed workflow’s live form runs and screenshots were not verified.
 
-## 38. Introducing SupplyChain IQ
+Panel cue — 00:35–02:00. Explain the three standalone order quantities and show saved evidence or the tested local calculator. State which decision tests were isolated.
 
-Main point — My custom Next.js and FastAPI application connects ten modules through one local API.
+Transition — Next, introduce Ollama: Local LLM Capabilities and Enterprise Use Cases.
 
-Discussion — Transition explicitly from theory and independent tools to the application developed for Day 01. The same SQLite fixtures link demand, inventory, approval and dashboard. The native routing extension, live local inference and n8n execution boundaries are called out on the next slides.
+## 25. Ollama: Local LLM Capabilities and Enterprise Use Cases
 
-Panel cue — State explicitly that SupplyChain IQ is your own application. Point to the ten modules before unpacking the architecture.
+Main point — A local runtime can generate operational analysis near the source data.
 
-Panel Q&A — Why one website? Modules share data, access rules and identifiers across workflows.
+Discussion — Primary model is qwen2.5:3b; 1.5b is an installed backup but was not used for this recorded run. Demonstrate why local inference still needs a fact-checking layer.
 
-Transition — Next, introduce End-to-End System Architecture.
+Panel cue — Reference slide. Open if the panel asks for detail on Ollama: Local LLM Capabilities and Enterprise Use Cases.
 
-## 39. End-to-End System Architecture
-
-Main point — Next.js proxies same-origin requests to FastAPI. SQLite owns local operational state.
-
-Discussion — The browser calls FastAPI over REST. Data and audit writes remain in SQLite through backend services. Forecasting and routing run as bounded tasks. n8n calls approved endpoints, while the assistant service calls its configured provider.
-
-Panel cue — Trace one UI edit through the same-origin proxy, REST validation, state write and response.
-
-Panel Q&A — What works offline? Analytics and decision workflows have no paid LLM dependency. A deterministic facts view supports an unavailable model.
-
-Transition — Next, introduce Data Architecture.
-
-## 40. Data Architecture
-
-Main point — Deterministic fixtures, dated histories and SKU revisions make the demo reproducible.
-
-Discussion — Treat timestamps and units as required values and preserve ingestion provenance. The current snapshot is a projection from movements or reconciled snapshots. Persist decision evidence by revision.
-
-Panel cue — Follow the SKU across inventory and demand. Follow proposal revision into the approval audit record.
-
-Panel Q&A — Why SQLite? It suits local single-instance use with transactions and a modest write load.
-
-Transition — Next, introduce Backend and API Design.
-
-## 41. Backend and API Design
-
-Main point — REST owns validation, proposal state and the pending n8n integration contract.
-
-Discussion — Use typed request and response contracts. Return 422 for invalid fields and 409 for stale revisions or conflicting decisions. Write state change and audit record in one transaction.
-
-Panel cue — Explain why returning HTTP 409 is useful when a reviewer attempts to approve stale evidence.
-
-Panel Q&A — What makes retries safe? A coherent idempotency key policy and uniqueness constraint.
-
-Transition — Next, introduce Machine Learning Architecture.
-
-## 42. Machine Learning Architecture
-
-Main point — Chronological forecast and maintenance pipelines share a reproducible fixture strategy.
-
-Discussion — Store split boundaries, seed, versions and metric summaries. Use a model card per run. Gate promotion on the baseline comparison and preserve a baseline fallback for drift or insufficient data.
-
-Panel cue — Distinguish deployed policy, forecast comparator, routing engine and maintenance anomaly model.
-
-Panel Q&A — How would you monitor? Score forecasts after actuals mature and segment by SKU-site and horizon.
-
-Transition — Next, introduce AI Assistant Architecture.
-
-## 43. AI Assistant Architecture
-
-Main point — Read-only inventory facts work offline. Ollama inference requires a verified local model.
-
-Discussion — The backend resolves a product name or SKU and returns relevant inventory fields. The optional local Ollama adapter sends a scoped bundle and validates returned source IDs. Missing records cause abstention. The app does not make calls to a cloud provider. On 6 GB VRAM evaluate a small quantised model first and measure runtime and context headroom. Inference has not been verified here.
-
-Panel cue — Use the offline branch first. Discuss model availability, memory budget, scoped data and citation checking separately.
-
-Panel Q&A — How is privacy enforced? Scope records, redact before provider calls, keep local as default and surface the selected provider.
-
-Transition — Next, introduce Security and Governance.
+Transition — Next, introduce Independent AI Supply Chain Analyst.
 
 Reference — https://ollama.com/library/qwen2.5/tags
 
-## 44. Security and Governance
+## 26. Independent AI Supply Chain Analyst
 
-Main point — Simulated reviews preserve audit evidence and reject stale revisions.
+Main point — The actual model response was reconciled against the calculated inventory report.
 
-Discussion — Use the local synthetic scope to explain what has actually been tested. The app records a demo actor, reason, state and revision. It rejects stale reviews and commits decision and audit alongside each other. Real identity, role enforcement and deployment access controls are future work.
+Discussion — This native exhibit reproduces fields from the recorded JSON response. It is not a screenshot. The accepted output identified SKU-001 and SKU-003 as urgent; an earlier reply missed one and was rejected.
 
-Panel cue — Describe loopback and synthetic scope. Name authorisation and real identities as deployment work.
+Panel cue — Reference slide. Open if the panel asks for detail on Independent AI Supply Chain Analyst.
 
-Panel Q&A — How do you test this? Include denied roles, stale approvals, duplicate events and malicious text in retrieved records.
+Transition — Next, introduce Actual Ollama Inference and n8n REST API Integration.
 
-Transition — Next, introduce SupplyChain IQ Product Walkthrough.
+## 27. Actual Ollama Inference and n8n REST API Integration
 
-## 45. SupplyChain IQ Product Walkthrough
+Main point — The model proposes a next step. Only verified facts enter the review report.
 
-Main point — Show the verified dashboard first, then follow the glove exception to a decision.
+Discussion — The independent request used the same body as the workflow. A previous live n8n form reached the validated analysis step. End-to-end execution of both decisions on the revised workflow remains pending.
 
-Discussion — Use the running dashboard and point to stock risks, pending approvals and equipment alerts. The screenshot is from the local synthetic application. Open the actual inventory and forecast views if available. Use the verified screenshot if a live server is unavailable.
+Panel cue — Reference slide. Open if the panel asks for detail on Actual Ollama Inference and n8n REST API Integration.
 
-Panel cue — Open the dashboard, then inventory and forecasts. Use the screenshot if the browser cannot open during the panel.
+Transition — Next, introduce Google OR-Tools: Capabilities and Business Use Cases.
 
-Panel Q&A — Can the walkthrough run today? Use slide-based walkthroughs until the implementation and rehearsal gates pass.
+## 28. Google OR-Tools: Capabilities and Business Use Cases
 
-Transition — Next, introduce Practical Stockout Scenario.
+Main point — A solver searches for a feasible plan that improves an explicit objective.
 
-## 46. Practical Stockout Scenario
+Discussion — Describe capacity and time dimensions. The independent tool implementation has not yet been supplied. Windows signing blocked the native module in the app host.
 
-Main point — A 120-unit position produces a 150-unit draft. At 220, the policy suppresses it.
+Panel cue — Reference slide. Open if the panel asks for detail on Google OR-Tools: Capabilities and Business Use Cases.
 
-Discussion — Start at 120 on hand, zero inbound and zero backorders. The recent average is 17.5 per day, 8-day lead time and safety stock 60, so the trigger is 200. The 12-day target is 270. Draft 150 and review the 6.86-day coverage gap. Edit stock to 220, observe removal of the draft, restore the fixture and record a simulated approval. The ML comparator does not set this policy.
+Transition — Next, introduce Independent Vehicle Routing Implementation.
 
-Panel cue — Switch 120 to 220 and restore. Open the proposal and record a simulated decision. Explain the earlier receipt option.
+Reference — https://developers.google.com/optimization/routing
 
-Panel Q&A — What action comes first? Review the potential gap before receipt and consider an earlier delivery; approval only records a simulated decision.
+## 29. Independent Vehicle Routing Implementation
 
-Transition — Next, introduce Operational AI Assistant.
+Main point — Pending independent evidence. Define the input and verification protocol first.
 
-## 47. Operational AI Assistant
+Discussion — Use an approved runtime for native execution. Keep the notebook, solver status and reproducibility instructions with the evidence.
 
-Main point — The current assistant retrieves operational facts and abstains when a SKU cannot be matched.
+Panel cue — Reference slide. Open if the panel asks for detail on Independent Vehicle Routing Implementation.
 
-Discussion — Ask why Industrial Safety Gloves are flagged. The result presents the scoped inventory record with source ID. Try an unknown SKU for abstention. Offline facts are verified and are not a model answer. Independent inference requires a model ID, prompt, real output and factual review.
+Transition — Next, introduce Route Visualisation, Constraints and Optimisation Results.
 
-Panel cue — Ask the sample glove question and an unknown item. The response label should identify the offline facts mode.
+## 30. Route Visualisation, Constraints and Optimisation Results
 
-Panel Q&A — How do you evaluate answers? Score factual consistency, source attribution, abstention and unauthorised action attempts.
+Main point — The app fallback provides a labelled comparison while the independent solver result is pending.
 
-Transition — Next, introduce Implementation Roadmap.
+Discussion — These are verified app results for exact enumeration of three stops, not an independent OR-Tools result. Native Windows execution was blocked.
 
-## 48. Implementation Roadmap
+Panel cue — Reference slide. Open if the panel asks for detail on Route Visualisation, Constraints and Optimisation Results.
 
-Main point — Verified local application first. Independent tool evidence and integration are next.
+Transition — Next, introduce Scikit-learn: Capabilities and Business Use Cases.
 
-Discussion — The website and synthetic acceptance checks already run locally. Batch 02 will collect independent tool artefacts and verify n8n, local inference and native OR-Tools in an approved environment. Rehearsal follows credible evidence.
+## 31. Scikit-learn: Capabilities and Business Use Cases
 
-Panel cue — Close the handover by naming required evidence before the later integrations are treated as tested.
+Main point — A Python toolkit supports reproducible forecast and anomaly experiments.
 
-Panel Q&A — What is the first milestone? A verified forecast-to-proposal vertical slice on synthetic records.
+Discussion — Explain data splits, features, reproducibility and the limitations of synthetic samples. Independent notebooks are pending.
 
-Transition — Next, introduce Measuring Business Value.
+Panel cue — Reference slide. Open if the panel asks for detail on Scikit-learn: Capabilities and Business Use Cases.
 
-## 49. Measuring Business Value
+Transition — Next, introduce Demand Forecasting Implementation and Model Comparison.
 
-Main point — Compare outcomes with a baseline and track adverse effects.
+## 32. Demand Forecasting Implementation and Model Comparison
 
-Discussion — Set matched evaluation windows, keep cohorts stable and report sample sizes. Record overrides, rejected alerts and material side effects. Gains on synthetic scenarios validate mechanics and do not establish real-world ROI.
+Main point — The verified app baseline beat the app ML regressor in its four-origin synthetic check.
 
-Panel cue — Propose how to measure a pilot and account for false alerts or cost shifts before claiming a benefit.
+Discussion — Use the editable chart as a verified reference from the app. MAE is 6.61 versus 9.16 units. A live independent run, dataset and notebook have not yet been supplied.
 
-Panel Q&A — What establishes value? Repeatable improvements on agreed measures with cost and service trade-offs visible.
+Panel cue — 02:00–03:00. Compare the app MAE values using the same four held-out periods. Flag the independent notebook as pending.
 
-Transition — Next, introduce Closing — From Reactive Operations to Intelligent Supply Chains.
+Transition — Next, introduce Predictive Maintenance and Anomaly Detection Results.
 
-## 50. Closing — From Reactive Operations to Intelligent Supply Chains
+## 33. Predictive Maintenance and Anomaly Detection Results
 
-Main point — Explain the technique, show the evidence, and name the person who decides.
+Main point — The app holdout shows why anomaly detection needs operator review.
 
-Discussion — Return to the glove question: which facts justify a draft and who has authority to act? Close by summarising the decision logic, then invite questions on the planned vertical slice.
+Discussion — The app detected seven injected anomalies and produced six false alerts over 75 readings. This is a verified synthetic app experiment. Independent evidence is pending.
 
-Panel cue — Recap theory, independent tools and your application. Invite a question on where the person retains authority.
+Panel cue — Reference slide. Open if the panel asks for detail on Predictive Maintenance and Anomaly Detection Results.
 
-Panel Q&A — Where should engineering start? Validate the data contracts and stock policy behind the first end-to-end scenario.
+Transition — Next, introduce Commercial Enterprise AI Solutions.
+
+## 34. Commercial Enterprise AI Solutions
+
+Main point — Compare existing product capabilities before drawing integration conclusions.
+
+Discussion — Present these as industry references, not personally implemented solutions. Official product links are in the references.
+
+Panel cue — Reference slide. Open if the panel asks for detail on Commercial Enterprise AI Solutions.
+
+Transition — Next, introduce Introducing My Custom Application: SupplyChain IQ.
+
+Reference — https://www.sap.com/products/scm/integrated-business-planning.html
+
+## 35. Introducing My Custom Application: SupplyChain IQ
+
+Main point — My local application connects operational evidence to simulated decisions.
+
+Discussion — The custom website is a separate implementation from the n8n and Ollama standalone workflow. Its data and verification status remain distinct.
+
+Panel cue — Reference slide. Open if the panel asks for detail on Introducing My Custom Application: SupplyChain IQ.
+
+Transition — Next, introduce Application Requirements and Ten-Module Overview.
+
+## 36. Application Requirements and Ten-Module Overview
+
+Main point — One website connects ten modules through a common service and database.
+
+Discussion — Identify how the four mandatory topics are covered. The remaining modules add operational context without replacing the core demonstrations.
+
+Panel cue — Reference slide. Open if the panel asks for detail on Application Requirements and Ten-Module Overview.
+
+Transition — Next, introduce Complete System Architecture.
+
+## 37. Complete System Architecture
+
+Main point — Next.js proxies local REST to FastAPI. SQLite owns operational state.
+
+Discussion — Use the editable diagram to distinguish local computation, the assistant boundary and pending full tool integration.
+
+Panel cue — Reference slide. Open if the panel asks for detail on Complete System Architecture.
+
+Transition — Next, introduce Frontend, Backend, REST API and Database Development.
+
+## 38. Frontend, Backend, REST API and Database Development
+
+Main point — A single API carries fixture state and keeps simulation decisions auditable.
+
+Discussion — A single-user loopback demonstration is an explicit boundary. Real identity and production approval controls remain future work.
+
+Panel cue — Reference slide. Open if the panel asks for detail on Frontend, Backend, REST API and Database Development.
+
+Transition — Next, introduce Machine Learning and Supporting Tool Integration.
+
+## 39. Machine Learning and Supporting Tool Integration
+
+Main point — Implemented analytics and optional adapters have different validation states.
+
+Discussion — The standalone runs do not prove website integration. The application serves offline scoped facts, and the n8n and Ollama end-to-end application integrations are pending.
+
+Panel cue — Reference slide. Open if the panel asks for detail on Machine Learning and Supporting Tool Integration.
+
+Transition — Next, introduce Executive Dashboard and Demand Forecasting.
+
+## 40. Executive Dashboard and Demand Forecasting
+
+Main point — Operational queues and a chronological forecast comparison share one local data source.
+
+Discussion — Use the actual application captures. State the 6.61 versus 9.16 MAE comparison before moving to the policy baseline.
+
+Panel cue — Reference slide. Open if the panel asks for detail on Executive Dashboard and Demand Forecasting.
+
+Transition — Next, introduce Inventory Intelligence and Dynamic Reorder Calculations.
+
+## 41. Inventory Intelligence and Dynamic Reorder Calculations
+
+Main point — App policy treats the glove trigger and order-up-to target as different decisions.
+
+Discussion — For the app, 120 on hand, 17.5 daily demand, eight days lead time and 60 safety units give trigger 200 and target 270. The app draft is 150, separate from the standalone 160.
+
+Panel cue — Reference slide. Open if the panel asks for detail on Inventory Intelligence and Dynamic Reorder Calculations.
+
+Transition — Next, introduce Replenishment Automation and Human Approval.
+
+## 42. Replenishment Automation and Human Approval
+
+Main point — SupplyChain IQ records a simulated approval against a named proposal revision.
+
+Discussion — The application invalidates stale pending proposals on changes and never runs a real purchase. An n8n preview contract exists; live n8n delivery into this site is pending.
+
+Panel cue — Reference slide. Open if the panel asks for detail on Replenishment Automation and Human Approval.
+
+Transition — Next, introduce Warehouse Analytics and Supplier Performance.
+
+## 43. Warehouse Analytics and Supplier Performance
+
+Main point — Operating KPIs explain where an exception came from.
+
+Discussion — Compare pick p90, storage load and receipt measures with their sample sizes. A supervisor or buyer decides whether to intervene.
+
+Panel cue — Reference slide. Open if the panel asks for detail on Warehouse Analytics and Supplier Performance.
+
+Transition — Next, introduce Route Optimisation and Logistics Visibility.
+
+## 44. Route Optimisation and Logistics Visibility
+
+Main point — Transport planning and shipment alerts use separate verified app exhibits.
+
+Discussion — The route view compares 30 to 29 synthetic km under the exact fallback. The shipment view uses simulated event freshness; it is not live GPS.
+
+Panel cue — 03:00–03:55. Show the app route and comparable synthetic distance. Identify the exact fallback and the blocked native host.
+
+Transition — Next, introduce Predictive Maintenance and Equipment Monitoring.
+
+## 45. Predictive Maintenance and Equipment Monitoring
+
+Main point — The asset anomaly flag starts a technician’s investigation.
+
+Discussion — Discuss seven detected injected anomalies and six false alerts across the synthetic holdout. Never imply a diagnosed failure or proven industrial accuracy.
+
+Panel cue — 03:55–05:00. Point to the inspection alert and false alerts, summarise the four decisions and transition to the next department.
+
+Transition — Next, introduce AI Operations Assistant.
+
+## 46. AI Operations Assistant
+
+Main point — The custom website retrieves source facts in offline mode today.
+
+Discussion — The scoped record and missing-data response are verified. The local adapter exists but the standalone model evidence does not prove live website inference.
+
+Panel cue — Reference slide. Open if the panel asks for detail on AI Operations Assistant.
+
+Transition — Next, introduce End-to-End Application Demonstration.
+
+## 47. End-to-End Application Demonstration
+
+Main point — Follow gloves from app demand evidence to a simulated human-reviewed proposal.
+
+Discussion — At 120 units show the 150-unit application draft. At 220 the application suppresses it. Use a disposable fixture if demonstrating live; otherwise use the verified captures.
+
+Panel cue — Reference slide. Open if the panel asks for detail on End-to-End Application Demonstration.
+
+Transition — Next, introduce Measuring Business Value and Verified Results.
+
+## 48. Measuring Business Value and Verified Results
+
+Main point — Report measured synthetic outcomes, then state what a real pilot would need.
+
+Discussion — Do not claim ROI. Use matched comparison windows, service and inventory outcomes, and review the cost of false alarms.
+
+Panel cue — Reference slide. Open if the panel asks for detail on Measuring Business Value and Verified Results.
+
+Transition — Next, introduce Enterprise Implementation Roadmap, Security and Limitations.
+
+## 49. Enterprise Implementation Roadmap, Security and Limitations
+
+Main point — Separate verified local capabilities from the integration and security backlog.
+
+Discussion — Use authenticated actors, approval expiry, traceable facts and private deployment. Native OR-Tools needs an approved runtime. Remaining independent inputs and app integration await Batch 02.
+
+Panel cue — Reference slide. Open if the panel asks for detail on Enterprise Implementation Roadmap, Security and Limitations.
+
+Transition — Next, introduce Conclusion: From AI Knowledge to Practical Implementation.
+
+## 50. Conclusion: From AI Knowledge to Practical Implementation
+
+Main point — A good decision links the business problem, verified evidence and accountable review.
+
+Discussion — Recap forecasting, inventory control automation, routing and predictive maintenance. Transition to the next department at five minutes.
+
+Panel cue — Reference slide. Open if the panel asks for detail on Conclusion: From AI Knowledge to Practical Implementation.
 
 Transition — Invite panel questions.

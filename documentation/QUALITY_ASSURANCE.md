@@ -31,3 +31,9 @@ Re-ran the deck validator and confirmed the 50 slide previews. Reviewed the oper
 - Rendered all 50 slides to PNG. Inspected each slide individually and the full contact sheet. Reviewed the forecast chart, crop boundaries, coverage callouts, photo compositions, architecture paths, and titles and footer labels. Fixed the governance identity wording, compute pipeline composition and screenshot crops, then re-rendered and inspected the final slides.
 - Rendered all 50 handout pages with PDFium and matched each page pixel for pixel to its slide PNG. The PDF is a raster export. PowerPoint desktop rendering remains unverified. PNG captures and original imagery are raster while the surrounding deck text, chart data and diagrams remain editable.
 - The native solver remains blocked and no independent tool run was performed. The reviewed outputs identify the exact enumeration route, simulated approval and offline assistant facts by provenance.
+
+## Day 01 interim deck
+
+The interim source rebuilt without changing the application. Structural validation passed the 50-slide five-part sequence, 50 note and manifest sections, editable chart and diagrams, ten actual app captures, and five selected slides in a continuous five-minute plan. Reviewed all 50 thumbnails in rendered contact sheets. Checked dedicated standalone evidence, pending tool labels and application screen crops. Adjusted cover spacing after review. The handout was rasterised from the actual slides and matched all 50 PNG renders. Desktop PowerPoint rendering remains unverified.
+
+n8n evidence derives from the actual workflow export and isolated tests. The verified Ollama output is the saved loopback response. No dedicated standalone screenshot files were available for incorporation. The revised n8n live approval and rejection results remain pending. No independent native OR-Tools or scikit-learn results were added.
