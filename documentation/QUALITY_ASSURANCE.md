@@ -18,7 +18,7 @@ The seven operational topics, ten modules and four supporting tools are represen
 
 ## Repository and security
 
-Track editable PowerPoint, package lock, source, notes and documentation. Keep PDF, preview images, large videos and generated caches out of Git. Ignore real environment files, credential and key files, local databases, dependencies, IDE artefacts and model weights. The environment template contains local defaults and empty credential placeholders.
+Track editable PowerPoint, package lock, source, notes and documentation. Track the current PDF handout alongside the editable PowerPoint. Keep generated preview images, large videos, review ZIPs and generated caches out of Git. Ignore real environment files, credential and key files, local databases, dependencies, IDE artefacts and model weights. The environment template contains local defaults and empty credential placeholders.
 
 ## Batch 01 review
 

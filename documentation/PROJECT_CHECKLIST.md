@@ -7,6 +7,7 @@
 | PDF handout and slide previews | Completed | Reviewed all 50 slide renders. PDF pages matched those renders. |
 | Reference documentation and panel plan | Completed | Official references, requirements, architecture, ADR, asset manifest and 18-slide, 30-minute sequence. |
 | Batch 01.5 deck refinement and evidence mapping | Completed | Updated 50 slides and notes, all ten app screenshots and a 30-minute core sequence. |
+| Canonical GitHub maintenance | Completed | Private origin, current presentation pair, independent-tool evidence directory and maintenance instructions. |
 | Independent tool evidence and external panel review | Pending | Requires verified supplied tool runs and reviewer feedback. |
 | Integrated local website | Completed | Ten module views opened in Chromium; local build and startup, persisted simulated approval and stock edits verified. |
 | Forecasting and predictive maintenance | Completed | scikit-learn ran on deterministic synthetic histories and held-out data. |

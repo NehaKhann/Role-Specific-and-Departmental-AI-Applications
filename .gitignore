@@ -31,6 +31,7 @@ coverage/
 .idea/
 presentation/previews/*.png
 presentation/output/*.pdf
+!presentation/output/Day_01_SupplyChain_IQ.pdf
 assets/videos/*.mp4
 assets/videos/*.mov
 review/*.zip

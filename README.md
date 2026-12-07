@@ -21,6 +21,28 @@ The refined editable 50-slide deck includes actual captures from all ten local m
 
 The local stack uses Next.js, React, TypeScript, Tailwind CSS and Canvas charts, with REST to FastAPI and SQLite. pandas and NumPy prepare data, scikit-learn estimates demand and monitors equipment, and the route service selects native OR-Tools when loadable. An event contract is ready for n8n. The assistant has an Ollama adapter, provider interface and an offline read-only view.
 
+## Architecture and panel demonstration
+
+```mermaid
+flowchart LR
+  UI["Next.js · React"] -->|Local REST| API["FastAPI"]
+  API --> DB[("SQLite · synthetic data")]
+  API --> ML["scikit-learn · forecast and anomalies"]
+  API --> ROUTE["OR-Tools adapter · exact fixture fallback"]
+  API --> FACTS["Read-only facts · Ollama adapter"]
+  API --> EVENTS["Simulated approval audit · n8n event preview"]
+```
+
+Follow the Industrial Safety Gloves exception from a dated forecast and stock-risk calculation to a reviewed 150-unit simulated draft. Then inspect the route footprint and ask the assistant to explain the source facts.
+
+| Verified synthetic evaluation | Result |
+|---|---|
+| Forecasting | Four 12-day held-out origins. Historical-average MAE 6.61 units; ML MAE 9.16. |
+| Routing | Exact enumeration reduced the fixed three-stop route from 30 to 29 synthetic km and 75 to 73 minutes. Native OR-Tools execution remains blocked on the tested Windows host. |
+| Maintenance | Isolation Forest detected seven injected anomalies with six false alerts across 75 holdout readings. |
+
+[Editable PowerPoint](presentation/output/Day_01_SupplyChain_IQ.pptx) · [PDF handout](presentation/output/Day_01_SupplyChain_IQ.pdf) · [Refinement handover](documentation/BATCH_01_PRESENTATION_REFINEMENT.md) · [Independent tool evidence plan](demos/README.md)
+
 ## Run the application
 
 From the repository root, use Python 3.12, uv and Node.js 22 or later. Provision the locked dependencies with approved network access.
@@ -57,7 +79,7 @@ For a fresh deck setup, run `npm ci` in the repository root when network access 
 | Location | Contents |
 |---|---|
 | presentation/source | Slide content, layout builder and structural validation |
-| presentation/output | Editable PowerPoint and PDF if rendered |
+| presentation/output | Canonical editable PowerPoint and matching PDF handout |
 | presentation/notes | Markdown speaker notes |
 | presentation/previews | Local slide renders when supported |
 | documentation | Requirements, architecture, references, decisions and QA |
