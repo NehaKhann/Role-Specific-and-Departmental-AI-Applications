@@ -13,6 +13,8 @@ __pycache__/
 .ruff_cache/
 node_modules/
 .next/
+next-env.d.ts
+*.tsbuildinfo
 coverage/
 *.log
 *.tmp
@@ -31,3 +33,4 @@ presentation/previews/*.png
 presentation/output/*.pdf
 assets/videos/*.mp4
 assets/videos/*.mov
+review/*.zip

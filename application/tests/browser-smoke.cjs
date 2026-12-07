@@ -1,0 +1,81 @@
+// Run against a disposable synthetic database with two local application servers.
+const assert = require("node:assert/strict");
+const fs = require("node:fs/promises");
+const path = require("node:path");
+const { chromium } = require("playwright");
+
+const base = process.env.SCIQ_BROWSER_URL ?? "http://127.0.0.1:3100";
+const output = path.resolve(__dirname, "../../documentation/screenshots");
+
+async function main() {
+  await fs.mkdir(output, { recursive: true });
+  const browser = await chromium.launch({
+    executablePath: process.env.SCIQ_CHROMIUM,
+    headless: true,
+    args: ["--no-sandbox"],
+  });
+  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 });
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
+  try {
+    await page.goto(base, { waitUntil: "domcontentloaded" });
+    const smoke = [
+      ["Overview", "Stock risks", "dashboard"],
+      ["Forecasting", "Actual and predicted demand", "forecasting"],
+      ["Inventory", "Inventory records", "inventory"],
+      ["Reorder approvals", "Simulated approvals", "approvals"],
+      ["Warehouse", "Zone performance", "warehouse"],
+      ["Route planning", "Baseline and solver route", "routing"],
+      ["Maintenance", "Synthetic holdout checks", "maintenance"],
+      ["Suppliers", "Supplier comparison", "suppliers"],
+      ["Shipments", "Simulated shipment timelines", "shipments"],
+      ["Assistant", "Ask about inventory", "assistant"],
+    ];
+    for (const [label, heading, name] of smoke) {
+      await page.getByRole("button", { name: label, exact: true }).click();
+      await page.getByRole("heading", { name: heading, exact: true }).waitFor({ timeout: 60000 });
+      await page.getByText("Loading records…", { exact: true }).first().waitFor({ state: "hidden", timeout: 60000 });
+      assert.deepEqual(await page.locator('.notice.error[role="alert"]').allTextContents(), [], name);
+      if (name === "assistant") {
+        await page.getByRole("button", { name: "Ask", exact: true }).click();
+        await page.getByText("Read-only facts retrieved directly", { exact: false }).waitFor();
+      }
+      if (name === "dashboard" || name === "forecasting" || name === "routing"
+          || name === "maintenance" || name === "assistant") {
+        await page.screenshot({ path: path.join(output, name + ".png"), fullPage: true });
+      }
+      console.log("PASS browser module: " + label);
+    }
+    await page.getByRole("button", { name: "Inventory", exact: true }).click();
+    const input = page.getByRole("spinbutton", { name: "On hand for GLV-101" });
+    await input.fill("220");
+    await input.locator("..").getByRole("button", { name: "Save", exact: true }).click();
+    await page.getByRole("row").filter({ hasText: "GLV-101" }).getByText("Stable", { exact: true }).waitFor();
+    await input.fill("120");
+    await input.locator("..").getByRole("button", { name: "Save", exact: true }).click();
+    await page.getByRole("row").filter({ hasText: "GLV-101" }).getByText("Shortage", { exact: true }).waitFor();
+    await page.getByRole("button", { name: "Reorder approvals", exact: true }).click();
+    const draft = page.getByRole("row").filter({ hasText: "Industrial Safety Gloves" });
+    await draft.getByRole("button", { name: "Create proposal" }).click();
+    const review = page.getByRole("row").filter({ hasText: "Industrial Safety Gloves" })
+      .filter({ has: page.getByLabel("Reason", { exact: true }) });
+    await review.getByLabel("Reason").fill("Verified for browser smoke test");
+    await review.getByRole("button", { name: "Record decision" }).click();
+    await page.getByText("approved", { exact: true }).first().waitFor();
+    await page.screenshot({ path: path.join(output, "approvals.png"), fullPage: true });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.getByRole("button", { name: "Overview", exact: true }).click();
+    await page.getByRole("heading", { name: "Stock risks", exact: true }).waitFor();
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
+    await page.screenshot({ path: path.join(output, "dashboard-mobile.png"), fullPage: true });
+    assert.deepEqual(errors, []);
+    console.log("PASS stock edit, simulated approval, and mobile horizontal bounds");
+  } finally {
+    await browser.close();
+  }
+}
+
+main().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});

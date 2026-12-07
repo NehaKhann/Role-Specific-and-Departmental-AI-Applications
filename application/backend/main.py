@@ -1,0 +1,265 @@
+"""SupplyChain IQ REST API."""
+
+from contextlib import asynccontextmanager
+from datetime import datetime
+from typing import Literal
+
+from fastapi import FastAPI, HTTPException, Query
+from pydantic import BaseModel, Field
+
+from .analytics import equipment_score, evaluate_forecast, solve_route
+from .db import AS_OF, database, initialise
+from .operations import inventory, proposals, shipments, suppliers, supersede, warehouse
+from .providers import Assistant
+
+
+@asynccontextmanager
+async def lifespan(_app):
+    initialise()
+    yield
+
+
+app = FastAPI(title="SupplyChain IQ API", version="0.1.0", lifespan=lifespan)
+
+
+class StockEdit(BaseModel):
+    units: int = Field(ge=0, le=1_000_000, strict=True)
+    revision: int = Field(ge=0, strict=True)
+
+
+class DemandEdit(StockEdit):
+    day: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
+
+
+class ProposalRequest(BaseModel):
+    sku: str = Field(min_length=1, max_length=32)
+    revision: int = Field(ge=0, strict=True)
+
+
+class Decision(BaseModel):
+    action: Literal["approved", "rejected"]
+    reason: str = Field(min_length=3, max_length=200, pattern=r"\S")
+
+
+class Event(BaseModel):
+    status: Literal["in_transit", "exception", "delivered"]
+    detail: str = Field(min_length=3, max_length=200, pattern=r"\S")
+    at: datetime
+
+
+class Question(BaseModel):
+    question: str = Field(min_length=3, max_length=500, pattern=r"\S")
+    sku: str | None = Field(default=None, max_length=32)
+
+
+def item_or_error(db, sku):
+    for item in inventory(db):
+        if item["sku"] == sku:
+            return item
+    raise HTTPException(404, "Unknown SKU.")
+
+
+def require_revision(item, revision):
+    if item["revision"] != revision:
+        raise HTTPException(409, "Source data changed. Refresh the record and retry.")
+
+
+def maintenance(db):
+    grouped = {}
+    for row in db.execute(
+        "SELECT asset,day,vibration,temperature,load,synthetic_anomaly FROM telemetry ORDER BY asset,day"
+    ):
+        grouped.setdefault(row["asset"], []).append(tuple(row)[1:])
+    return [{"asset": asset, **equipment_score(tuple(rows))} for asset, rows in grouped.items()]
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok", "synthetic": True}
+
+
+@app.get("/inventory")
+def get_inventory(search: str = Query("", max_length=80), risk: Literal["all", "Shortage", "Stable", "Excess"] = "all"):
+    with database() as db:
+        return [item for item in inventory(db)
+                if search.casefold() in (item["sku"] + " " + item["name"]).casefold()
+                and (risk == "all" or item["risk"] == risk)]
+
+
+@app.patch("/inventory/{sku}")
+def edit_stock(sku: str, request: StockEdit):
+    with database() as db:
+        db.execute("BEGIN IMMEDIATE")
+        item = item_or_error(db, sku)
+        require_revision(item, request.revision)
+        if item["stock"] != request.units:
+            db.execute("UPDATE products SET stock=?,revision=revision+1 WHERE sku=?", (request.units, sku))
+            supersede(db, sku)
+        return item_or_error(db, sku)
+
+
+@app.get("/forecast/{sku}")
+def forecast(sku: str, horizon: int = Query(12, ge=1, le=28)):
+    with database() as db:
+        db.execute("BEGIN")
+        item = item_or_error(db, sku)
+        rows = [dict(row) for row in db.execute(
+            "SELECT day,units FROM demand WHERE sku=? ORDER BY day", (sku,)
+        )]
+    try:
+        result = evaluate_forecast(tuple(row["units"] for row in rows), horizon)
+    except ValueError as error:
+        raise HTTPException(422, str(error)) from error
+    evaluation = [{**sample, "day": rows[sample["origin"]]["day"]} for sample in result["evaluation"]]
+    return {"sku": sku, "revision": item["revision"], "as_of": AS_OF, "history": rows,
+            **result, "evaluation": evaluation}
+
+
+@app.patch("/forecast/{sku}/history")
+def edit_demand(sku: str, request: DemandEdit):
+    with database() as db:
+        db.execute("BEGIN IMMEDIATE")
+        item = item_or_error(db, sku)
+        require_revision(item, request.revision)
+        row = db.execute("SELECT units FROM demand WHERE sku=? AND day=?", (sku, request.day)).fetchone()
+        if not row:
+            raise HTTPException(404, "No demand reading exists for that day.")
+        if row["units"] != request.units:
+            db.execute("UPDATE demand SET units=? WHERE sku=? AND day=?", (request.units, sku, request.day))
+            db.execute("UPDATE products SET revision=revision+1 WHERE sku=?", (sku,))
+            supersede(db, sku)
+        return item_or_error(db, sku)
+
+
+@app.get("/proposals")
+def get_proposals():
+    with database() as db:
+        return {"items": proposals(db), "audit": [dict(row) for row in db.execute(
+            "SELECT * FROM audit ORDER BY id DESC")]}
+
+
+@app.post("/proposals", status_code=201)
+def create_proposal(request: ProposalRequest):
+    with database() as db:
+        db.execute("BEGIN IMMEDIATE")
+        item = item_or_error(db, request.sku)
+        require_revision(item, request.revision)
+        if not item["suggested"]:
+            raise HTTPException(409, "Stock policy does not call for a reorder.")
+        previous = db.execute(
+            "SELECT * FROM proposals WHERE sku=? AND revision=? AND horizon=12",
+            (item["sku"], item["revision"]),
+        ).fetchone()
+        if previous:
+            return dict(previous)
+        proposal_id = db.execute(
+            "INSERT INTO proposals(sku,revision,horizon,quantity,status) VALUES (?,?,12,?,'pending')",
+            (item["sku"], item["revision"], item["suggested"]),
+        ).lastrowid
+        db.execute("INSERT INTO audit(proposal_id,event,actor,reason) VALUES (?,'created','demo planner',?)",
+                   (proposal_id, "12-day historical-average stock policy."))
+        return dict(db.execute("SELECT * FROM proposals WHERE id=?", (proposal_id,)).fetchone())
+
+
+@app.post("/proposals/{proposal_id}/decision")
+def decide(proposal_id: int, request: Decision):
+    with database() as db:
+        db.execute("BEGIN IMMEDIATE")
+        proposal = db.execute("SELECT * FROM proposals WHERE id=?", (proposal_id,)).fetchone()
+        if not proposal:
+            raise HTTPException(404, "Unknown proposal.")
+        if proposal["status"] != "pending":
+            raise HTTPException(409, "Only pending proposals can be reviewed.")
+        require_revision(item_or_error(db, proposal["sku"]), proposal["revision"])
+        db.execute("UPDATE proposals SET status=? WHERE id=?", (request.action, proposal_id))
+        db.execute("INSERT INTO audit(proposal_id,event,actor,reason) VALUES (?,?,?,?)",
+                   (proposal_id, request.action, "demo approver", request.reason.strip()))
+        return {"id": proposal_id, "status": request.action, "simulated": True}
+
+
+@app.get("/integrations/n8n/proposals/{proposal_id}")
+def proposal_event(proposal_id: int):
+    with database() as db:
+        proposal = db.execute("SELECT * FROM proposals WHERE id=?", (proposal_id,)).fetchone()
+        if not proposal:
+            raise HTTPException(404, "Unknown proposal.")
+        return {"event": f"reorder.{proposal['status']}", "idempotency_key":
+                f"proposal:{proposal_id}:{proposal['revision']}:{proposal['status']}",
+                "proposal": dict(proposal), "simulated": True, "delivery": "manual_preview"}
+
+
+@app.get("/warehouse")
+def get_warehouse():
+    with database() as db:
+        return warehouse(db)
+
+
+@app.get("/routes")
+def get_route(capacity: int = Query(10, ge=1, le=999), shift_minutes: int = Query(120, ge=1, le=720)):
+    return solve_route(capacity, shift_minutes)
+
+
+@app.get("/maintenance")
+def get_maintenance():
+    with database() as db:
+        return maintenance(db)
+
+
+@app.get("/suppliers")
+def get_suppliers():
+    with database() as db:
+        return suppliers(db)
+
+
+@app.get("/shipments")
+def get_shipments():
+    with database() as db:
+        return shipments(db)
+
+
+@app.post("/shipments/{shipment}/events", status_code=201)
+def add_event(shipment: str, request: Event):
+    if request.at.tzinfo is not None:
+        raise HTTPException(422, "Use the simulated local clock without a time-zone offset.")
+    timestamp = request.at.isoformat(timespec="seconds")
+    with database() as db:
+        db.execute("BEGIN IMMEDIATE")
+        row = next((row for row in shipments(db) if row["id"] == shipment), None)
+        if not row:
+            raise HTTPException(404, "Unknown shipment.")
+        if row["status"] == "delivered" or (row["events"] and timestamp <= row["events"][-1]["at"]):
+            raise HTTPException(409, "A new event must follow the latest event and precede delivery closure.")
+        db.execute("INSERT INTO shipment_events(shipment,status,at,detail) VALUES (?,?,?,?)",
+                   (shipment, request.status, timestamp, request.detail.strip()))
+    return {"shipment": shipment, "status": request.status, "simulated": True}
+
+
+@app.get("/dashboard")
+def dashboard():
+    with database() as db:
+        db.execute("BEGIN")
+        items, deliveries, vendors, equipment = inventory(db), shipments(db), suppliers(db), maintenance(db)
+        demand = [dict(row) for row in db.execute(
+            "SELECT day,SUM(units) units FROM demand GROUP BY day ORDER BY day DESC LIMIT 28"
+        )][::-1]
+        return {"as_of": AS_OF, "inventory": items, "shipments": deliveries, "suppliers": vendors,
+                "maintenance": [{"asset": row["asset"], "risk": row["risk"]} for row in equipment],
+                "pending": sum(row["status"] == "pending" for row in proposals(db)), "demand": demand}
+
+
+@app.get("/assistant/status")
+def assistant_status():
+    return Assistant().status()
+
+
+@app.post("/assistant")
+def ask(request: Question):
+    with database() as db:
+        matched = [item for item in inventory(db)
+                   if item["sku"] == request.sku or item["sku"].casefold() in request.question.casefold()
+                   or item["name"].casefold() in request.question.casefold()]
+        facts = [{"id": f"inventory:{item['sku']}:{item['revision']}", "as_of": AS_OF,
+                  "sku": item["sku"], "name": item["name"], "stock": item["stock"],
+                  "trigger": item["reorder_point"], "coverage_days": item["coverage"],
+                  "risk": item["risk"], "suggested_units": item["suggested"]} for item in matched]
+    return Assistant().answer(request.question, facts)

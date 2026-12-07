@@ -1,6 +1,6 @@
 # SupplyChain IQ project instructions
 
-Read this file and the project documentation before editing. Keep one flagship website per day. Day 1 is exclusively SupplyChain IQ. Wait for authorisation before implementing the website or starting Days 2–5.
+Read this file and the project documentation before editing. Keep one flagship website per day. Day 1 is exclusively SupplyChain IQ. Batch 01 authorises Levels 1–4, including the initial integrated website. Wait for review and separate authorisation before Batch 02, Batch 03, rehearsal or Days 2–5.
 
 Keep the Day 1 deck at exactly 50 slides and preserve all seven topics and ten application modules listed in APPLICATION_REQUIREMENTS.md. Preserve Next.js, React, TypeScript, Tailwind CSS, Recharts, FastAPI, SQLite, pandas, NumPy, scikit-learn, OR-Tools, Ollama, REST and n8n unless changes are discussed. Retain baseline and ML forecasting comparisons and support an Ollama provider plus an optional cloud provider. Require human approval for procurement actions and keep demonstration transactions simulated.
 
