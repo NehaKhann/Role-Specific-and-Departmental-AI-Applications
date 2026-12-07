@@ -1,0 +1,13 @@
+{
+  "name": "supplychain-iq",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "generate": "node presentation/source/generate.cjs",
+    "test": "node presentation/source/validate.cjs"
+  },
+  "dependencies": {
+    "pptxgenjs": "4.0.1",
+    "jszip": "3.10.1"
+  }
+}

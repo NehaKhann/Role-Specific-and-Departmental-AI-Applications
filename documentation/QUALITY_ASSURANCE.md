@@ -1,0 +1,21 @@
+# Quality assurance
+
+## Automated checks
+
+Run npm run generate followed by npm test from the repository root. The validator opens the PPTX ZIP with CRC verification, checks the 16:9 slide size, verifies slide count, order, exact source titles, numbering, shape bounds, native editability and all 50 note sections. It confirms the native chart and embedded workbook, synthetic captions, module and tool coverage, 50 matching Markdown note headings and manifest rows, and 18 unique selected slides in a continuous 30-minute schedule.
+
+The deck was built with the installed Node 24.17.0, PptxGenJS 4.0.1 and JSZip 3.10.1. The CI configuration targets Node 22. GitHub-hosted execution is pending. No package installation or model download was needed for the local run.
+
+## Visual inspection
+
+Artifact Tool rendered 50 slide PNGs at 1280 × 720. A visual pass covered all slides using contact sheets, including title wraps, exhibit labels, chart rendering and footer numbering. The system architecture connector was corrected to route integrations through the API, and slide 39 was rendered again and inspected at full size. The Microsoft PowerPoint automation interface was unavailable in the execution session, so desktop PowerPoint rendering remains unverified.
+
+A raster PDF handout was generated from the rendered slide PNGs after the direct PDF exporter reported a missing Helvetica mapping. PDFium rendered all 50 PDF pages and verified a pixel-for-pixel match to their source previews. Selectable text and editability are available in the PowerPoint and Markdown source artifacts.
+
+## Technical and content verification
+
+The seven operational topics, ten modules and four supporting tools are represented. Official references support the stated product capabilities. The chart compares hand-authored synthetic values on four common origins, with arithmetic MAE of 10 and 8 units. The route example compares worked distances of 30 and 29 km. Neither example reports executed model or solver results. The glove draft uses a 12-day forecast, eight-day lead time, 60-unit buffer and 270-unit target, giving a 150-unit draft at 120 on hand. Application behaviour and live demos require later validation.
+
+## Repository and security
+
+Track editable PowerPoint, package lock, source, notes and documentation. Keep PDF, preview images, large videos and generated caches out of Git. Ignore real environment files, credential and key files, local databases, dependencies, IDE artefacts and model weights. The environment template contains local defaults and empty credential placeholders.
