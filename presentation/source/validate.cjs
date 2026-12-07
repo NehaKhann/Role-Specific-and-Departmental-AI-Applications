@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const JSZip = require('jszip');
+const { screenshots,changes,category } = require('./refinement.cjs');
 
 const root = path.resolve(__dirname, '../..');
 
@@ -35,15 +36,17 @@ async function main() {
   const slideTexts = [];
   for (const [index, row] of rows.entries()) {
     const n = index + 1;
-    const [title] = row.split('|');
+    const title = changes[n]?.title ?? row.split('|')[0];
     const slide = await part('ppt/slides/slide' + n + '.xml');
     const note = await part('ppt/notesSlides/notesSlide' + n + '.xml');
     const relation = relationships.match(new RegExp('<Relationship\\b[^>]*Id="' + order[index] + '"[^>]*>'));
     assert.ok(relation?.[0].includes('slides/slide' + n + '.xml"'), 'Order on slide ' + n);
     assert.ok(slide.includes('<a:t>' + xml(title) + '</a:t>'), 'Title on slide ' + n);
     assert.ok(slide.includes('<a:t>' + String(n).padStart(2, '0') + ' / 50</a:t>'), 'Number on slide ' + n);
-    assert.ok(slide.includes('<p:sp>') && !slide.includes('<p:pic>'), 'Native slide ' + n);
-    for (const tag of ['Main point', 'Discussion', 'Panel Q&amp;A', 'Transition']) {
+    assert.ok(slide.includes('<p:sp>'), 'Native slide ' + n);
+    if (screenshots[n]) assert.ok(slide.includes('<p:pic>') && slide.includes('Actual SupplyChain IQ'), 'Screenshot ' + n);
+    assert.ok(slide.includes('DAY 01 / ' + xml(category(n).toUpperCase())), 'Category on slide ' + n);
+    for (const tag of ['Main point', 'Discussion', 'Panel cue', 'Panel Q&amp;A', 'Transition']) {
       assert.ok(note.includes(tag), 'Notes on slide ' + n);
     }
     for (const match of slide.matchAll(/<(?:a|p):xfrm\b[^>]*><a:off x="(-?\d+)" y="(-?\d+)"\/><a:ext cx="(\d+)" cy="(\d+)"\/>/g)) {
@@ -56,7 +59,12 @@ async function main() {
   }
   assert.ok(deck.file('ppt/charts/chart1.xml'));
   assert.ok(files.some(name => /ppt\/embeddings\/.*\.xlsx$/.test(name)));
-  for (const n of [19,22,29,46]) assert.ok(slideTexts[n - 1].includes('SYNTHETIC EXAMPLE'));
+  for (const n of [19,22,29,34,46]) assert.ok(slideTexts[n - 1].includes('SYNTHETIC'));
+  for (const [slide, terms] of [[19,['6.61','9.16','214.90']],[29,['29 km','73 minutes','blocked']],
+                               [34,['6 false alerts','75 holdout readings']], [46,['150','6.86']]]) {
+    for (const term of terms) assert.ok(slideTexts[slide-1].includes(term), term);
+  }
+  assert.equal(Object.keys(screenshots).length,10);
   for (const keyword of ['Executive dashboard', 'demand forecasting', 'inventory intelligence',
     'Reorder recommendations and approval automation', 'warehouse intelligence', 'delivery route optimisation',
     'Predictive maintenance', 'supplier performance', 'logistics visibility', 'AI operations assistant',

@@ -23,3 +23,11 @@ Track editable PowerPoint, package lock, source, notes and documentation. Keep P
 ## Batch 01 review
 
 Re-ran the deck validator and confirmed the 50 slide previews. Reviewed the operating decision sequence from signal through business rules and human review, checked historical cutoff descriptions and measured-versus-illustrative labels, and retained the editable initial deck. The cached visual review covered title wraps, density, hierarchy and overlap. A prior correction aligns the architecture diagram with the API-owned integration design. The 30-minute sequence remains a rehearsal plan. Use the handover for separately measured synthetic application results, which differ from the deck's hand-authored forecast figures.
+
+## Batch 01.5 verification
+
+- Rebuilt and ran the deck validator. It checked titles and numbering, categories, 50 notes with panel cues, shape bounds, native chart workbook, ten screenshot objects, cited synthetic quantities, module and tool names, and the continuous 18-slide 30-minute sequence.
+- Captured all ten software views with Chromium from the existing local application and a disposable database. No website rebuild was required. Retrieved the retained forecast, route, stock and maintenance values from the API. Verified references against official product descriptions.
+- Rendered all 50 slides to PNG. Inspected each slide individually and the full contact sheet. Reviewed the forecast chart, crop boundaries, coverage callouts, photo compositions, architecture paths, and titles and footer labels. Fixed the governance identity wording, compute pipeline composition and screenshot crops, then re-rendered and inspected the final slides.
+- Rendered all 50 handout pages with PDFium and matched each page pixel for pixel to its slide PNG. The PDF is a raster export. PowerPoint desktop rendering remains unverified. PNG captures and original imagery are raster while the surrounding deck text, chart data and diagrams remain editable.
+- The native solver remains blocked and no independent tool run was performed. The reviewed outputs identify the exact enumeration route, simulated approval and offline assistant facts by provenance.

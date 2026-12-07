@@ -1,0 +1,304 @@
+const path = require('node:path');
+const fs = require('node:fs');
+const { evidence, screenshots, toolDestinations } = require('./refinement.cjs');
+
+const palette = { graphite:'191D20', slate:'303638', ivory:'F5F0E6', paper:'FFFCF5',
+  copper:'B77950', bronze:'854C2C', lime:'C3DD78', green:'617B2C', muted:'5A584E', line:'D9D0C1' };
+const media = name => path.join(__dirname, '../evidence', name + '.png');
+function picture(file,x,y,w,h,topCrop=false) {
+  const png=fs.readFileSync(file);
+  const ratio=png.readUInt32BE(16)/png.readUInt32BE(20);
+  if(topCrop && w/ratio>h) return {x,y,w,h:w/ratio,sizing:{type:'crop',w,h,x:0,y:0}};
+  const width=Math.min(w,h*ratio), height=width/ratio;
+  return {x:x+(w-width)/2,y:y+(h-height)/2,w:width,h:height};
+}
+const { graphite, slate, ivory, copper, bronze, lime, green, muted, line, paper } = palette;
+
+function layouts(deck) {
+  const S = deck.ShapeType;
+  const text = (s,value,x,y,w,h,opts={}) => s.addText(value,{ x,y,w,h,fontFace:'Arial',fontSize:17,
+    margin:0,valign:'mid',color:graphite,breakLine:false,...opts });
+  const display = (s,value,x,y,w,h,opts={}) => text(s,value,x,y,w,h,{fontFace:'Georgia',fontSize:34,...opts});
+  const rect = (s,x,y,w,h,fill) => s.addShape(S.rect,{x,y,w,h,line:{transparency:100},fill:{color:fill}});
+  const outline = (s,x,y,w,h,stroke) => s.addShape(S.rect,{x,y,w,h,fill:{color:ivory,transparency:100},line:{color:stroke,width:1.4}});
+  const rule = (s,x1,y1,x2,y2,color=line,width=1,arrow=false) => {
+    s.addShape(S.line,{x:Math.min(x1,x2),y:Math.min(y1,y2),w:Math.abs(x2-x1),h:Math.abs(y2-y1),
+      flipV:(x2-x1)*(y2-y1)<0,line:{color,width,...(arrow ? (x2>=x1 && (x2!==x1 || y2>=y1) ?
+        {endArrowType:'triangle'} : {beginArrowType:'triangle'}) : {})}});
+  };
+  const dot = (s,x,y,size,color) => s.addShape(S.ellipse,{x:x-size/2,y:y-size/2,w:size,h:size,
+    line:{transparency:100},fill:{color}});
+  const pairs = item => item.entries.map(entry => {
+    const [key,value] = entry.split('=');
+    return [key, value];
+  });
+
+  function bands(s,item,dark) {
+    const ink=dark?ivory:graphite, detail=dark?'D9D5C9':muted, divider=dark?'515753':line;
+    const entries=pairs(item), height=Math.min(1.07,3.60/entries.length);
+    entries.forEach(([key,value],i)=>{
+      const y=2.88+i*height;
+      rule(s,.82,y,12.50,y,divider);
+      rect(s,.82,y+.15,.046,height-.30,dark?lime:copper);
+      text(s,key,1.00,y+.08,3.05,height-.16,{color:ink,fontSize:18,bold:true});
+      text(s,value,4.13,y+.08,8.08,height-.16,{color:detail,fontSize:18});
+    });
+  }
+  function panels(s,item,dark) {
+    const entries=pairs(item), ink=dark?ivory:graphite;
+    const width=11.75/entries.length;
+    entries.forEach(([key,value],i)=>{
+      const x=.77+i*width;
+      rule(s,x,3.10,x+width-.22,3.10,dark?lime:copper,2);
+      display(s,key,x,3.35,width-.24,1.10,{color:ink,fontSize:entries.length>3?24:29});
+      text(s,value,x,4.62,width-.32,1.35,{color:dark?'D9D5C9':muted,fontSize:entries.length>3?16:19,valign:'top'});
+    });
+  }
+  function spine(s,item,dark) {
+    const ink=dark?ivory:graphite, accent=dark?lime:bronze;
+    const step=11.52/item.entries.length;
+    rule(s,1.02,4.45,12.11,4.45,dark?'9DA495':copper,1.7,true);
+    item.entries.forEach((stage,i)=>{
+      const x=.76+i*step;
+      const y=i%2?4.73:3.18;
+      dot(s,x+.40,4.45,.19,accent);
+      rule(s,x+.40,4.45,x+.40,i%2?4.73:4.22,accent);
+      text(s,stage,x,y,step-.11,1.04,{color:ink,fontSize:17,bold:true,valign:i%2?'top':'bottom'});
+    });
+  }
+  function ladder(s,item,dark) {
+    const ink=dark?ivory:graphite;
+    item.entries.forEach((stage,i)=>{
+      const x=.82+i*2.22,y=3.10+i*.49;
+      rule(s,x,y+1.12,x+2.10,y+1.12,dark?lime:copper,1.4);
+      if (i<item.entries.length-1) rule(s,x+2.10,y+1.12,x+2.22,y+1.61,dark?lime:copper);
+      text(s,stage,x,y,2.04,1.05,{color:ink,fontSize:17,bold:true,valign:'bottom'});
+    });
+  }
+  function imageSlide(s,item,name) {
+    const supplied=fs.existsSync(media(name));
+    if (supplied) s.addImage({path:media(name),...picture(media(name),7.83,.82,4.77,5.84,true),
+      altText:'Generated editorial industrial illustration'});
+    else rect(s,7.83,.82,4.77,5.84,slate);
+    if (item.n===1) {
+      display(s,item.title,.77,1.03,6.73,2.48,{color:ivory,fontSize:47,objectName:'Title'});
+      text(s,item.takeaway,.80,3.67,6.55,.90,{color:'D9D5C9',fontSize:21});
+    }
+    const entries=item.entries.map(entry=>entry.split('=')[0]);
+    const base=item.n===1?4.76:3.42;
+    entries.forEach((entry,i)=>{
+      const y=base+i*.57;
+      rect(s,.80,y+.24,.17,.028,lime);
+      text(s,entry,1.12,y,6.21,.51,{color:ivory,fontSize:18,bold:i===0});
+    });
+  }
+  function handoffs(s,item) {
+    const roles=['PO and due date','Shipment ID','Receipt scan','Location and lot','Pick and pack','Dispatch event','Proof of delivery'];
+    const step=1.69;
+    rule(s,1.35,4.51,12.10,4.51,copper,1.65,true);
+    item.entries.forEach((stage,i)=>{
+      const x=.78+i*step;
+      const color=i===6?green:bronze;
+      const ix=x+.26, iy=3.36;
+      if(i===1||i===5) {
+        outline(s,ix,iy+.05,.57,.31,color);
+        outline(s,ix+.57,iy+.16,.22,.20,color);
+        dot(s,ix+.18,iy+.40,.13,color); dot(s,ix+.65,iy+.40,.13,color);
+      } else if(i===0||i===2||i===6) {
+        rule(s,ix,iy+.16,ix+.365,iy-.01,color);
+        rule(s,ix+.365,iy-.01,ix+.73,iy+.16,color);
+        outline(s,ix,iy+.16,.73,.38,color);
+        outline(s,ix+.28,iy+.28,.18,.25,color);
+      } else {
+        outline(s,ix,iy+.05,.74,.49,color);
+        rule(s,ix,iy+.29,ix+.74,iy+.29,color);
+        rule(s,ix+.37,iy+.05,ix+.37,iy+.54,color);
+      }
+      dot(s,x+.67,4.51,.14,color);
+      text(s,stage,x,4.76,1.52,.54,{fontSize:14,bold:true,align:'center'});
+      text(s,roles[i],x,5.37,1.52,.48,{fontSize:12,align:'center',color:muted});
+    });
+    text(s,'One identifier chain connects the physical handoffs to the operational record.',.81,6.20,11.68,.35,
+      {color:bronze,fontSize:15,bold:true});
+  }
+  function screenshot(s,item) {
+    const [name,kpi,explanation,limit]=screenshots[item.n];
+    const location=media(name);
+    const frameX=.77, frameY=2.87, frameWidth=8.28, frameHeight=3.72;
+    const cropped=['routing','dashboard','shipments','forecasting','inventory'].includes(name);
+    rect(s,frameX,frameY,frameWidth,frameHeight,paper);
+    outline(s,frameX,frameY,frameWidth,frameHeight,line);
+    const wideBand=['approvals','assistant','suppliers','warehouse','maintenance'].includes(name);
+    const croppedHeight={dashboard:2.53,forecasting:3.36,inventory:2.31};
+    const geometry=picture(location,.81,wideBand?3.14:2.91,8.20,wideBand?2.48:croppedHeight[name]??3.64,cropped);
+    s.addImage({path:location,...geometry,altText:'Actual SupplyChain IQ ' + name + ' module on synthetic data'});
+    if (wideBand) {
+      rule(s,1.10,5.74,8.70,5.74,copper,1.25);
+      text(s,'SupplyChain IQ  /  verified module capture',1.10,5.88,7.58,.38,{color:bronze,bold:true,fontSize:14});
+    }
+    if(name==='inventory') {
+      outline(s,.97,4.53,7.74,.66,copper);
+      text(s,'GLV-101 highlight / 120 on hand, 6.86 days and 200-unit trigger',1.02,5.76,7.65,.41,
+        {fontSize:14,bold:true,color:bronze});
+    }
+    if(name==='dashboard') {
+      text(s,'Four decision queues calculated from the current synthetic records',1.02,5.82,7.60,.46,
+        {fontSize:14,bold:true,color:bronze});
+    }
+    text(s,'MY SOFTWARE IMPLEMENTATION',9.38,2.89,3.15,.42,{fontSize:10,color:bronze,bold:true,charSpacing:1.3});
+    display(s,kpi,9.38,3.40,3.12,1.02,{fontSize:25});
+    text(s,explanation,9.38,4.49,3.13,.93,{fontSize:15,valign:'top'});
+    text(s,limit,9.38,5.54,3.13,1.08,{fontSize:14,color:muted,valign:'top'});
+  }
+  function forecast(s) {
+    const {evaluation,mae,forecast}=evidence.forecast;
+    const labels=evaluation.map(row=>row.day.slice(5));
+    const series=[['Actual','actual'],['Historical average','baseline'],['ML regressor','ml']]
+      .map(([name,field])=>({name,labels,values:evaluation.map(row=>row[field])}));
+    s.addChart(deck.ChartType.line,series,{x:.73,y:2.91,w:8.15,h:3.65,chartColors:[graphite,copper,green],
+      showLegend:true,legendPos:'b',legendFontSize:12,catAxisLabelFontSize:12,valAxisLabelFontSize:11,
+      valAxisMinVal:195,valAxisMaxVal:225,valAxisMajorUnit:5,showValAxisTitle:true,valAxisTitle:'12-day total (units)',
+      showMarker:true,markerSize:5,lineSize:2.5,valGridLine:{color:line,size:.7}});
+    rect(s,9.10,2.92,3.49,3.64,graphite);
+    display(s,mae.baseline.toFixed(2)+' / '+mae.ml.toFixed(2),9.35,3.34,2.96,.78,{fontSize:31,color:lime});
+    text(s,'MAE in units\nBaseline / ML',9.35,4.25,2.96,.73,{color:ivory,fontSize:17});
+    text(s,'Next 12-day forecast\n'+forecast.baseline+' / '+forecast.ml.toFixed(2)+' units',9.35,5.28,2.96,.74,
+      {fontSize:15,color:'D9D5C9'});
+  }
+  function maintenance(s) {
+    const rows=evidence.maintenance;
+    const columns=[['Asset',3.24],['Detected / injected',2.36],['False alerts',1.72],['Precision',1.73],['Recall',1.27]];
+    let x=.86;
+    columns.forEach(([label,w])=>{text(s,label,x,3.11,w,.43,{color:bronze,bold:true,fontSize:15});x+=w;});
+    rows.forEach((row,i)=>{
+      const y=3.68+i*.70;
+      rule(s,.81,y,12.42,y,line);
+      const t=row.test, values=[row.asset,t.true_positive+' / '+t.injected,t.false_positive,
+        (100*t.precision).toFixed(1)+'%',(100*t.recall).toFixed(0)+'%'];
+      let left=.86;
+      values.forEach((value,j)=>{text(s,String(value),left,y+.04,columns[j][1]-.05,.55,{fontSize:18});left+=columns[j][1];});
+    });
+    rect(s,.83,6.02,11.66,.49,slate);
+    text(s,'7 injected anomalies detected across 75 holdout readings. 6 false alerts.',1.03,6.05,11.19,.41,
+      {fontSize:16,color:ivory,bold:true});
+  }
+  function equations(s,item) {
+    const d=evidence.inventory;
+    const labels=item.n===22 ?
+      [['Rate','210 ÷ 12',d.rate+' units/day'],['Reorder point','17.5 × 8 + 60',d.reorder_point+' units'],['Target stock','17.5 × 12 + 60',d.target+' units']] :
+      [['Current stock','270 − 120',d.suggested+' units'],['Edited stock','220 > 200','No draft'],['Coverage','120 ÷ 17.5',d.coverage+' days']];
+    labels.forEach(([label,math,value],i)=>{
+      const x=.80+i*4.02;
+      rule(s,x,3.12,x+3.65,3.12,copper,2.1);
+      text(s,label,x,3.30,3.66,.53,{fontSize:17,bold:true,color:bronze});
+      display(s,value,x,3.99,3.73,.86,{fontSize:33});
+      text(s,math,x,5.03,3.66,.47,{fontSize:20,color:muted});
+    });
+    text(s,item.n===22?'Hold 60 units of safety stock. Lead time is eight days.':
+      'Six to seven days of stock may not bridge the full eight-day lead time.',.81,6.03,11.70,.49,
+      {fontSize:17,color:bronze,bold:true});
+  }
+  function architecture(s) {
+    const blocks=[
+      [.80,3.05,3.32,1.22,'Next.js / React','UI + same-origin proxy',slate],
+      [5.02,3.05,3.28,1.22,'FastAPI','REST, validation and review',graphite],
+      [9.22,3.05,3.26,1.22,'SQLite','Fixtures, decisions and audit',slate],
+    ];
+    for (const [x,y,w,h,label,detail,fill] of blocks) {
+      rect(s,x,y,w,h,fill);
+      text(s,label,x+.19,y+.12,w-.36,.45,{fontSize:19,color:lime,bold:true});
+      text(s,detail,x+.19,y+.62,w-.36,.38,{fontSize:14,color:ivory});
+    }
+    rule(s,4.12,3.64,5.02,3.64,bronze,1.6,true);
+    rule(s,8.30,3.64,9.22,3.64,bronze,1.6,true);
+    rule(s,6.65,4.27,6.65,4.78,bronze,1.6);
+    rule(s,2.47,4.78,10.86,4.78,bronze,1.25);
+    const lower=[
+      [.80,'Compute services','pandas / NumPy / scikit-learn\nOR-Tools adapter or exact fallback'],
+      [5.02,'Assistant','Offline facts verified\nOllama adapter; inference pending'],
+      [9.22,'n8n boundary','Event preview implemented\nWorkflow delivery pending'],
+    ];
+    lower.forEach(([x,label,detail])=>{
+      rule(s,x+1.64,4.78,x+1.64,5.05,bronze,1.25,true);
+      outline(s,x,5.05,3.27,1.40,copper);
+      text(s,label,x+.16,5.18,2.94,.38,{fontSize:16,bold:true,color:bronze});
+      text(s,detail,x+.16,5.63,2.94,.60,{fontSize:13});
+    });
+  }
+  function pipelines(s,item) {
+    const lanes=pairs(item);
+    lanes.forEach(([label,detail],i)=>{
+      const y=2.95+i*.89;
+      rect(s,.80,y,2.10,.65,i%2?slate:graphite);
+      text(s,label,.97,y+.06,1.78,.50,{color:lime,fontSize:16,bold:true});
+      rule(s,2.90,y+.33,3.45,y+.33,bronze,1.3,true);
+      text(s,detail,3.56,y+.04,8.72,.56,{fontSize:17});
+    });
+  }
+  function independent(s,item,dark) {
+    spine(s,item,dark);
+    rect(s,.78,6.04,11.78,.52,dark?slate:'E9E0D1');
+    text(s,toolDestinations[item.n]+' / Independent implementation evidence pending',.94,6.10,11.45,.34,
+      {fontSize:14,bold:true,color:dark?lime:bronze});
+  }
+  function closing(s,item) {
+    display(s,item.title,.78,1.04,11.55,2.26,{fontSize:48,color:ivory,objectName:'Title'});
+    text(s,item.takeaway,.83,3.57,11.46,.56,{fontSize:20,color:'D9D5C9'});
+    const cols=[['Theory','Choose a method for the decision.'],['Independent tools','Verify the experiment and explain its limits.'],
+      ['My software','Move from scoped evidence to a reviewed decision.']];
+    cols.forEach(([title,detail],i)=>{
+      const x=.84+i*4.02;
+      rule(s,x,4.56,x+3.66,4.56,lime,1.4);
+      display(s,title,x,4.76,3.65,.55,{color:ivory,fontSize:23});
+      text(s,detail,x,5.49,3.65,.83,{fontSize:17,color:'D9D5C9',valign:'top'});
+    });
+  }
+  function assistant(s) {
+    const nodes=[
+      [.80,3.62,2.70,'Question','SKU or product name'],
+      [4.03,3.62,3.40,'FastAPI lookup','Scope record and source ID'],
+      [8.20,3.02,4.30,'Offline facts','Verified read-only response'],
+      [8.20,4.99,4.30,'Optional Ollama adapter','Validate source IDs; live run pending'],
+    ];
+    nodes.forEach(([x,y,w,title,copy],i)=>{
+      if(i<3) rect(s,x,y,w,1.16,i===2?graphite:'E9E0D1');
+      else outline(s,x,y,w,1.16,copper);
+      text(s,title,x+.15,y+.10,w-.30,.40,{fontSize:18,bold:true,color:i===2?lime:graphite});
+      text(s,copy,x+.15,y+.58,w-.30,.42,{fontSize:14,color:i===2?ivory:muted});
+    });
+    rule(s,3.50,4.20,4.03,4.20,bronze,1.3,true);
+    rule(s,7.43,4.20,7.78,4.20,bronze,1.3);
+    rule(s,7.78,3.60,7.78,5.57,bronze,1.3);
+    rule(s,7.78,3.60,8.20,3.60,bronze,1.3,true);
+    rule(s,7.78,5.57,8.20,5.57,bronze,1.3,true);
+    text(s,'No matched record → report missing data',.82,5.77,6.50,.54,{fontSize:17,bold:true,color:bronze});
+  }
+  function transition(s,item) {
+    const entries=pairs(item);
+    display(s,'SupplyChain IQ',.84,3.04,5.08,1.10,{fontSize:42,color:lime});
+    text(s,'One local application\nTen connected modules',.87,4.22,4.5,1.00,{fontSize:20,color:ivory});
+    entries.forEach(([label,detail],i)=>{
+      const y=2.90+i*.87;
+      rule(s,6.06,y,12.55,y,'515753');
+      text(s,label,6.07,y+.10,1.24,.61,{fontSize:15,color:lime,bold:true});
+      text(s,detail,7.34,y+.08,5.15,.66,{fontSize:15,color:ivory});
+    });
+  }
+  const special = {
+    1:(s,i)=>imageSlide(s,i,'warehouse-editorial'), 3:handoffs, 12:independent, 19:forecast,
+    22:equations, 28:independent, 32:(s,i)=>imageSlide(s,i,'conveyor-editorial'),
+    34:maintenance, 38:transition, 39:architecture, 42:pipelines, 43:assistant, 46:equations, 50:closing,
+  };
+  const panelSlides=new Set([2,5,8,10,11,17,21,25,27,33,36,49]);
+  const ladderSlides=new Set([7,16,26,37,48]);
+  function design(item) {
+    if (screenshots[item.n]) return ['Annotated actual screenshot',screenshot];
+    if (special[item.n]) return ['Custom exhibit',special[item.n]];
+    if (ladderSlides.has(item.n)) return ['Stepped process timeline',ladder];
+    if (panelSlides.has(item.n)) return ['Editorial comparison columns',panels];
+    if (item.layout==='flow') return ['Connected decision timeline',spine];
+    return ['Ruled evidence rows',bands];
+  }
+  return {text,display,rect,rule,design};
+}
+module.exports={layouts,palette};

@@ -1,0 +1,332 @@
+{
+  "forecast": {
+    "sku": "GLV-101",
+    "revision": 0,
+    "as_of": "2026-10-01",
+    "evaluation": [
+      {
+        "origin": 148,
+        "baseline": 212.14,
+        "ml": 210.36,
+        "actual": 217,
+        "day": "2026-08-14"
+      },
+      {
+        "origin": 160,
+        "baseline": 211.71,
+        "ml": 215.57,
+        "actual": 205,
+        "day": "2026-08-26"
+      },
+      {
+        "origin": 172,
+        "baseline": 205.29,
+        "ml": 220.35,
+        "actual": 204,
+        "day": "2026-09-07"
+      },
+      {
+        "origin": 184,
+        "baseline": 204.43,
+        "ml": 214.93,
+        "actual": 218,
+        "day": "2026-09-19"
+      }
+    ],
+    "forecast": {
+      "origin": 196,
+      "baseline": 210,
+      "ml": 214.9,
+      "actual": null
+    },
+    "mae": {
+      "baseline": 6.61,
+      "ml": 9.16
+    },
+    "horizon": 12,
+    "training_rule": "At each origin, all training targets finish before the forecast starts."
+  },
+  "inventory": {
+    "sku": "GLV-101",
+    "name": "Industrial Safety Gloves",
+    "zone": "A",
+    "stock": 120,
+    "inbound": 0,
+    "backorders": 0,
+    "safety": 60,
+    "lead_days": 8,
+    "revision": 0,
+    "rate": 17.5,
+    "position": 120,
+    "reorder_point": 200,
+    "target": 270,
+    "coverage": 6.86,
+    "risk": "Shortage",
+    "suggested": 150
+  },
+  "routes": {
+    "locations": [
+      {
+        "name": "Distribution centre",
+        "x": 12,
+        "y": 59
+      },
+      {
+        "name": "North hub",
+        "x": 31,
+        "y": 23
+      },
+      {
+        "name": "Harbour centre",
+        "x": 75,
+        "y": 64
+      },
+      {
+        "name": "Service depot",
+        "x": 48,
+        "y": 82
+      }
+    ],
+    "distance_matrix": [
+      [
+        0,
+        6,
+        9,
+        7
+      ],
+      [
+        6,
+        0,
+        8,
+        5
+      ],
+      [
+        9,
+        8,
+        0,
+        9
+      ],
+      [
+        7,
+        5,
+        9,
+        0
+      ]
+    ],
+    "demands": [
+      0,
+      3,
+      2,
+      4
+    ],
+    "baseline": [
+      0,
+      1,
+      2,
+      3,
+      0
+    ],
+    "baseline_km": 30,
+    "baseline_minutes": 75,
+    "baseline_feasible": true,
+    "status": "feasible",
+    "route": [
+      0,
+      1,
+      3,
+      2,
+      0
+    ],
+    "distance_km": 29,
+    "minutes": 73,
+    "engine": "enumeration",
+    "detail": "OR-Tools native module unavailable."
+  },
+  "maintenance": [
+    {
+      "asset": "Conveyor CV-12",
+      "risk": "Inspect",
+      "test": {
+        "samples": 25,
+        "injected": 3,
+        "true_positive": 3,
+        "false_positive": 4,
+        "precision": 0.429,
+        "recall": 1
+      }
+    },
+    {
+      "asset": "Dock motor DM-07",
+      "risk": "Monitor",
+      "test": {
+        "samples": 25,
+        "injected": 2,
+        "true_positive": 2,
+        "false_positive": 1,
+        "precision": 0.667,
+        "recall": 1
+      }
+    },
+    {
+      "asset": "Forklift FL-04",
+      "risk": "Monitor",
+      "test": {
+        "samples": 25,
+        "injected": 2,
+        "true_positive": 2,
+        "false_positive": 1,
+        "precision": 0.667,
+        "recall": 1
+      }
+    }
+  ],
+  "supplier": [
+    {
+      "supplier": "Atlas Packaging",
+      "samples": 12,
+      "otif": 0.75,
+      "lead_days": 6,
+      "reject_rate": 0.017721518987341773,
+      "risk": 20.7
+    },
+    {
+      "supplier": "Meridian Safety",
+      "samples": 12,
+      "otif": 0.5833333333333334,
+      "lead_days": 6.25,
+      "reject_rate": 0.019409282700421943,
+      "risk": 32.4
+    },
+    {
+      "supplier": "Harbour Industrial",
+      "samples": 12,
+      "otif": 0.25,
+      "lead_days": 7.5,
+      "reject_rate": 0.02278481012658228,
+      "risk": 56.9
+    }
+  ],
+  "warehouse": [
+    {
+      "name": "A",
+      "capacity": 360,
+      "products": [
+        {
+          "sku": "GLV-101",
+          "name": "Industrial Safety Gloves",
+          "stock": 120
+        }
+      ],
+      "stock": 120,
+      "utilisation": 0.333,
+      "picks": 24,
+      "p90": 24,
+      "on_time": 0.917,
+      "recommendation": "Maintain current allocation."
+    },
+    {
+      "name": "B",
+      "capacity": 500,
+      "products": [
+        {
+          "sku": "HLM-204",
+          "name": "Safety Helmets",
+          "stock": 285
+        },
+        {
+          "sku": "TAP-307",
+          "name": "Packaging Tape",
+          "stock": 110
+        }
+      ],
+      "stock": 395,
+      "utilisation": 0.79,
+      "picks": 24,
+      "p90": 33,
+      "on_time": 0.375,
+      "recommendation": "Review pick-wave release and slotting."
+    },
+    {
+      "name": "C",
+      "capacity": 200,
+      "products": [
+        {
+          "sku": "MSK-415",
+          "name": "Dust Masks",
+          "stock": 78
+        }
+      ],
+      "stock": 78,
+      "utilisation": 0.39,
+      "picks": 24,
+      "p90": 18,
+      "on_time": 1,
+      "recommendation": "Maintain current allocation."
+    }
+  ],
+  "shipments": [
+    {
+      "id": "SHP-410",
+      "destination": "North Distribution Hub",
+      "promised": "2026-09-29T16:00:00",
+      "events": [
+        {
+          "status": "dispatched",
+          "at": "2026-09-29T08:00:00",
+          "detail": "Left distribution centre"
+        },
+        {
+          "status": "exception",
+          "at": "2026-09-29T14:30:00",
+          "detail": "Simulated gate congestion"
+        }
+      ],
+      "status": "exception",
+      "delayed": true,
+      "as_of": "2026-10-01T12:00:00",
+      "alert": true
+    },
+    {
+      "id": "SHP-411",
+      "destination": "Harbour Trade Centre",
+      "promised": "2026-10-01T16:00:00",
+      "events": [
+        {
+          "status": "dispatched",
+          "at": "2026-09-30T10:00:00",
+          "detail": "Left distribution centre"
+        },
+        {
+          "status": "in_transit",
+          "at": "2026-09-30T15:00:00",
+          "detail": "Simulated linehaul scan"
+        }
+      ],
+      "status": "in_transit",
+      "delayed": false,
+      "as_of": "2026-10-01T12:00:00",
+      "alert": false
+    },
+    {
+      "id": "SHP-412",
+      "destination": "Central Service Depot",
+      "promised": "2026-09-30T16:00:00",
+      "events": [
+        {
+          "status": "dispatched",
+          "at": "2026-09-30T08:00:00",
+          "detail": "Left distribution centre"
+        },
+        {
+          "status": "delivered",
+          "at": "2026-09-30T14:26:00",
+          "detail": "Synthetic proof of delivery"
+        }
+      ],
+      "status": "delivered",
+      "delayed": false,
+      "as_of": "2026-10-01T12:00:00",
+      "alert": false
+    }
+  ]
+}

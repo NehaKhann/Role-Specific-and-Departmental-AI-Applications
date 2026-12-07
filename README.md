@@ -8,7 +8,7 @@ SupplyChain IQ explores how a planner can act on demand, stock and operational s
 
 ## Status
 
-The editable 50-slide reference deck, panel runbook and local ten-module application are available. The initial deck remains a proposal-era reference and its figures are worked examples. The application runs separate synthetic evaluations. Windows signing policy currently blocks native OR-Tools on the tested host. The route view identifies its exact three-stop enumeration fallback. Live model inference and n8n execution are pending.
+The refined editable 50-slide deck includes actual captures from all ten local modules and verified synthetic forecast, inventory, route and maintenance evidence. The panel runbook separates technical theory, independent tool practice and the custom SupplyChain IQ application. Windows signing policy blocked native OR-Tools on the tested host. The route view identifies its exact three-stop enumeration fallback. Live model inference and n8n execution are pending.
 
 ## Application modules
 

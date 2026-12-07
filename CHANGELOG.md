@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Refined the 50-slide Day 01 deck with all ten application captures, verified synthetic results and independent tool evidence slots. Updated presenter notes, panel timing, provenance and Batch 02 evidence mappings.
+
 - Added an integrated local application with ten module views, versioned inventory decisions, reproducible synthetic records and a read-only assistant fallback.
 - Added chronological forecast evaluation, equipment anomaly scoring and an explicitly labelled three-stop route fallback when native OR-Tools is unavailable.
 
