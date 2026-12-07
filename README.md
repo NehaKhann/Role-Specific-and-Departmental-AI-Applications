@@ -8,9 +8,9 @@ SupplyChain IQ explores how a planner can act on demand, stock and operational s
 
 ## Status
 
-The editable 50-slide reference deck and panel runbook are available. Application, integrations and live demos are planned. The deck uses synthetic worked examples and reports no measured business improvement.
+The editable 50-slide reference deck, panel runbook and local ten-module application are available. The initial deck remains a proposal-era reference and its figures are worked examples. The application runs separate synthetic evaluations. Windows signing policy currently blocks native OR-Tools on the tested host. The route view identifies its exact three-stop enumeration fallback. Live model inference and n8n execution are pending.
 
-## Planned capabilities
+## Application modules
 
 | Area | Modules |
 |---|---|
@@ -19,7 +19,29 @@ The editable 50-slide reference deck and panel runbook are available. Applicatio
 | Monitoring | Predictive maintenance, supplier performance, logistics visibility |
 | Assistance | AI operations assistant |
 
-The proposed local stack uses Next.js, React, TypeScript, Tailwind CSS and Recharts, with REST to FastAPI and SQLite. pandas and NumPy prepare data, scikit-learn estimates demand and equipment risk, OR-Tools plans routes, n8n coordinates review, and a provider interface supports Ollama or an optional cloud LLM.
+The local stack uses Next.js, React, TypeScript, Tailwind CSS and Canvas charts, with REST to FastAPI and SQLite. pandas and NumPy prepare data, scikit-learn estimates demand and monitors equipment, and the route service selects native OR-Tools when loadable. An event contract is ready for n8n. The assistant has an Ollama adapter, provider interface and an offline read-only view.
+
+## Run the application
+
+From the repository root, use Python 3.12, uv and Node.js 22 or later. Provision the locked dependencies with approved network access.
+
+```powershell
+uv sync --locked --python 3.12
+npm.cmd --prefix application/frontend ci --ignore-scripts --no-audit --no-fund
+npm.cmd --prefix application/frontend run build
+```
+
+Start the API and frontend in separate terminals from the repository root.
+
+```powershell
+# Terminal 1
+$env:OMP_NUM_THREADS = '2'
+uv run --no-sync python -m uvicorn application.backend.main:app --host 127.0.0.1 --port 8101
+# Terminal 2
+npm.cmd --prefix application/frontend start
+```
+
+Open [the application](http://127.0.0.1:3100) or [the API docs](http://127.0.0.1:8101/docs). The API seeds the default database on first run. Set `SCIQ_DB_PATH` before startup to use a separate database. Keep both services on loopback. A configured `SCIQ_OLLAMA_MODEL` enables attempts against a locally running Ollama, and the UI identifies whether inference was used.
 
 ## Generate the presentation
 
@@ -30,7 +52,7 @@ npm run generate
 npm test
 ```
 
-For a fresh setup, run `npm ci` when network access is approved. Deck generation and validation work offline after setup. With Artifact Tool and Python with ReportLab available locally, optionally run `node presentation/source/export-previews.cjs` and `python presentation/source/export-handout.py`. The handout preserves the rendered slide appearance as a raster PDF. Python 3.12 is planned for the backend. Application setup will be documented when implemented.
+For a fresh deck setup, run `npm ci` in the repository root when network access is approved. Deck generation and validation work offline after setup. With Artifact Tool and Python with ReportLab available locally, optionally run `node presentation/source/export-previews.cjs` and `python presentation/source/export-handout.py`. The handout preserves the rendered slide appearance as a raster PDF.
 
 | Location | Contents |
 |---|---|
@@ -39,7 +61,8 @@ For a fresh setup, run `npm ci` when network access is approved. Deck generation
 | presentation/notes | Markdown speaker notes |
 | presentation/previews | Local slide renders when supported |
 | documentation | Requirements, architecture, references, decisions and QA |
-| application, demos, assets | Reserved for future work |
+| application | FastAPI backend, Next.js frontend, local data path and tests |
+| demos, assets | Reserved for supporting tools and later visual production |
 
 ## Evaluation and governance
 
@@ -47,7 +70,7 @@ Use synthetic data, chronological forecast tests, a moving-average baseline, ind
 
 ## Application screenshots
 
-Pending verified application screens.
+See the [dashboard](documentation/screenshots/dashboard.png), [forecast comparison](documentation/screenshots/forecasting.png) and [recorded approval](documentation/screenshots/approvals.png) from the local synthetic run.
 
 ## Demonstration videos
 
@@ -59,6 +82,7 @@ Pending implementation, rehearsal and approval to share.
 - [Requirements](documentation/APPLICATION_REQUIREMENTS.md) and [architecture](documentation/TECHNICAL_ARCHITECTURE.md)
 - [Panel sequence](documentation/PRESENTATION_SEQUENCE.md) and [presenter notes](presentation/notes/PRESENTER_NOTES.md)
 - [Visual manifest](documentation/VISUAL_ASSET_MANIFEST.md), [QA](documentation/QUALITY_ASSURANCE.md) and [references](documentation/REFERENCES.md)
+- [Batch 01 handover](documentation/BATCH_01_HANDOVER.md)
 
 ## Licence and author
 

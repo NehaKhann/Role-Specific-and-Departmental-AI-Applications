@@ -1,6 +1,6 @@
 # Technical architecture
 
-Status is proposed. The deck presents the same architecture on slides 38–44.
+Slides 38–44 present the initial architecture proposal. The Batch 01 implementation and its differences are recorded in [ADR 0002](decisions/0002-batch-01-runtime.md). The running API exposes its actual routes at http://127.0.0.1:8101/docs. The future endpoints and roles below remain the architectural roadmap.
 
 ```mermaid
 flowchart LR

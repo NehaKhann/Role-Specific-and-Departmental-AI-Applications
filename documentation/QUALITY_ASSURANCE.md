@@ -19,3 +19,7 @@ The seven operational topics, ten modules and four supporting tools are represen
 ## Repository and security
 
 Track editable PowerPoint, package lock, source, notes and documentation. Keep PDF, preview images, large videos and generated caches out of Git. Ignore real environment files, credential and key files, local databases, dependencies, IDE artefacts and model weights. The environment template contains local defaults and empty credential placeholders.
+
+## Batch 01 review
+
+Re-ran the deck validator and confirmed the 50 slide previews. Reviewed the operating decision sequence from signal through business rules and human review, checked historical cutoff descriptions and measured-versus-illustrative labels, and retained the editable initial deck. The cached visual review covered title wraps, density, hierarchy and overlap. A prior correction aligns the architecture diagram with the API-owned integration design. The 30-minute sequence remains a rehearsal plan. Use the handover for separately measured synthetic application results, which differ from the deck's hand-authored forecast figures.
