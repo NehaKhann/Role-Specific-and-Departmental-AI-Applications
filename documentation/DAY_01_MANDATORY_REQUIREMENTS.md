@@ -24,3 +24,5 @@ For **each row**, check the final deliverables for all nine items:
 9. Business benefits, limitations and human oversight.
 
 Use the [application test report](BATCH_01_TEST_REPORT.md) for app evidence and the [Batch 02 integration plan](BATCH_02_TOOL_INTEGRATION_MAP.md) for independent evidence intake. The presenter will supply the independent materials. The interim deck includes standalone n8n and Ollama evidence. Final live form branches and screenshots, independent native OR-Tools execution, independent scikit-learn evidence and full application integration remain pending.
+
+In the master deck, slide 47 connects forecast, inventory review, routing and equipment decisions using app captures. Slide 24 keeps the independent 435-unit result separate from the app policy, and slide 26 uses the verified PowerShell REST response.

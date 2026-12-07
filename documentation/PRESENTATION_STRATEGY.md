@@ -21,3 +21,5 @@ Part 3 allocation is fixed. n8n 21–24, Ollama 25–27, Google OR-Tools 28–30
 The [verified timing and backup plan](PRESENTATION_SEQUENCE.md) identifies the essential slides 6, 24, 32, 44 and 45. The remaining 45 slides are reference.
 
 Reuse architecture, code and slide components across the remaining projects where practical. Keep Day 01 within its agreed functionality and panel objectives.
+
+The master revision keeps n8n at four slides: 21 explains the tool, 22 compares the manual and automated inventory decisions, 23 groups the saved implementation into six stages, and 24 separates verified counts and decision logic from proposed enterprise improvements. Ollama stays on 25–27 and cites the verified PowerShell REST response. Sections 35–47 remain the custom application section.

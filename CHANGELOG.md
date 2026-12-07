@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Refined the fixed Day 01 master deck, added verified PowerShell Ollama evidence, and updated the custom application showcases without changing slide allocations.
+
 - Restructured the 50-slide Day 01 deck into the five agreed parts. Added independent n8n and Ollama evidence and a five-slide, five-minute live sequence.
 
 - Established the private GitHub repository as the canonical project location and added the current PDF alongside the editable deck.

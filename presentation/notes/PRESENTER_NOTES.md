@@ -8,15 +8,15 @@ Discussion — Open with four decisions: how much stock to expect, how to delive
 
 Panel cue — Reference slide. Open if the panel asks for detail on Industrial Intelligence: Supply Chain, Warehouse & Logistics.
 
-Transition — Next, introduce Presentation Roadmap: Theory, Existing AI Tools and My Custom Software.
+Transition — Next, introduce Presentation Roadmap.
 
-## 2. Presentation Roadmap: Theory, Existing AI Tools and My Custom Software
+## 2. Presentation Roadmap
 
-Main point — Follow the evidence from a business question to a working decision.
+Main point — Follow five parts from the operational problem to an accountable decision.
 
-Discussion — Tell the panel which artefacts substantiate each claim. The route and scikit-learn independent slots remain pending.
+Discussion — Introduce the five parts in order. Part 3 covers selected existing tools and their separately evidenced implementations. Part 4 covers the custom website. The independent route and scikit-learn evidence is pending.
 
-Panel cue — Reference slide. Open if the panel asks for detail on Presentation Roadmap: Theory, Existing AI Tools and My Custom Software.
+Panel cue — Reference slide. Open if the panel asks for detail on Presentation Roadmap.
 
 Transition — Next, introduce End-to-End Supply Chain Ecosystem.
 
@@ -48,13 +48,13 @@ Discussion — Explain where simple baselines still work. Compare them with data
 
 Panel cue — Reference slide. Open if the panel asks for detail on Traditional Supply Chain Management.
 
-Transition — Next, introduce AI Opportunity Map Across Departments.
+Transition — Next, introduce AI Opportunity Map Across Operations.
 
-## 6. AI Opportunity Map Across Departments
+## 6. AI Opportunity Map Across Operations
 
 Main point — Assign a method and an owner to each decision.
 
-Discussion — Rank opportunities by cost of the present decision and quality of evidence. Complementary supplier and warehouse analytics give operators context.
+Discussion — Forecasting, inventory control, route optimisation and maintenance are the four mandatory decisions. Warehouse and supplier measures offer context and remain complementary.
 
 Panel cue — 00:00–00:35. Introduce one decision per mandatory topic, then move to the inventory control demonstration.
 
@@ -114,7 +114,7 @@ Transition — Next, introduce AI Demand Forecasting.
 
 Main point — Predict demand early enough to review replenishment.
 
-Discussion — Demand forecasting is mandatory. Compare both models on the same held-out origins and retain the simpler method when it wins.
+Discussion — Weekly or seasonal patterns can make demand at a fixed horizon differ from a historical mean. Compare both methods on the same held-out origins and retain the simpler method when it wins.
 
 Panel cue — Reference slide. Open if the panel asks for detail on AI Demand Forecasting.
 
@@ -210,43 +210,43 @@ Transition — Next, introduce n8n: Introduction, Capabilities and Business Use 
 
 ## 21. n8n: Introduction, Capabilities and Business Use Cases
 
-Main point — A workflow orchestrator connects inventory records, local inference and human review.
+Main point — Node-based automation connects inventory records, local inference and human review.
 
-Discussion — n8n follows configured steps. The independent implementation uses a manual trigger and a local Wait form; the manager is not authenticated as an enterprise user.
+Discussion — We chose n8n because the visible trigger, API call, branches and Wait step explain the business workflow. n8n executes the steps; the local language model provides advisory analysis. Warehouse queue and shipment exception routing are other potential uses. This local form does not authenticate an enterprise manager.
 
 Panel cue — Reference slide. Open if the panel asks for detail on n8n: Introduction, Capabilities and Business Use Cases.
 
-Transition — Next, introduce Intelligent Inventory Replenishment Workflow Architecture.
+Transition — Next, introduce Inventory Control Automation: Business Problem and Solution.
 
 Reference — https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.wait/
 
-## 22. Intelligent Inventory Replenishment Workflow Architecture
+## 22. Inventory Control Automation: Business Problem and Solution
 
-Main point — Deterministic stock maths and verified model context meet at a bounded approval step.
+Main point — Replace periodic stock checks with a reproducible calculation and review path.
 
-Discussion — The Merge joins stock classifications only. Approval and rejection are mutually exclusive and converge into one report without another waiting Merge. No reorder has its own no-order route.
+Discussion — A spreadsheet/count-and-email cycle can delay detection and obscure which formula drove a draft. With n8n the thresholds and quantities are deterministic, the optional model output is reconciled, and a human makes the decision. Stock classifications merge before reporting. The mutually exclusive decisions converge on one final report without waiting for both decisions.
 
-Panel cue — Reference slide. Open if the panel asks for detail on Intelligent Inventory Replenishment Workflow Architecture.
+Panel cue — Reference slide. Open if the panel asks for detail on Inventory Control Automation: Business Problem and Solution.
 
 Transition — Next, introduce Actual n8n Workflow Implementation.
 
 ## 23. Actual n8n Workflow Implementation
 
-Main point — The installed workflow was backed up, updated in place and exported.
+Main point — Six stages connect source inventory to a simulated order or a no-order report.
 
-Discussion — Show the canonical JSON structure rendered as an editable diagram. It is not an editor screenshot. The local re-export confirmed the same inactive workflow ID and 21 nodes including four annotations.
+Discussion — The installed inactive workflow was backed up, updated in place and exported with 21 nodes, including four annotations. The diagram uses the latest exported names. Earlier equivalents were Run Standalone Replenishment for Manual Trigger, Explicit Manager Approval? for Approval Decision, Generate Simulated Purchase Order for Approved Replenishment, and Record Decision Without Order for Rejected Replenishment. The latest export includes separate Healthy Stock and Rejected Replenishment paths and a common Final Execution Report. The exhibit is a redraw of the export, not a captured editor screen.
 
 Panel cue — Reference slide. Open if the panel asks for detail on Actual n8n Workflow Implementation.
 
-Transition — Next, introduce Execution Results, Management Reporting and Human Approval.
+Transition — Next, introduce n8n Execution Results, Business Value and Future Improvements.
 
-## 24. Execution Results, Management Reporting and Human Approval
+## 24. n8n Execution Results, Business Value and Future Improvements
 
 Main point — The standalone fixture recommends 435 units across three products.
 
-Discussion — Baseline and both decisions passed isolated tests. Valid approval produces a SIM-PO with three original line items; rejection, expiry or invalid input produces no order. The completed workflow’s live form runs and screenshots were not verified.
+Discussion — Baseline and both decisions passed isolated tests. Valid approval produces a SIM-PO with three original line items; rejection, expiry or invalid input produces no order. An earlier live form submission reached a no-order path, but the revised live approval and rejection runs remain unverified. For enterprise use connect ERP and WMS feeds and account for inbound stock, open orders, ML demand forecasts and varying lead times. Add scheduled monitoring, error alerts, approval notifications, authenticated roles, an audit store and tested SupplyChain IQ integration.
 
-Panel cue — 00:35–02:00. Explain the three standalone order quantities and show saved evidence or the tested local calculator. State which decision tests were isolated.
+Panel cue — 00:35–02:00. Explain the three standalone order quantities and show saved evidence or the tested local calculator. State which decision tests were isolated and that final live form decisions remain pending.
 
 Transition — Next, introduce Ollama: Local LLM Capabilities and Enterprise Use Cases.
 
@@ -254,7 +254,7 @@ Transition — Next, introduce Ollama: Local LLM Capabilities and Enterprise Use
 
 Main point — A local runtime can generate operational analysis near the source data.
 
-Discussion — Primary model is qwen2.5:3b; 1.5b is an installed backup but was not used for this recorded run. Demonstrate why local inference still needs a fact-checking layer.
+Discussion — We selected Ollama to use an installed model over a local API without sending the fixture to a cloud endpoint. Qwen 2.5 3B was already installed and fit the demo use case. The 1.5B backup was not part of this recorded run. Local processing still needs access controls and numerical reconciliation.
 
 Panel cue — Reference slide. Open if the panel asks for detail on Ollama: Local LLM Capabilities and Enterprise Use Cases.
 
@@ -264,9 +264,9 @@ Reference — https://ollama.com/library/qwen2.5/tags
 
 ## 26. Independent AI Supply Chain Analyst
 
-Main point — The actual model response was reconciled against the calculated inventory report.
+Main point — A PowerShell REST call reproduced the verified standalone response.
 
-Discussion — This native exhibit reproduces fields from the recorded JSON response. It is not a screenshot. The accepted output identified SKU-001 and SKU-003 as urgent; an earlier reply missed one and was rejected.
+Discussion — Send the calculated inventory counts, SKU quantities and urgency to the loopback model and request structured JSON. The native exhibit reproduces fields from the recorded PowerShell run. Both urgent SKU IDs and all quantities reconciled; an earlier response missed one and was rejected. Verify the numbers before showing guidance.
 
 Panel cue — Reference slide. Open if the panel asks for detail on Independent AI Supply Chain Analyst.
 
@@ -358,9 +358,9 @@ Reference — https://www.sap.com/products/scm/integrated-business-planning.html
 
 ## 35. Introducing My Custom Application: SupplyChain IQ
 
-Main point — My local application connects operational evidence to simulated decisions.
+Main point — One local workspace for planners, buyers, dispatchers and maintenance teams.
 
-Discussion — The custom website is a separate implementation from the n8n and Ollama standalone workflow. Its data and verification status remain distinct.
+Discussion — The custom website is separate from the n8n and Ollama standalone workflow. Its own dataset and UI let an operator review forecasts, inventory, routes and asset alerts.
 
 Panel cue — Reference slide. Open if the panel asks for detail on Introducing My Custom Application: SupplyChain IQ.
 
@@ -390,7 +390,7 @@ Transition — Next, introduce Frontend, Backend, REST API and Database Developm
 
 Main point — A single API carries fixture state and keeps simulation decisions auditable.
 
-Discussion — A single-user loopback demonstration is an explicit boundary. Real identity and production approval controls remain future work.
+Discussion — The frontend calls FastAPI through the same-origin proxy. GET /forecast/GLV-101?horizon=12 demonstrates the forecast endpoint. A stale revision must be refreshed before a simulated approval can be recorded. Real identity and production controls are future work.
 
 Panel cue — Reference slide. Open if the panel asks for detail on Frontend, Backend, REST API and Database Development.
 
@@ -478,9 +478,9 @@ Transition — Next, introduce End-to-End Application Demonstration.
 
 ## 47. End-to-End Application Demonstration
 
-Main point — Follow gloves from app demand evidence to a simulated human-reviewed proposal.
+Main point — Connect the four mandatory decisions through one operator review.
 
-Discussion — At 120 units show the 150-unit application draft. At 220 the application suppresses it. Use a disposable fixture if demonstrating live; otherwise use the verified captures.
+Discussion — Read the demand comparison, review the app’s 150-unit glove draft and simulated approval, check the fallback route, then inspect the equipment alert before dispatch. At 220 units the app suppresses the glove draft. Use the captured views as a timed backup.
 
 Panel cue — Reference slide. Open if the panel asks for detail on End-to-End Application Demonstration.
 

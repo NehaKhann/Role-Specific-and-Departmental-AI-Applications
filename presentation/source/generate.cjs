@@ -2,7 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const pptxgen = require('pptxgenjs');
 const {layouts,palette} = require('./layouts.cjs');
-const {screenshots,pairs,category,essential} = require('./refinement.cjs');
+const {screenshots,pairs,showcase,category,essential} = require('./refinement.cjs');
 
 const root = path.resolve(__dirname, '../..');
 const sources = {
@@ -36,7 +36,7 @@ const manifest=['# Visual asset manifest','','PNG exhibits are actual local appl
   '| Slide | Title | Current visual | Current evidence or provenance | Reserved replacement |','|---|---|---|---|---|'];
 const liveCues={
   6:'00:00–00:35. Introduce one decision per mandatory topic, then move to the inventory control demonstration.',
-  24:'00:35–02:00. Explain the three standalone order quantities and show saved evidence or the tested local calculator. State which decision tests were isolated.',
+  24:'00:35–02:00. Explain the three standalone order quantities and show saved evidence or the tested local calculator. State which decision tests were isolated and that final live form decisions remain pending.',
   32:'02:00–03:00. Compare the app MAE values using the same four held-out periods. Flag the independent notebook as pending.',
   44:'03:00–03:55. Show the app route and comparable synthetic distance. Identify the exact fallback and the blocked native host.',
   45:'03:55–05:00. Point to the inspection alert and false alerts, summarise the four decisions and transition to the next department.',
@@ -56,7 +56,7 @@ function header(slide,item,dark) {
       {fontSize:19,color:dark?'D9D5C9':muted,objectName:'Subtitle'});
   }
   rule(slide,.76,6.84,12.58,6.84,dark?'515753':line);
-  const footer=screenshots[item.n]||pairs[item.n]?'SUPPLYCHAIN IQ / ACTUAL CAPTURE / SYNTHETIC DATA':
+  const footer=screenshots[item.n]||pairs[item.n]||item.n===47?'SUPPLYCHAIN IQ / ACTUAL CAPTURE / SYNTHETIC DATA':
     [23,24,26,27].includes(item.n)?'STANDALONE IMPLEMENTATION / SYNTHETIC DATA':
     [28,29,30,31,32,33].includes(item.n)?'INDEPENDENT EXECUTION EVIDENCE PENDING':
     'SUPPLYCHAIN IQ / INDUSTRIAL INTELLIGENCE';
@@ -84,7 +84,8 @@ for (const item of slides) {
   if(sources[item.n]) paragraphs.push('Reference — '+sources[item.n][1]);
   slide.addNotes(paragraphs.join('\n\n'));
   notes.push('## '+item.n+'. '+item.title,'',...paragraphs.flatMap(value=>[value,'']));
-  const captures=screenshots[item.n]?[screenshots[item.n][0]]:pairs[item.n]?.map(([name])=>name);
+  const captures=screenshots[item.n]?[screenshots[item.n][0]]:
+    (item.n===47?showcase:pairs[item.n])?.map(([name])=>name);
   const imageName=item.n===1?'warehouse-editorial':item.n===19?'conveyor-editorial':null;
   const provenance=captures?'Actual app captures: '+captures.map(name=>'presentation/evidence/'+name+'.png').join(', '):
     imageName?'Original generated industrial illustration: presentation/evidence/'+imageName+'.png':

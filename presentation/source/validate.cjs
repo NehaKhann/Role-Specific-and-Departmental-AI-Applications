@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const JSZip = require('jszip');
-const { screenshots,pairs,category,essential } = require('./refinement.cjs');
+const { screenshots,pairs,showcase,category,essential } = require('./refinement.cjs');
 
 const root = path.resolve(__dirname, '../..');
 
@@ -44,7 +44,7 @@ async function main() {
     assert.ok(slide.includes('<a:t>' + xml(title) + '</a:t>'), 'Title on slide ' + n);
     assert.ok(slide.includes('<a:t>' + String(n).padStart(2, '0') + ' / 50</a:t>'), 'Number on slide ' + n);
     assert.ok(slide.includes('<p:sp>'), 'Native slide ' + n);
-    const captureCount=pairs[n]?.length ?? (screenshots[n]?1:0);
+    const captureCount=(n===47?showcase:pairs[n])?.length ?? (screenshots[n]?1:0);
     if (captureCount) assert.equal([...slide.matchAll(/Actual SupplyChain IQ/g)].length,captureCount,'Capture count on '+n);
     assert.ok(slide.includes('DAY 01 / ' + xml(category(n))), 'Category on slide ' + n);
     for (const tag of ['Main point', 'Discussion', 'Panel cue', 'Transition']) {
@@ -65,7 +65,8 @@ async function main() {
                                [32,['6.61','9.16']],[33,['6 false alerts','75 holdout readings']], [41,['150','6.86']]]) {
     for (const term of terms) assert.ok(slideTexts[slide-1].includes(term), term);
   }
-  assert.equal(Object.keys(screenshots).length+Object.values(pairs).flat().length,10);
+  assert.equal(new Set([...Object.values(screenshots).map(row=>row[0]),
+    ...Object.values(pairs).flat().map(row=>row[0]), ...showcase.map(row=>row[0])]).size,10);
   for (const keyword of ['Executive dashboard', 'demand forecasting', 'inventory intelligence',
     'Reorder recommendations and approval automation', 'warehouse intelligence', 'delivery route optimisation',
     'Predictive maintenance', 'supplier performance', 'logistics visibility', 'AI operations assistant',

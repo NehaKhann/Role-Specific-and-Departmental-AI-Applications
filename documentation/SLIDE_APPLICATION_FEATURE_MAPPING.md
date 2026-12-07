@@ -4,7 +4,7 @@ These are actual captures from the local custom application on a disposable synt
 
 | Module | Interim slide | File under presentation/evidence |
 |---|---:|---|
-| Executive dashboard | 40 | dashboard.png |
+| Executive dashboard | 35, 40 | dashboard.png |
 | Demand forecasting | 40 | forecasting.png |
 | Inventory intelligence | 41 | inventory.png |
 | Reorder recommendations and approvals | 42 | approvals.png |
@@ -18,3 +18,5 @@ These are actual captures from the local custom application on a disposable synt
 App approval is simulated, the route result uses exact enumeration, and the assistant shows verified offline facts. The native Windows OR-Tools restriction remains documented. The independent local model run does not establish live inference from the website.
 
 `presentation/source/capture-evidence.cjs` reproduces captures and metrics using a disposable local database and installed Chromium. Use the [mandatory requirements traceability matrix](DAY_01_MANDATORY_REQUIREMENTS.md) for the four required topics.
+
+Slide 47 reuses the forecast, approval, route and maintenance captures in a single demonstration sequence.

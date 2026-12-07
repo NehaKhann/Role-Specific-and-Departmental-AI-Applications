@@ -5,11 +5,11 @@ PNG exhibits are actual local application captures or clearly identified generat
 | Slide | Title | Current visual | Current evidence or provenance | Reserved replacement |
 |---|---|---|---|---|
 | 1 | Industrial Intelligence: Supply Chain, Warehouse & Logistics | Industrial editorial image | Original generated industrial illustration: presentation/evidence/warehouse-editorial.png | — |
-| 2 | Presentation Roadmap: Theory, Existing AI Tools and My Custom Software | Editorial comparison columns | Native editable PowerPoint | — |
+| 2 | Presentation Roadmap | Editorial comparison columns | Native editable PowerPoint | — |
 | 3 | End-to-End Supply Chain Ecosystem | Native illustrated handoff map | Native editable PowerPoint | — |
 | 4 | Operational Challenges and Business Impact | Ruled evidence rows | Native editable PowerPoint | — |
 | 5 | Traditional Supply Chain Management | Editorial comparison columns | Native editable PowerPoint | — |
-| 6 | AI Opportunity Map Across Departments | Ruled evidence rows | Native editable PowerPoint | — |
+| 6 | AI Opportunity Map Across Operations | Ruled evidence rows | Native editable PowerPoint | — |
 | 7 | From Reactive to Predictive Operations | Stepped sequence | Native editable PowerPoint | — |
 | 8 | Different Types of AI | Editorial comparison columns | Native editable PowerPoint | — |
 | 9 | Generative AI and AI Agents | Connected decision timeline | Native editable PowerPoint | — |
@@ -25,9 +25,9 @@ PNG exhibits are actual local application captures or clearly identified generat
 | 19 | Predictive Maintenance and Anomaly Detection | Conveyor editorial detail | Original generated industrial illustration: presentation/evidence/conveyor-editorial.png | — |
 | 20 | Resource Optimisation, Governance and Human Oversight | Stepped sequence | Native editable PowerPoint | — |
 | 21 | n8n: Introduction, Capabilities and Business Use Cases | Editorial comparison columns | Native editable PowerPoint | — |
-| 22 | Intelligent Inventory Replenishment Workflow Architecture | Editable workflow architecture | Native editable PowerPoint | — |
+| 22 | Inventory Control Automation: Business Problem and Solution | Before and after inventory workflow | Native editable PowerPoint | — |
 | 23 | Actual n8n Workflow Implementation | Editable exported workflow exhibit | Exported n8n workflow and isolated decision tests | Dedicated captures and final live approval evidence pending |
-| 24 | Execution Results, Management Reporting and Human Approval | Standalone evidence and approval paths | Exported n8n workflow and isolated decision tests | Dedicated captures and final live approval evidence pending |
+| 24 | n8n Execution Results, Business Value and Future Improvements | Standalone evidence and approval paths | Exported n8n workflow and isolated decision tests | Dedicated captures and final live approval evidence pending |
 | 25 | Ollama: Local LLM Capabilities and Enterprise Use Cases | Editorial comparison columns | Native editable PowerPoint | — |
 | 26 | Independent AI Supply Chain Analyst | Recorded API response excerpt | Actual local Ollama API evidence | Dedicated captures and final live approval evidence pending |
 | 27 | Actual Ollama Inference and n8n REST API Integration | REST request and validation path | Actual local Ollama API evidence | Dedicated captures and final live approval evidence pending |
@@ -38,7 +38,7 @@ PNG exhibits are actual local application captures or clearly identified generat
 | 32 | Demand Forecasting Implementation and Model Comparison | Editable app forecast chart | Native exhibit using Batch 01 app API evidence | Independent evidence pending |
 | 33 | Predictive Maintenance and Anomaly Detection Results | App anomaly evaluation table | Native exhibit using Batch 01 app API evidence | Independent evidence pending |
 | 34 | Commercial Enterprise AI Solutions | Ruled evidence rows | Native editable PowerPoint | — |
-| 35 | Introducing My Custom Application: SupplyChain IQ | Application section transition | Native editable PowerPoint | — |
+| 35 | Introducing My Custom Application: SupplyChain IQ | Annotated actual application capture | Actual app captures: presentation/evidence/dashboard.png | — |
 | 36 | Application Requirements and Ten-Module Overview | Ruled evidence rows | Native editable PowerPoint | — |
 | 37 | Complete System Architecture | Editable systems architecture | Native editable PowerPoint | — |
 | 38 | Frontend, Backend, REST API and Database Development | Ruled evidence rows | Native editable PowerPoint | — |
@@ -50,7 +50,7 @@ PNG exhibits are actual local application captures or clearly identified generat
 | 44 | Route Optimisation and Logistics Visibility | Two actual application captures | Actual app captures: presentation/evidence/routing.png, presentation/evidence/shipments.png | — |
 | 45 | Predictive Maintenance and Equipment Monitoring | Annotated actual application capture | Actual app captures: presentation/evidence/maintenance.png | — |
 | 46 | AI Operations Assistant | Annotated actual application capture | Actual app captures: presentation/evidence/assistant.png | — |
-| 47 | End-to-End Application Demonstration | Stepped sequence | Native editable PowerPoint | — |
+| 47 | End-to-End Application Demonstration | Four-application-screen evidence sequence | Actual app captures: presentation/evidence/forecasting.png, presentation/evidence/approvals.png, presentation/evidence/routing.png, presentation/evidence/maintenance.png | — |
 | 48 | Measuring Business Value and Verified Results | Ruled evidence rows | Native editable PowerPoint | — |
 | 49 | Enterprise Implementation Roadmap, Security and Limitations | Stepped sequence | Native editable PowerPoint | — |
 | 50 | Conclusion: From AI Knowledge to Practical Implementation | Editorial close | Native editable PowerPoint | — |
