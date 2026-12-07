@@ -1,5 +1,7 @@
 # 30-minute Day 01 panel sequence
 
+> Historical Batch 01.5 deck-validation baseline. For the final Day 01 five-minute live plan and revised section ranges, use [Canonical presentation strategy](PRESENTATION_STRATEGY.md).
+
 The core selects 18 of the 50 slides. Explain the concepts, give independent tool practice an explicit slot, then transition to the custom software. Reserve the other slides for questions.
 
 | Clock | Slides | Segment | Presenter action |

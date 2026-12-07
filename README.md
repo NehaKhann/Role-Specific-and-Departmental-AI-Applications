@@ -102,7 +102,7 @@ Pending implementation, rehearsal and approval to share.
 
 - [Strategy](documentation/PROJECT_STRATEGY.md) and [checklist](documentation/PROJECT_CHECKLIST.md)
 - [Requirements](documentation/APPLICATION_REQUIREMENTS.md) and [architecture](documentation/TECHNICAL_ARCHITECTURE.md)
-- [Panel sequence](documentation/PRESENTATION_SEQUENCE.md) and [presenter notes](presentation/notes/PRESENTER_NOTES.md)
+- [Canonical presentation strategy and five-minute Day 01 live plan](documentation/PRESENTATION_STRATEGY.md) and [presenter notes](presentation/notes/PRESENTER_NOTES.md)
 - [Visual manifest](documentation/VISUAL_ASSET_MANIFEST.md), [QA](documentation/QUALITY_ASSURANCE.md) and [references](documentation/REFERENCES.md)
 - [Batch 01 handover](documentation/BATCH_01_HANDOVER.md)
 
