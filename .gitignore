@@ -35,3 +35,7 @@ presentation/output/*.pdf
 assets/videos/*.mp4
 assets/videos/*.mov
 review/*.zip
+
+# Raw local n8n evidence. Publish only sanitised copies under presentation/evidence.
+/documentation/n8n_live_execution_evidence/
+/documentation/screenshots/n8n_live_approval_final_report.png

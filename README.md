@@ -4,28 +4,30 @@
 
 SupplyChain IQ is a local educational supply-chain prototype. It explores four departmental decisions through independent tool experiments and a custom website built with Next.js, FastAPI and SQLite.
 
-## Departmental business requirements and AI concepts
+![SupplyChain IQ executive dashboard with synthetic operating queues](presentation/evidence/dashboard.png)
 
-| Decision | Business question | Method |
+## Four departmental decisions
+
+| Decision | Business question | Implementation and evidence |
 |---|---|---|
-| Demand forecasting | How much demand should a planner prepare for? | Chronological supervised evaluation, lag features and simple forecast baselines |
-| Inventory control | When should a buyer review a replenishment proposal? | Deterministic inventory rules, workflow automation and human approval |
-| Route optimisation | Can the available fleet serve all selected orders? | Capacitated vehicle routing, feasibility checks and recovery alternatives |
-| Predictive maintenance | Which equipment readings warrant an inspection? | Unsupervised anomaly detection and technician review |
+| Demand forecasting | How much demand should a planner prepare for? | Chronological evaluation compares demand features and simple forecasts. [Website source](application/backend/analytics.py) ? [Notebook](demos/forecasting/SupplyChain_IQ_Demand_Forecasting.ipynb) |
+| Inventory control | When should a buyer review a replenishment proposal? | Policy rules compute the draft and a human records the decision. [Website source](application/backend/operations.py) ? [n8n export](demos/n8n/inventory-replenishment.workflow.json) |
+| Route optimisation | Can the available fleet serve all selected orders? | Capacitated routing checks feasibility and evaluates fleet alternatives. [Website source](application/backend/fleet.py) ? [Notebook](demos/route-optimisation/SupplyChain_IQ_Route_Optimization.ipynb) |
+| Predictive maintenance | Which equipment readings warrant an inspection? | Isolation Forest flags unusual readings for a technician. [Website source](application/backend/monitoring.py) ? [Notebook](demos/predictive-maintenance/SupplyChain_IQ_Predictive_Maintenance.ipynb) |
 
 See the [departmental requirements](documentation/DAY_01_MANDATORY_REQUIREMENTS.md) and [glossary](documentation/GLOSSARY.md).
 
 ## Independent hands-on implementations
 
-The notebooks contain saved code, outputs and charts. The supporting directories contain the extracted evidence from the original archives. Panel members can inspect these artifacts directly in GitHub. Colab links require access to the private repository and, where prompted, GitHub authorisation in Colab.
+The notebooks contain saved code, outputs and charts. The supporting directories contain the extracted evidence from the original archives. Readers with repository access can inspect these artifacts in GitHub. Colab links require access to the private repository and, where prompted, GitHub authorisation in Colab.
 
 | Existing tool explored | Notebook or implementation | Recorded synthetic result |
 |---|---|---|
-| Google OR-Tools | [Routing notebook](demos/route-optimisation/SupplyChain_IQ_Route_Optimization.ipynb) · [Open in Colab](https://colab.research.google.com/github/NehaKhann/supplychain-iq/blob/main/demos/route-optimisation/SupplyChain_IQ_Route_Optimization.ipynb) · [Charts and reproduction](demos/route-optimisation/README.md) | 45.17 to 36.20 km. Adding a third vehicle gave 31.32 km. |
-| scikit-learn forecasting | [Demand notebook](demos/forecasting/SupplyChain_IQ_Demand_Forecasting.ipynb) · [Open in Colab](https://colab.research.google.com/github/NehaKhann/supplychain-iq/blob/main/demos/forecasting/SupplyChain_IQ_Demand_Forecasting.ipynb) · [Charts and reproduction](demos/forecasting/README.md) | Random Forest MAE 5.66 and RMSE 7.16 units. The seven-day scenario yields a 277-unit draft. |
-| scikit-learn maintenance | [Maintenance notebook](demos/predictive-maintenance/SupplyChain_IQ_Predictive_Maintenance.ipynb) · [Open in Colab](https://colab.research.google.com/github/NehaKhann/supplychain-iq/blob/main/demos/predictive-maintenance/SupplyChain_IQ_Predictive_Maintenance.ipynb) · [Charts and reproduction](demos/predictive-maintenance/README.md) | Isolation Forest detected 10 injected anomalies with 3 false positives, 37 true negatives and 94% accuracy. |
-| n8n | [Workflow export](demos/n8n/inventory-replenishment.workflow.json) · [Workflow architecture and verification](demos/n8n/README.md) | The isolated five-product test calculated 435 units. The owner verified both live standalone decisions. Approval created SIM-PO-30 for 435 units and rejection created no order. |
-| Ollama | [Local inference record](demos/ollama/ollama-execution.json) · [Inference reproduction](demos/ollama/README.md) | The workflow request replay verified Qwen 2.5 3B output against the calculated inventory. |
+| Google OR-Tools | [Routing notebook](demos/route-optimisation/SupplyChain_IQ_Route_Optimization.ipynb) · [Open in Colab](https://colab.research.google.com/github/NehaKhann/supplychain-iq/blob/main/demos/route-optimisation/SupplyChain_IQ_Route_Optimization.ipynb) · [Charts and reproduction](demos/route-optimisation/README.md) | 45.17 to 36.20 synthetic km. A third vehicle gave 31.32 km. [Route comparison](demos/route-optimisation/03_manual_vs_optimized_routes.png) ? [Fleet results](demos/route-optimisation/06_dynamic_fleet_results.csv) |
+| scikit-learn forecasting | [Demand notebook](demos/forecasting/SupplyChain_IQ_Demand_Forecasting.ipynb) · [Open in Colab](https://colab.research.google.com/github/NehaKhann/supplychain-iq/blob/main/demos/forecasting/SupplyChain_IQ_Demand_Forecasting.ipynb) · [Charts and reproduction](demos/forecasting/README.md) | Random Forest mean absolute error 5.66, seasonal naive 6.11, moving average 8.65. The seven-day scenario yields a 277-unit draft. [Metrics](demos/forecasting/08_model_comparison.csv) ? [Predictions](demos/forecasting/07_prediction_results.csv) ? [Chart](demos/forecasting/02_actual_vs_predicted.png) |
+| scikit-learn maintenance | [Maintenance notebook](demos/predictive-maintenance/SupplyChain_IQ_Predictive_Maintenance.ipynb) · [Open in Colab](https://colab.research.google.com/github/NehaKhann/supplychain-iq/blob/main/demos/predictive-maintenance/SupplyChain_IQ_Predictive_Maintenance.ipynb) · [Charts and reproduction](demos/predictive-maintenance/README.md) | Isolation Forest detected 10 injected anomalies with 3 false positives, 37 true negatives and 94% accuracy. [Sensor data](demos/predictive-maintenance/05_testing_sensor_data.csv) ? [Confusion matrix](demos/predictive-maintenance/02_confusion_matrix.png) ? [Metrics](demos/predictive-maintenance/07_model_performance.csv) |
+| n8n | [Workflow export](demos/n8n/inventory-replenishment.workflow.json) · [Workflow architecture and verification](demos/n8n/README.md) | The isolated five-product test calculated 435 units. The owner verified both live standalone decisions. Approval created SIM-PO-30 for 435 units and rejection created no order. [Manager form](presentation/evidence/n8n_manager_approval_form.png) ? [Live canvas](presentation/evidence/n8n_live_approval_workflow.png) ? [Approval](presentation/evidence/n8n_live_approval_final_report.png) ? [Rejection](presentation/evidence/n8n_live_rejection_final_report.png) |
+| Ollama | [Local inference record](demos/ollama/ollama-execution.json) · [Inference reproduction](demos/ollama/README.md) | The workflow request replay verified Qwen 2.5 3B output against the calculated inventory. [Provider and read-only fallback](application/backend/providers.py) ? [Website inference](demos/ollama/website-assistant-execution.json) |
 
 ## Custom SupplyChain IQ website
 
@@ -53,7 +55,7 @@ flowchart LR
   EVENT -. "Full workflow hand-off pending" .-> N8N["n8n · human approval workflow"]
 ```
 
-See the [architecture](documentation/TECHNICAL_ARCHITECTURE.md), [application requirements](documentation/APPLICATION_REQUIREMENTS.md), and [Batch 02 handover](documentation/BATCH_02_HANDOVER.md).
+The stack uses TypeScript, React and Next.js for the interface, and Python, FastAPI and SQLite for the application and its data. See the [technical architecture](documentation/TECHNICAL_ARCHITECTURE.md).
 
 ## Presentation
 
@@ -67,6 +69,7 @@ From the repository root, use Python 3.12, uv and Node.js 22 or later. Install f
 
 ```powershell
 uv sync --locked --python 3.12
+npm.cmd ci --ignore-scripts --no-audit --no-fund
 npm.cmd --prefix application/frontend ci --ignore-scripts --no-audit --no-fund
 npm.cmd --prefix application/frontend run build
 ```
@@ -83,9 +86,11 @@ npm.cmd --prefix application/frontend start
 
 Open [the website](http://127.0.0.1:3100) or [API documentation](http://127.0.0.1:8101/docs). An optional local Ollama service with `SCIQ_OLLAMA_MODEL=qwen2.5:3b` enables live inference. Set `SCIQ_DB_PATH` before startup for an isolated database.
 
+## Testing and validation
+
 ```powershell
 uv run --no-sync python -m unittest discover -s application/tests -v
-python scripts/verify-sklearn-evidence.py
+uv run --no-sync python scripts/verify-sklearn-evidence.py
 node demos/route-optimisation/verify-evidence.cjs
 node demos/n8n/verify-workflow.cjs
 npm test
@@ -93,8 +98,19 @@ npm test
 
 To rebuild the deck after provisioning the root Node dependencies, run `npm run generate`. See the [presentation strategy](documentation/PRESENTATION_STRATEGY.md) for the canonical source and review procedure.
 
-## Limitations and future work
+The verified Batch 03 revision passed both GitHub checks. Windows ran 13 application tests successfully and skipped two native solver checks. Ubuntu CI ran the required native OR-Tools checks. [Application CI](https://github.com/NehaKhann/supplychain-iq/actions/runs/48067916895) ? [Presentation CI](https://github.com/NehaKhann/supplychain-iq/actions/runs/48067917030)
 
-The datasets and purchasing actions are simulated. Route distances exclude road conditions and costs. Native OR-Tools passes in Ubuntu CI. Tested Windows systems where the native extension is blocked use a labelled exact fallback for the small fixture. Website stock-policy evidence and independent Colab results use different data. Both standalone branches have live evidence. A live authenticated website workflow consumer and writeback remain unverified.
+## Responsible use and limitations
 
-See [final verification and remaining gates](documentation/BATCH_03_FINAL_HANDOVER.md), the [Windows user walkthrough](documentation/USER_WALKTHROUGH.md), [references](documentation/REFERENCES.md) and the [proposed five-day portfolio convention](documentation/PORTFOLIO_STRUCTURE.md).
+The datasets and purchasing actions are simulated. Route distances exclude road conditions and costs. Native OR-Tools passes in Ubuntu CI. Tested Windows systems where the native extension is blocked use a labelled exact fallback for the small fixture. Website stock-policy evidence and independent Colab results use different data. The app records simulated review decisions and the assistant retrieves facts without approving orders. Both standalone branches have live evidence. A live authenticated website workflow consumer and writeback remain unverified.
+
+## Repository navigation
+
+| Location | Contents |
+|---|---|
+| [Application](application/) | Frontend, backend, schema and automated tests |
+| [Hands-on evidence](demos/) | Notebooks, datasets, charts, workflow and inference outputs |
+| [Presentation](presentation/) | Editable source, final files, notes and evidence |
+| [Documentation](documentation/) | Technical architecture, [ten-module walkthrough](documentation/USER_WALKTHROUGH.md) and [audit](documentation/FINAL_GITHUB_AUDIT.md) |
+
+The repository is private. The owner must grant access before panel members can open GitHub or its linked Colab notebooks.
