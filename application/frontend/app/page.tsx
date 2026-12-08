@@ -2,14 +2,15 @@
 
 import { useEffect, useState } from "react";
 import { AssistantView, Logistics, Maintenance, Routing, Suppliers, Warehouse } from "./execution";
-import { Executive, InventoryView, Reorders } from "./planning";
+import { Executive, Reorders } from "./planning";
 
 import { Forecasting } from "./forecasting";
+import { InventoryView } from "./inventory";
 
 const modules = [
   { title: "Executive dashboard", short: "Overview", description: "Stock exposure, fulfilment status and the decisions awaiting review.", View: Executive },
   { title: "Demand forecasting", short: "Forecasting", description: "Compare a historical average and machine-learning forecasts on the same held-out periods.", View: Forecasting },
-  { title: "Inventory intelligence", short: "Inventory", description: "Update on-hand units and inspect coverage, safety stock and reorder triggers.", View: InventoryView },
+  { title: "Inventory intelligence", short: "Inventory", description: "Check whether each product has enough stock to meet demand, understand why it is flagged, and review what to replenish before requesting approval.", View: InventoryView },
   { title: "Reorder recommendations", short: "Reorder approvals", description: "Review policy-based drafts and record a simulated approval or rejection.", View: Reorders },
   { title: "Warehouse intelligence", short: "Warehouse", description: "Compare storage and pick performance by zone.", View: Warehouse },
   { title: "Delivery route optimisation", short: "Route planning", description: "Solve a capacitated route using synthetic distances and a shift limit.", View: Routing },
@@ -22,14 +23,16 @@ const modules = [
 export default function Home() {
   const [active, setActive] = useState(0);
   useEffect(() => {
-    const selectForecast = () => {
+    const selectWalkthroughModule = () => {
       if (window.location.hash === "#forecasting") {
         setActive(modules.findIndex(module => module.View === Forecasting));
+      } else if (window.location.hash === "#inventory") {
+        setActive(modules.findIndex(module => module.View === InventoryView));
       }
     };
-    selectForecast();
-    window.addEventListener("hashchange", selectForecast);
-    return () => window.removeEventListener("hashchange", selectForecast);
+    selectWalkthroughModule();
+    window.addEventListener("hashchange", selectWalkthroughModule);
+    return () => window.removeEventListener("hashchange", selectWalkthroughModule);
   }, []);
   const { title, description, View } = modules[active];
   return <div className="shell">

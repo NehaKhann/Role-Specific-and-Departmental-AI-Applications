@@ -64,3 +64,19 @@ canvas { display:block; width:100%; max-width:900px; height:auto; }
 .forecast-timeline li:last-child { border-color:#6d842d; }
 .forecast-chart-detail { display:grid; gap:7px; margin:8px 0 14px; }
 .forecast-chart-detail input { padding:0; width:min(240px,100%); accent-color:#6d842d; }
+
+.inventory-record-table table { min-width:1000px; }
+.inventory-record-table th, .inventory-record-table td { padding:12px; }
+.inventory-record-table tbody tr:nth-child(even) { background:#f8f2e7; }
+.inventory-record-table form { margin:0; }
+.inventory-record-table input { width:8ch; }
+.inventory-record-table fieldset { gap:6px; }
+.inventory-scroll-hint { color:#574331; font-size:13px; margin-top:10px; }
+.inventory-column-guide { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr)); gap:12px 22px; margin:12px 0 16px; }
+.inventory-column-guide dt, .inventory-calculation summary { color:#574331; font-weight:700; }
+.inventory-column-guide dd { margin:4px 0 0; }
+.inventory-calculation { border-top:1px solid var(--line); margin-top:10px; padding-top:12px; }
+.inventory-calculation summary { cursor:pointer; margin-bottom:8px; }
+.inventory-process { display:grid; gap:8px; padding-left:22px; margin:10px 0; }
+
+@media (min-width:1440px) { .inventory-scroll-hint { display:none; } }

@@ -37,7 +37,13 @@ Open **Forecasting**, select **Industrial Safety Gloves**, and set the horizon t
 
 ## 3. Inventory
 
-Search for `GLV-101` and compare Shortage with All. Change on-hand stock from 120 to 220 and save. The draft shortage disappears at 220 in the baseline fixture. Restore 120 before the approvals demo. `GET /inventory` calculates coverage and replenishment from stored demand and stock. `PATCH /inventory/{sku}` validates nonnegative units and the revision. Refresh if another edit predated yours. **Panel question:** How do the 200-unit trigger and 270-unit target serve different decisions?
+Open **Inventory** and search for **GLV-101** or Industrial Safety Gloves. The guide below the table explains every column and formula. Expand the gloves under **Product calculation breakdowns** to see the saved stock, incoming stock and backorders, the recent demand average, lead time and safety stock. For a fresh fixture, the on-hand count is **120**, the reorder point **200**, the target **270**, and the recommended quantity **150**. The risk guide lists the exact decision thresholds for Shortage, Stable and Excess.
+
+On a disposable walkthrough database, save **220** in the glove row. Check the before-and-after panel for the change from Shortage to Stable and from a 150-unit recommendation to zero. Restore **120** when finished. If the Shortage filter hides the updated row, the comparison stays visible. On mobile, scroll the inventory table horizontally. `GET /inventory` returns all policy inputs and calculations. `PATCH /inventory/{sku}` validates the count and revision. Refresh after a stale-edit error.
+
+Inventory uses up to 28 recorded daily demand values. The selected Forecasting horizon and model prediction do not set replenishment quantities. Review positive recommendations through Reorder Approvals and record simulated decisions there. **Panel question:** Why does physically available stock affect coverage while incoming stock and backorders affect the replenishment decision?
+
+[Inventory page](screenshots/inventory-explainability.png) ? [Stock update comparison](screenshots/inventory-stock-comparison.png)
 
 ## 4. Reorder approvals
 

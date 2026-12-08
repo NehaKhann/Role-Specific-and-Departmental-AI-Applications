@@ -1,6 +1,6 @@
 export type Inventory = {
   sku: string; name: string; zone: string; stock: number; position: number; rate: number;
-  coverage: number | null; risk: string; safety: number; lead_days: number; reorder_point: number;
+  inbound: number; backorders: number; coverage: number | null; risk: string; safety: number; lead_days: number; reorder_point: number;
   target: number; suggested: number; revision: number;
 };
 export type Forecast = {

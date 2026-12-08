@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { Chart, Form, mutate, Panel, Resource, Table, Tag, useResource } from "./common";
 import type { Approvals, Dashboard, Inventory } from "./model";
 
@@ -26,28 +25,6 @@ export function Executive() {
       </div>
     </>;
   }}</Resource>;
-}
-
-export function InventoryView() {
-  const [search, setSearch] = useState("");
-  const [risk, setRisk] = useState("all");
-  const results = useResource<Inventory[]>(`/inventory?search=${encodeURIComponent(search)}&risk=${risk}`);
-  return <Panel title="Inventory records">
-    <div className="controls mb-4">
-      <label>Search SKU or product<input value={search} maxLength={80} onChange={event => setSearch(event.target.value)} /></label>
-      <label>Risk<select value={risk} onChange={event => setRisk(event.target.value)}>
-        {["all", "Shortage", "Stable", "Excess"].map(value => <option key={value}>{value}</option>)}
-      </select></label>
-    </div>
-    <Resource result={results}>{rows => <Table heads={["Product", "Zone", "On hand", "Position", "Coverage", "Safety", "Trigger", "Risk"]}
-      rows={rows.map(row => [<><strong>{row.sku}</strong><br />{row.name}</>, row.zone,
-        <Form key={row.sku + row.revision} run={fields => mutate(`/inventory/${row.sku}`, {
-          units: Number(fields.get("units")), revision: row.revision,
-        }, "PATCH")} done={results.refresh}>
-          <input aria-label={"On hand for " + row.sku} name="units" type="number" min="0" max="1000000" step="1" defaultValue={row.stock} required className="w-24" />
-          <button>Save</button>
-        </Form>, row.position, row.coverage === null ? "—" : row.coverage + " days", row.safety, row.reorder_point, <Tag value={row.risk} />])} />}</Resource>
-  </Panel>;
 }
 
 export function Reorders() {
