@@ -21,7 +21,7 @@ async function main() {
     await page.goto(base, { waitUntil: "domcontentloaded" });
     const smoke = [
       ["Overview", "Stock risks", "dashboard"],
-      ["Forecasting", "Actual and predicted demand", "forecasting"],
+      ["Forecasting", "Historical Forecasting Accuracy", "forecasting"],
       ["Inventory", "Inventory records", "inventory"],
       ["Reorder approvals", "Simulated approvals", "approvals"],
       ["Warehouse", "Zone performance", "warehouse"],
@@ -37,12 +37,12 @@ async function main() {
       await page.getByText("Loading records…", { exact: true }).first().waitFor({ state: "hidden", timeout: 60000 });
       assert.deepEqual(await page.locator('.notice.error[role="alert"]').allTextContents(), [], name);
       if (name === "forecasting") {
-        await page.getByText(/Lowest holdout mean absolute error/).waitFor();
+        await page.getByText("Lowest historical MAE").waitFor();
         await page.getByLabel("Display from").fill("2099-01-01");
         await page.getByText("No historical records in this display range.").waitFor();
         await page.getByLabel("Display from").fill("");
         await page.locator("section.panel").filter({
-          has: page.getByRole("heading", {name: "Actual and predicted demand", exact: true}),
+          has: page.getByRole("heading", {name: "Historical Forecasting Accuracy", exact: true}),
         }).screenshot({path: path.resolve(output, "../../presentation/evidence/forecasting.png")});
       }
       if (name === "routing") {

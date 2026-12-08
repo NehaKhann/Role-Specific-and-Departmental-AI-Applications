@@ -53,7 +53,7 @@ class ApplicationTest(unittest.TestCase):
         self.assertEqual(len(forecast["evaluation"]), 4)
         for method in ("baseline", "ml"):
             errors = [abs(row[method] - row["actual"]) for row in forecast["evaluation"]]
-            self.assertAlmostEqual(forecast["mae"][method], sum(errors)/4, delta=.01)
+            self.assertAlmostEqual(forecast["mae"][method], sum(errors)/4, delta=1e-10)
         self.assertEqual(self.get("/forecast/GLV-101?horizon=28")["horizon"], 28)
         self.assertEqual(self.client.get("/forecast/GLV-101?horizon=29").status_code, 422)
         previous = forecast["history"][-1]
@@ -61,7 +61,18 @@ class ApplicationTest(unittest.TestCase):
             "day": previous["day"], "units": previous["units"] + 28, "revision": 0,
         })
         self.assertEqual(update.status_code, 200)
-        self.assertEqual(self.get("/forecast/GLV-101")["forecast"]["baseline"], 222)
+        corrected = self.get("/forecast/GLV-101")
+        self.assertEqual(corrected["forecast"]["baseline"], 222)
+        self.assertEqual((previous["day"], previous["units"]), ("2026-09-30", 17))
+        self.assertEqual(corrected["history"][-1]["units"], 45)
+        self.assertEqual((forecast["evaluation"][-1]["actual"], corrected["evaluation"][-1]["actual"]), (218, 246))
+        self.assertAlmostEqual(abs(forecast["evaluation"][-1]["baseline"] - 218), 13.57, places=2)
+        self.assertAlmostEqual(abs(corrected["evaluation"][-1]["baseline"] - 246), 41.57, places=2)
+        for method, before, after in (("baseline", 6.61, 13.61), ("ml", 9.16, 16.16)):
+            self.assertAlmostEqual(forecast["mae"][method], before, places=2)
+            self.assertAlmostEqual(corrected["mae"][method], after, places=2)
+            errors = [row[method] - row["actual"] for row in corrected["evaluation"]]
+            self.assertAlmostEqual(corrected["rmse"][method], (sum(error**2 for error in errors) / 4)**.5, places=10)
         self.assertEqual(self.item()["suggested"], 162)
 
     def test_approval_idempotency_and_persistence(self):

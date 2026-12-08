@@ -1,8 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AssistantView, Logistics, Maintenance, Routing, Suppliers, Warehouse } from "./execution";
-import { Executive, Forecasting, InventoryView, Reorders } from "./planning";
+import { Executive, InventoryView, Reorders } from "./planning";
+
+import { Forecasting } from "./forecasting";
 
 const modules = [
   { title: "Executive dashboard", short: "Overview", description: "Stock exposure, fulfilment status and the decisions awaiting review.", View: Executive },
@@ -19,6 +21,16 @@ const modules = [
 
 export default function Home() {
   const [active, setActive] = useState(0);
+  useEffect(() => {
+    const selectForecast = () => {
+      if (window.location.hash === "#forecasting") {
+        setActive(modules.findIndex(module => module.View === Forecasting));
+      }
+    };
+    selectForecast();
+    window.addEventListener("hashchange", selectForecast);
+    return () => window.removeEventListener("hashchange", selectForecast);
+  }, []);
   const { title, description, View } = modules[active];
   return <div className="shell">
     <aside className="sidebar">

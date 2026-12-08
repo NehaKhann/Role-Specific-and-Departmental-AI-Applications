@@ -27,7 +27,13 @@ Compare operational queues for shortages, pending reviews, deliveries and equipm
 
 ## 2. Forecasting
 
-Select Industrial Safety Gloves and a 12-day horizon. Compare actual demand against the historical average and model holdouts. Change the display dates, then edit the last historical day by one unit on a disposable fixture. The chart and forecast should recalculate with the stored revision. `GET /forecast/{sku}` and `PATCH /forecast/{sku}/history` read and update the demand history. The default app fixture’s baseline MAE is 6.61 against 9.16 for the model. A stale edit needs a refresh. A missing display period shows an empty-range message. **Panel question:** Why use the lower-error baseline in the stock policy?
+Open **Forecasting**, select **Industrial Safety Gloves**, and set the horizon to **12 days**. The forecast panel shows the period after the last recorded demand date and predicted total units. The timeline and historical accuracy panel show the earlier testing windows, absolute errors, mean absolute error (MAE) and root mean squared error (RMSE). Open the worked MAE calculation or use the chart date controls to inspect values. Lower historical error does not guarantee future accuracy.
+
+**Correct a record on a disposable database.** In **Correct Historical Demand**, select **2026-09-30**. The fresh fixture shows **17 units**. Submit **45** using **Update Demand and Recalculate**. The final testing period total changes from **218 to 246**, baseline absolute error from **13.57 to 41.57**, baseline MAE from **6.61 to 13.61**, and model MAE from **9.16 to 16.16**. The before-and-after table also shows predictions, RMSE and differences. Some values may remain unchanged. Set the date back to **17** to restore the original demand value in the disposable fixture. Date filters in **Recorded Daily Demand** change the chart display only.
+
+`GET /forecast/{sku}` returns the forecasts and historical scores. `PATCH /forecast/{sku}/history` updates an existing record and checks its revision. A stale edit requires a refresh. **Panel question:** Why does the application compare the trained model against a historical baseline?
+
+[Forecast overview](screenshots/forecasting-explainability.png) ? [Historical testing and worked MAE](screenshots/forecasting-backtest.png)
 
 ## 3. Inventory
 

@@ -36,14 +36,14 @@ def evaluate_forecast(history, horizon):
         baseline = float(features.loc[origin, "avg_28"] * horizon)
         prediction = max(0.0, float(model.predict(features.iloc[[origin]])[0]))
         actual = float(values.iloc[origin:origin+horizon].sum()) if origin < len(values) else None
-        outputs.append({"origin": origin, "baseline": round(baseline, 2),
-                        "ml": round(prediction, 2), "actual": actual})
+        outputs.append({"origin": origin, "baseline": baseline,
+                        "ml": prediction, "actual": actual})
     samples, current = outputs[:-1], outputs[-1]
-    metrics = {method: round(mean_absolute_error([row["actual"] for row in samples],
-                                                 [row[method] for row in samples]), 2)
+    metrics = {method: mean_absolute_error([row["actual"] for row in samples],
+                                           [row[method] for row in samples])
                for method in ("baseline", "ml")}
-    rmse = {method: round(root_mean_squared_error([row["actual"] for row in samples],
-                                                  [row[method] for row in samples]), 2)
+    rmse = {method: root_mean_squared_error([row["actual"] for row in samples],
+                                                [row[method] for row in samples])
             for method in ("baseline", "ml")}
     preferred = min(metrics, key=metrics.get)
     return {"evaluation": samples, "forecast": current, "mae": metrics, "rmse": rmse,

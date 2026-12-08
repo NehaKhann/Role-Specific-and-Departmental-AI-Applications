@@ -92,10 +92,13 @@ export function Table({ heads, rows, empty = "No matching records." }: {
   </table></div>;
 }
 
-export function Chart({ series, label }: {
+export function Chart({ series, label, pointLabels, axisLabel }: {
   label: string; series: { name: string; colour: string; values: number[] }[];
+  pointLabels?: string[]; axisLabel?: string;
 }) {
   const ref = useRef<HTMLCanvasElement>(null);
+  const [point, setPoint] = useState(0);
+  const selected = Math.min(point, (pointLabels?.length ?? 1) - 1);
   useEffect(() => {
     const canvas = ref.current;
     const ctx = canvas?.getContext("2d");
@@ -103,6 +106,11 @@ export function Chart({ series, label }: {
     const width = canvas.width, height = canvas.height, left = 54, top = 16, right = width - 14, bottom = height - 28;
     const max = Math.max(1, ...series.flatMap(value => value.values));
     ctx.clearRect(0, 0, width, height);
+    if (pointLabels && selected >= 0) {
+      const x = left + (right - left) * selected / Math.max(1, pointLabels.length - 1);
+      ctx.fillStyle = "#ddd2c1";
+      ctx.fillRect(x, top, 1, bottom - top);
+    }
     ctx.font = "14px Arial";
     for (let step = 0; step <= 4; step++) {
       const y = bottom - (bottom - top) * step / 4;
@@ -121,9 +129,34 @@ export function Chart({ series, label }: {
         if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       });
       ctx.stroke();
+      if (pointLabels && selected >= 0) {
+        const x = left + (right - left) * selected / Math.max(1, item.values.length - 1);
+        const y = bottom - (bottom - top) * item.values[selected] / max;
+        ctx.fillStyle = item.colour;
+        ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fill();
+      }
     }
-  }, [series]);
-  return <figure><canvas ref={ref} width={760} height={230} aria-label={label} role="img" />
-    <figcaption className="legend">{series.map(item => <span key={item.name}><i style={{ background: item.colour }} />{item.name}</span>)}</figcaption>
+    if (axisLabel) {
+      ctx.fillStyle = "#554e44";
+      ctx.fillText(axisLabel, left, height - 5);
+    }
+  }, [series, pointLabels, selected, axisLabel]);
+  return <figure><canvas ref={ref} width={760} height={230} aria-label={label} role="img"
+    onPointerMove={pointLabels ? event => {
+      const bounds = event.currentTarget.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) * 760 / bounds.width;
+      const nearest = Math.round((x - 54) * (pointLabels.length - 1) / (760 - 14 - 54));
+      setPoint(Math.max(0, Math.min(pointLabels.length - 1, nearest)));
+    } : undefined} />
+    <figcaption>
+      <div className="legend">{series.map(item => <span key={item.name}><i style={{ background: item.colour }} />{item.name}</span>)}</div>
+      {pointLabels && selected >= 0 && <div className="forecast-chart-detail">
+        <span><strong>{pointLabels[selected]}</strong> · {series.map(item => item.name + ": " + item.values[selected].toFixed(2) + " units").join(" · ")}</span>
+        {pointLabels.length > 1 && <label>Explore chart dates
+          <input type="range" min="0" max={pointLabels.length - 1} value={selected}
+            aria-valuetext={pointLabels[selected]} onChange={event => setPoint(Number(event.target.value))} />
+        </label>}
+      </div>}
+    </figcaption>
   </figure>;
 }

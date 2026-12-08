@@ -54,3 +54,13 @@ canvas { display:block; width:100%; max-width:900px; height:auto; }
 .records ol { display:grid; gap:6px; padding-left:20px; margin:9px 0 0; }
 @media (max-width:1050px) { .split { grid-template-columns:minmax(0,1fr); } }
 @media (max-width:800px) { .shell { grid-template-columns:minmax(0,1fr); } .sidebar { min-width:0; padding:12px 14px; } .brand { margin:0 0 8px; font-size:21px; } .sidebar nav { display:flex; overflow-x:auto; } .sidebar nav button { flex:none; padding:8px; } .workspace { min-width:0; padding-top:17px; } }
+
+.forecast-explainability details { margin-top:12px; }
+.forecast-explainability summary { cursor:pointer; font-weight:700; color:#574331; }
+.forecast-explainability details p { margin-top:7px; }
+.forecast-explainability h3 { margin:16px 0 8px; }
+.forecast-timeline { display:grid; grid-template-columns:repeat(auto-fit,minmax(165px,1fr)); gap:12px; padding:0; list-style:none; }
+.forecast-timeline li { display:grid; gap:4px; border-top:3px solid #b77950; padding:8px 0; }
+.forecast-timeline li:last-child { border-color:#6d842d; }
+.forecast-chart-detail { display:grid; gap:7px; margin:8px 0 14px; }
+.forecast-chart-detail input { padding:0; width:min(240px,100%); accent-color:#6d842d; }

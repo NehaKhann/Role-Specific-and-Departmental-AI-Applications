@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Chart, Form, mutate, Panel, Resource, Table, Tag, useResource } from "./common";
-import type { Approvals, Dashboard, Forecast, Inventory } from "./model";
+import type { Approvals, Dashboard, Inventory } from "./model";
 
 export function Executive() {
   const data = useResource<Dashboard>("/dashboard");
@@ -26,59 +26,6 @@ export function Executive() {
       </div>
     </>;
   }}</Resource>;
-}
-
-export function Forecasting() {
-  const items = useResource<Inventory[]>("/inventory");
-  const [sku, setSku] = useState("GLV-101");
-  const [horizon, setHorizon] = useState(12);
-  const [from, setFrom] = useState("");
-  const [through, setThrough] = useState("");
-  const forecast = useResource<Forecast>(`/forecast/${encodeURIComponent(sku)}?horizon=${horizon}`);
-  return <>
-    <Panel title="Forecast settings"><div className="controls">
-      <Resource result={items}>{rows => <label>Product<select value={sku} onChange={event => setSku(event.target.value)}>
-        {rows.map(row => <option key={row.sku} value={row.sku}>{row.name}</option>)}
-      </select></label>}</Resource>
-      <label>Forecast horizon in days<select value={horizon} onChange={event => setHorizon(Number(event.target.value))}>
-        {Array.from({ length: 28 }, (_, index) => <option key={index}>{index + 1}</option>)}
-      </select></label>
-    </div></Panel>
-    <Resource result={forecast}>{data => {
-      const visible = data.history.filter(row => (!from || row.day >= from) && (!through || row.day <= through));
-      return <>
-      <div className="metrics">
-        {[["Baseline forecast", data.forecast.baseline], ["ML forecast", data.forecast.ml],
-          ["Baseline MAE", data.mae.baseline], ["ML MAE", data.mae.ml]].map(([label, value]) =>
-          <div className="metric" key={label}><strong>{value}</strong>{label} · units</div>)}
-      </div>
-      <Panel title="Actual and predicted demand">
-        <Chart label="Actual demand totals and model forecasts at four held-out origins" series={[
-          { name: "Actual", colour: "#202426", values: data.evaluation.map(row => row.actual) },
-          { name: "Moving average", colour: "#965a37", values: data.evaluation.map(row => row.baseline) },
-          { name: "ML prediction", colour: "#5e771c", values: data.evaluation.map(row => row.ml) },
-        ]} />
-        <Table heads={["Origin", "Actual", "Moving average", "ML prediction"]} rows={data.evaluation.map(row => [row.day, row.actual, row.baseline, row.ml])} />
-        <p>{data.training_rule} Lowest holdout mean absolute error: {data.preferred_by_mae === "baseline" ? "historical average" : "machine learning comparator"}.
-          Root mean squared error: {data.rmse.baseline} baseline and {data.rmse.ml} model units.</p>
-        <p>Four synthetic holdouts give a limited estimate. Inventory policy uses the 12-day historical average, with safety stock, incoming stock and backorders.</p>
-      </Panel>
-      <Panel title="Historical demand">
-        <label>Display from <input type="date" value={from} onChange={event => setFrom(event.target.value)} /></label>
-        <label>Display through <input type="date" value={through} onChange={event => setThrough(event.target.value)} /></label>
-        {visible.length ? <Chart label="Daily historical demand" series={[{ name: "Units / day", colour: "#965a37", values: visible.map(row => row.units) }]} /> : <p>No historical records in this display range.</p>}
-        <p>{data.history.at(0)?.day} to {data.history.at(-1)?.day}</p>
-        <Form key={data.sku + data.revision} run={fields => mutate(`/forecast/${data.sku}/history`, {
-          day: String(fields.get("day")), units: Number(fields.get("units")), revision: data.revision,
-        }, "PATCH")} done={forecast.refresh} success="Demand updated. Recalculating forecasts.">
-          <label>Historical date<input name="day" type="date" required min={data.history[0]?.day} max={data.history.at(-1)?.day} defaultValue={data.history.at(-1)?.day} /></label>
-          <label>Units<input name="units" type="number" min="0" max="1000000" step="1" required defaultValue={data.history.at(-1)?.units} /></label>
-          <button>Update demand</button>
-        </Form>
-      </Panel>
-    </>;
-    }}</Resource>
-  </>;
 }
 
 export function InventoryView() {
