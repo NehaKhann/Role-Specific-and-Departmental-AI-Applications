@@ -24,7 +24,7 @@ Inventory, executive dashboard, approvals, warehouse, suppliers and shipments re
 | 35–44 | Custom app architecture and captures, including fleet selection and separate 150-unit glove draft |
 | 45–47 | Actual simulated reading with acknowledged alert and live local assistant inference |
 
-The forecasting and maintenance notebooks retain their original files and saved outputs. The archive's serialized model was excluded and never opened. Review the [glossary](GLOSSARY.md), [references](REFERENCES.md) and [timed five-minute sequence](PRESENTATION_SEQUENCE.md).
+The three notebooks preserve original code and saved outputs, with added Markdown interpretation and reproduction notes. The maintenance notebook uses its canonical filename. The 36 extracted evidence files matched their programme-folder ZIP entries. The archive's serialized model was excluded and never opened. Review the [glossary](GLOSSARY.md), [references](REFERENCES.md) and [timed five-minute sequence](PRESENTATION_SEQUENCE.md).
 
 ## Acceptance gates
 

@@ -1,51 +1,69 @@
-# SupplyChain IQ
+﻿# SupplyChain IQ
 
-**Industrial Intelligence / Day 01**
+**Day 01 · Role-Specific & Departmental AI Applications**
 
-AI-powered supply chain intelligence platform integrating predictive machine learning, mathematical optimisation, workflow automation and local generative AI.
+SupplyChain IQ is a local educational supply-chain prototype. It explores four departmental decisions through independent tool experiments and a custom website built with Next.js, FastAPI and SQLite.
 
-SupplyChain IQ explores how a planner can act on demand, stock and operational signals before a disruption becomes a missed delivery. It is the Day 1 flagship for *Role-Specific & Departmental AI Applications*.
+## Departmental business requirements and AI concepts
 
-## Status
+| Decision | Business question | Method |
+|---|---|---|
+| Demand forecasting | How much demand should a planner prepare for? | Chronological supervised evaluation, lag features and simple forecast baselines |
+| Inventory control | When should a buyer review a replenishment proposal? | Deterministic inventory rules, workflow automation and human approval |
+| Route optimisation | Can the available fleet serve all selected orders? | Capacitated vehicle routing, feasibility checks and recovery alternatives |
+| Predictive maintenance | Which equipment readings warrant an inspection? | Unsupervised anomaly detection and technician review |
 
-The refined editable 50-slide deck includes actual captures from all ten local modules and verified synthetic forecast, inventory, route and maintenance evidence. The panel runbook separates technical theory, independent tool practice and the custom SupplyChain IQ application. Windows signing policy blocked native OR-Tools on the tested host. The route view identifies its exact three-stop enumeration fallback. The independent n8n workflow and recorded local Ollama response appear in the interim deck. Final live form-branch checks and full website integration are pending.
+See the [departmental requirements](documentation/DAY_01_MANDATORY_REQUIREMENTS.md) and [glossary](documentation/GLOSSARY.md).
 
-## Application modules
+## Independent hands-on implementations
 
-| Area | Modules |
+The notebooks contain saved code, outputs and charts. The supporting directories contain the extracted evidence from the original archives. Panel members can inspect these artifacts directly in GitHub. Colab links require access to the private repository and, where prompted, GitHub authorisation in Colab.
+
+| Existing tool explored | Notebook or implementation | Recorded synthetic result |
+|---|---|---|
+| Google OR-Tools | [Routing notebook](demos/route-optimisation/SupplyChain_IQ_Route_Optimization.ipynb) · [Open in Colab](https://colab.research.google.com/github/NehaKhann/supplychain-iq/blob/main/demos/route-optimisation/SupplyChain_IQ_Route_Optimization.ipynb) · [Charts and reproduction](demos/route-optimisation/README.md) | 45.17 to 36.20 km. Adding a third vehicle gave 31.32 km. |
+| scikit-learn forecasting | [Demand notebook](demos/forecasting/SupplyChain_IQ_Demand_Forecasting.ipynb) · [Open in Colab](https://colab.research.google.com/github/NehaKhann/supplychain-iq/blob/main/demos/forecasting/SupplyChain_IQ_Demand_Forecasting.ipynb) · [Charts and reproduction](demos/forecasting/README.md) | Random Forest MAE 5.66 and RMSE 7.16 units. The seven-day scenario yields a 277-unit draft. |
+| scikit-learn maintenance | [Maintenance notebook](demos/predictive-maintenance/SupplyChain_IQ_Predictive_Maintenance.ipynb) · [Open in Colab](https://colab.research.google.com/github/NehaKhann/supplychain-iq/blob/main/demos/predictive-maintenance/SupplyChain_IQ_Predictive_Maintenance.ipynb) · [Charts and reproduction](demos/predictive-maintenance/README.md) | Isolation Forest detected 10 injected anomalies with 3 false positives, 37 true negatives and 94% accuracy. |
+| n8n | [Workflow export](demos/n8n/inventory-replenishment.workflow.json) · [Workflow architecture and verification](demos/n8n/README.md) | The isolated five-product test calculated 435 units. Authenticated approval and rejection execution on the revised workflow remain unverified. |
+| Ollama | [Local inference record](demos/ollama/ollama-execution.json) · [Inference reproduction](demos/ollama/README.md) | The workflow request replay verified Qwen 2.5 3B output against the calculated inventory. |
+
+## Custom SupplyChain IQ website
+
+The website uses a separate synthetic dataset. Its ten modules cover dashboard, demand forecasting, inventory intelligence, reorder approvals, warehouse, routing, maintenance, suppliers, shipments and assistant.
+
+| Departmental application | Website evidence |
 |---|---|
-| Planning | Executive dashboard, demand forecasting, inventory intelligence |
-| Execution | Reorder recommendations and approval automation, warehouse intelligence, delivery route optimisation |
-| Monitoring | Predictive maintenance, supplier performance, logistics visibility |
-| Assistance | AI operations assistant |
+| Demand forecasting | [Actual against predicted demand](presentation/evidence/forecasting.png). The website’s holdout favoured the historical-average baseline. |
+| Inventory control | [Inventory](presentation/evidence/inventory.png) and [simulated approval](presentation/evidence/approvals.png). The website scenario produced a 150-unit glove draft. |
+| Route optimisation | [Fleet recovery](presentation/evidence/fleet-planner.png). Editable order selection, capacity and fleet availability are persisted. |
+| Predictive maintenance | [Live synthetic monitoring](presentation/evidence/maintenance.png). The prototype scores readings and records technician review. |
 
-The local stack uses Next.js, React, TypeScript, Tailwind CSS and Canvas charts, with REST to FastAPI and SQLite. pandas and NumPy prepare data, scikit-learn estimates demand and monitors equipment, and the route service selects native OR-Tools when loadable. An event contract is ready for n8n. The assistant has an Ollama adapter, provider interface and an offline read-only view.
+Also see the [dashboard](presentation/evidence/dashboard.png), [actual live local assistant](presentation/evidence/assistant.png), and [complete visual manifest](documentation/VISUAL_ASSET_MANIFEST.md).
 
-## Architecture and panel demonstration
+## System architecture
 
 ```mermaid
 flowchart LR
-  UI["Next.js · React"] -->|Local REST| API["FastAPI"]
-  API --> DB[("SQLite · synthetic data")]
-  API --> ML["scikit-learn · forecast and anomalies"]
-  API --> ROUTE["OR-Tools adapter · exact fixture fallback"]
-  API --> FACTS["Read-only facts · Ollama adapter"]
-  API --> EVENTS["Simulated approval audit · n8n event preview"]
+  UI["Next.js · React"] -->|Loopback API| API["FastAPI"]
+  API --> DB[("SQLite · records and audit")]
+  API --> ML["scikit-learn · forecast and equipment scoring"]
+  API --> ROUTE["OR-Tools · exact local fallback"]
+  API --> GEN["Local Ollama · scoped answers"]
+  API --> EVENT["Authenticated proposal feed"]
+  EVENT -. "Full workflow hand-off pending" .-> N8N["n8n · human approval workflow"]
 ```
 
-Follow the Industrial Safety Gloves exception from a dated forecast and stock-risk calculation to a reviewed 150-unit simulated draft. Then inspect the route footprint and ask the assistant to explain the source facts.
+See the [architecture](documentation/TECHNICAL_ARCHITECTURE.md), [application requirements](documentation/APPLICATION_REQUIREMENTS.md), and [Batch 02 handover](documentation/BATCH_02_HANDOVER.md).
 
-| Verified synthetic evaluation | Result |
-|---|---|
-| Forecasting | Four 12-day held-out origins. Historical-average MAE 6.61 units; ML MAE 9.16. |
-| Routing | Exact enumeration reduced the fixed three-stop route from 30 to 29 synthetic km and 75 to 73 minutes. Native OR-Tools execution remains blocked on the tested Windows host. |
-| Maintenance | Isolation Forest detected seven injected anomalies with six false alerts across 75 holdout readings. |
+## Presentation
 
-[Editable PowerPoint](presentation/output/Day_01_SupplyChain_IQ.pptx) · [PDF handout](presentation/output/Day_01_SupplyChain_IQ.pdf) · [Refinement handover](documentation/BATCH_01_PRESENTATION_REFINEMENT.md) · [Independent tool evidence plan](demos/README.md)
+[Editable 50-slide PowerPoint](presentation/output/Day_01_SupplyChain_IQ.pptx) · [PDF handout](presentation/output/Day_01_SupplyChain_IQ.pdf) · [Presenter notes](presentation/notes/PRESENTER_NOTES.md) · [Five-minute panel sequence](documentation/PRESENTATION_SEQUENCE.md)
 
-## Run the application
+The deck distinguishes departmental theory, independent tool evidence and the custom website.
 
-From the repository root, use Python 3.12, uv and Node.js 22 or later. Provision the locked dependencies with approved network access.
+## Installation and reproduction
+
+From the repository root, use Python 3.12, uv and Node.js 22 or later. Install from the lockfiles where network access is approved.
 
 ```powershell
 uv sync --locked --python 3.12
@@ -53,7 +71,7 @@ npm.cmd --prefix application/frontend ci --ignore-scripts --no-audit --no-fund
 npm.cmd --prefix application/frontend run build
 ```
 
-Start the API and frontend in separate terminals from the repository root.
+Start the API and website in separate terminals.
 
 ```powershell
 # Terminal 1
@@ -63,57 +81,20 @@ uv run --no-sync python -m uvicorn application.backend.main:app --host 127.0.0.1
 npm.cmd --prefix application/frontend start
 ```
 
-Open [the application](http://127.0.0.1:3100) or [the API docs](http://127.0.0.1:8101/docs). The API seeds the default database on first run. Set `SCIQ_DB_PATH` before startup to use a separate database. Keep both services on loopback. A configured `SCIQ_OLLAMA_MODEL` enables attempts against a locally running Ollama, and the UI identifies whether inference was used.
+Open [the website](http://127.0.0.1:3100) or [API documentation](http://127.0.0.1:8101/docs). An optional local Ollama service with `SCIQ_OLLAMA_MODEL=qwen2.5:3b` enables live inference. Set `SCIQ_DB_PATH` before startup for an isolated database.
 
-## Generate the presentation
-
-Use Node.js 22 and npm. With the declared dependencies already available locally, run:
-
-```text
-npm run generate
+```powershell
+uv run --no-sync python -m unittest discover -s application/tests -v
+python scripts/verify-sklearn-evidence.py
+node demos/route-optimisation/verify-evidence.cjs
+node demos/n8n/verify-workflow.cjs
 npm test
 ```
 
-For a fresh deck setup, run `npm ci` in the repository root when network access is approved. Deck generation and validation work offline after setup. With Artifact Tool and Python with ReportLab available locally, optionally run `node presentation/source/export-previews.cjs` and `python presentation/source/export-handout.py`. The handout preserves the rendered slide appearance as a raster PDF.
+To rebuild the deck after provisioning the root Node dependencies, run `npm run generate`. See the [presentation strategy](documentation/PRESENTATION_STRATEGY.md) for the canonical source and review procedure.
 
-| Location | Contents |
-|---|---|
-| presentation/source | Slide content, layout builder and structural validation |
-| presentation/output | Canonical editable PowerPoint and matching PDF handout |
-| presentation/notes | Markdown speaker notes |
-| presentation/previews | Local slide renders when supported |
-| documentation | Requirements, architecture, references, decisions and QA |
-| application | FastAPI backend, Next.js frontend, local data path and tests |
-| demos, assets | Reserved for supporting tools and later visual production |
+## Limitations and future work
 
-## Evaluation and governance
+The datasets and purchasing actions are simulated. Route distances exclude road conditions and costs. Native OR-Tools passes in Ubuntu CI. Tested Windows systems where the native extension is blocked use a labelled exact fallback for the small fixture. Website stock-policy evidence and independent Colab results use different data. The active n8n gate requires authenticated evidence of both decision branches and a full website workflow hand-off.
 
-Use synthetic data, chronological forecast tests, a moving-average baseline, independent route feasibility checks and human review for procurement. The assistant must cite scoped records and explicitly indicate missing data. Test invalid inputs, retries, stale decisions, permissions and persistence before a live demo.
-
-## Application screenshots
-
-See the [dashboard](documentation/screenshots/dashboard.png), [forecast comparison](documentation/screenshots/forecasting.png) and [recorded approval](documentation/screenshots/approvals.png) from the local synthetic run.
-
-## Demonstration videos
-
-Pending implementation, rehearsal and approval to share.
-
-## Project documentation
-
-- [Strategy](documentation/PROJECT_STRATEGY.md) and [checklist](documentation/PROJECT_CHECKLIST.md)
-- [Requirements](documentation/APPLICATION_REQUIREMENTS.md) and [architecture](documentation/TECHNICAL_ARCHITECTURE.md)
-- [Canonical presentation strategy](documentation/PRESENTATION_STRATEGY.md) and [five-minute Day 01 live sequence](documentation/PRESENTATION_SEQUENCE.md) and [presenter notes](presentation/notes/PRESENTER_NOTES.md)
-- [Visual manifest](documentation/VISUAL_ASSET_MANIFEST.md), [QA](documentation/QUALITY_ASSURANCE.md) and [references](documentation/REFERENCES.md)
-- [Batch 01 handover](documentation/BATCH_01_HANDOVER.md)
-
-## Licence and author
-
-No project licence has been granted. MIT is proposed for first-party code subject to author approval. Check third-party model and media terms before redistribution. Author credit can be added when supplied.
-
-## Supporting tools milestone
-
-The milestone records the verified Colab routing evidence, website fleet simulation, scoped live Ollama inference, and remaining authenticated n8n verification. [Milestone record](documentation/SUPPORTING_TOOLS_MILESTONE.md).
-
-## Batch 02 evidence and verification
-
-See the [Batch 02 handover](documentation/BATCH_02_HANDOVER.md) for the current integration gates, startup, tests and live demonstration. The [glossary](documentation/GLOSSARY.md) explains the terms used in the app and presentation.
+See [verification and remaining gates](documentation/BATCH_02_HANDOVER.md), [references](documentation/REFERENCES.md) and the [proposed five-day portfolio convention](documentation/PORTFOLIO_STRUCTURE.md).
