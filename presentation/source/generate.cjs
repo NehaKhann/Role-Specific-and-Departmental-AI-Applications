@@ -13,6 +13,11 @@ const sources = {
   21: ['n8n Wait node','https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.wait/'],
   25: ['Ollama model tags','https://ollama.com/library/qwen2.5/tags'],
   28: ['Google OR-Tools vehicle routing','https://developers.google.com/optimization/routing'],
+  23: ['n8n workflow export','https://github.com/NehaKhann/supplychain-iq/tree/main/demos/n8n'],
+  24: ['n8n live evidence index','https://github.com/NehaKhann/supplychain-iq/blob/main/demos/n8n/README.md'],
+  30: ['Routing notebook','https://github.com/NehaKhann/supplychain-iq/blob/main/demos/route-optimisation/SupplyChain_IQ_Route_Optimization.ipynb'],
+  32: ['Forecast notebook','https://github.com/NehaKhann/supplychain-iq/blob/main/demos/forecasting/SupplyChain_IQ_Demand_Forecasting.ipynb'],
+  33: ['Maintenance notebook','https://github.com/NehaKhann/supplychain-iq/blob/main/demos/predictive-maintenance/SupplyChain_IQ_Predictive_Maintenance.ipynb'],
   34: ['SAP Integrated Business Planning','https://www.sap.com/products/scm/integrated-business-planning.html'],
 };
 const slides = fs.readFileSync(path.join(__dirname,'slides.txt'),'utf8').trim().split(/\r?\n/)
@@ -36,7 +41,7 @@ const manifest=['# Visual asset manifest','','PNG exhibits are original Colab ex
   '| Slide | Title | Current visual | Current evidence or provenance | Reserved replacement |','|---|---|---|---|---|'];
 const liveCues={
   6:'00:00–00:35. Introduce one decision per mandatory topic, then move to the inventory control demonstration.',
-  24:'00:35–02:00. Explain the three standalone order quantities and show saved evidence or the tested local calculator. State which decision tests were isolated and that final live form decisions remain pending.',
+  24:'00:35–02:00. Explain the three standalone order quantities and show saved evidence or the tested local calculator. Show the two owner-observed JSON outcomes. The website feed is a separate boundary.',
   32:'02:00–03:00. Compare the three Colab holdout errors and explain the independent 277-unit inventory example.',
   44:'03:00–03:55. Show app route fallback and saved selection options. Mention the independently verified Colab 45.17 to 36.20 km comparison separately.',
   45:'03:55–05:00. Point to the inspection alert and false alerts, summarise the four decisions and transition to the next department.',
@@ -91,10 +96,10 @@ for (const item of slides) {
   const provenance=captures?'Actual app captures: '+captures.map(name=>'presentation/evidence/'+name+'.png').join(', '):
     imageName?'Original generated industrial illustration: presentation/evidence/'+imageName+'.png':
     [32,33].includes(item.n)?'Supplied Colab charts and CSV evidence':
-    [23,24].includes(item.n)?'Exported n8n workflow and isolated decision tests':
+    [23,24].includes(item.n)?'Owner-supplied live standalone n8n screenshots, cropped and sanitised':
     [26,27].includes(item.n)?'Actual local Ollama API evidence':
     [29,30].includes(item.n)?'Saved Colab notebook and CSV evidence in demos/route-optimisation':'Native editable PowerPoint';
-  const replacement=[23,24,26,27].includes(item.n)?'Dedicated captures and final live approval evidence pending':'—';
+  const replacement=[23,24].includes(item.n)?'Website-to-n8n workflow hand-off unverified':'—';
   manifest.push('| '+[item.n,item.title,style,provenance,replacement].join(' | ')+' |');
 }
 function save(name,rows) {

@@ -1,4 +1,4 @@
-﻿# SupplyChain IQ
+# SupplyChain IQ
 
 **Day 01 · Role-Specific & Departmental AI Applications**
 
@@ -24,7 +24,7 @@ The notebooks contain saved code, outputs and charts. The supporting directories
 | Google OR-Tools | [Routing notebook](demos/route-optimisation/SupplyChain_IQ_Route_Optimization.ipynb) · [Open in Colab](https://colab.research.google.com/github/NehaKhann/supplychain-iq/blob/main/demos/route-optimisation/SupplyChain_IQ_Route_Optimization.ipynb) · [Charts and reproduction](demos/route-optimisation/README.md) | 45.17 to 36.20 km. Adding a third vehicle gave 31.32 km. |
 | scikit-learn forecasting | [Demand notebook](demos/forecasting/SupplyChain_IQ_Demand_Forecasting.ipynb) · [Open in Colab](https://colab.research.google.com/github/NehaKhann/supplychain-iq/blob/main/demos/forecasting/SupplyChain_IQ_Demand_Forecasting.ipynb) · [Charts and reproduction](demos/forecasting/README.md) | Random Forest MAE 5.66 and RMSE 7.16 units. The seven-day scenario yields a 277-unit draft. |
 | scikit-learn maintenance | [Maintenance notebook](demos/predictive-maintenance/SupplyChain_IQ_Predictive_Maintenance.ipynb) · [Open in Colab](https://colab.research.google.com/github/NehaKhann/supplychain-iq/blob/main/demos/predictive-maintenance/SupplyChain_IQ_Predictive_Maintenance.ipynb) · [Charts and reproduction](demos/predictive-maintenance/README.md) | Isolation Forest detected 10 injected anomalies with 3 false positives, 37 true negatives and 94% accuracy. |
-| n8n | [Workflow export](demos/n8n/inventory-replenishment.workflow.json) · [Workflow architecture and verification](demos/n8n/README.md) | The isolated five-product test calculated 435 units. Authenticated approval and rejection execution on the revised workflow remain unverified. |
+| n8n | [Workflow export](demos/n8n/inventory-replenishment.workflow.json) · [Workflow architecture and verification](demos/n8n/README.md) | The isolated five-product test calculated 435 units. The owner verified both live standalone decisions. Approval created SIM-PO-30 for 435 units and rejection created no order. |
 | Ollama | [Local inference record](demos/ollama/ollama-execution.json) · [Inference reproduction](demos/ollama/README.md) | The workflow request replay verified Qwen 2.5 3B output against the calculated inventory. |
 
 ## Custom SupplyChain IQ website
@@ -95,6 +95,6 @@ To rebuild the deck after provisioning the root Node dependencies, run `npm run 
 
 ## Limitations and future work
 
-The datasets and purchasing actions are simulated. Route distances exclude road conditions and costs. Native OR-Tools passes in Ubuntu CI. Tested Windows systems where the native extension is blocked use a labelled exact fallback for the small fixture. Website stock-policy evidence and independent Colab results use different data. The active n8n gate requires authenticated evidence of both decision branches and a full website workflow hand-off.
+The datasets and purchasing actions are simulated. Route distances exclude road conditions and costs. Native OR-Tools passes in Ubuntu CI. Tested Windows systems where the native extension is blocked use a labelled exact fallback for the small fixture. Website stock-policy evidence and independent Colab results use different data. Both standalone branches have live evidence. A live authenticated website workflow consumer and writeback remain unverified.
 
-See [verification and remaining gates](documentation/BATCH_02_HANDOVER.md), [references](documentation/REFERENCES.md) and the [proposed five-day portfolio convention](documentation/PORTFOLIO_STRUCTURE.md).
+See [final verification and remaining gates](documentation/BATCH_03_FINAL_HANDOVER.md), the [Windows user walkthrough](documentation/USER_WALKTHROUGH.md), [references](documentation/REFERENCES.md) and the [proposed five-day portfolio convention](documentation/PORTFOLIO_STRUCTURE.md).

@@ -26,11 +26,11 @@ PNG exhibits are original Colab exports, actual local application captures or cl
 | 20 | Resource Optimisation, Governance and Human Oversight | Stepped sequence | Native editable PowerPoint | — |
 | 21 | n8n for Inventory Replenishment | Editorial comparison columns | Native editable PowerPoint | — |
 | 22 | Dynamic Inventory Calculations | Editable stock calculations and demand sensitivity | Native editable PowerPoint | — |
-| 23 | Actual n8n Workflow Implementation | Editable exported workflow exhibit | Exported n8n workflow and isolated decision tests | Dedicated captures and final live approval evidence pending |
-| 24 | n8n Execution Results, Business Value and Future Improvements | Standalone evidence and approval paths | Exported n8n workflow and isolated decision tests | Dedicated captures and final live approval evidence pending |
+| 23 | Actual n8n Workflow Implementation | Editable exported workflow exhibit | Owner-supplied live standalone n8n screenshots, cropped and sanitised | Website-to-n8n workflow hand-off unverified |
+| 24 | Live n8n Approval and Rejection | Standalone evidence and approval paths | Owner-supplied live standalone n8n screenshots, cropped and sanitised | Website-to-n8n workflow hand-off unverified |
 | 25 | Ollama for Local Supply Chain Analysis | Editable local REST architecture | Native editable PowerPoint | — |
-| 26 | Independent AI Supply Chain Analyst | Recorded API response excerpt | Actual local Ollama API evidence | Dedicated captures and final live approval evidence pending |
-| 27 | Ollama Integration with the n8n Workflow | REST request and validation path | Actual local Ollama API evidence | Dedicated captures and final live approval evidence pending |
+| 26 | Independent AI Supply Chain Analyst | Recorded API response excerpt | Actual local Ollama API evidence | — |
+| 27 | Ollama Integration with the n8n Workflow | REST request and validation path | Actual local Ollama API evidence | — |
 | 28 | Google OR-Tools for Capacitated Vehicle Routing | Editorial comparison columns | Native editable PowerPoint | — |
 | 29 | Independent Vehicle Routing Implementation | Editable Colab distance heatmap and capacity comparison | Saved Colab notebook and CSV evidence in demos/route-optimisation | — |
 | 30 | Route Visualisation, Constraints and Optimisation Results | Recorded Colab route chart and recovery choices | Saved Colab notebook and CSV evidence in demos/route-optimisation | — |
@@ -52,5 +52,5 @@ PNG exhibits are original Colab exports, actual local application captures or cl
 | 46 | AI Operations Assistant | Actual live UI capture and verified provider result | Actual app captures: presentation/evidence/assistant.png | — |
 | 47 | End-to-End Application Demonstration | Four-application-screen evidence sequence | Actual app captures: presentation/evidence/forecasting.png, presentation/evidence/approvals.png, presentation/evidence/routing.png, presentation/evidence/maintenance.png | — |
 | 48 | Measuring Business Value and Verified Results | Ruled evidence rows | Native editable PowerPoint | — |
-| 49 | Enterprise Implementation Roadmap, Security and Limitations | Ruled evidence rows | Native editable PowerPoint | — |
+| 49 | Proposed Physical Equipment Integration | Proposed equipment-to-technician architecture | Native editable PowerPoint | — |
 | 50 | Conclusion: From AI Knowledge to Practical Implementation | Editorial close | Native editable PowerPoint | — |

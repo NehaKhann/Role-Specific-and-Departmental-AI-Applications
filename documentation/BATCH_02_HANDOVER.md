@@ -67,3 +67,7 @@ node demos/route-optimisation/verify-evidence.cjs
 node demos/n8n/verify-workflow.cjs
 npm test
 ```
+
+## Superseding evidence
+
+The [Batch 03 final handover](BATCH_03_FINAL_HANDOVER.md) records the owner’s subsequent live standalone n8n tests and the remaining website hand-off gate.

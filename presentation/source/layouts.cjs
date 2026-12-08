@@ -290,9 +290,18 @@ function layouts(deck) {
       text(s,label,x+.14,2.98,5.47,.39,{fontSize:16,bold:true,color:bronze});
       rule(s,x+.15,3.42,x+5.59,3.42,copper);
       const file=media(name);
-      s.addImage({path:file,...picture(file,x+.14,3.53,5.45,2.79,
+      s.addImage({path:file,...picture(file,x+.14,3.53,5.45,2.36,
         ['dashboard','shipments','routing','forecasting'].includes(name)),
         altText:'Actual SupplyChain IQ '+name+' module on synthetic data'});
+      const captions={
+        dashboard:'Counts flag shortages, open reviews and operating exceptions.',
+        forecasting:'Pick a horizon and compare held-out errors before using the forecast.',
+        warehouse:'Compare storage utilisation and picking time by zone.',
+        suppliers:'Compare deliveries, lead time and quality using recorded receipts.',
+        'fleet-planner':'Change capacity or orders, then compare add and replace plans.',
+        shipments:'Append a milestone to update the shipment history.',
+      };
+      if(captions[name]) text(s,captions[name],x+.14,5.95,5.4,.42,{fontSize:12,bold:true,color:bronze});
     });
   }
   function beforeAfter(s) {
@@ -330,49 +339,48 @@ function layouts(deck) {
     text(s,'BUSINESS APPLICATIONS',.82,5.38,11.6,.32,{fontSize:14,bold:true,color:bronze});
     text(s,'Prioritise shortages, draft management summaries and triage delivery exceptions.',.82,5.84,11.6,.44,{fontSize:19});
   }
+  function capture(s,name,x,y,w,h,alt) {
+    const file=media(name);
+    s.addImage({path:file,...picture(file,x,y,w,h),altText:alt});
+  }
   function technicalFlow(s) {
+    capture(s,'n8n_live_approval_workflow',.8,2.83,11.7,2.81,'Owner-captured live n8n approval workflow');
     const stages=[
-      ['01  Collect',['Manual Trigger','Inventory Data']],
-      ['02  Calculate',['Dynamic Inventory Calculation']],
-      ['03  Classify and consolidate',['Stock Risk Detection','Replenishment Recommendations','Healthy Stock','Consolidated Inventory Report','Management Summary','Any Reorder Required?']],
-      ['04  Analyse and verify',['Ollama AI Analysis','Prepare Approval Report']],
-      ['05  Review',['Manager Approval','Approval Decision']],
-      ['06  Record one outcome',['Approved Replenishment','Rejected Replenishment','Record No Reorder Needed','Final Execution Report']],
+      ['Inventory maths','Calculate trigger, target and coverage.'],
+      ['Stock risk','Separate healthy and low stock.'],
+      ['Local Ollama','Check model output against stock facts.'],
+      ['Human decision','Approve or reject the simulated draft.'],
     ];
-    stages.forEach(([title,rows],i)=>{
-      const column=i<3?i:5-i;
-      const x=.80+column*4.02,y=i<3?2.86:4.68;
-      rule(s,x,y,x+3.64,y,copper,2);
-      text(s,title,x,y+.08,3.67,.33,{color:bronze,fontSize:15,bold:true});
-      rows.forEach(row=>{if(!workflow.nodes.some(node=>node.name===row)) throw new Error('Unverified workflow node '+row);});
-      text(s,rows.join('\n'),x,y+.48,3.63,1.16,{fontSize:11.5,valign:'top'});
+    stages.forEach(([title,detail],i)=>{
+      const x=.82+2.96*i;
+      text(s,title,x,5.77,2.8,.25,{fontSize:14,bold:true,color:bronze});
+      text(s,detail,x,6.09,2.77,.48,{fontSize:13,valign:'top'});
     });
-    rule(s,4.48,3.10,4.77,3.10,copper,1.4,true);
-    rule(s,8.50,3.10,8.79,3.10,copper,1.4,true);
-    rule(s,12.43,3.10,12.43,4.56,copper,1.4,true);
-    rule(s,8.78,4.91,8.50,4.91,copper,1.4,true);
-    rule(s,4.76,4.91,4.48,4.91,copper,1.4,true);
-    text(s,'Actual export · 17 executable nodes and 4 annotations',.80,6.47,11.6,.26,
-      {fontSize:13,color:bronze,bold:true});
   }
   function n8nResult(s) {
-    rect(s,.78,2.91,4.17,3.62,graphite);
-    display(s,String(standalone.authoritative.totalOrderQuantity),1.02,3.18,3.61,1.00,{fontSize:53,color:lime});
-    text(s,'Standalone units recommended',1.04,4.21,3.55,.49,{fontSize:16,color:ivory,bold:true});
-    text(s,'5 products  /  3 low  /  2 healthy',1.04,4.82,3.55,.42,{fontSize:15,color:ivory});
-    text(s,'Isolated workflow tests',1.04,5.53,3.52,.35,{fontSize:14,color:lime});
-    text(s,'Final live form tests pending',1.04,5.96,3.52,.32,{fontSize:13,color:ivory});
-    const blocks=[
-      ['Approval','SIM-PO lines: 160 gloves, 155 goggles, 120 vests.'],
-      ['Rejection or invalid submission','A final report is written with no simulated order.'],
-      ['Operational limits','Synthetic data and a local Wait form. ERP feeds, manager identity and a persistent audit trail are future work.'],
-    ];
-    blocks.forEach(([label,detail],i)=>{
-      const y=2.99+i*1.16;
-      rule(s,5.32,y,12.51,y,line);
-      text(s,label,5.36,y+.09,6.98,.32,{color:bronze,fontSize:15,bold:true});
-      text(s,detail,5.36,y+.48,6.98,.60,{fontSize:16});
+    capture(s,'n8n_live_approval_final_report',.78,3.05,2.84,3.54,'Sanitised live approved JSON report');
+    capture(s,'n8n_manager_approval_form',4.24,2.94,1.9,3.65,'Sanitised live human review form');
+    capture(s,'n8n_live_rejection_final_report',7.16,3.31,2.58,2.05,'Sanitised live rejected JSON report');
+    text(s,'APPROVED · SIM-PO-30',.78,2.77,3.5,.23,{fontSize:13,bold:true,color:bronze});
+    text(s,'HUMAN REVIEW',4.18,2.77,2.1,.24,{fontSize:13,bold:true,color:bronze});
+    text(s,'REJECTED · NO ORDER',7.16,2.77,3.9,.26,{fontSize:13,bold:true,color:bronze});
+    text(s,'435 units approved',9.92,3.11,2.52,.47,{fontSize:18,bold:true});
+    text(s,'160 gloves\n155 goggles\n120 vests',9.92,3.75,2.52,1.01,{fontSize:15});
+    text(s,'Both runs were simulated. No external order was sent.',7.16,5.65,5.17,.67,{fontSize:17,bold:true});
+  }
+  function physicalMonitoring(s) {
+    const stages=['Equipment','Sensors','IIoT gateway','API','Database','Model inference','Dashboard','Alert','Technician investigation'];
+    stages.forEach((stage,i)=>{
+      const column=i%3;
+      const x=.79+(Math.floor(i/3)%2?2-column:column)*4.04,y=2.89+Math.floor(i/3)*.94;
+      rule(s,x,y,x+3.54,y,copper,1.4);
+      text(s,(i+1)+'. '+stage,x,y+.13,3.63,.55,{fontSize:18,bold:true});
+      if(column<2) {
+        if(Math.floor(i/3)%2) rule(s,x-.12,y+.40,x-.43,y+.40,copper,1.7,true);
+        else rule(s,x+3.53,y+.40,x+3.89,y+.40,copper,1.7,true);
+      } else if(i<8) rule(s,x+.11,y+.64,x+.11,y+.89,copper,1.7,true);
     });
+    text(s,'Proposed Industrial Internet of Things (IIoT) deployment. Today the website generates simulated readings and persists alerts for review.',.82,5.90,11.7,.51,{fontSize:15,color:muted});
   }
   function modelOutput(s) {
     const parsed=JSON.parse(standalone.output);
@@ -432,7 +440,7 @@ function layouts(deck) {
       [.80,3.62,2.70,'Question','SKU or product name'],
       [4.03,3.62,3.40,'FastAPI lookup','Scope record and source ID'],
       [8.20,3.02,4.30,'Offline facts','Verified read-only response'],
-      [8.20,4.99,4.30,'Optional Ollama adapter','Validate source IDs; live run pending'],
+      [8.20,4.99,4.30,'Local Ollama adapter','Validate source IDs; live website run verified'],
     ];
     nodes.forEach(([x,y,w,title,copy],i)=>{
       if(i<3) rect(s,x,y,w,1.16,i===2?graphite:'E9E0D1');
@@ -474,6 +482,7 @@ function layouts(deck) {
     appdemo:['Four-application-screen evidence sequence',appDemo],
     colabmatrix:['Editable Colab distance heatmap and capacity comparison',colabMatrix],
     colabresults:['Recorded Colab route chart and recovery choices',colabResults],
+    physicalmonitoring:['Proposed equipment-to-technician architecture',physicalMonitoring],
     websiteai:['Actual live UI capture and verified provider result',websiteInference],
   };
   function design(item) {

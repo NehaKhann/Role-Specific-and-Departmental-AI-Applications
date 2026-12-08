@@ -232,23 +232,27 @@ Transition — Next, introduce Actual n8n Workflow Implementation.
 
 ## 23. Actual n8n Workflow Implementation
 
-Main point — Six stages connect source inventory to a simulated order or a no-order report.
+Main point — The live canvas shows calculation, stock checks, grounded advice and a human decision.
 
-Discussion — The installed inactive workflow was backed up, updated in place and exported with 21 nodes, including four annotations. The diagram uses the latest exported names. Earlier equivalents were Run Standalone Replenishment for Manual Trigger, Explicit Manager Approval? for Approval Decision, Generate Simulated Purchase Order for Approved Replenishment, and Record Decision Without Order for Rejected Replenishment. The latest export includes separate Healthy Stock and Rejected Replenishment paths and a common Final Execution Report. The exhibit is a redraw of the export, not a captured editor screen.
+Discussion — The supplied screenshot is the standalone approved execution. The four annotations map the path from inventory data to the final report. Source: demos/n8n/inventory-replenishment.workflow.json.
 
 Panel cue — Reference slide. Open if the panel asks for detail on Actual n8n Workflow Implementation.
 
-Transition — Next, introduce n8n Execution Results, Business Value and Future Improvements.
+Transition — Next, introduce Live n8n Approval and Rejection.
 
-## 24. n8n Execution Results, Business Value and Future Improvements
+Reference — https://github.com/NehaKhann/supplychain-iq/tree/main/demos/n8n
 
-Main point — The standalone fixture recommends 435 units across three products.
+## 24. Live n8n Approval and Rejection
 
-Discussion — Baseline and both decisions passed isolated tests. Valid approval produces a SIM-PO with three original line items; rejection, expiry or invalid input produces no order. An earlier live form submission reached a no-order path, but the revised live approval and rejection runs remain unverified. For enterprise use connect ERP and WMS feeds and account for inbound stock, open orders, ML demand forecasts and varying lead times. Add scheduled monitoring, error alerts, approval notifications, authenticated roles, an audit store and tested SupplyChain IQ integration.
+Main point — The owner tested both branches on the standalone 435-unit inventory report.
 
-Panel cue — 00:35–02:00. Explain the three standalone order quantities and show saved evidence or the tested local calculator. State which decision tests were isolated and that final live form decisions remain pending.
+Discussion — Execution 30 produced report SIM-INV-30 and simulated order SIM-PO-30 for 435 units. The rejection returned a null simulated order with the comment Replenishment rejected pending budget review. Both used verified qwen2.5:3b advice, simulationMode true, and externalOrderSent false. The manager name is masked. The standalone tests do not exercise website delivery.
+
+Panel cue — 00:35–02:00. Explain the three standalone order quantities and show saved evidence or the tested local calculator. Show the two owner-observed JSON outcomes. The website feed is a separate boundary.
 
 Transition — Next, introduce Ollama for Local Supply Chain Analysis.
+
+Reference — https://github.com/NehaKhann/supplychain-iq/blob/main/demos/n8n/README.md
 
 ## 25. Ollama for Local Supply Chain Analysis
 
@@ -276,7 +280,7 @@ Transition — Next, introduce Ollama Integration with the n8n Workflow.
 
 Main point — Reconcile the model response before it reaches human review.
 
-Discussion — The direct live API check reproduced the configured workflow request and passed. The prior live form reached a no-order outcome. The revised live approve and reject branches remain unverified. Timeouts, errors and invalid suggestions retain authoritative calculated quantities.
+Discussion — Qwen 2.5 3B returned verified advice in both manually observed live standalone runs. A direct API check separately reproduced the configured request. Timeouts, errors and invalid suggestions retain the authoritative calculation.
 
 Panel cue — Reference slide. Open if the panel asks for detail on Ollama Integration with the n8n Workflow.
 
@@ -284,7 +288,7 @@ Transition — Next, introduce Google OR-Tools for Capacitated Vehicle Routing.
 
 ## 28. Google OR-Tools for Capacitated Vehicle Routing
 
-Main point — Minimise total route distance subject to vehicle capacity and customer service constraints.
+Main point — This business problem is known as the Capacitated Vehicle Routing Problem (CVRP). Google OR-Tools can help solve it without requiring us to train an AI model.
 
 Discussion — CVRP means capacitated vehicle routing problem. Native OR-Tools uses mathematical optimisation without model training. The notebook reports a feasible solution under its search settings. The separate website uses a bounded fallback when Windows blocks the native extension.
 
@@ -314,6 +318,8 @@ Panel cue — Reference slide. Open if the panel asks for detail on Route Visual
 
 Transition — Next, introduce Scikit-learn for Forecasting and Maintenance.
 
+Reference — https://github.com/NehaKhann/supplychain-iq/blob/main/demos/route-optimisation/SupplyChain_IQ_Route_Optimization.ipynb
+
 ## 31. Scikit-learn for Forecasting and Maintenance
 
 Main point — Use chronological demand tests and unseen sensor readings to evaluate models.
@@ -326,7 +332,7 @@ Transition — Next, introduce My Demand Forecasting Implementation.
 
 ## 32. My Demand Forecasting Implementation
 
-Main point — Random Forest had the lowest error on the independent glove-demand holdout.
+Main point — Compare typical absolute error (MAE) and an error score that weighs large misses more (RMSE).
 
 Discussion — Use the 180-day synthetic history and 35-day holdout. Mean Absolute Error measures typical absolute miss. Root Mean Squared Error penalises larger misses more. The seven-day recursive forecast totals 576.19, rounded up to 577. Adding 50 safety stock gives a target of 627. With 350 on hand and zero inbound, the illustrative draft is 277. Recursive errors may accumulate. The website used a separate dataset where the historical average beat its ML comparator.
 
@@ -334,15 +340,19 @@ Panel cue — 02:00–03:00. Compare the three Colab holdout errors and explain 
 
 Transition — Next, introduce My Predictive Maintenance Implementation.
 
+Reference — https://github.com/NehaKhann/supplychain-iq/blob/main/demos/forecasting/SupplyChain_IQ_Demand_Forecasting.ipynb
+
 ## 33. My Predictive Maintenance Implementation
 
 Main point — Isolation Forest detected all ten injected conveyor anomalies, with three false alerts.
 
-Discussion — The notebook trains on 200 normal records and evaluates 50 unseen records. True positives 10, true negatives 37, false positives 3, false negatives 0. Precision 76.92%, recall 100%, accuracy 94%, F1 86.96%. Temperature, vibration and current deviations suggest what to inspect. A separate 15-row monitoring simulation records predictions. These results are synthetic and do not estimate a failure date.
+Discussion — Of 50 test readings, 37 were true negatives, 3 false positives, 0 false negatives and 10 true positives. Accuracy counts all correct labels, precision measures correct alerts, recall measures detected anomalies and F1 combines precision and recall. Review temperature, vibration and current for inspection signals. The source notebook is in demos/predictive-maintenance.
 
 Panel cue — Reference slide. Open if the panel asks for detail on My Predictive Maintenance Implementation.
 
 Transition — Next, introduce Commercial Enterprise Solutions and Industry Landscape.
+
+Reference — https://github.com/NehaKhann/supplychain-iq/blob/main/demos/predictive-maintenance/SupplyChain_IQ_Predictive_Maintenance.ipynb
 
 ## 34. Commercial Enterprise Solutions and Industry Landscape
 
@@ -430,7 +440,7 @@ Transition — Next, introduce Replenishment Automation and Human Approval.
 
 Main point — SupplyChain IQ records a simulated approval against a named proposal revision.
 
-Discussion — The app guards against stale revisions. The opt-in n8n feed is read-only, bearer-protected and API-tested. Workflow consumption and live form-branch verification are pending. Standalone 435 units and app glove 150 units are different datasets.
+Discussion — The application guards against stale revisions. The opt-in n8n feed is read-only, bearer-protected and API-tested. The owner independently verified both standalone form branches. Website-to-workflow consumption remains unverified. Standalone 435 units and the app glove draft of 150 units come from different datasets.
 
 Panel cue — Reference slide. Open if the panel asks for detail on Replenishment Automation and Human Approval.
 
@@ -494,15 +504,15 @@ Discussion — No measured fuel, operating-cost or ROI claims. Compare equal cus
 
 Panel cue — Reference slide. Open if the panel asks for detail on Measuring Business Value and Verified Results.
 
-Transition — Next, introduce Enterprise Implementation Roadmap, Security and Limitations.
+Transition — Next, introduce Proposed Physical Equipment Integration.
 
-## 49. Enterprise Implementation Roadmap, Security and Limitations
+## 49. Proposed Physical Equipment Integration
 
-Main point — Validate tool behaviour, permissions and real operations before expanding the demo.
+Main point — A technician reviews the alert after the sensor readings and model output are recorded.
 
-Discussion — Windows Code Integrity blocks the local native extension. The app has a bounded fallback and a supported Linux CI verification gate. Keep the n8n feed on loopback with an opt-in secret and preserve live Ollama validation and offline fallback.
+Discussion — Today the local simulator posts synthetic readings, records scores and creates alerts. Physical sensors and the Industrial Internet of Things gateway are proposed. Real-world road data and website-to-n8n workflow consumption are separate limitations. User approval governs any simulated procurement.
 
-Panel cue — Reference slide. Open if the panel asks for detail on Enterprise Implementation Roadmap, Security and Limitations.
+Panel cue — Reference slide. Open if the panel asks for detail on Proposed Physical Equipment Integration.
 
 Transition — Next, introduce Conclusion: From AI Knowledge to Practical Implementation.
 

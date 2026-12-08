@@ -31,6 +31,18 @@ flowchart LR
 
 ## Verification boundary
 
-The isolated tests passed baseline, demand edit, all-healthy and all-low inputs, zero daily demand, validation, model fallback, approval, rejection and final report checks. A live local Ollama request matching the workflow body passed numerical reconciliation. An earlier live n8n form rendered successfully and a submission reached the no-order branch. The revised workflow’s final live approval and rejection executions and dedicated screenshots remain pending. The signed Wait form is a local demonstration and does not authenticate an enterprise manager. No real supplier or order endpoint is configured.
+The isolated tests passed baseline, demand edit, all-healthy and all-low inputs, zero daily demand, validation, model fallback, approval, rejection and final report checks. A live local Ollama request matching the workflow body passed numerical reconciliation. The project owner verified both revised standalone branches in Batch 03. Execution 30 produced SIM-INV-30 and SIM-PO-30 for 435 units. A separate rejection run returned no simulated order and the comment “Replenishment rejected pending budget review.” Both show verified Qwen 2.5 3B and no external order. The signed Wait form is a local demonstration and does not authenticate an enterprise manager. No real supplier or order endpoint is configured.
 
 Full website integration remains future work. Reuse the app's proposal-event boundary and case identifiers, reconcile its separate calculation policy, validate authentication and revision checks, and require explicit review before any simulated writeback.
+
+## Owner-observed live evidence
+
+The following screenshots were cropped and the reviewer name was masked where present.
+
+- [Approval form](../../presentation/evidence/n8n_manager_approval_form.png)
+- [Approval canvas](../../presentation/evidence/n8n_live_approval_workflow.png)
+- [Inventory calculation report](../../presentation/evidence/n8n_live_approval_inventory_report.png)
+- [Approved JSON](../../presentation/evidence/n8n_live_approval_final_report.png)
+- [Rejected JSON](../../presentation/evidence/n8n_live_rejection_final_report.png)
+
+The approval and rejection screenshots are from the standalone workflow. See the [final handover](../../documentation/BATCH_03_FINAL_HANDOVER.md) for website feed verification.

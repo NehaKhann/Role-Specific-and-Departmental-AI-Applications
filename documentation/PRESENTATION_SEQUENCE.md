@@ -5,13 +5,13 @@ Use these five essential slides from the canonical 50-slide deck. The other 45 s
 | Clock | Slide | Speaker action and transition |
 |---|---|---|
 | 00:00–00:35 | 6 | Name the four decisions: forecast demand, control stock, route deliveries, and inspect equipment. Follow the inventory exception into the standalone implementation. |
-| 00:35–02:00 | 24 | Show 5 products, 3 low-stock products and 435 standalone units. Run the isolated workflow test or show the saved result. Explain the approved SIM-PO and no-order rejection outcomes in the tested logic. Separate the earlier live no-order observation from pending final live branch tests. |
+| 00:35–02:00 | 24 | Show 5 products, 3 low-stock products and 435 standalone units. Show the owner’s live simulation evidence. Approval generated SIM-PO-30 for 435 units. Rejection produced no order. The application’s own review uses separate records. |
 | 02:00–03:00 | 32 | Compare the independent notebook’s MAE of 5.66, 6.11 and 8.65 units. Keep the website evaluation separate. Shift from the demand decision to delivery. |
 | 03:00–03:55 | 44 | Show the saved fleet recovery selection and name the exact Windows fallback. Transition from delivery reliability to equipment reliability. |
 | 03:55–05:00 | 45 | Show the scored simulated reading and the technician acknowledgement. Name the human inspection decision. Recap the four topics and transition by five minutes. |
 
-**Backup.** Use slide 23 for exported workflow structure and slide 26 for the saved Ollama response. If there is no usable editor or form, show the isolated decision tests and state that final live form validation remains pending. Keep route and maintenance captures on screen when the custom site is unavailable. Keep the standalone quantities separate from the custom application’s 150-unit glove draft.
+**Backup.** Use slide 23 for exported workflow structure and slide 26 for the saved Ollama response. Show slide 24’s sanitised approval and rejection output if the editor is unavailable. Keep route and maintenance captures on screen when the custom site is unavailable. Keep the standalone quantities separate from the custom application’s 150-unit glove draft.
 
 ## Supporting tools milestone
 
-The milestone records the verified Colab routing evidence, website fleet simulation, scoped live Ollama inference, and remaining authenticated n8n verification. [Milestone record](SUPPORTING_TOOLS_MILESTONE.md).
+The milestone records the verified Colab routing evidence, website fleet simulation, scoped live Ollama inference, and the authenticated website-to-n8n boundary. [Milestone record](SUPPORTING_TOOLS_MILESTONE.md).
