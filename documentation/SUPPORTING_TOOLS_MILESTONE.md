@@ -28,3 +28,9 @@ Imported the supplied [original notebook, charts and datasets](../demos/route-op
 ## Limits
 
 Synthetic approximate distance is not a road or operating-cost measure. The site has no full driver schedule, multi-trip routing or unrestricted fleet search. The standalone procurement and website selections are simulations. Standalone OR-Tools Colab evidence and the website native path have separate runtime evidence. Independent scikit-learn materials and the final consolidated Batch 02 integration are pending.
+
+## Slides 21–30 evidence review
+
+The existing Colab notebook and all ten imported ZIP entries matched the originals in Downloads byte for byte. The saved notebook reports 19.85% using full precision. Computing the reduction from the displayed distances (45.17 and 36.20 km) gives approximately 19.86%. Fleet recovery trades 4.88 km against one additional vehicle. The native notebook and Windows website have separate runtime evidence.
+
+The n8n calculation and decision harness passed again. The workflow request was also replayed directly against local Ollama and passed numerical reconciliation. Slides identify the workflow diagram as a redraw of the export and the JSON excerpt as a record of actual inference. Current n8n editor and execution screenshots, and both final live form outcomes on the revised workflow, still require an authenticated run. Slides 31–33 remain reserved for independent scikit-learn evidence.

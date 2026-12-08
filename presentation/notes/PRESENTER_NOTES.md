@@ -206,27 +206,27 @@ Discussion — Discuss which constraints are hard, who can approve a draft, and 
 
 Panel cue — Reference slide. Open if the panel asks for detail on Resource Optimisation, Governance and Human Oversight.
 
-Transition — Next, introduce n8n: Introduction, Capabilities and Business Use Cases.
+Transition — Next, introduce n8n for Inventory Replenishment.
 
-## 21. n8n: Introduction, Capabilities and Business Use Cases
+## 21. n8n for Inventory Replenishment
 
-Main point — Node-based automation connects inventory records, local inference and human review.
+Main point — Flag stock risk before a shortage disrupts warehouse operations.
 
-Discussion — We chose n8n because the visible trigger, API call, branches and Wait step explain the business workflow. n8n executes the steps; the local language model provides advisory analysis. Warehouse queue and shipment exception routing are other potential uses. This local form does not authenticate an enterprise manager.
+Discussion — Walk through the five-product synthetic fixture. The goal is to detect shortage risk earlier and make the decision traceable. Other uses include receiving exceptions and shipment alerts.
 
-Panel cue — Reference slide. Open if the panel asks for detail on n8n: Introduction, Capabilities and Business Use Cases.
+Panel cue — Reference slide. Open if the panel asks for detail on n8n for Inventory Replenishment.
 
-Transition — Next, introduce Inventory Control Automation: Business Problem and Solution.
+Transition — Next, introduce Dynamic Inventory Calculations.
 
 Reference — https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.wait/
 
-## 22. Inventory Control Automation: Business Problem and Solution
+## 22. Dynamic Inventory Calculations
 
-Main point — Replace periodic stock checks with a reproducible calculation and review path.
+Main point — Recalculate the trigger, target and draft quantity from the latest inputs.
 
-Discussion — A spreadsheet/count-and-email cycle can delay detection and obscure which formula drove a draft. With n8n the thresholds and quantities are deterministic, the optional model output is reconciled, and a human makes the decision. Stock classifications merge before reporting. The mutually exclusive decisions converge on one final report without waiting for both decisions.
+Discussion — The workflow uses ceiling on the reorder point and target. Stock at or below the trigger is low only with positive daily demand. For gloves, raising daily demand from 20 to 25 moves coverage from 6.0 to 4.8 days and the draft from 160 to 220 units. The new fixture-wide recommendation is 495 units.
 
-Panel cue — Reference slide. Open if the panel asks for detail on Inventory Control Automation: Business Problem and Solution.
+Panel cue — Reference slide. Open if the panel asks for detail on Dynamic Inventory Calculations.
 
 Transition — Next, introduce Actual n8n Workflow Implementation.
 
@@ -248,15 +248,15 @@ Discussion — Baseline and both decisions passed isolated tests. Valid approval
 
 Panel cue — 00:35–02:00. Explain the three standalone order quantities and show saved evidence or the tested local calculator. State which decision tests were isolated and that final live form decisions remain pending.
 
-Transition — Next, introduce Ollama: Local LLM Capabilities and Enterprise Use Cases.
+Transition — Next, introduce Ollama for Local Supply Chain Analysis.
 
-## 25. Ollama: Local LLM Capabilities and Enterprise Use Cases
+## 25. Ollama for Local Supply Chain Analysis
 
-Main point — A local runtime can generate operational analysis near the source data.
+Main point — Run an installed language model locally and pass its advice through validation.
 
-Discussion — We selected Ollama to use an installed model over a local API without sending the fixture to a cloud endpoint. Qwen 2.5 3B was already installed and fit the demo use case. The 1.5B backup was not part of this recorded run. Local processing still needs access controls and numerical reconciliation.
+Discussion — The independent run uses Qwen 2.5 3B over loopback. The deterministic inventory report supplies the facts. The model can draft management summaries and suggest which shortages to review first. Other uses include handover summaries and delivery exception triage with validated source data.
 
-Panel cue — Reference slide. Open if the panel asks for detail on Ollama: Local LLM Capabilities and Enterprise Use Cases.
+Panel cue — Reference slide. Open if the panel asks for detail on Ollama for Local Supply Chain Analysis.
 
 Transition — Next, introduce Independent AI Supply Chain Analyst.
 
@@ -270,25 +270,25 @@ Discussion — Send the calculated inventory counts, SKU quantities and urgency 
 
 Panel cue — Reference slide. Open if the panel asks for detail on Independent AI Supply Chain Analyst.
 
-Transition — Next, introduce Actual Ollama Inference and n8n REST API Integration.
+Transition — Next, introduce Ollama Integration with the n8n Workflow.
 
-## 27. Actual Ollama Inference and n8n REST API Integration
+## 27. Ollama Integration with the n8n Workflow
 
-Main point — The model proposes a next step. Only verified facts enter the review report.
+Main point — Reconcile the model response before it reaches human review.
 
-Discussion — The independent request used the same body as the workflow. A previous live n8n form reached the validated analysis step. End-to-end execution of both decisions on the revised workflow remains pending.
+Discussion — The direct live API check reproduced the configured workflow request and passed. The prior live form reached a no-order outcome. The revised live approve and reject branches remain unverified. Timeouts, errors and invalid suggestions retain authoritative calculated quantities.
 
-Panel cue — Reference slide. Open if the panel asks for detail on Actual Ollama Inference and n8n REST API Integration.
+Panel cue — Reference slide. Open if the panel asks for detail on Ollama Integration with the n8n Workflow.
 
-Transition — Next, introduce Google OR-Tools: Capabilities and Business Use Cases.
+Transition — Next, introduce Google OR-Tools for Capacitated Vehicle Routing.
 
-## 28. Google OR-Tools: Capabilities and Business Use Cases
+## 28. Google OR-Tools for Capacitated Vehicle Routing
 
-Main point — A capacitated routing solver minimises distance while serving each customer within fleet constraints.
+Main point — Minimise total route distance subject to vehicle capacity and customer service constraints.
 
-Discussion — Colab hosts Python and native OR-Tools. No model training is involved. A feasible solution was found under the notebook search and no global optimum was established. The application uses a separate fixture.
+Discussion — CVRP means capacitated vehicle routing problem. Native OR-Tools uses mathematical optimisation without model training. The notebook reports a feasible solution under its search settings. The separate website uses a bounded fallback when Windows blocks the native extension.
 
-Panel cue — Reference slide. Open if the panel asks for detail on Google OR-Tools: Capabilities and Business Use Cases.
+Panel cue — Reference slide. Open if the panel asks for detail on Google OR-Tools for Capacitated Vehicle Routing.
 
 Transition — Next, introduce Independent Vehicle Routing Implementation.
 
@@ -308,7 +308,7 @@ Transition — Next, introduce Route Visualisation, Constraints and Optimisation
 
 Main point — Native OR-Tools found a feasible 36.20 km plan against the 45.17 km manual illustration.
 
-Discussion — The notebook reports 8.97 km saved and 19.85% at full precision. Demand 27 versus capacity 26 fails. Adding V003 or V004 gives 31.32 km using three vehicles. Replacing V001 or V002 with V004 gives 36.20 km using two; V005 is excluded for maintenance. Fewer vehicles may be preferable even when a longer distance is involved. No measured savings or global optimum is claimed.
+Discussion — The displayed distances give 8.97 km saved, approximately 19.86%. The notebook prints 19.85% from its unrounded values. Demand 27 versus capacity 26 fails. Adding V003 or V004 gives 31.32 km using three vehicles. Replacing V001 or V002 with V004 gives 36.20 km using two; V005 is excluded for maintenance. Adding a vehicle saves another 4.88 km compared with replacement but uses one more vehicle. Compare staffing and vehicle availability before deciding. No measured savings or global optimum is claimed.
 
 Panel cue — Reference slide. Open if the panel asks for detail on Route Visualisation, Constraints and Optimisation Results.
 

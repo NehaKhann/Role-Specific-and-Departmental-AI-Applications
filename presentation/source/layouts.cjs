@@ -258,11 +258,12 @@ function layouts(deck) {
     s.addImage({path:file,...picture(file,.74,2.87,7.49,3.67),
       altText:'Actual notebook manual and native OR-Tools route comparison'});
     text(s,'8.97 km saved',8.50,2.95,4.04,.56,{fontSize:28,bold:true,color:bronze});
-    text(s,'19.85% on the illustrative manual baseline',8.51,3.55,3.99,.54,{fontSize:16});
+    text(s,'≈19.86% using displayed distances',8.51,3.55,3.99,.54,{fontSize:16});
     rule(s,8.49,4.25,12.48,4.25,line);
     text(s,'Recovery when 26 crates cannot serve 27',8.51,4.35,3.96,.50,{fontSize:15,bold:true});
     text(s,'Add V003 or V004\n3 vehicles · 31.32 km',8.51,4.92,4.02,.60,{fontSize:15});
-    text(s,'Replace V001 or V002 with V004\n2 vehicles · 36.20 km',8.51,5.66,3.98,.67,{fontSize:15});
+    text(s,'Replace V001 or V002 with V004\n2 vehicles · 36.20 km',8.51,5.52,3.98,.62,{fontSize:15});
+    text(s,'Adding saves 4.88 km but uses one more vehicle.',8.51,6.26,4.01,.32,{fontSize:11.5,bold:true,color:bronze});
   }
   function websiteInference(s) {
     const fact=websiteAI.facts[0];
@@ -299,23 +300,39 @@ function layouts(deck) {
     });
   }
   function beforeAfter(s) {
-    const rows=[
-      ['Stock monitoring','Periodic counts and spreadsheet reviews','Calculate coverage from the supplied inventory'],
-      ['Replenishment','Fixed triggers and inconsistent draft sizes','Calculate reorder point, target and order quantity'],
-      ['Approval','Emails and manual tracking of decisions','Review a dated report and record one outcome'],
+    const formulas=[
+      ['Reorder point','ceil(daily demand × lead time + safety stock)'],
+      ['Target stock','ceil(daily demand × (lead time + review period) + safety stock)'],
+      ['Stock coverage','On-hand stock ÷ daily demand, when demand is positive'],
+      ['Replenishment','For low stock, order max(0, target stock − on-hand stock)'],
     ];
-    text(s,'TRADITIONAL PROCESS',2.91,2.88,4.01,.40,{fontSize:14,bold:true,color:bronze});
-    text(s,'STANDALONE n8n WORKFLOW',7.25,2.88,5.04,.40,{fontSize:14,bold:true,color:bronze});
-    rows.forEach(([label,manual,automation],i)=>{
-      const y=3.41+i*.77;
-      rule(s,.81,y,12.54,y,line);
-      text(s,label,.83,y+.09,1.87,.51,{fontSize:15,bold:true});
-      text(s,manual,2.91,y+.09,3.97,.51,{fontSize:15});
-      text(s,automation,7.25,y+.09,5.08,.51,{fontSize:15});
+    formulas.forEach(([label,formula],i)=>{
+      const y=2.94+i*.77;
+      rule(s,.82,y,7.57,y,line);
+      text(s,label,.82,y+.08,6.64,.27,{fontSize:14,color:bronze,bold:true});
+      text(s,formula,.82,y+.36,6.70,.32,{fontSize:15});
     });
-    rect(s,.81,5.96,11.73,.61,graphite);
-    text(s,'Calculate and classify  →  Reconcile model advice  →  Ask the reviewer  →  Write one report',
-      .97,6.06,11.40,.40,{fontSize:15,bold:true,color:lime});
+    rect(s,7.86,2.93,4.65,3.54,graphite);
+    text(s,'GLOVE DEMAND TEST',8.10,3.16,4.04,.32,{fontSize:14,color:lime,bold:true});
+    display(s,'160 → 220 units',8.10,3.57,4.04,.62,{fontSize:28,color:ivory});
+    text(s,'Daily demand  20 → 25 units\nReorder point  180 → 215 units\nCoverage  6.0 → 4.8 days\nAll products  435 → 495 units',8.10,4.49,3.99,1.54,{fontSize:15,color:ivory});
+  }
+  function ollamaArchitecture(s) {
+    const steps=[
+      ['Inventory report','Calculated counts, quantities and urgency'],
+      ['Local REST endpoint','Ollama runs Qwen 2.5 3B on the same host'],
+      ['Validated JSON','Accepted advice enters the approval report'],
+    ];
+    steps.forEach(([label,body],i)=>{
+      const x=.82+4.04*i;
+      rect(s,x,3.15,3.60,1.52,i===1?graphite:paper);
+      text(s,label,x+.16,3.35,3.26,.36,{fontSize:17,bold:true,color:i===1?lime:bronze});
+      text(s,body,x+.16,3.83,3.26,.63,{fontSize:15,color:i===1?ivory:graphite});
+      if(i<2) rule(s,x+3.60,3.9,x+4.01,3.9,copper,1.7,true);
+    });
+    rule(s,.82,5.21,12.50,5.21,line);
+    text(s,'BUSINESS APPLICATIONS',.82,5.38,11.6,.32,{fontSize:14,bold:true,color:bronze});
+    text(s,'Prioritise shortages, draft management summaries and triage delivery exceptions.',.82,5.84,11.6,.44,{fontSize:19});
   }
   function technicalFlow(s) {
     const stages=[
@@ -327,12 +344,18 @@ function layouts(deck) {
       ['06  Record one outcome',['Approved Replenishment','Rejected Replenishment','Record No Reorder Needed','Final Execution Report']],
     ];
     stages.forEach(([title,rows],i)=>{
-      const x=.80+(i%3)*4.02,y=i<3?2.86:4.59;
+      const column=i<3?i:5-i;
+      const x=.80+column*4.02,y=i<3?2.86:4.68;
       rule(s,x,y,x+3.64,y,copper,2);
       text(s,title,x,y+.08,3.67,.33,{color:bronze,fontSize:15,bold:true});
       rows.forEach(row=>{if(!workflow.nodes.some(node=>node.name===row)) throw new Error('Unverified workflow node '+row);});
       text(s,rows.join('\n'),x,y+.48,3.63,1.16,{fontSize:11.5,valign:'top'});
     });
+    rule(s,4.48,3.10,4.77,3.10,copper,1.4,true);
+    rule(s,8.50,3.10,8.79,3.10,copper,1.4,true);
+    rule(s,12.43,3.10,12.43,4.56,copper,1.4,true);
+    rule(s,8.78,4.91,8.50,4.91,copper,1.4,true);
+    rule(s,4.76,4.91,4.48,4.91,copper,1.4,true);
     text(s,'Actual export · 17 executable nodes and 4 annotations',.80,6.47,11.6,.26,
       {fontSize:13,color:bronze,bold:true});
   }
@@ -344,9 +367,9 @@ function layouts(deck) {
     text(s,'Isolated workflow tests',1.04,5.53,3.52,.35,{fontSize:14,color:lime});
     text(s,'Final live form tests pending',1.04,5.96,3.52,.32,{fontSize:13,color:ivory});
     const blocks=[
-      ['Approval','A SIM-PO contains 160, 155 and 120 units.'],
+      ['Approval','SIM-PO lines: 160 gloves, 155 goggles, 120 vests.'],
       ['Rejection or invalid submission','A final report is written with no simulated order.'],
-      ['Proposed enterprise controls','Bring in ERP and warehouse data, scheduler alerts, role checks and persistent audit.'],
+      ['Operational limits','Synthetic data and a local Wait form. ERP feeds, manager identity and a persistent audit trail are future work.'],
     ];
     blocks.forEach(([label,detail],i)=>{
       const y=2.99+i*1.16;
@@ -442,7 +465,8 @@ function layouts(deck) {
   const exhibits={
     cover:['Industrial editorial image',(s,i)=>imageSlide(s,i,'warehouse-editorial')],
     machinery:['Conveyor editorial detail',(s,i)=>imageSlide(s,i,'conveyor-editorial')],
-    handoffs:['Native illustrated handoff map',handoffs], workflow:['Before and after inventory workflow',beforeAfter],
+    handoffs:['Native illustrated handoff map',handoffs], workflow:['Editable stock calculations and demand sensitivity',beforeAfter],
+    ollamaarchitecture:['Editable local REST architecture',ollamaArchitecture],
     n8ngraph:['Editable exported workflow exhibit',technicalFlow], n8nresult:['Standalone evidence and approval paths',n8nResult],
     model:['Recorded API response excerpt',modelOutput], rest:['REST request and validation path',rest],
     forecast:['Editable app forecast chart',forecast], maintenance:['App anomaly evaluation table',maintenance],

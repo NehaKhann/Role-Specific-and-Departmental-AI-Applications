@@ -24,14 +24,14 @@ PNG exhibits are actual local application captures or clearly identified generat
 | 18 | Real-Time Logistics Visibility and Supplier Risk | Ruled evidence rows | Native editable PowerPoint | — |
 | 19 | Predictive Maintenance and Anomaly Detection | Conveyor editorial detail | Original generated industrial illustration: presentation/evidence/conveyor-editorial.png | — |
 | 20 | Resource Optimisation, Governance and Human Oversight | Stepped sequence | Native editable PowerPoint | — |
-| 21 | n8n: Introduction, Capabilities and Business Use Cases | Editorial comparison columns | Native editable PowerPoint | — |
-| 22 | Inventory Control Automation: Business Problem and Solution | Before and after inventory workflow | Native editable PowerPoint | — |
+| 21 | n8n for Inventory Replenishment | Editorial comparison columns | Native editable PowerPoint | — |
+| 22 | Dynamic Inventory Calculations | Editable stock calculations and demand sensitivity | Native editable PowerPoint | — |
 | 23 | Actual n8n Workflow Implementation | Editable exported workflow exhibit | Exported n8n workflow and isolated decision tests | Dedicated captures and final live approval evidence pending |
 | 24 | n8n Execution Results, Business Value and Future Improvements | Standalone evidence and approval paths | Exported n8n workflow and isolated decision tests | Dedicated captures and final live approval evidence pending |
-| 25 | Ollama: Local LLM Capabilities and Enterprise Use Cases | Editorial comparison columns | Native editable PowerPoint | — |
+| 25 | Ollama for Local Supply Chain Analysis | Editable local REST architecture | Native editable PowerPoint | — |
 | 26 | Independent AI Supply Chain Analyst | Recorded API response excerpt | Actual local Ollama API evidence | Dedicated captures and final live approval evidence pending |
-| 27 | Actual Ollama Inference and n8n REST API Integration | REST request and validation path | Actual local Ollama API evidence | Dedicated captures and final live approval evidence pending |
-| 28 | Google OR-Tools: Capabilities and Business Use Cases | Editorial comparison columns | Native editable PowerPoint | — |
+| 27 | Ollama Integration with the n8n Workflow | REST request and validation path | Actual local Ollama API evidence | Dedicated captures and final live approval evidence pending |
+| 28 | Google OR-Tools for Capacitated Vehicle Routing | Editorial comparison columns | Native editable PowerPoint | — |
 | 29 | Independent Vehicle Routing Implementation | Editable Colab distance heatmap and capacity comparison | Saved Colab notebook and CSV evidence in demos/route-optimisation | — |
 | 30 | Route Visualisation, Constraints and Optimisation Results | Recorded Colab route chart and recovery choices | Saved Colab notebook and CSV evidence in demos/route-optimisation | — |
 | 31 | Scikit-learn: Capabilities and Business Use Cases | Editorial comparison columns | Native editable PowerPoint | Independent evidence pending |
