@@ -153,37 +153,33 @@ function layouts(deck) {
     text(s,explanation,9.38,4.49,3.13,.93,{fontSize:15,color:dark?ivory:graphite,valign:'top'});
     text(s,limit,9.38,5.54,3.13,1.08,{fontSize:14,color:dark?'D9D5C9':muted,valign:'top'});
   }
+  function independentChart(s,folder,name,alt) {
+    const file=path.join(__dirname,'../../demos',folder,name+'.png');
+    s.addImage({path:file,...picture(file,.75,2.88,7.54,3.68),altText:alt});
+  }
   function forecast(s) {
-    const {evaluation,mae,forecast}=evidence.forecast;
-    const labels=evaluation.map(row=>row.day.slice(5));
-    const series=[['Actual','actual'],['Historical average','baseline'],['ML regressor','ml']]
-      .map(([name,field])=>({name,labels,values:evaluation.map(row=>row[field])}));
-    s.addChart(deck.ChartType.line,series,{x:.73,y:2.91,w:8.15,h:3.65,chartColors:[graphite,copper,green],
-      showLegend:true,legendPos:'b',legendFontSize:12,catAxisLabelFontSize:12,valAxisLabelFontSize:11,
-      valAxisMinVal:195,valAxisMaxVal:225,valAxisMajorUnit:5,showValAxisTitle:true,valAxisTitle:'12-day total (units)',
-      showMarker:true,markerSize:5,lineSize:2.5,valGridLine:{color:line,size:.7}});
-    rect(s,9.10,2.92,3.49,3.64,graphite);
-    display(s,mae.baseline.toFixed(2)+' / '+mae.ml.toFixed(2),9.35,3.34,2.96,.78,{fontSize:31,color:lime});
-    text(s,'MAE in units\nBaseline / ML',9.35,4.25,2.96,.73,{color:ivory,fontSize:17});
-    text(s,'Next 12-day forecast\n'+forecast.baseline+' / '+forecast.ml.toFixed(2)+' units',9.35,5.28,2.96,.74,
-      {fontSize:15,color:'D9D5C9'});
+    independentChart(s,'forecasting','02_actual_vs_predicted','Saved Colab holdout chart of actual and predicted glove demand');
+    const file=path.join(__dirname,'../../demos/forecasting/08_model_comparison.csv');
+    const scores=fs.readFileSync(file,'utf8').trim().split(/\r?\n/).slice(1)
+      .map(row=>row.split(',').slice(1).map(Number));
+    const labels=['Random Forest','Seasonal Naive','Moving Avg'];
+    const series=['MAE','RMSE'].map((name,i)=>({name,labels,values:scores.map(row=>Number(row[i].toFixed(2)))}));
+    s.addChart(deck.ChartType.bar,series,{x:8.37,y:2.92,w:4.14,h:2.47,catAxisLabelFontSize:10,
+      valAxisLabelFontSize:10,chartColors:[bronze,green],showLegend:true,legendPos:'b',legendFontSize:10,
+      showValue:true,dataLabelPosition:'outEnd',dataLabelFormatCode:'0.00',dataLabelFormatCodeToSource:false,
+      dataLabelColor:graphite,dataLabelFontSize:9,valAxisMaxVal:13});
+    text(s,'576.19 units forecast over 7 days',8.43,5.54,4.0,.36,{fontSize:16,bold:true,color:bronze});
+    text(s,'577 rounded up + 50 safety stock − 350 on hand = 277 units to review',8.43,6.00,4.05,.42,{fontSize:13});
   }
   function maintenance(s) {
-    const rows=evidence.maintenance;
-    const columns=[['Asset',3.24],['Detected / injected',2.36],['False alerts',1.72],['Precision',1.73],['Recall',1.27]];
-    let x=.86;
-    columns.forEach(([label,w])=>{text(s,label,x,3.11,w,.43,{color:bronze,bold:true,fontSize:15});x+=w;});
-    rows.forEach((row,i)=>{
-      const y=3.68+i*.70;
-      rule(s,.81,y,12.42,y,line);
-      const t=row.test, values=[row.asset,t.true_positive+' / '+t.injected,t.false_positive,
-        (100*t.precision).toFixed(1)+'%',(100*t.recall).toFixed(0)+'%'];
-      let left=.86;
-      values.forEach((value,j)=>{text(s,String(value),left,y+.04,columns[j][1]-.05,.55,{fontSize:18});left+=columns[j][1];});
-    });
-    rect(s,.83,6.02,11.66,.49,slate);
-    text(s,'7 injected anomalies detected across 75 holdout readings. 6 false alerts.',1.03,6.05,11.19,.41,
-      {fontSize:16,color:ivory,bold:true});
+    independentChart(s,'predictive-maintenance','03_anomaly_Vibration_mm_s','Saved Colab chart of conveyor vibration and detected anomalies');
+    const metadata=require('../../demos/predictive-maintenance/13_model_metadata.json');
+    const m=metadata.confusion_matrix, stats=metadata.performance;
+    rect(s,8.43,2.94,4.05,3.54,graphite);
+    text(s,'50 HELD-OUT SENSOR READINGS',8.66,3.17,3.59,.37,{fontSize:13,color:lime,bold:true});
+    text(s,'Actual / predicted     Normal    Abnormal',8.66,3.74,3.61,.36,{fontSize:12,color:ivory,bold:true});
+    text(s,`Normal                          ${m.true_negatives}              ${m.false_positives}\nAbnormal                     ${m.false_negatives}              ${m.true_positives}`,8.66,4.16,3.59,.74,{fontSize:14,color:ivory});
+    text(s,`Accuracy ${(100*stats.accuracy).toFixed(0)}%   •   Recall ${(100*stats.recall).toFixed(0)}%\nPrecision ${(100*stats.precision).toFixed(2)}%   •   F1 ${(100*stats.f1_score).toFixed(2)}%`,8.66,5.46,3.59,.64,{fontSize:14,color:lime});
   }
   function equations(s,item) {
     const d=evidence.inventory;
@@ -269,8 +265,8 @@ function layouts(deck) {
     const fact=websiteAI.facts[0];
     const file=media('assistant');
     s.addImage({path:file,...picture(file,.80,3.03,7.75,2.4),
-      altText:'Actual SupplyChain IQ assistant module on synthetic data'});
-    text(s,'Earlier UI capture · verified offline facts view',.82,5.63,7.55,.41,{fontSize:15,bold:true,color:bronze});
+      altText:'Actual SupplyChain IQ assistant module with live local inference on synthetic data'});
+    text(s,'Actual browser capture · live local model response',.82,5.63,7.55,.41,{fontSize:15,bold:true,color:bronze});
     rect(s,8.87,2.90,3.62,3.63,graphite);
     text(s,'LIVE API CHECK',9.03,3.14,3.31,.36,{fontSize:15,bold:true,color:lime});
     text(s,fact.sku+' · Ollama',9.03,3.58,3.25,.50,{fontSize:20,color:ivory});
@@ -406,7 +402,7 @@ function layouts(deck) {
   function appDemo(s) {
     const metrics=[
       ['6.61 vs 9.16','Baseline / ML MAE'],['150 units','App simulated draft'],
-      ['30 → 29 km','Synthetic exact fallback'],['Inspect CV-12','Technician reviews alert'],
+      ['30 → 29 km','Synthetic exact fallback'],['Alert acknowledged','Technician records findings'],
     ];
     showcase.forEach(([name,label],i)=>{
       const x=.80+(i%2)*6.00, y=2.87+Math.floor(i/2)*1.86;
@@ -469,7 +465,7 @@ function layouts(deck) {
     ollamaarchitecture:['Editable local REST architecture',ollamaArchitecture],
     n8ngraph:['Editable exported workflow exhibit',technicalFlow], n8nresult:['Standalone evidence and approval paths',n8nResult],
     model:['Recorded API response excerpt',modelOutput], rest:['REST request and validation path',rest],
-    forecast:['Editable app forecast chart',forecast], maintenance:['App anomaly evaluation table',maintenance],
+    forecast:['Saved holdout chart and editable Colab metrics',forecast], maintenance:['Saved vibration chart and editable Colab confusion matrix',maintenance],
     transition:['Application section transition',transition], architecture:['Editable systems architecture',architecture],
     pipelines:['Parallel processing lanes',pipelines], close:['Editorial close',closing],
     panels:['Editorial comparison columns',panels], ladder:['Stepped sequence',ladder],
@@ -478,7 +474,7 @@ function layouts(deck) {
     appdemo:['Four-application-screen evidence sequence',appDemo],
     colabmatrix:['Editable Colab distance heatmap and capacity comparison',colabMatrix],
     colabresults:['Recorded Colab route chart and recovery choices',colabResults],
-    websiteai:['Actual offline UI capture and verified live provider result',websiteInference],
+    websiteai:['Actual live UI capture and verified provider result',websiteInference],
   };
   function design(item) {
     if (!exhibits[item.layout]) throw new Error('Unknown layout: '+item.layout);

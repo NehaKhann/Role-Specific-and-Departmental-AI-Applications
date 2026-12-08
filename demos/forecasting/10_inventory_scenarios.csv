@@ -1,0 +1,5 @@
+Scenario,Current_Stock,Incoming_Stock,Required_Stock,Recommended_Order,Status
+Low Stock,350,0,627,277,Reorder Required
+Sufficient Stock,700,0,627,0,Sufficient Stock
+Critical Shortage,100,0,627,527,Reorder Required
+Incoming Delivery,350,200,627,77,Reorder Required

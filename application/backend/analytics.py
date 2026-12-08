@@ -11,7 +11,7 @@ import pandas as pd
 def evaluate_forecast(history, horizon):
     """Direct horizon totals, with non-overlapping validation outcomes."""
     from sklearn.ensemble import HistGradientBoostingRegressor
-    from sklearn.metrics import mean_absolute_error
+    from sklearn.metrics import mean_absolute_error, root_mean_squared_error
 
     values = pd.Series(history, dtype=float)
     lag = values.shift(1)
@@ -42,7 +42,12 @@ def evaluate_forecast(history, horizon):
     metrics = {method: round(mean_absolute_error([row["actual"] for row in samples],
                                                  [row[method] for row in samples]), 2)
                for method in ("baseline", "ml")}
-    return {"evaluation": samples, "forecast": current, "mae": metrics, "horizon": horizon,
+    rmse = {method: round(root_mean_squared_error([row["actual"] for row in samples],
+                                                  [row[method] for row in samples]), 2)
+            for method in ("baseline", "ml")}
+    preferred = min(metrics, key=metrics.get)
+    return {"evaluation": samples, "forecast": current, "mae": metrics, "rmse": rmse,
+            "preferred_by_mae": preferred, "horizon": horizon,
             "training_rule": "At each origin, all training targets finish before the forecast starts."}
 
 

@@ -29,7 +29,7 @@ async function main() {
       ["Maintenance", "Synthetic holdout checks", "maintenance"],
       ["Suppliers", "Supplier comparison", "suppliers"],
       ["Shipments", "Simulated shipment timelines", "shipments"],
-      ["Assistant", "Ask about inventory", "assistant"],
+      ["Assistant", "Ask about operations", "assistant"],
     ];
     for (const [label, heading, name] of smoke) {
       await page.getByRole("button", { name: label, exact: true }).click();
@@ -47,9 +47,27 @@ async function main() {
         });
         await fleetPanel.screenshot({ path: path.resolve(output, "../../presentation/evidence/fleet-planner.png") });
       }
+      if (name === "maintenance") {
+        await page.getByLabel("Simulated scenario").selectOption("Multiple abnormalities");
+        await page.getByRole("button", { name: "Start monitoring" }).click();
+        await page.getByRole("heading", { name: /Alert .*open/ }).waitFor();
+        await page.getByRole("button", { name: "Stop monitoring" }).click();
+        await page.getByLabel("Inspection findings").fill("Synthetic conveyor inspected.");
+        await page.getByRole("button", {name: "Save alert review"}).click();
+        await page.getByRole("heading", { name: /Alert .*acknowledged/ }).waitFor();
+        await page.locator("section.panel").filter({
+          has: page.getByRole("heading", { name: "Live equipment monitoring", exact: true }),
+        }).screenshot({path: path.resolve(output, "../../presentation/evidence/maintenance.png")});
+      }
       if (name === "assistant") {
         await page.getByRole("button", { name: "Ask", exact: true }).click();
-        await page.getByText("Read-only facts retrieved directly", { exact: false }).waitFor();
+        if (process.env.SCIQ_BROWSER_LIVE_OLLAMA === "1") {
+          const live = page.getByRole("heading", { name: "Live model response", exact: true });
+          await live.waitFor({ timeout: 45000 });
+          await live.locator("..").screenshot({path: path.resolve(output, "../../presentation/evidence/assistant.png")});
+        } else {
+          await page.getByText("Read-only facts retrieved directly", { exact: false }).waitFor();
+        }
       }
       if (name === "dashboard" || name === "forecasting" || name === "routing"
           || name === "maintenance" || name === "assistant") {

@@ -1,0 +1,16 @@
+Temperature_C,Vibration_mm_s,Current_A,Timestamp,Equipment_ID,Predicted_Status,Anomaly_Score,Inspection_Priority,Potential_Issue,Recommendation,Simulated_Scenario
+57.62,2.57,8.48,2026-12-08T12:27:14,CV-001,Normal,-0.0788,Routine,No anomaly detected,Continue routine monitoring,Normal Operation
+64.19,2.69,9.77,2026-12-08T12:27:16,CV-001,Normal,-0.1101,Routine,No anomaly detected,Continue routine monitoring,Normal Operation
+59.06,2.59,9.79,2026-12-08T12:27:18,CV-001,Normal,-0.1678,Routine,No anomaly detected,Continue routine monitoring,Normal Operation
+59.32,2.72,10.41,2026-12-08T12:27:20,CV-001,Normal,-0.1637,Routine,No anomaly detected,Continue routine monitoring,Normal Operation
+79.81,2.47,10.13,2026-12-08T12:27:22,CV-001,Abnormal,0.0106,Medium,High temperature,Inspect cooling and lubrication,High Temperature
+58.16,2.38,10.44,2026-12-08T12:27:24,CV-001,Normal,-0.1617,Routine,No anomaly detected,Continue routine monitoring,Normal Operation
+59.61,2.09,9.62,2026-12-08T12:27:26,CV-001,Normal,-0.1126,Routine,No anomaly detected,Continue routine monitoring,Normal Operation
+61.97,5.43,9.88,2026-12-08T12:27:28,CV-001,Abnormal,0.0862,Medium,High vibration,"Inspect bearings, alignment and mounting",High Vibration
+61.93,3.05,9.43,2026-12-08T12:27:30,CV-001,Normal,-0.0703,Routine,No anomaly detected,Continue routine monitoring,Normal Operation
+64.04,2.13,10.14,2026-12-08T12:27:32,CV-001,Normal,-0.0695,Routine,No anomaly detected,Continue routine monitoring,Normal Operation
+56.49,2.91,17.67,2026-12-08T12:27:35,CV-001,Abnormal,0.0409,Medium,High electrical current,Investigate motor load and electrical system,High Electrical Current
+63.41,2.23,10.55,2026-12-08T12:27:37,CV-001,Normal,-0.0982,Routine,No anomaly detected,Continue routine monitoring,Normal Operation
+58.44,2.36,10.41,2026-12-08T12:27:39,CV-001,Normal,-0.1628,Routine,No anomaly detected,Continue routine monitoring,Normal Operation
+82.63,5.56,16.5,2026-12-08T12:27:41,CV-001,Abnormal,0.2234,High,High temperature; High vibration; High electrical current,"Inspect cooling and lubrication; Inspect bearings, alignment and mounting; Investigate motor load and electrical system",Multiple Abnormalities
+57.52,2.93,10.48,2026-12-08T12:27:43,CV-001,Normal,-0.12,Routine,No anomaly detected,Continue routine monitoring,Normal Operation

@@ -1,6 +1,6 @@
 # Visual asset manifest
 
-PNG exhibits are actual local application captures or clearly identified generated editorial images. Text, chart data, callouts and technical diagrams are editable PowerPoint objects. The tool integration map lists assets still pending.
+PNG exhibits are original Colab exports, actual local application captures or clearly identified generated editorial images. Text, chart data, callouts and technical diagrams are editable PowerPoint objects. The tool integration map lists assets still pending.
 
 | Slide | Title | Current visual | Current evidence or provenance | Reserved replacement |
 |---|---|---|---|---|
@@ -34,10 +34,10 @@ PNG exhibits are actual local application captures or clearly identified generat
 | 28 | Google OR-Tools for Capacitated Vehicle Routing | Editorial comparison columns | Native editable PowerPoint | — |
 | 29 | Independent Vehicle Routing Implementation | Editable Colab distance heatmap and capacity comparison | Saved Colab notebook and CSV evidence in demos/route-optimisation | — |
 | 30 | Route Visualisation, Constraints and Optimisation Results | Recorded Colab route chart and recovery choices | Saved Colab notebook and CSV evidence in demos/route-optimisation | — |
-| 31 | Scikit-learn: Capabilities and Business Use Cases | Editorial comparison columns | Native editable PowerPoint | Independent evidence pending |
-| 32 | Demand Forecasting Implementation and Model Comparison | Editable app forecast chart | Native exhibit using Batch 01 app API evidence | Independent evidence pending |
-| 33 | Predictive Maintenance and Anomaly Detection Results | App anomaly evaluation table | Native exhibit using Batch 01 app API evidence | Independent evidence pending |
-| 34 | Commercial Enterprise AI Solutions | Ruled evidence rows | Native editable PowerPoint | — |
+| 31 | Scikit-learn for Forecasting and Maintenance | Editorial comparison columns | Native editable PowerPoint | — |
+| 32 | My Demand Forecasting Implementation | Saved holdout chart and editable Colab metrics | Supplied Colab charts and CSV evidence | — |
+| 33 | My Predictive Maintenance Implementation | Saved vibration chart and editable Colab confusion matrix | Supplied Colab charts and CSV evidence | — |
+| 34 | Commercial Enterprise Solutions and Industry Landscape | Ruled evidence rows | Native editable PowerPoint | — |
 | 35 | Introducing My Custom Application: SupplyChain IQ | Annotated actual application capture | Actual app captures: presentation/evidence/dashboard.png | — |
 | 36 | Application Requirements and Ten-Module Overview | Ruled evidence rows | Native editable PowerPoint | — |
 | 37 | Complete System Architecture | Editable systems architecture | Native editable PowerPoint | — |
@@ -48,8 +48,8 @@ PNG exhibits are actual local application captures or clearly identified generat
 | 42 | Replenishment Automation and Human Approval | Annotated actual application capture | Actual app captures: presentation/evidence/approvals.png | — |
 | 43 | Warehouse Analytics and Supplier Performance | Two actual application captures | Actual app captures: presentation/evidence/warehouse.png, presentation/evidence/suppliers.png | — |
 | 44 | Route Optimisation and Logistics Visibility | Two actual application captures | Actual app captures: presentation/evidence/fleet-planner.png, presentation/evidence/shipments.png | — |
-| 45 | Predictive Maintenance and Equipment Monitoring | Annotated actual application capture | Actual app captures: presentation/evidence/maintenance.png | — |
-| 46 | AI Operations Assistant | Actual offline UI capture and verified live provider result | Actual app captures: presentation/evidence/assistant.png | — |
+| 45 | Predictive Maintenance and Live Equipment Monitoring | Annotated actual application capture | Actual app captures: presentation/evidence/maintenance.png | — |
+| 46 | AI Operations Assistant | Actual live UI capture and verified provider result | Actual app captures: presentation/evidence/assistant.png | — |
 | 47 | End-to-End Application Demonstration | Four-application-screen evidence sequence | Actual app captures: presentation/evidence/forecasting.png, presentation/evidence/approvals.png, presentation/evidence/routing.png, presentation/evidence/maintenance.png | — |
 | 48 | Measuring Business Value and Verified Results | Ruled evidence rows | Native editable PowerPoint | — |
 | 49 | Enterprise Implementation Roadmap, Security and Limitations | Ruled evidence rows | Native editable PowerPoint | — |

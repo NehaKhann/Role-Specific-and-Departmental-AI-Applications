@@ -14,7 +14,7 @@ Transition — Next, introduce Presentation Roadmap.
 
 Main point — Follow five parts from the operational problem to an accountable decision.
 
-Discussion — Introduce the five parts in order. Part 3 covers selected existing tools and their separately evidenced implementations. Part 4 covers the custom website. The route section uses the supplied Colab evidence. Independent scikit-learn evidence is pending.
+Discussion — Introduce the five parts in order. Part 3 covers selected existing tools and their separately evidenced implementations. Part 4 covers the custom website. The route section uses the supplied Colab evidence. The scikit-learn slides use the supplied demand and conveyor notebook evidence.
 
 Panel cue — Reference slide. Open if the panel asks for detail on Presentation Roadmap.
 
@@ -312,45 +312,45 @@ Discussion — The displayed distances give 8.97 km saved, approximately 19.86%.
 
 Panel cue — Reference slide. Open if the panel asks for detail on Route Visualisation, Constraints and Optimisation Results.
 
-Transition — Next, introduce Scikit-learn: Capabilities and Business Use Cases.
+Transition — Next, introduce Scikit-learn for Forecasting and Maintenance.
 
-## 31. Scikit-learn: Capabilities and Business Use Cases
+## 31. Scikit-learn for Forecasting and Maintenance
 
-Main point — A Python toolkit supports reproducible forecast and anomaly experiments.
+Main point — Use chronological demand tests and unseen sensor readings to evaluate models.
 
-Discussion — Explain data splits, features, reproducibility and the limitations of synthetic samples. Independent notebooks are pending.
+Discussion — The independent Colab notebooks use synthetic data. Demand features use shifted history before the forecast date. The conveyor study fits on 200 normal rows and tests on 50 mixed readings. Both report sample-specific results.
 
-Panel cue — Reference slide. Open if the panel asks for detail on Scikit-learn: Capabilities and Business Use Cases.
+Panel cue — Reference slide. Open if the panel asks for detail on Scikit-learn for Forecasting and Maintenance.
 
-Transition — Next, introduce Demand Forecasting Implementation and Model Comparison.
+Transition — Next, introduce My Demand Forecasting Implementation.
 
-## 32. Demand Forecasting Implementation and Model Comparison
+## 32. My Demand Forecasting Implementation
 
-Main point — The verified app baseline beat the app ML regressor in its four-origin synthetic check.
+Main point — Random Forest had the lowest error on the independent glove-demand holdout.
 
-Discussion — Use the editable chart as a verified reference from the app. MAE is 6.61 versus 9.16 units. A live independent run, dataset and notebook have not yet been supplied.
+Discussion — Use the 180-day synthetic history and 35-day holdout. Mean Absolute Error measures typical absolute miss. Root Mean Squared Error penalises larger misses more. The seven-day recursive forecast totals 576.19, rounded up to 577. Adding 50 safety stock gives a target of 627. With 350 on hand and zero inbound, the illustrative draft is 277. Recursive errors may accumulate. The website used a separate dataset where the historical average beat its ML comparator.
 
-Panel cue — 02:00–03:00. Compare the app MAE values using the same four held-out periods. Flag the independent notebook as pending.
+Panel cue — 02:00–03:00. Compare the three Colab holdout errors and explain the independent 277-unit inventory example.
 
-Transition — Next, introduce Predictive Maintenance and Anomaly Detection Results.
+Transition — Next, introduce My Predictive Maintenance Implementation.
 
-## 33. Predictive Maintenance and Anomaly Detection Results
+## 33. My Predictive Maintenance Implementation
 
-Main point — The app holdout shows why anomaly detection needs operator review.
+Main point — Isolation Forest detected all ten injected conveyor anomalies, with three false alerts.
 
-Discussion — The app detected seven injected anomalies and produced six false alerts over 75 readings. This is a verified synthetic app experiment. Independent evidence is pending.
+Discussion — The notebook trains on 200 normal records and evaluates 50 unseen records. True positives 10, true negatives 37, false positives 3, false negatives 0. Precision 76.92%, recall 100%, accuracy 94%, F1 86.96%. Temperature, vibration and current deviations suggest what to inspect. A separate 15-row monitoring simulation records predictions. These results are synthetic and do not estimate a failure date.
 
-Panel cue — Reference slide. Open if the panel asks for detail on Predictive Maintenance and Anomaly Detection Results.
+Panel cue — Reference slide. Open if the panel asks for detail on My Predictive Maintenance Implementation.
 
-Transition — Next, introduce Commercial Enterprise AI Solutions.
+Transition — Next, introduce Commercial Enterprise Solutions and Industry Landscape.
 
-## 34. Commercial Enterprise AI Solutions
+## 34. Commercial Enterprise Solutions and Industry Landscape
 
-Main point — Compare existing product capabilities before drawing integration conclusions.
+Main point — These industry examples illustrate complementary planning and execution capabilities.
 
-Discussion — Present these as industry references, not personally implemented solutions. Official product links are in the references.
+Discussion — These are vendor examples reviewed through official product pages, with no claimed implementation in our project. See the repository references for all five.
 
-Panel cue — Reference slide. Open if the panel asks for detail on Commercial Enterprise AI Solutions.
+Panel cue — Reference slide. Open if the panel asks for detail on Commercial Enterprise Solutions and Industry Landscape.
 
 Transition — Next, introduce Introducing My Custom Application: SupplyChain IQ.
 
@@ -454,13 +454,13 @@ Discussion — The fleet planner capture and API verified a 9-crate demand again
 
 Panel cue — 03:00–03:55. Show app route fallback and saved selection options. Mention the independently verified Colab 45.17 to 36.20 km comparison separately.
 
-Transition — Next, introduce Predictive Maintenance and Equipment Monitoring.
+Transition — Next, introduce Predictive Maintenance and Live Equipment Monitoring.
 
-## 45. Predictive Maintenance and Equipment Monitoring
+## 45. Predictive Maintenance and Live Equipment Monitoring
 
-Main point — The asset anomaly flag starts a technician’s investigation.
+Main point — Score simulated sensor readings with Isolation Forest and record technician review.
 
-Discussion — Discuss seven detected injected anomalies and six false alerts across the synthetic holdout. Never imply a diagnosed failure or proven industrial accuracy.
+Discussion — The actual browser run stored a synthetic abnormal reading, created an alert and recorded an acknowledgement. The integration retrains from the supplied 200-row conveyor history. The earlier app holdout and independent notebook have separate evaluation results.
 
 Panel cue — 03:55–05:00. Point to the inspection alert and false alerts, summarise the four decisions and transition to the next department.
 
@@ -468,9 +468,9 @@ Transition — Next, introduce AI Operations Assistant.
 
 ## 46. AI Operations Assistant
 
-Main point — Live local inference selects an action; the site supplies the quantities.
+Main point — Local inference selects a review action from operational records.
 
-Discussion — The API request returned live_inference from qwen2.5:3b on the glove fixture. The record shows stock 120, trigger 200 and suggested 150. If live inference fails validation, return offline facts. The earlier screenshot shows that fallback.
+Discussion — The actual browser capture shows live Qwen 2.5 3B inference. Operational facts and source IDs are taken from app records. Input can cover shortages, zones, fleet, shipments, suppliers and equipment. Deterministic read-only fallback remains available.
 
 Panel cue — Reference slide. Open if the panel asks for detail on AI Operations Assistant.
 

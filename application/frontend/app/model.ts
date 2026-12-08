@@ -8,7 +8,8 @@ export type Forecast = {
   history: { day: string; units: number }[];
   evaluation: { day: string; baseline: number; ml: number; actual: number }[];
   forecast: { baseline: number; ml: number };
-  mae: { baseline: number; ml: number }; training_rule: string;
+  mae: { baseline: number; ml: number }; rmse: { baseline: number; ml: number };
+  preferred_by_mae: "baseline" | "ml"; training_rule: string;
 };
 export type Approval = {
   id: number; sku: string; name: string; quantity: number; status: string; revision: number;
@@ -46,7 +47,6 @@ export type Dashboard = {
 };
 export type AssistantAnswer = {
   mode: string; provider?: string; recommendation: string | null;
-  facts: { id: string; as_of: string; sku: string; name: string; stock: number; trigger: number;
-    coverage_days: number | null; risk: string; suggested_units: number }[];
+  facts: { id: string; name: string; [key: string]: string | number | boolean | null }[];
 };
 export type ProviderStatus = { provider: string | null; status: string; cloud: string };

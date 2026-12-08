@@ -1,0 +1,48 @@
+{
+    "equipment_id": "CV-001",
+    "equipment_type": "Conveyor Belt",
+    "data_source": "Synthetic sensor data",
+    "algorithm": "Isolation Forest",
+    "sklearn_version": "1.6.1",
+    "features": [
+        "Temperature_C",
+        "Vibration_mm_s",
+        "Current_A"
+    ],
+    "training_records": 200,
+    "testing_records": 50,
+    "model_parameters": {
+        "bootstrap": false,
+        "contamination": 0.05,
+        "max_features": 1.0,
+        "max_samples": "auto",
+        "n_estimators": 100,
+        "n_jobs": null,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+    },
+    "sensor_means": {
+        "Temperature_C": 59.87765,
+        "Vibration_mm_s": 2.5257,
+        "Current_A": 9.93145
+    },
+    "sensor_standard_deviations": {
+        "Temperature_C": 2.7931400131690185,
+        "Vibration_mm_s": 0.29630133717561985,
+        "Current_A": 0.7951526496094347
+    },
+    "recommendation_z_threshold": 3,
+    "performance": {
+        "accuracy": 0.94,
+        "precision": 0.7692307692307693,
+        "recall": 1.0,
+        "f1_score": 0.8695652173913043
+    },
+    "confusion_matrix": {
+        "true_negatives": 37,
+        "false_positives": 3,
+        "false_negatives": 0,
+        "true_positives": 10
+    }
+}

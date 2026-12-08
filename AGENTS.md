@@ -25,3 +25,5 @@ The fixed master deck remains 50 slides: Parts 1–5 are 1–7, 8–20, 21–34,
 ## Supporting tools milestone
 
 Preserve the supplied independent routing notebook and keep its results distinct from the website fixture. Keep approvals simulated, use the canonical 50-slide deck, and await the independent scikit-learn materials. [Milestone record](documentation/SUPPORTING_TOOLS_MILESTONE.md).
+
+The consolidated Batch 02 prompt authorises integrations and evidence updates. Read the current Batch 02 handover for gate status and remaining work. Verify any new claim against the app or the original independent evidence. Batch 03 and the other department projects require separate authorisation.

@@ -20,3 +20,9 @@
 ## Supporting tools milestone
 
 The milestone records the verified Colab routing evidence, website fleet simulation, scoped live Ollama inference, and remaining authenticated n8n verification. [Milestone record](documentation/SUPPORTING_TOOLS_MILESTONE.md).
+
+## Batch 02 implementation checkpoint
+
+- Import the original forecasting and predictive maintenance evidence and verify exported metrics.
+- Add stored fleet settings, live synthetic equipment scoring and alert review, and multi-domain assistant retrieval.
+- Update the canonical deck, notes and verification handover.

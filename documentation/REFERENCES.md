@@ -14,3 +14,11 @@ Official descriptions support industry and tool context. Verified synthetic appl
 - Ollama Qwen2.5. Published tag sizes and model licence notes (slides 25–27). [Ollama](https://ollama.com/library/qwen2.5)
 
 Third-party package licences apply to their software. Model licences vary by tag. PowerPoint uses fonts by name and does not redistribute font files. The imagery consists of original generated illustrations and captures of the local SupplyChain IQ interface on synthetic fixtures. Commercial product images and logos are absent.
+
+## Commercial industry examples
+
+- [SAP Integrated Business Planning](https://www.sap.com/products/scm/integrated-business-planning.html)
+- [Blue Yonder supply chain and execution](https://blueyonder.com/)
+- [IBM Maximo Application Suite](https://www.ibm.com/products/maximo)
+- [project44 transportation visibility](https://www.project44.com/)
+- [Oracle Fusion Cloud Supply Chain and Manufacturing](https://www.oracle.com/scm/)

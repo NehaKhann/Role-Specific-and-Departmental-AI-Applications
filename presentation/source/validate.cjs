@@ -62,7 +62,7 @@ async function main() {
   assert.ok(files.some(name => /ppt\/embeddings\/.*\.xlsx$/.test(name)));
   for (const n of [23,24,26,27,41,42,44,45]) assert.ok(slideTexts[n - 1].includes('SYNTHETIC'));
   for (const [slide, terms] of [[24,['435','160','155','120']],[26,['SKU-001','SKU-003','435']],
-                               [32,['6.61','9.16']],[33,['6 false alerts','75 holdout readings']], [41,['150','6.86']]]) {
+                               [32,['576.19','277']],[33,['76.92','86.96','false alerts']], [41,['150','6.86']]]) {
     for (const term of terms) assert.ok(slideTexts[slide-1].includes(term), term);
   }
   assert.equal(new Set([...Object.values(screenshots).map(row=>row[0]),

@@ -1,5 +1,7 @@
 "use client";
 
+import { EquipmentMonitoring } from "./monitoring";
+
 import { useEffect, useRef, useState } from "react";
 import { Chart, display, Form, mutate, Panel, percentage, Resource, Table, Tag, useResource } from "./common";
 import type { AssistantAnswer, Equipment, ProviderStatus, Route, Shipment, Supplier, WarehouseZone } from "./model";
@@ -73,7 +75,7 @@ export function Routing() {
 
 export function Maintenance() {
   const data = useResource<Equipment[]>("/maintenance");
-  return <Resource result={data}>{rows => <>
+  return <><EquipmentMonitoring /><Resource result={data}>{rows => <>
     <Panel title="Equipment monitoring"><Table heads={["Asset", "State", "Latest vibration", "Latest temperature", "Action"]}
       rows={rows.map(row => [row.asset, <Tag value={row.risk} />, row.readings.at(-1)?.vibration + " mm/s",
         row.readings.at(-1)?.temperature + " °C", row.recommendation])} /></Panel>
@@ -84,7 +86,7 @@ export function Maintenance() {
     </Panel>
     {rows.map(row => <Panel key={row.asset} title={row.asset + " vibration"}><Chart label={row.asset + " holdout vibration"}
       series={[{ name: "Vibration (mm/s)", colour: "#965a37", values: row.readings.map(reading => reading.vibration) }]} /></Panel>)}
-  </>}</Resource>;
+  </>}</Resource></>;
 }
 
 export function Suppliers() {
@@ -123,7 +125,7 @@ export function AssistantView() {
   const catalog = useResource<{sku: string; name: string}[]>("/inventory");
   const [answer, setAnswer] = useState<AssistantAnswer>();
   return <>
-    <Panel title="Ask about inventory">
+    <Panel title="Ask about operations">
       <Resource result={status}>{provider => <p>Model provider: {provider.provider ?? "Unavailable"} · {display(provider.status)}</p>}</Resource>
       <Form run={async fields => {
         setAnswer(undefined);
@@ -132,7 +134,13 @@ export function AssistantView() {
         }));
       }} success="Record lookup complete.">
         <label>Question<input className="question" name="question" required minLength={3} maxLength={500}
-          defaultValue="Why are Industrial Safety Gloves flagged?" /></label>
+          list="operations-suggestions" defaultValue="Why are Industrial Safety Gloves flagged?" />
+          <datalist id="operations-suggestions">
+            {["Which products are at risk of running out?", "What is our current warehouse utilisation?",
+              "Which deliveries require attention?", "Which vehicles are available?",
+              "Which equipment requires inspection?", "Which suppliers have performance risks?"]
+              .map(question => <option key={question} value={question} />)}
+          </datalist></label>
         <Resource result={catalog}>{rows => <label>Optional SKU scope<select name="sku">
           <option value="">Use question to find a product</option>
           {rows.map(row => <option key={row.sku} value={row.sku}>{row.name}</option>)}
@@ -141,9 +149,11 @@ export function AssistantView() {
       </Form>
     </Panel>
     {answer && <Panel title={answer.mode === "live_inference" ? "Live model response" : "Application data"}>
-      {answer.mode === "missing_data" ? <p>No matching inventory records. Include a product name or SKU.</p> :
-        <Table heads={["Record ID", "As of", "On hand", "Trigger", "Coverage days", "Risk", "Suggested units"]}
-          rows={answer.facts.map(row => [row.id, row.as_of, row.stock, row.trigger, row.coverage_days ?? "—", row.risk, row.suggested_units])} />}
+      {answer.mode === "missing_data" ? <p>No matching operational records. Try a suggested question or an exact product name.</p> :
+        <Table heads={["Source record", "Name", "Application facts"]}
+          rows={answer.facts.map(({id, name, ...fields}) => [id, name,
+            Object.entries(fields).filter(([key]) => key !== "sku").map(([key, value]) =>
+              key.replaceAll("_", " ") + ": " + (value ?? "unavailable")).join(" · ")])} />}
       {answer.mode === "offline_facts" && <p>Read-only facts retrieved directly from the application. No model inference was used.</p>}
       {answer.recommendation && <p><strong>Model recommendation for review:</strong> {answer.recommendation}</p>}
     </Panel>}

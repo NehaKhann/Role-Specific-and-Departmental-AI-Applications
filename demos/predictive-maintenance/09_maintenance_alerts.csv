@@ -1,0 +1,14 @@
+Date,Equipment_ID,Equipment,Temperature_C,Vibration_mm_s,Current_A,Actual_Status,Predicted_Status,Anomaly_Score,Correct_Prediction,Inspection_Priority,Potential_Issue,Recommendation
+2026-07-21,CV-001,Conveyor Belt,76.03,4.34,14.09,Abnormal,Abnormal,0.2234,True,High,High temperature; High vibration; High electrical current,"Inspect cooling and lubrication; Inspect bearings, alignment and mounting; Investigate motor load and electrical system"
+2026-08-27,CV-001,Conveyor Belt,70.93,4.33,15.6,Abnormal,Abnormal,0.2234,True,High,High temperature; High vibration; High electrical current,"Inspect cooling and lubrication; Inspect bearings, alignment and mounting; Investigate motor load and electrical system"
+2026-07-22,CV-001,Conveyor Belt,83.46000000000001,2.22,7.62,Abnormal,Abnormal,0.1222,True,Medium,High temperature,Inspect cooling and lubrication
+2026-08-03,CV-001,Conveyor Belt,82.02000000000001,2.01,9.71,Abnormal,Abnormal,0.0725,True,Medium,High temperature,Inspect cooling and lubrication
+2026-07-27,CV-001,Conveyor Belt,56.79,5.87,10.02,Abnormal,Abnormal,0.0624,True,Medium,High vibration,"Inspect bearings, alignment and mounting"
+2026-07-29,CV-001,Conveyor Belt,60.77,5.23,9.4,Abnormal,Abnormal,0.0594,True,Medium,High vibration,"Inspect bearings, alignment and mounting"
+2026-08-11,CV-001,Conveyor Belt,59.24,5.4,8.88,Abnormal,Abnormal,0.0562,True,Medium,High vibration,"Inspect bearings, alignment and mounting"
+2026-09-07,CV-001,Conveyor Belt,64.41,1.75,9.72,Normal,Abnormal,0.0417,False,Review,Unusual sensor pattern,Review sensor readings and operating conditions
+2026-09-02,CV-001,Conveyor Belt,63.9,3.05,11.66,Normal,Abnormal,0.0397,False,Review,Unusual sensor pattern,Review sensor readings and operating conditions
+2026-08-09,CV-001,Conveyor Belt,64.86,1.95,8.77,Normal,Abnormal,0.0316,False,Review,Unusual sensor pattern,Review sensor readings and operating conditions
+2026-08-01,CV-001,Conveyor Belt,58.25,2.57,16.66,Abnormal,Abnormal,0.0195,True,Medium,High electrical current,Investigate motor load and electrical system
+2026-08-07,CV-001,Conveyor Belt,58.69,2.81,15.43,Abnormal,Abnormal,0.0144,True,Medium,High electrical current,Investigate motor load and electrical system
+2026-09-03,CV-001,Conveyor Belt,74.8,2.5,9.73,Abnormal,Abnormal,0.0136,True,Medium,High temperature,Inspect cooling and lubrication

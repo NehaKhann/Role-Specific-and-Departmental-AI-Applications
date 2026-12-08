@@ -12,9 +12,10 @@ from pydantic import BaseModel, Field
 
 from .analytics import equipment_score, evaluate_forecast, solve_route
 from .db import AS_OF, database, initialise
-from .fleet import FleetRequest, compare_fleet
+from .fleet import FleetRequest, Vehicle, compare_fleet
 from .operations import inventory, proposals, shipments, suppliers, supersede, warehouse
 from .providers import Assistant
+from .monitoring import router as monitoring_router
 
 
 @asynccontextmanager
@@ -24,6 +25,7 @@ async def lifespan(_app):
 
 
 app = FastAPI(title="SupplyChain IQ API", version="0.1.0", lifespan=lifespan)
+app.include_router(monitoring_router)
 
 
 class StockEdit(BaseModel):
@@ -213,6 +215,33 @@ def get_route(capacity: int = Query(10, ge=1, le=999), shift_minutes: int = Quer
     return solve_route(capacity, shift_minutes)
 
 
+DEFAULT_FLEET = FleetRequest(
+    demands=[3, 2, 4], shift_minutes=120,
+    fleet=[
+        Vehicle(id="APP-01", capacity=4, status="assigned"),
+        Vehicle(id="APP-02", capacity=4, status="assigned"),
+        Vehicle(id="APP-03", capacity=6, status="available"),
+        Vehicle(id="APP-04", capacity=9, status="maintenance"),
+    ],
+)
+
+
+@app.get("/fleet-plans/inputs")
+def fleet_inputs():
+    with database() as db:
+        row = db.execute("SELECT payload FROM fleet_inputs WHERE id=1").fetchone()
+    return DEFAULT_FLEET.model_dump(exclude={"select"}) if row is None else json.loads(row["payload"])
+
+
+@app.put("/fleet-plans/inputs")
+def save_fleet_inputs(request: FleetRequest):
+    inputs = request.model_dump(exclude={"select"})
+    with database() as db:
+        db.execute("INSERT INTO fleet_inputs VALUES (1,?) ON CONFLICT(id) DO UPDATE SET payload=excluded.payload",
+                   (json.dumps(inputs),))
+    return inputs
+
+
 @app.get("/fleet-plans/selection")
 def selected_fleet_plan():
     with database() as db:
@@ -293,11 +322,42 @@ def assistant_status():
 @app.post("/assistant")
 def ask(request: Question):
     with database() as db:
-        matched = [item for item in inventory(db)
-                   if item["sku"] == request.sku or item["sku"].casefold() in request.question.casefold()
-                   or item["name"].casefold() in request.question.casefold()]
+        db.execute("BEGIN")
+        question = request.question.casefold()
+        inventory_rows = inventory(db)
+        matched = [item for item in inventory_rows
+                   if item["sku"] == request.sku or item["sku"].casefold() in question
+                   or item["name"].casefold() in question]
+        if not matched and any(word in question for word in ("running out", "stock risk", "shortage")):
+            matched = [item for item in inventory_rows if item["risk"] == "Shortage"]
         facts = [{"id": f"inventory:{item['sku']}:{item['revision']}", "as_of": AS_OF,
                   "sku": item["sku"], "name": item["name"], "stock": item["stock"],
                   "trigger": item["reorder_point"], "coverage_days": item["coverage"],
                   "risk": item["risk"], "suggested_units": item["suggested"]} for item in matched]
-    return Assistant().answer(request.question, facts)
+        if not facts and request.sku is None:
+            if "warehouse" in question or "utilisation" in question:
+                facts = [{"id": f"warehouse:{row['name']}", "name": f"Zone {row['name']}",
+                          "stock_units": row["stock"], "capacity_units": row["capacity"],
+                          "utilisation": row["utilisation"]} for row in warehouse(db)]
+            elif "supplier" in question:
+                facts = [{"id": f"supplier:{row['supplier']}", "name": row["supplier"],
+                          "risk_score": row["risk"], "on_time_in_full": row["otif"]}
+                         for row in sorted(suppliers(db), key=lambda item: item["risk"], reverse=True)]
+            elif "vehicle" in question or "fleet" in question:
+                row = db.execute("SELECT payload FROM fleet_inputs WHERE id=1").fetchone()
+                inputs = DEFAULT_FLEET.model_dump() if row is None else json.loads(row["payload"])
+                facts = [{"id": f"vehicle:{item['id']}", "name": item["id"], "capacity_crates": item["capacity"],
+                          "status": item["status"]} for item in inputs["fleet"]]
+            elif "delivery" in question or "route" in question or "shipment" in question:
+                facts = [{"id": f"shipment:{row['id']}", "name": row["destination"], "status": row["status"],
+                          "delayed": row["delayed"], "alert": row["alert"]} for row in shipments(db)]
+                facts.sort(key=lambda row: (row["alert"], row["delayed"]), reverse=True)
+            elif any(term in question for term in ("equipment", "maintenance", "inspect")):
+                facts = [{"id": f"alert:{row['id']}", "name": row["asset"], "status": row["status"],
+                          "recommendation": row["recommendation"]} for row in db.execute(
+                    "SELECT * FROM monitoring_alerts WHERE status<>'resolved' ORDER BY id DESC LIMIT 4"
+                )]
+                if not facts:
+                    facts = [{"id": f"equipment:{row['asset']}", "name": row["asset"], "risk": row["risk"],
+                              "recommendation": row["recommendation"]} for row in maintenance(db)]
+    return Assistant().answer(request.question, facts[:4])

@@ -50,6 +50,9 @@ CREATE TABLE IF NOT EXISTS audit(
     at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 CREATE TABLE IF NOT EXISTS zones(name TEXT PRIMARY KEY, capacity INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS fleet_inputs(
+    id INTEGER PRIMARY KEY CHECK(id=1), payload TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS fleet_selections(
     id INTEGER PRIMARY KEY CHECK(id = 1),
     payload TEXT NOT NULL,
@@ -72,6 +75,25 @@ CREATE TABLE IF NOT EXISTS shipment_events(
     status TEXT NOT NULL CHECK(status IN ('dispatched','in_transit','exception','delivered')),
     at TEXT NOT NULL, detail TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS monitoring_equipment(
+    id TEXT PRIMARY KEY, name TEXT NOT NULL, active INTEGER NOT NULL CHECK(active IN (0,1))
+);
+CREATE TABLE IF NOT EXISTS monitoring_readings(
+    id INTEGER PRIMARY KEY, asset TEXT NOT NULL REFERENCES monitoring_equipment,
+    at TEXT NOT NULL, temperature REAL NOT NULL, vibration REAL NOT NULL, current REAL NOT NULL,
+    abnormal INTEGER NOT NULL, score REAL NOT NULL,
+    source TEXT NOT NULL DEFAULT 'simulation' CHECK(source='simulation')
+);
+CREATE TABLE IF NOT EXISTS monitoring_alerts(
+    id INTEGER PRIMARY KEY, asset TEXT NOT NULL REFERENCES monitoring_equipment,
+    reading INTEGER NOT NULL REFERENCES monitoring_readings, created TEXT NOT NULL,
+    recommendation TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'open', findings TEXT
+);
+CREATE UNIQUE INDEX IF NOT EXISTS mon_one_open ON monitoring_alerts(asset) WHERE status<>'resolved';
+CREATE TABLE IF NOT EXISTS monitoring_reviews(
+    id INTEGER PRIMARY KEY, alert INTEGER NOT NULL REFERENCES monitoring_alerts,
+    at TEXT NOT NULL, status TEXT NOT NULL, findings TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS telemetry(
     asset TEXT NOT NULL, day TEXT NOT NULL, vibration REAL NOT NULL, temperature REAL NOT NULL,
     load REAL NOT NULL, synthetic_anomaly INTEGER NOT NULL CHECK(synthetic_anomaly IN (0,1)),
@@ -84,6 +106,7 @@ def initialise():
     with database() as db:
         db.executescript(SCHEMA)
         db.execute("BEGIN IMMEDIATE")
+        db.execute("INSERT OR IGNORE INTO monitoring_equipment VALUES ('CV-001','Synthetic conveyor',1)")
         if db.execute("SELECT 1 FROM products LIMIT 1").fetchone():
             return
         db.executemany("INSERT INTO zones VALUES (?,?)", [("A", 360), ("B", 500), ("C", 200)])

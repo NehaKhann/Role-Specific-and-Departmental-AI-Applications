@@ -4,14 +4,8 @@ import { useState } from "react";
 import { Form, mutate, Panel, Resource, Table, useResource } from "./common";
 
 const customers = ["North hub", "Harbour centre", "Service depot"];
-const fleet = [
-  { id: "APP-01", capacity: 4, status: "assigned" },
-  { id: "APP-02", capacity: 4, status: "assigned" },
-  { id: "APP-03", capacity: 6, status: "available" },
-  { id: "APP-04", capacity: 9, status: "maintenance" },
-];
-
-type Inputs = { demands: number[]; shift_minutes: number; fleet: typeof fleet };
+type Vehicle = { id: string; capacity: number; status: string };
+type Inputs = { demands: number[]; shift_minutes: number; fleet: Vehicle[] };
 type Candidate = {
   id: string; status: string; reason?: string; engine?: string; assigned_vehicles: number;
   vehicles_used?: number; capacity: number; capacity_utilisation: number | null; distance_km?: number;
@@ -21,6 +15,14 @@ type Saved = { plan: Candidate; selected_at: string };
 type Comparison = { plans: Candidate[]; selected: Saved | null };
 
 export function FleetPlanner() {
+  const inputs = useResource<Inputs>("/fleet-plans/inputs");
+  return <Resource result={inputs}>{initial => <FleetForm initial={initial} />}</Resource>;
+}
+
+function FleetForm({initial}: {initial: Inputs}) {
+  const [fleet, setFleet] = useState(initial.fleet);
+  const [identifier, setIdentifier] = useState("");
+  const [error, setError] = useState("");
   const [snapshot, setSnapshot] = useState<{ inputs: Inputs; result: Comparison }>();
   const saved = useResource<Saved | null>("/fleet-plans/selection");
   const [view, setView] = useState("");
@@ -38,21 +40,35 @@ export function FleetPlanner() {
             status: String(fields.get(vehicle.id + "-status")),
           })),
         };
-        const result = await mutate<Comparison>("/fleet-plans", inputs);
+        const stored = await mutate<Inputs>("/fleet-plans/inputs", inputs, "PUT");
+        const result = await mutate<Comparison>("/fleet-plans", stored);
         setSnapshot({ inputs, result });
         setView(result.plans.find(plan => plan.status === "feasible")?.id ?? "");
       }} success="Fleet alternatives calculated.">
         {customers.map((customer, i) => <label key={customer}>{customer} demand
-          <input type="number" name={"demand-" + i} defaultValue={[3, 2, 4][i]} min="0" max="999" required />
+          <input type="number" name={"demand-" + i} defaultValue={initial.demands[i]} min="0" max="999" required />
         </label>)}
-        <label>Shift minutes <input type="number" name="fleet-shift" defaultValue="120" min="1" max="720" required /></label>
-        <Table heads={["Vehicle", "Capacity (crates)", "Availability"]} rows={fleet.map(vehicle => [
+        <label>Shift minutes <input type="number" name="fleet-shift" defaultValue={initial.shift_minutes} min="1" max="720" required /></label>
+        <Table heads={["Vehicle", "Capacity (crates)", "Availability", "Remove"]} rows={fleet.map(vehicle => [
           vehicle.id,
           <input aria-label={vehicle.id + " capacity"} name={vehicle.id + "-capacity"} type="number" defaultValue={vehicle.capacity} min="1" max="999" required />,
           <select aria-label={vehicle.id + " availability"} name={vehicle.id + "-status"} defaultValue={vehicle.status}>
             <option value="assigned">Assigned</option><option value="available">Available spare</option><option value="maintenance">Maintenance</option>
           </select>,
+          <button type="button" disabled={fleet.length === 1}
+            onClick={() => setFleet(fleet.filter(row => row.id !== vehicle.id))}>Remove {vehicle.id}</button>,
         ])} />
+        <label>New vehicle ID <input value={identifier} maxLength={16} onChange={event => setIdentifier(event.target.value.toUpperCase())} /></label>
+        <button type="button" disabled={fleet.length >= 6} onClick={() => {
+          if (!/^[A-Z0-9-]{1,16}$/.test(identifier) || fleet.some(row => row.id === identifier)) {
+            setError("Enter a unique vehicle ID using letters, numbers or hyphens.");
+            return;
+          }
+          setFleet([...fleet, {id: identifier, capacity: 5, status: "available"}]);
+          setIdentifier("");
+          setError("");
+        }}>Add vehicle</button>
+        {error && <p role="alert">{error}</p>}
         <button>Compare fleet alternatives</button>
       </Form>
       {snapshot && <Table heads={["Plan", "Result", "Assigned / used", "Capacity utilisation", "Synthetic km", "Engine"]}

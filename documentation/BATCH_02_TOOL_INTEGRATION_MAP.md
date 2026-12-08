@@ -7,7 +7,7 @@ The interim deck shows the existing independent n8n workflow and actual Ollama o
 | 21–24 | n8n | Intelligent inventory replenishment, dynamic reorder points, automated management reporting and human approval. | App has simulated approvals and an event preview. Verify the supplied workflow before adding the agreed integration. |
 | 25–27 | Ollama | Local inference, operational analysis and API integration with n8n. | App has verified offline facts and an adapter. Treat supplied live model evidence separately and verify the agreed application interface. |
 | 28–30 | Google OR-Tools | Route optimisation, delivery planning, capacity/time constraints, feasibility and comparison. | Batch 01 used exact enumeration for the three-stop fixture. The host blocked the native extension. Validate independent native evidence and test the application adapter in an approved environment. |
-| 31–33 | scikit-learn | Demand forecasting, baseline comparison and model evaluation, predictive maintenance and anomaly detection. | App already has synthetic evaluations. Independently supplied scripts/notebooks and results require separate validation and attribution. |
+| 31–33 | scikit-learn | Demand forecasting, baseline comparison and model evaluation, predictive maintenance and anomaly detection. | Independent notebooks and CSVs are verified in demos/forecasting and demos/predictive-maintenance. The website fixtures and metrics have separate provenance. |
 | 34 | Commercial enterprise solutions | Compare relevant capabilities and departmental use cases using official sources. | Educational context. Attribute implementation or integration only when evidence supports it. |
 
 ## Evidence and slide requirements

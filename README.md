@@ -113,3 +113,7 @@ No project licence has been granted. MIT is proposed for first-party code subjec
 ## Supporting tools milestone
 
 The milestone records the verified Colab routing evidence, website fleet simulation, scoped live Ollama inference, and remaining authenticated n8n verification. [Milestone record](documentation/SUPPORTING_TOOLS_MILESTONE.md).
+
+## Batch 02 evidence and verification
+
+See the [Batch 02 handover](documentation/BATCH_02_HANDOVER.md) for the current integration gates, startup, tests and live demonstration. The [glossary](documentation/GLOSSARY.md) explains the terms used in the app and presentation.
