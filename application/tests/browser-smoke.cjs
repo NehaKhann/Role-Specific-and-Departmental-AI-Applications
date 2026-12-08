@@ -36,16 +36,33 @@ async function main() {
       await page.getByRole("heading", { name: heading, exact: true }).waitFor({ timeout: 60000 });
       await page.getByText("Loading records…", { exact: true }).first().waitFor({ state: "hidden", timeout: 60000 });
       assert.deepEqual(await page.locator('.notice.error[role="alert"]').allTextContents(), [], name);
+      if (name === "forecasting") {
+        await page.getByText(/Lowest holdout mean absolute error/).waitFor();
+        await page.getByLabel("Display from").fill("2099-01-01");
+        await page.getByText("No historical records in this display range.").waitFor();
+        await page.getByLabel("Display from").fill("");
+        await page.locator("section.panel").filter({
+          has: page.getByRole("heading", {name: "Actual and predicted demand", exact: true}),
+        }).screenshot({path: path.resolve(output, "../../presentation/evidence/forecasting.png")});
+      }
       if (name === "routing") {
         await page.getByRole("button", { name: "Compare fleet alternatives" }).click();
         await page.getByText("Demand exceeds available capacity.", { exact: true }).waitFor();
         await page.getByLabel("Review a feasible plan").selectOption("Replace APP-01 with APP-03");
         await page.getByRole("button", { name: "Save simulated selection" }).click();
         await page.getByText("Latest simulated selection:", { exact: true }).waitFor();
+        await page.getByRole("button", {name: "Add delivery order", exact: true}).click();
+        await page.getByLabel("ORDER-1 location").fill("Temporary customer");
+        await page.getByLabel("ORDER-1 include").uncheck();
+        await page.getByRole("button", {name: "Compare fleet alternatives"}).click();
+        await page.getByText("Fleet alternatives calculated.", {exact:true}).waitFor();
+        const recreated = await page.request.get(base + "/api/fleet-plans/inputs");
+        assert.equal((await recreated.json()).orders.at(-1).selected, false);
         const fleetPanel = page.locator("section").filter({
           has: page.getByRole("heading", { name: "Fleet recovery planner", exact: true }),
         });
-        await fleetPanel.screenshot({ path: path.resolve(output, "../../presentation/evidence/fleet-planner.png") });
+        await fleetPanel.getByRole("table").filter({has: page.getByRole("columnheader", {name: "Unassigned crates"})})
+          .screenshot({ path: path.resolve(output, "../../presentation/evidence/fleet-planner.png") });
       }
       if (name === "maintenance") {
         await page.getByLabel("Simulated scenario").selectOption("Multiple abnormalities");

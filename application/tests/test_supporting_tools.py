@@ -27,6 +27,25 @@ class SupportingToolsTest(unittest.TestCase):
         self.enterContext(patch.dict(os.environ, {"SCIQ_DB_PATH": str(Path(folder) / "demo.sqlite")}))
         self.client = self.enterContext(TestClient(app))
 
+    def test_persisted_delivery_orders_drive_route_calculation(self):
+        orders = [
+            {"id": "D1", "name": "Test delivery", "x": 45, "y": 70, "demand": 3, "selected": True},
+            {"id": "D2", "name": "Excluded shipment", "x": 40, "y": 70, "demand": 90, "selected": False},
+        ]
+        inputs = {**FLEET, "orders": orders}
+        self.assertEqual(self.client.put("/fleet-plans/inputs", json=inputs).status_code, 200)
+        saved = self.client.get("/fleet-plans/inputs").json()
+        plan = self.client.post("/fleet-plans", json=saved).json()["plans"][0]
+        self.assertEqual((plan["status"], plan["demand"], plan["unassigned_demand"]), ("feasible", 3, 0))
+        self.assertIn("Test delivery", plan["trips"][0]["stops"])
+        self.assertNotIn("Excluded shipment", plan["trips"][0]["stops"])
+        orders[0]["demand"] = 7
+        self.assertEqual(self.client.put("/fleet-plans/inputs", json=inputs).status_code, 200)
+        saved = self.client.get("/fleet-plans/inputs").json()
+        alternative = self.client.post("/fleet-plans", json=saved).json()["plans"][0]
+        self.assertNotEqual(alternative["status"], "feasible")
+        self.assertEqual(alternative["unassigned_demand"], 7)
+
     def test_fleet_plan_recovery_and_simulated_selection(self):
         results = self.client.post("/fleet-plans", json=FLEET).json()
         self.assertEqual(results["plans"][0]["status"], "infeasible")

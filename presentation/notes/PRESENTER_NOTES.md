@@ -448,9 +448,9 @@ Transition — Next, introduce Route Optimisation and Logistics Visibility.
 
 ## 44. Route Optimisation and Logistics Visibility
 
-Main point — Compare fleet recovery, save a simulated plan and review shipment exceptions.
+Main point — Edit delivery orders, compare fleet recovery and save a simulated plan.
 
-Discussion — The fleet planner capture and API verified a 9-crate demand against 8 assigned capacity. Add or replace suggestions recovered feasible 37 km routes in the app fixture. All selections are simulated. Windows native loading remains blocked.
+Discussion — The fleet planner capture and API verified 9 crates against 8 assigned capacity. Fleet and delivery settings persist, including coordinates and selected orders. Add or replace suggestions recovered feasible 37 km routes in the app fixture. All selections are simulated. Windows native loading remains blocked.
 
 Panel cue — 03:00–03:55. Show app route fallback and saved selection options. Mention the independently verified Colab 45.17 to 36.20 km comparison separately.
 

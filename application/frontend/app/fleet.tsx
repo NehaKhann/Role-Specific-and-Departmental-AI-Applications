@@ -3,12 +3,17 @@
 import { useState } from "react";
 import { Form, mutate, Panel, Resource, Table, useResource } from "./common";
 
-const customers = ["North hub", "Harbour centre", "Service depot"];
+const customers = [
+  {id:"NORTH", name:"North hub", x:31, y:23, selected:true},
+  {id:"HARBOUR", name:"Harbour centre", x:75, y:64, selected:true},
+  {id:"SERVICE", name:"Service depot", x:48, y:82, selected:true},
+];
 type Vehicle = { id: string; capacity: number; status: string };
-type Inputs = { demands: number[]; shift_minutes: number; fleet: Vehicle[] };
+type Order = typeof customers[number] & {demand: number};
+type Inputs = { demands: number[]; orders?: Order[] | null; shift_minutes: number; fleet: Vehicle[] };
 type Candidate = {
   id: string; status: string; reason?: string; engine?: string; assigned_vehicles: number;
-  vehicles_used?: number; capacity: number; capacity_utilisation: number | null; distance_km?: number;
+  vehicles_used?: number; unassigned_demand: number; capacity: number; capacity_utilisation: number | null; distance_km?: number;
   trips?: { vehicle: string; stops: string[]; load: number; capacity: number; minutes: number; distance_km: number }[];
 };
 type Saved = { plan: Candidate; selected_at: string };
@@ -21,6 +26,9 @@ export function FleetPlanner() {
 
 function FleetForm({initial}: {initial: Inputs}) {
   const [fleet, setFleet] = useState(initial.fleet);
+  const [orders, setOrders] = useState<Order[]>(initial.orders ?? customers.map((customer, index) => ({
+    ...customer, demand: initial.demands[index],
+  })));
   const [identifier, setIdentifier] = useState("");
   const [error, setError] = useState("");
   const [snapshot, setSnapshot] = useState<{ inputs: Inputs; result: Comparison }>();
@@ -33,7 +41,12 @@ function FleetForm({initial}: {initial: Inputs}) {
       <p>Edit synthetic demand and vehicle availability. Maintenance vehicles are excluded from every proposed plan.</p>
       <Form run={async fields => {
         const inputs: Inputs = {
-          demands: customers.map((_, i) => Number(fields.get("demand-" + i))),
+          demands: initial.demands,
+          orders: orders.map(order => ({
+            id: order.id, selected: fields.has(order.id + "-selected"),
+            name: String(fields.get(order.id + "-name")), demand: Number(fields.get(order.id + "-demand")),
+            x: Number(fields.get(order.id + "-x")), y: Number(fields.get(order.id + "-y")),
+          })),
           shift_minutes: Number(fields.get("fleet-shift")),
           fleet: fleet.map(vehicle => ({
             id: vehicle.id, capacity: Number(fields.get(vehicle.id + "-capacity")),
@@ -45,9 +58,17 @@ function FleetForm({initial}: {initial: Inputs}) {
         setSnapshot({ inputs, result });
         setView(result.plans.find(plan => plan.status === "feasible")?.id ?? "");
       }} success="Fleet alternatives calculated.">
-        {customers.map((customer, i) => <label key={customer}>{customer} demand
-          <input type="number" name={"demand-" + i} defaultValue={initial.demands[i]} min="0" max="999" required />
-        </label>)}
+        <Table heads={["Include", "Delivery location", "Demand (crates)", "Synthetic x", "Synthetic y", "Order"]} rows={orders.map(order => [
+          <input key={order.id} aria-label={order.id + " include"} type="checkbox" name={order.id + "-selected"} defaultChecked={order.selected} />,
+          <input key={order.id} aria-label={order.id + " location"} name={order.id + "-name"} defaultValue={order.name} maxLength={45} required />,
+          ...(["demand","x","y"] as const).map(field => <input key={order.id} aria-label={order.id + " " + field} name={order.id + "-" + field}
+            defaultValue={order[field]} type="number" min="0" max={field === "demand" ? "999" : "100"} required />),
+          <button type="button" onClick={() => setOrders(orders.filter(row => row.id !== order.id))}>Remove {order.id}</button>,
+        ])} />
+        <button type="button" disabled={orders.length >= 4} onClick={() => {
+          const id = ["ORDER-1", "ORDER-2", "ORDER-3", "ORDER-4"].find(candidate => orders.every(row => row.id !== candidate));
+          if (id) setOrders([...orders, {id, name:"New delivery", x:50, y:50, demand:1, selected:true}]);
+        }}>Add delivery order</button>
         <label>Shift minutes <input type="number" name="fleet-shift" defaultValue={initial.shift_minutes} min="1" max="720" required /></label>
         <Table heads={["Vehicle", "Capacity (crates)", "Availability", "Remove"]} rows={fleet.map(vehicle => [
           vehicle.id,
@@ -71,11 +92,11 @@ function FleetForm({initial}: {initial: Inputs}) {
         {error && <p role="alert">{error}</p>}
         <button>Compare fleet alternatives</button>
       </Form>
-      {snapshot && <Table heads={["Plan", "Result", "Assigned / used", "Capacity utilisation", "Synthetic km", "Engine"]}
+      {snapshot && <Table heads={["Plan", "Result", "Assigned / used", "Capacity utilisation", "Synthetic km", "Unassigned crates", "Engine"]}
         rows={snapshot.result.plans.map(plan => [
           plan.id, plan.reason ?? plan.status, plan.assigned_vehicles + " / " + (plan.vehicles_used ?? "—"),
           plan.capacity_utilisation === null ? "—" : plan.capacity_utilisation + "%",
-          plan.distance_km ?? "—", plan.engine === "enumeration" ? "Exact fallback" : plan.engine ?? "—",
+          plan.distance_km ?? "—", plan.unassigned_demand, plan.engine === "enumeration" ? "Exact fallback" : plan.engine ?? "—",
         ])} />}
       {snapshot?.result.plans.some(plan => plan.status === "feasible") && <Form
         run={async () => {
