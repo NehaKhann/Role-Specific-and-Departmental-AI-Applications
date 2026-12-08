@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Chart, display, Form, mutate, Panel, percentage, Resource, Table, Tag, useResource } from "./common";
 import type { AssistantAnswer, Equipment, ProviderStatus, Route, Shipment, Supplier, WarehouseZone } from "./model";
+import { FleetPlanner } from "./fleet";
 
 export function Warehouse() {
   const data = useResource<WarehouseZone[]>("/warehouse");
@@ -66,6 +67,7 @@ export function Routing() {
       <Panel title="Synthetic distance matrix"><Table heads={["From / to", ...route.locations.map(location => location.name), "Crates"]}
         rows={route.distance_matrix.map((row, index) => [route.locations[index].name, ...row, route.demands[index]])} /></Panel>
     </>}</Resource>
+    <FleetPlanner />
   </>;
 }
 

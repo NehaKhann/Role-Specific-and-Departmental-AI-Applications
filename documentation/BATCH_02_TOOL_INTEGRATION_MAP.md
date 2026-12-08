@@ -21,3 +21,7 @@ Once authorised, use [the canonical presentation strategy](PRESENTATION_STRATEGY
 Use the [mandatory requirements traceability matrix](DAY_01_MANDATORY_REQUIREMENTS.md) to verify the four original topics individually. Give both scikit-learn use cases distinct evidence and trace n8n and Ollama separately to inventory automation.
 
 The standalone evidence is in [demos/n8n](../demos/n8n/README.md) and [demos/ollama](../demos/ollama/README.md). Final live form executions and dedicated captures remain outstanding.
+
+## Supporting tools milestone
+
+The milestone records the verified Colab routing evidence, website fleet simulation, scoped live Ollama inference, and remaining authenticated n8n verification. [Milestone record](SUPPORTING_TOOLS_MILESTONE.md).

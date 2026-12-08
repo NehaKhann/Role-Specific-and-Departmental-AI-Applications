@@ -15,3 +15,7 @@
 | Tool integrations and demo rehearsals | Pending | n8n delivery, live Ollama inference and rehearsal are future work. |
 | Publication and proposed v1.0.0 release | Pending | Requires verified application, approved licence and explicit publication approval. |
 | Interim Day 01 deck and standalone evidence | Completed | Five-part deck, ten actual app captures, exported workflow, verified Ollama response, and a five-minute live sequence. Revised live n8n branch screenshots and independent OR-Tools/scikit-learn evidence remain pending. |
+
+## Supporting tools milestone
+
+The milestone records the verified Colab routing evidence, website fleet simulation, scoped live Ollama inference, and remaining authenticated n8n verification. [Milestone record](SUPPORTING_TOOLS_MILESTONE.md).

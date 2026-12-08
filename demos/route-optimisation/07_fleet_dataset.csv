@@ -1,0 +1,6 @@
+id,capacity,status
+V001,13,Assigned
+V002,13,Assigned
+V003,13,Available
+V004,15,Available
+V005,20,Maintenance

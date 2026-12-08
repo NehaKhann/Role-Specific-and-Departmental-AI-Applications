@@ -41,3 +41,7 @@ n8n evidence derives from the actual workflow export and isolated tests. The ver
 ## Fixed master update
 
 The master update preserved 50 slides and the exact part ranges, with four standalone n8n and three Ollama slides. The authoring check retains ten distinct actual app screenshots, with dashboard and workflow views reused on slides 35 and 47. The PowerShell Ollama response was verified for counts, quantities and urgent IDs. Deck, notes, caption provenance and timing checks passed. Dedicated standalone editor and inference screenshot files were unavailable; the deck uses editable exhibits from the exported workflow and saved API response. Revised live n8n branch results are still pending.
+
+## Supporting tools milestone
+
+The milestone records the verified Colab routing evidence, website fleet simulation, scoped live Ollama inference, and remaining authenticated n8n verification. [Milestone record](SUPPORTING_TOOLS_MILESTONE.md).

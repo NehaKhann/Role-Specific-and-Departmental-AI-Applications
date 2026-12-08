@@ -42,3 +42,7 @@ Route distances and times can be directed. Use demands, vehicle capacities, serv
 Inspect installed model inventory, RAM, VRAM, disk and Docker before an install. Native Windows Ollama can reuse an existing host installation and avoids a container image transfer. Docker may align with a containerised stack if the image, persistent model volume and GPU passthrough are already available. Measure operation with a suitable installed model first. If none is available and transfer is approved, start with quantised Qwen2.5 1.5B, listed at about 986 MB, and evaluate 3B, listed at 1.9 GB, only if quality and memory allow. Start with 2K–4K context and measure KV cache, latency and GPU headroom. The 6 GB capacity alone does not establish a practical context limit. Use the deterministic facts view when inference is unavailable.
 
 Verify factual IDs and quantities against retrieved records. Bound payloads, time out provider calls and fail closed on inaccessible or missing records. Keep the assistant read-only.
+
+## Supporting tools milestone
+
+The milestone records the verified Colab routing evidence, website fleet simulation, scoped live Ollama inference, and remaining authenticated n8n verification. [Milestone record](SUPPORTING_TOOLS_MILESTONE.md).

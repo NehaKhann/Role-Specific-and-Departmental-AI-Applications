@@ -38,7 +38,7 @@ const liveCues={
   6:'00:00–00:35. Introduce one decision per mandatory topic, then move to the inventory control demonstration.',
   24:'00:35–02:00. Explain the three standalone order quantities and show saved evidence or the tested local calculator. State which decision tests were isolated and that final live form decisions remain pending.',
   32:'02:00–03:00. Compare the app MAE values using the same four held-out periods. Flag the independent notebook as pending.',
-  44:'03:00–03:55. Show the app route and comparable synthetic distance. Identify the exact fallback and the blocked native host.',
+  44:'03:00–03:55. Show app route fallback and saved selection options. Mention the independently verified Colab 45.17 to 36.20 km comparison separately.',
   45:'03:55–05:00. Point to the inspection alert and false alerts, summarise the four decisions and transition to the next department.',
 };
 
@@ -58,7 +58,8 @@ function header(slide,item,dark) {
   rule(slide,.76,6.84,12.58,6.84,dark?'515753':line);
   const footer=screenshots[item.n]||pairs[item.n]||item.n===47?'SUPPLYCHAIN IQ / ACTUAL CAPTURE / SYNTHETIC DATA':
     [23,24,26,27].includes(item.n)?'STANDALONE IMPLEMENTATION / SYNTHETIC DATA':
-    [28,29,30,31,32,33].includes(item.n)?'INDEPENDENT EXECUTION EVIDENCE PENDING':
+    [29,30].includes(item.n)?'SAVED COLAB EXECUTION / SYNTHETIC DATA':
+    [31,32,33].includes(item.n)?'INDEPENDENT EXECUTION EVIDENCE PENDING':
     'SUPPLYCHAIN IQ / INDUSTRIAL INTELLIGENCE';
   text(slide,footer,.76,6.99,7.2,.24,{fontSize:10,color:accent,bold:true,charSpacing:.8});
   if(sources[item.n]){
@@ -91,8 +92,9 @@ for (const item of slides) {
     imageName?'Original generated industrial illustration: presentation/evidence/'+imageName+'.png':
     [32,33].includes(item.n)?'Native exhibit using Batch 01 app API evidence':
     [23,24].includes(item.n)?'Exported n8n workflow and isolated decision tests':
-    [26,27].includes(item.n)?'Actual local Ollama API evidence':'Native editable PowerPoint';
-  const replacement=item.n>=28&&item.n<=33?'Independent evidence pending': [23,24,26,27].includes(item.n)?'Dedicated captures and final live approval evidence pending':'—';
+    [26,27].includes(item.n)?'Actual local Ollama API evidence':
+    [29,30].includes(item.n)?'Saved Colab notebook and CSV evidence in demos/route-optimisation':'Native editable PowerPoint';
+  const replacement=item.n>=31&&item.n<=33?'Independent evidence pending': [23,24,26,27].includes(item.n)?'Dedicated captures and final live approval evidence pending':'—';
   manifest.push('| '+[item.n,item.title,style,provenance,replacement].join(' | ')+' |');
 }
 function save(name,rows) {

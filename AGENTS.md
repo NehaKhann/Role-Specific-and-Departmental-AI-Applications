@@ -21,3 +21,7 @@ Prioritise the original four mandatory topics: demand forecasting (scikit-learn 
 The authorised interim deck carries verified standalone n8n and Ollama evidence and five essential Day 01 slides. Consult the current evidence directories and presentation sequence. Do not infer final form execution or website integration from the standalone evidence. Await consolidated Batch 02 before integrating supporting tools or claiming independent OR-Tools and scikit-learn results.
 
 The fixed master deck remains 50 slides: Parts 1–5 are 1–7, 8–20, 21–34, 35–47 and 48–50. Within Part 3 use only n8n 21–24, Ollama 25–27, OR-Tools 28–30, scikit-learn 31–33 and commercial examples 34. Keep the four required subjects and all 13 custom-app slides. Use the current workflow export for node names, give the actual independent evidence provenance, and label final live form execution, independent OR-Tools and scikit-learn, and app integration as pending until verified. Keep the five-minute Day 01 slot within the 30-minute five-day programme.
+
+## Supporting tools milestone
+
+Preserve the supplied independent routing notebook and keep its results distinct from the website fixture. Keep approvals simulated, use the canonical 50-slide deck, and await the independent scikit-learn materials. [Milestone record](documentation/SUPPORTING_TOOLS_MILESTONE.md).

@@ -2,13 +2,17 @@
 
 from contextlib import asynccontextmanager
 from datetime import datetime
+from hmac import compare_digest
+import json
+import os
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, Header, HTTPException, Query
 from pydantic import BaseModel, Field
 
 from .analytics import equipment_score, evaluate_forecast, solve_route
 from .db import AS_OF, database, initialise
+from .fleet import FleetRequest, compare_fleet
 from .operations import inventory, proposals, shipments, suppliers, supersede, warehouse
 from .providers import Assistant
 
@@ -188,6 +192,16 @@ def proposal_event(proposal_id: int):
                 "proposal": dict(proposal), "simulated": True, "delivery": "manual_preview"}
 
 
+@app.get("/integrations/n8n/feed/{proposal_id}")
+def n8n_proposal_feed(proposal_id: int, authorization: str | None = Header(None)):
+    token = os.environ.get("SCIQ_N8N_TOKEN", "")
+    if len(token) < 32:
+        raise HTTPException(503, "n8n feed is disabled.")
+    if not compare_digest((authorization or "").encode(), ("Bearer " + token).encode()):
+        raise HTTPException(401, "Bearer credential required.")
+    return {**proposal_event(proposal_id), "delivery": "authenticated_pull"}
+
+
 @app.get("/warehouse")
 def get_warehouse():
     with database() as db:
@@ -197,6 +211,30 @@ def get_warehouse():
 @app.get("/routes")
 def get_route(capacity: int = Query(10, ge=1, le=999), shift_minutes: int = Query(120, ge=1, le=720)):
     return solve_route(capacity, shift_minutes)
+
+
+@app.get("/fleet-plans/selection")
+def selected_fleet_plan():
+    with database() as db:
+        row = db.execute("SELECT payload, selected_at FROM fleet_selections WHERE id=1").fetchone()
+    return None if row is None else {**json.loads(row["payload"]), "selected_at": row["selected_at"]}
+
+
+@app.post("/fleet-plans")
+def fleet_plans(request: FleetRequest):
+    plans = compare_fleet(request)
+    if request.select is not None:
+        selected = next((plan for plan in plans if plan["id"] == request.select and plan["status"] == "feasible"), None)
+        if selected is None:
+            raise HTTPException(409, "Only a feasible proposed plan can be selected.")
+        payload = {"plan": selected, "inputs": request.model_dump(exclude={"select"}), "simulated": True}
+        with database() as db:
+            db.execute(
+                "INSERT INTO fleet_selections(id,payload) VALUES (1,?) "
+                "ON CONFLICT(id) DO UPDATE SET payload=excluded.payload, selected_at=CURRENT_TIMESTAMP",
+                (json.dumps(payload),),
+            )
+    return {"plans": plans, "selected": selected_fleet_plan()}
 
 
 @app.get("/maintenance")

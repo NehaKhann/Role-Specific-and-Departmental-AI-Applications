@@ -14,7 +14,7 @@ Transition — Next, introduce Presentation Roadmap.
 
 Main point — Follow five parts from the operational problem to an accountable decision.
 
-Discussion — Introduce the five parts in order. Part 3 covers selected existing tools and their separately evidenced implementations. Part 4 covers the custom website. The independent route and scikit-learn evidence is pending.
+Discussion — Introduce the five parts in order. Part 3 covers selected existing tools and their separately evidenced implementations. Part 4 covers the custom website. The route section uses the supplied Colab evidence. Independent scikit-learn evidence is pending.
 
 Panel cue — Reference slide. Open if the panel asks for detail on Presentation Roadmap.
 
@@ -284,9 +284,9 @@ Transition — Next, introduce Google OR-Tools: Capabilities and Business Use Ca
 
 ## 28. Google OR-Tools: Capabilities and Business Use Cases
 
-Main point — A solver searches for a feasible plan that improves an explicit objective.
+Main point — A capacitated routing solver minimises distance while serving each customer within fleet constraints.
 
-Discussion — Describe capacity and time dimensions. The independent tool implementation has not yet been supplied. Windows signing blocked the native module in the app host.
+Discussion — Colab hosts Python and native OR-Tools. No model training is involved. A feasible solution was found under the notebook search and no global optimum was established. The application uses a separate fixture.
 
 Panel cue — Reference slide. Open if the panel asks for detail on Google OR-Tools: Capabilities and Business Use Cases.
 
@@ -296,9 +296,9 @@ Reference — https://developers.google.com/optimization/routing
 
 ## 29. Independent Vehicle Routing Implementation
 
-Main point — Pending independent evidence. Define the input and verification protocol first.
+Main point — Six customers need 27 crates. Geographical grouping overloaded a 15-crate vehicle.
 
-Discussion — Use an approved runtime for native execution. Keep the notebook, solver status and reproducibility instructions with the evidence.
+Discussion — The initial geographical loads were 11 and 16. Manual reassignment produced valid 13/14 loads at 45.17 km. The notebook model uses straight-line distance and two 15-crate vehicles, with native routes loaded to 14 and 13. The saved matrix is independently recomputed from the route sequences.
 
 Panel cue — Reference slide. Open if the panel asks for detail on Independent Vehicle Routing Implementation.
 
@@ -306,9 +306,9 @@ Transition — Next, introduce Route Visualisation, Constraints and Optimisation
 
 ## 30. Route Visualisation, Constraints and Optimisation Results
 
-Main point — The app fallback provides a labelled comparison while the independent solver result is pending.
+Main point — Native OR-Tools found a feasible 36.20 km plan against the 45.17 km manual illustration.
 
-Discussion — These are verified app results for exact enumeration of three stops, not an independent OR-Tools result. Native Windows execution was blocked.
+Discussion — The notebook reports 8.97 km saved and 19.85% at full precision. Demand 27 versus capacity 26 fails. Adding V003 or V004 gives 31.32 km using three vehicles. Replacing V001 or V002 with V004 gives 36.20 km using two; V005 is excluded for maintenance. Fewer vehicles may be preferable even when a longer distance is involved. No measured savings or global optimum is claimed.
 
 Panel cue — Reference slide. Open if the panel asks for detail on Route Visualisation, Constraints and Optimisation Results.
 
@@ -378,9 +378,9 @@ Transition — Next, introduce Complete System Architecture.
 
 ## 37. Complete System Architecture
 
-Main point — Next.js proxies local REST to FastAPI. SQLite owns operational state.
+Main point — Next.js proxies local REST to FastAPI. SQLite records simulated decisions.
 
-Discussion — Use the editable diagram to distinguish local computation, the assistant boundary and pending full tool integration.
+Discussion — The native windows import remains blocked. Exact enumeration serves the small fixture there. The local Ollama service returned a verified scoped action. The token-protected n8n feed was tested at the API boundary; workflow delivery remains unverified.
 
 Panel cue — Reference slide. Open if the panel asks for detail on Complete System Architecture.
 
@@ -398,9 +398,9 @@ Transition — Next, introduce Machine Learning and Supporting Tool Integration.
 
 ## 39. Machine Learning and Supporting Tool Integration
 
-Main point — Implemented analytics and optional adapters have different validation states.
+Main point — Measured results carry their engine and evidence scope.
 
-Discussion — The standalone runs do not prove website integration. The application serves offline scoped facts, and the n8n and Ollama end-to-end application integrations are pending.
+Discussion — The site model uses a schema to select allowed actions from source facts. Offline facts remain the resilient default. The n8n consumer is pending and OR-Tools Colab values do not apply to the website.
 
 Panel cue — Reference slide. Open if the panel asks for detail on Machine Learning and Supporting Tool Integration.
 
@@ -430,7 +430,7 @@ Transition — Next, introduce Replenishment Automation and Human Approval.
 
 Main point — SupplyChain IQ records a simulated approval against a named proposal revision.
 
-Discussion — The application invalidates stale pending proposals on changes and never runs a real purchase. An n8n preview contract exists; live n8n delivery into this site is pending.
+Discussion — The app guards against stale revisions. The opt-in n8n feed is read-only, bearer-protected and API-tested. Workflow consumption and live form-branch verification are pending. Standalone 435 units and app glove 150 units are different datasets.
 
 Panel cue — Reference slide. Open if the panel asks for detail on Replenishment Automation and Human Approval.
 
@@ -448,11 +448,11 @@ Transition — Next, introduce Route Optimisation and Logistics Visibility.
 
 ## 44. Route Optimisation and Logistics Visibility
 
-Main point — Transport planning and shipment alerts use separate verified app exhibits.
+Main point — Compare fleet recovery, save a simulated plan and review shipment exceptions.
 
-Discussion — The route view compares 30 to 29 synthetic km under the exact fallback. The shipment view uses simulated event freshness; it is not live GPS.
+Discussion — The fleet planner capture and API verified a 9-crate demand against 8 assigned capacity. Add or replace suggestions recovered feasible 37 km routes in the app fixture. All selections are simulated. Windows native loading remains blocked.
 
-Panel cue — 03:00–03:55. Show the app route and comparable synthetic distance. Identify the exact fallback and the blocked native host.
+Panel cue — 03:00–03:55. Show app route fallback and saved selection options. Mention the independently verified Colab 45.17 to 36.20 km comparison separately.
 
 Transition — Next, introduce Predictive Maintenance and Equipment Monitoring.
 
@@ -468,9 +468,9 @@ Transition — Next, introduce AI Operations Assistant.
 
 ## 46. AI Operations Assistant
 
-Main point — The custom website retrieves source facts in offline mode today.
+Main point — Live local inference selects an action; the site supplies the quantities.
 
-Discussion — The scoped record and missing-data response are verified. The local adapter exists but the standalone model evidence does not prove live website inference.
+Discussion — The API request returned live_inference from qwen2.5:3b on the glove fixture. The record shows stock 120, trigger 200 and suggested 150. If live inference fails validation, return offline facts. The earlier screenshot shows that fallback.
 
 Panel cue — Reference slide. Open if the panel asks for detail on AI Operations Assistant.
 
@@ -488,9 +488,9 @@ Transition — Next, introduce Measuring Business Value and Verified Results.
 
 ## 48. Measuring Business Value and Verified Results
 
-Main point — Report measured synthetic outcomes, then state what a real pilot would need.
+Main point — Compare synthetic outcomes within their own fixtures.
 
-Discussion — Do not claim ROI. Use matched comparison windows, service and inventory outcomes, and review the cost of false alarms.
+Discussion — No measured fuel, operating-cost or ROI claims. Compare equal customer coverage and disclose that the manual route is only a feasible illustration.
 
 Panel cue — Reference slide. Open if the panel asks for detail on Measuring Business Value and Verified Results.
 
@@ -498,9 +498,9 @@ Transition — Next, introduce Enterprise Implementation Roadmap, Security and L
 
 ## 49. Enterprise Implementation Roadmap, Security and Limitations
 
-Main point — Separate verified local capabilities from the integration and security backlog.
+Main point — Validate tool behaviour, permissions and real operations before expanding the demo.
 
-Discussion — Use authenticated actors, approval expiry, traceable facts and private deployment. Native OR-Tools needs an approved runtime. Remaining independent inputs and app integration await Batch 02.
+Discussion — Windows Code Integrity blocks the local native extension. The app has a bounded fallback and a supported Linux CI verification gate. Keep the n8n feed on loopback with an opt-in secret and preserve live Ollama validation and offline fallback.
 
 Panel cue — Reference slide. Open if the panel asks for detail on Enterprise Implementation Roadmap, Security and Limitations.
 

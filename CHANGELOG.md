@@ -16,3 +16,7 @@
 - Added the Day 1 editable reference deck, speaker notes and scheduled panel walkthrough.
 - Added reproducible generation, structural checks and initial repository governance.
 - Documented the planned application and evaluation gates.
+
+## Supporting tools milestone
+
+The milestone records the verified Colab routing evidence, website fleet simulation, scoped live Ollama inference, and remaining authenticated n8n verification. [Milestone record](documentation/SUPPORTING_TOOLS_MILESTONE.md).

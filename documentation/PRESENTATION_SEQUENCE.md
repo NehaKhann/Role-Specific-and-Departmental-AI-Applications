@@ -11,3 +11,7 @@ Use these five essential slides from the canonical 50-slide deck. The other 45 s
 | 03:55–05:00 | 45 | Show the app asset flag and explain seven detections and six false alerts. Name the human inspection decision. Recap the four topics and transition by five minutes. |
 
 **Backup.** Use slide 23 for exported workflow structure and slide 26 for the saved Ollama response. If there is no usable editor or form, show the isolated decision tests and state that final live form validation remains pending. Keep route and maintenance captures on screen when the custom site is unavailable. Keep the standalone quantities separate from the custom application’s 150-unit glove draft.
+
+## Supporting tools milestone
+
+The milestone records the verified Colab routing evidence, website fleet simulation, scoped live Ollama inference, and remaining authenticated n8n verification. [Milestone record](SUPPORTING_TOOLS_MILESTONE.md).

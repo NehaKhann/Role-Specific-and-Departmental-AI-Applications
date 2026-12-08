@@ -36,6 +36,17 @@ async function main() {
       await page.getByRole("heading", { name: heading, exact: true }).waitFor({ timeout: 60000 });
       await page.getByText("Loading records…", { exact: true }).first().waitFor({ state: "hidden", timeout: 60000 });
       assert.deepEqual(await page.locator('.notice.error[role="alert"]').allTextContents(), [], name);
+      if (name === "routing") {
+        await page.getByRole("button", { name: "Compare fleet alternatives" }).click();
+        await page.getByText("Demand exceeds available capacity.", { exact: true }).waitFor();
+        await page.getByLabel("Review a feasible plan").selectOption("Replace APP-01 with APP-03");
+        await page.getByRole("button", { name: "Save simulated selection" }).click();
+        await page.getByText("Latest simulated selection:", { exact: true }).waitFor();
+        const fleetPanel = page.locator("section").filter({
+          has: page.getByRole("heading", { name: "Fleet recovery planner", exact: true }),
+        });
+        await fleetPanel.screenshot({ path: path.resolve(output, "../../presentation/evidence/fleet-planner.png") });
+      }
       if (name === "assistant") {
         await page.getByRole("button", { name: "Ask", exact: true }).click();
         await page.getByText("Read-only facts retrieved directly", { exact: false }).waitFor();

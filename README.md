@@ -109,3 +109,7 @@ Pending implementation, rehearsal and approval to share.
 ## Licence and author
 
 No project licence has been granted. MIT is proposed for first-party code subject to author approval. Check third-party model and media terms before redistribution. Author credit can be added when supplied.
+
+## Supporting tools milestone
+
+The milestone records the verified Colab routing evidence, website fleet simulation, scoped live Ollama inference, and remaining authenticated n8n verification. [Milestone record](documentation/SUPPORTING_TOOLS_MILESTONE.md).

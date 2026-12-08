@@ -31,9 +31,9 @@ PNG exhibits are actual local application captures or clearly identified generat
 | 25 | Ollama: Local LLM Capabilities and Enterprise Use Cases | Editorial comparison columns | Native editable PowerPoint | — |
 | 26 | Independent AI Supply Chain Analyst | Recorded API response excerpt | Actual local Ollama API evidence | Dedicated captures and final live approval evidence pending |
 | 27 | Actual Ollama Inference and n8n REST API Integration | REST request and validation path | Actual local Ollama API evidence | Dedicated captures and final live approval evidence pending |
-| 28 | Google OR-Tools: Capabilities and Business Use Cases | Editorial comparison columns | Native editable PowerPoint | Independent evidence pending |
-| 29 | Independent Vehicle Routing Implementation | Ruled evidence rows | Native editable PowerPoint | Independent evidence pending |
-| 30 | Route Visualisation, Constraints and Optimisation Results | Editorial comparison columns | Native editable PowerPoint | Independent evidence pending |
+| 28 | Google OR-Tools: Capabilities and Business Use Cases | Editorial comparison columns | Native editable PowerPoint | — |
+| 29 | Independent Vehicle Routing Implementation | Editable Colab distance heatmap and capacity comparison | Saved Colab notebook and CSV evidence in demos/route-optimisation | — |
+| 30 | Route Visualisation, Constraints and Optimisation Results | Recorded Colab route chart and recovery choices | Saved Colab notebook and CSV evidence in demos/route-optimisation | — |
 | 31 | Scikit-learn: Capabilities and Business Use Cases | Editorial comparison columns | Native editable PowerPoint | Independent evidence pending |
 | 32 | Demand Forecasting Implementation and Model Comparison | Editable app forecast chart | Native exhibit using Batch 01 app API evidence | Independent evidence pending |
 | 33 | Predictive Maintenance and Anomaly Detection Results | App anomaly evaluation table | Native exhibit using Batch 01 app API evidence | Independent evidence pending |
@@ -47,10 +47,10 @@ PNG exhibits are actual local application captures or clearly identified generat
 | 41 | Inventory Intelligence and Dynamic Reorder Calculations | Annotated actual application capture | Actual app captures: presentation/evidence/inventory.png | — |
 | 42 | Replenishment Automation and Human Approval | Annotated actual application capture | Actual app captures: presentation/evidence/approvals.png | — |
 | 43 | Warehouse Analytics and Supplier Performance | Two actual application captures | Actual app captures: presentation/evidence/warehouse.png, presentation/evidence/suppliers.png | — |
-| 44 | Route Optimisation and Logistics Visibility | Two actual application captures | Actual app captures: presentation/evidence/routing.png, presentation/evidence/shipments.png | — |
+| 44 | Route Optimisation and Logistics Visibility | Two actual application captures | Actual app captures: presentation/evidence/fleet-planner.png, presentation/evidence/shipments.png | — |
 | 45 | Predictive Maintenance and Equipment Monitoring | Annotated actual application capture | Actual app captures: presentation/evidence/maintenance.png | — |
-| 46 | AI Operations Assistant | Annotated actual application capture | Actual app captures: presentation/evidence/assistant.png | — |
+| 46 | AI Operations Assistant | Actual offline UI capture and verified live provider result | Actual app captures: presentation/evidence/assistant.png | — |
 | 47 | End-to-End Application Demonstration | Four-application-screen evidence sequence | Actual app captures: presentation/evidence/forecasting.png, presentation/evidence/approvals.png, presentation/evidence/routing.png, presentation/evidence/maintenance.png | — |
 | 48 | Measuring Business Value and Verified Results | Ruled evidence rows | Native editable PowerPoint | — |
-| 49 | Enterprise Implementation Roadmap, Security and Limitations | Stepped sequence | Native editable PowerPoint | — |
+| 49 | Enterprise Implementation Roadmap, Security and Limitations | Ruled evidence rows | Native editable PowerPoint | — |
 | 50 | Conclusion: From AI Knowledge to Practical Implementation | Editorial close | Native editable PowerPoint | — |

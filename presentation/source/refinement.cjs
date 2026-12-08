@@ -12,7 +12,7 @@ const screenshots = {
 const pairs = {
   40:[['dashboard','Executive dashboard'],['forecasting','Demand Forecasting']],
   43:[['warehouse','Warehouse intelligence'],['suppliers','Supplier performance']],
-  44:[['routing','Route optimisation · exact fallback'],['shipments','Logistics visibility · simulated']],
+  44:[['fleet-planner','Fleet recovery · exact fallback'],['shipments','Logistics visibility · simulated']],
 };
 const showcase = [
   ['forecasting','Forecast demand'],['approvals','Review inventory'],

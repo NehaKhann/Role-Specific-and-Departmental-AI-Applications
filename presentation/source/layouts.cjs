@@ -5,6 +5,8 @@ const { evidence, screenshots, standalone, workflow, pairs: capturePairs, showca
 const palette = { graphite:'191D20', slate:'303638', ivory:'F5F0E6', paper:'FFFCF5',
   copper:'B77950', bronze:'854C2C', lime:'C3DD78', green:'617B2C', muted:'5A584E', line:'D9D0C1' };
 const media = name => path.join(__dirname, '../evidence', name + '.png');
+const colabAsset = name => path.join(__dirname, '../../demos/route-optimisation', name);
+const websiteAI = require('../../demos/ollama/website-assistant-execution.json');
 function picture(file,x,y,w,h,topCrop=false) {
   const png=fs.readFileSync(file);
   const ratio=png.readUInt32BE(16)/png.readUInt32BE(20);
@@ -215,9 +217,9 @@ function layouts(deck) {
     rule(s,6.65,4.27,6.65,4.78,bronze,1.6);
     rule(s,2.47,4.78,10.86,4.78,bronze,1.25);
     const lower=[
-      [.80,'Compute services','pandas / NumPy / scikit-learn\nOR-Tools adapter or exact fallback'],
-      [5.02,'Assistant','Offline facts verified\nOllama adapter; inference pending'],
-      [9.22,'n8n boundary','Event preview implemented\nWorkflow delivery pending'],
+      [.80,'Compute services','Forecast / anomaly / fleet planning\nNative or exact fallback'],
+      [5.02,'Assistant','Live local Ollama verified\nScoped facts and offline fallback'],
+      [9.22,'n8n boundary','Bearer-protected feed tested\nWorkflow consumption pending'],
     ];
     lower.forEach(([x,label,detail])=>{
       rule(s,x+1.64,4.78,x+1.64,5.05,bronze,1.25,true);
@@ -225,6 +227,54 @@ function layouts(deck) {
       text(s,label,x+.16,5.18,2.94,.38,{fontSize:16,bold:true,color:bronze});
       text(s,detail,x+.16,5.63,2.94,.60,{fontSize:13});
     });
+  }
+  function colabMatrix(s) {
+    const rows=fs.readFileSync(colabAsset('02_distance_matrix.csv'),'utf8').trim().split(/\r?\n/).map(row=>row.split(','));
+    const shades=['F2E8D6','EDD6BC','D3A984','B77950','844929'];
+    rows.forEach((row,j)=>row.forEach((value,i)=>{
+      const x=.82+i*.89, y=2.89+j*.43;
+      if(i&&j) {
+        const shade=Math.min(4,Math.floor(Number(value)/2));
+        rect(s,x,y,.87,.41,shades[shade]);
+        text(s,Number(value).toFixed(1),x,y,.87,.40,{align:'center',fontSize:13,color:shade>=3?ivory:graphite});
+      } else text(s,value==='Warehouse'?'Depot':value,x,y,.87,.40,{align:'center',fontSize:12,bold:true});
+    }));
+    text(s,'Colab fixture · straight-line km',.84,6.38,6.96,.26,{fontSize:12,bold:true,color:bronze});
+    const steps=[
+      ['Demand','6 customers · 27 crates'],
+      ['Geographic grouping','11 / 16 crates · one overload'],
+      ['Manual reassignment','13 / 14 crates · 45.17 km'],
+      ['OR-Tools search','14 / 13 crates · all six served'],
+    ];
+    steps.forEach(([label,detail],i)=>{
+      const y=2.97+i*.86;
+      rule(s,8.20,y,12.49,y,line);
+      text(s,label,8.20,y+.06,4.28,.31,{fontSize:14,bold:true,color:bronze});
+      text(s,detail,8.20,y+.39,4.29,.37,{fontSize:17});
+    });
+  }
+  function colabResults(s) {
+    const file=colabAsset('03_manual_vs_optimized_routes.png');
+    s.addImage({path:file,...picture(file,.74,2.87,7.49,3.67),
+      altText:'Actual notebook manual and native OR-Tools route comparison'});
+    text(s,'8.97 km saved',8.50,2.95,4.04,.56,{fontSize:28,bold:true,color:bronze});
+    text(s,'19.85% on the illustrative manual baseline',8.51,3.55,3.99,.54,{fontSize:16});
+    rule(s,8.49,4.25,12.48,4.25,line);
+    text(s,'Recovery when 26 crates cannot serve 27',8.51,4.35,3.96,.50,{fontSize:15,bold:true});
+    text(s,'Add V003 or V004\n3 vehicles · 31.32 km',8.51,4.92,4.02,.60,{fontSize:15});
+    text(s,'Replace V001 or V002 with V004\n2 vehicles · 36.20 km',8.51,5.66,3.98,.67,{fontSize:15});
+  }
+  function websiteInference(s) {
+    const fact=websiteAI.facts[0];
+    const file=media('assistant');
+    s.addImage({path:file,...picture(file,.80,3.03,7.75,2.4),
+      altText:'Actual SupplyChain IQ assistant module on synthetic data'});
+    text(s,'Earlier UI capture · verified offline facts view',.82,5.63,7.55,.41,{fontSize:15,bold:true,color:bronze});
+    rect(s,8.87,2.90,3.62,3.63,graphite);
+    text(s,'LIVE API CHECK',9.03,3.14,3.31,.36,{fontSize:15,bold:true,color:lime});
+    text(s,fact.sku+' · Ollama',9.03,3.58,3.25,.50,{fontSize:20,color:ivory});
+    text(s,'Stock '+fact.stock+' · trigger '+fact.trigger+'\nSuggested '+fact.suggested_units+' units',9.03,4.18,3.10,.63,{fontSize:15,color:ivory});
+    text(s,websiteAI.recommendation,9.03,5.06,3.19,1.10,{fontSize:14,color:ivory,valign:'top'});
   }
   function pipelines(s,item) {
     const lanes=pairs(item);
@@ -402,6 +452,9 @@ function layouts(deck) {
     spine:['Connected decision timeline',spine], bands:['Ruled evidence rows',bands],
     dual:['Two actual application captures',pairedCapture], screenshot:['Annotated actual application capture',screenshot],
     appdemo:['Four-application-screen evidence sequence',appDemo],
+    colabmatrix:['Editable Colab distance heatmap and capacity comparison',colabMatrix],
+    colabresults:['Recorded Colab route chart and recovery choices',colabResults],
+    websiteai:['Actual offline UI capture and verified live provider result',websiteInference],
   };
   function design(item) {
     if (!exhibits[item.layout]) throw new Error('Unknown layout: '+item.layout);

@@ -1,0 +1,128 @@
+{
+  "plans": [
+    {
+      "id": "Assigned fleet",
+      "assigned_vehicles": 2,
+      "capacity": 8,
+      "demand": 9,
+      "capacity_utilisation": 112.5,
+      "status": "infeasible",
+      "reason": "Demand exceeds available capacity."
+    },
+    {
+      "id": "Add C",
+      "assigned_vehicles": 3,
+      "capacity": 14,
+      "demand": 9,
+      "capacity_utilisation": 64.29,
+      "status": "feasible",
+      "engine": "enumeration",
+      "trips": [
+        {
+          "vehicle": "A",
+          "capacity": 4,
+          "load": 3,
+          "stops": [
+            "Distribution centre",
+            "North hub",
+            "Distribution centre"
+          ],
+          "distance_km": 12,
+          "minutes": 29
+        },
+        {
+          "vehicle": "C",
+          "capacity": 6,
+          "load": 6,
+          "stops": [
+            "Distribution centre",
+            "Harbour centre",
+            "Service depot",
+            "Distribution centre"
+          ],
+          "distance_km": 25,
+          "minutes": 60
+        }
+      ],
+      "vehicles_used": 2,
+      "distance_km": 37
+    },
+    {
+      "id": "Replace A with C",
+      "assigned_vehicles": 2,
+      "capacity": 10,
+      "demand": 9,
+      "capacity_utilisation": 90.0,
+      "status": "feasible",
+      "engine": "enumeration",
+      "trips": [
+        {
+          "vehicle": "C",
+          "capacity": 6,
+          "load": 5,
+          "stops": [
+            "Distribution centre",
+            "North hub",
+            "Harbour centre",
+            "Distribution centre"
+          ],
+          "distance_km": 23,
+          "minutes": 56
+        },
+        {
+          "vehicle": "B",
+          "capacity": 4,
+          "load": 4,
+          "stops": [
+            "Distribution centre",
+            "Service depot",
+            "Distribution centre"
+          ],
+          "distance_km": 14,
+          "minutes": 33
+        }
+      ],
+      "vehicles_used": 2,
+      "distance_km": 37
+    },
+    {
+      "id": "Replace B with C",
+      "assigned_vehicles": 2,
+      "capacity": 10,
+      "demand": 9,
+      "capacity_utilisation": 90.0,
+      "status": "feasible",
+      "engine": "enumeration",
+      "trips": [
+        {
+          "vehicle": "A",
+          "capacity": 4,
+          "load": 3,
+          "stops": [
+            "Distribution centre",
+            "North hub",
+            "Distribution centre"
+          ],
+          "distance_km": 12,
+          "minutes": 29
+        },
+        {
+          "vehicle": "C",
+          "capacity": 6,
+          "load": 6,
+          "stops": [
+            "Distribution centre",
+            "Harbour centre",
+            "Service depot",
+            "Distribution centre"
+          ],
+          "distance_km": 25,
+          "minutes": 60
+        }
+      ],
+      "vehicles_used": 2,
+      "distance_km": 37
+    }
+  ],
+  "selected": null
+}

@@ -1,0 +1,5 @@
+Scenario,Capacity,Status,Distance (km),Trips Used
+Original Failed Plan,26,No solution,,
+Add Another Vehicle,39,Feasible,31.318,3.0
+Upgrade One Vehicle,28,Feasible,36.204,2.0
+Arrange Additional Trip,39,Feasible,31.318,3.0
