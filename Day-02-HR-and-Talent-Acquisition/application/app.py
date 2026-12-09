@@ -1,0 +1,218 @@
+"""TalentMatch AI local FastAPI workspace."""
+from contextlib import asynccontextmanager
+import argparse
+import hmac
+import os
+from pathlib import Path
+
+from fastapi import FastAPI, Request, HTTPException
+from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.staticfiles import StaticFiles
+from jinja2 import Environment, FileSystemLoader, select_autoescape
+from starlette.concurrency import run_in_threadpool
+
+from auth import can_view, digest, login, provision, require_user, ROLES
+from actions import ACTIONS, TRANSITIONS, execute, field, get, number
+from intelligence import extract_pdf, generate, policy_answer, semantic_evidence, skill_evidence, workforce_forecast
+from storage import database, initialise
+from workspace import PAGES, QUERIES, forms
+
+BASE = Path(__file__).resolve().parent
+templates = Environment(loader=FileSystemLoader(BASE/"templates"),autoescape=select_autoescape())
+
+
+@asynccontextmanager
+async def lifespan(_):
+    initialise()
+    yield
+
+
+app=FastAPI(title="TalentMatch AI",lifespan=lifespan)
+app.mount("/static",StaticFiles(directory=BASE/"static"),name="static")
+
+
+def render(name,status=200,**context):
+    return HTMLResponse(templates.get_template(name).render(**context),status_code=status)
+
+
+@app.get("/health")
+def health():
+    return {"status":"ok","scope":"synthetic local demonstration"}
+
+
+@app.get("/login")
+def login_form():
+    return render("login.html")
+
+
+@app.post("/login")
+async def sign_in(request:Request):
+    origin=request.headers.get("origin")
+    if origin and origin!=str(request.base_url).rstrip("/"):
+        raise HTTPException(403,"Sign in from the local application.")
+    form=await request.form()
+    try:
+        token=await run_in_threadpool(login,str(form.get("email","")).strip().lower(),str(form.get("password","")))
+    except HTTPException as error:
+        return render("login.html",error.status_code,error=error.detail)
+    result=RedirectResponse("/",303)
+    result.set_cookie("talent_session",token,httponly=True,samesite="strict",max_age=8*3600)
+    return result
+
+
+@app.post("/logout")
+async def sign_out(request:Request):
+    user,token=require_user(request)
+    form=await request.form()
+    verify_form(token,form)
+    with database() as db:
+        db.execute("DELETE FROM sessions WHERE token=? AND user_id=?",(digest(token),user["id"]))
+    response=RedirectResponse("/login",303)
+    response.delete_cookie("talent_session")
+    return response
+
+
+def verify_form(token, form):
+    supplied=str(form.get("csrf",""))
+    if not hmac.compare_digest(supplied.encode(),digest("form:"+token).encode()):
+        raise HTTPException(403,"Reload the page before submitting.")
+
+
+def get_view(db, user, module, query="", submitted=None, result=None, error=None):
+    staff=user["role"] in {"Administrator","Recruiter","Hiring manager"}
+    allowed=lambda action: action in ACTIONS and user["role"] in ACTIONS[action][1]
+    opts=lambda sql: db.execute(sql).fetchall()
+    permitted = [key for key in PAGES if can_view(user,key)]
+    rows, heads = [], []
+    if module in QUERIES:
+        sql,labels=QUERIES[module]
+        heads=labels.split("|")
+        rows=[row for row in db.execute(sql) if not query or query.casefold() in " ".join(str(value) for value in row).casefold()]
+    if module=="portal":
+        heads=["Number","Vacancy","Status"]
+        rows=db.execute("SELECT c.id,j.title,c.status FROM candidates c JOIN jobs j ON c.job_id=j.id WHERE c.owner=?",(user["id"],)).fetchall()
+    available=forms(module,
+        opts("SELECT id,department FROM plans") if staff else [],
+        opts("SELECT id,title FROM jobs WHERE status='Open'"),
+        opts("SELECT id,name FROM candidates") if staff else [],
+        opts("SELECT id,name FROM employees WHERE status='Active'") if staff else [],
+        opts("SELECT id,'Approved offer #'||id FROM offers WHERE status='Approved'") if staff else [])
+    aids={"match":"skills","gaps":"learning","ask":"assistant"}
+    available=[entry for entry in available if allowed(entry[0]) or aids.get(entry[0])==module]
+    status_actions=[(action, transitions) for action,(_,transitions) in TRANSITIONS.items()
+                    if allowed(action) and ACTIONS[action][0]==module]
+    counts=[]
+    if staff and module in {"dashboard","analytics","onboarding"}:
+        for title,table in (("Open vacancies","jobs WHERE status='Open'"),("Applications","candidates"),
+                            ("Active employees","employees WHERE status='Active'"),("Open onboarding tasks","tasks WHERE status<>'Completed'")):
+            counts.append((title,db.execute("SELECT COUNT(*) FROM "+table).fetchone()[0]))
+        if module=="onboarding":
+            counts.append(("Completed tasks",db.execute("SELECT COUNT(*) FROM tasks WHERE status='Completed'").fetchone()[0]))
+    audit=db.execute("SELECT created,actor,action,entity,record FROM audit ORDER BY id DESC LIMIT 8").fetchall() if module=="analytics" and staff else []
+    return dict(module=module,pages=PAGES,permitted=permitted,user=user,rows=rows,heads=heads,query=query,forms=available,
+                status_actions=status_actions,counts=counts,audit=audit,result=result,error=error,submitted=submitted or {},
+                forecast=workforce_forecast() if module=="planning" else None)
+
+
+async def assist(module, form):
+    action=form.get("action")
+    if action=="draft" and module=="jobs":
+        title,skills=field(form,"title"),field(form,"skills")
+        draft=await run_in_threadpool(generate,
+          f"Draft a concise inclusive job description for {title}, requiring {skills}. Use job-related criteria. Do not invent pay, benefits or requirements.")
+        return {"text":"Local Ollama draft" if draft else "Deterministic template. Local model unavailable.",
+                "draft":draft or f"{title}\nResponsibilities: describe the work and expected outcomes.\nRequired skills: {skills}."}
+    if action in {"interview-draft","onboarding-draft","communication"}:
+        expected={"interview-draft":"interviews","onboarding-draft":"onboarding","communication":"assistant"}
+        if expected[action]!=module:
+            raise HTTPException(403,"Action unavailable in this module.")
+        context=field(form,"context",1000)
+        kind={"interview-draft":"structured job-related interview questions","onboarding-draft":"an onboarding message","communication":"an HR message"}[action]
+        output=await run_in_threadpool(generate,f"Draft {kind} for this synthetic context: {context}. Do not invent facts or make employment decisions.")
+        return {"text":"Local Ollama draft" if output else "Deterministic template. Local model unavailable.","draft":output or f"Draft {kind}: {context}. Confirm details before sending."}
+    if action=="match" and module=="skills":
+        with database() as db:
+            candidate=get(db,"candidates",number(form,"candidate"))
+            required=get(db,"jobs",candidate["job_id"])["skills"]
+        literal=skill_evidence(required,candidate["resume"])
+        suggested=await run_in_threadpool(semantic_evidence,required,candidate["resume"])
+        return {"text":"Human review required. Similarity suggests passages; it does not measure qualification.",
+          "literal":literal,"semantic":suggested,"show_semantic":True}
+    if action=="gaps" and module=="learning":
+        with database() as db:
+            employee=get(db,"employees",number(form,"employee"))
+        literal=skill_evidence(field(form,"required"),employee["skills"])
+        return {"text":"Text evidence comparison. A missing match suggests a training discussion; confirm evidence with the employee.",
+                "literal":literal}
+    if action=="ask" and module=="assistant":
+        answer,sources=await run_in_threadpool(policy_answer,field(form,"question",500))
+        return {"text":answer,"sources":sources}
+    raise HTTPException(403,"This action is unavailable.")
+
+
+@app.api_route("/",methods=["GET","POST"],response_class=HTMLResponse)
+async def home(request:Request,module:str="",q:str=""):
+    try:
+        user,token=require_user(request)
+    except HTTPException:
+        if request.method=="GET":
+            return RedirectResponse("/login",303)
+        raise
+    module=module or ("portal" if user["role"]=="Applicant" else "dashboard")
+    if module not in PAGES or not can_view(user,module):
+        raise HTTPException(403,"This module is unavailable for your role.")
+    result=None
+    error=None
+    submitted={}
+    status=200
+    if request.method=="POST":
+        async with request.form(max_files=1,max_fields=16,max_part_size=16000) as form:
+            verify_form(token,form)
+            submitted={k:v for k,v in form.items() if isinstance(v,str)}
+            action=form.get("action")
+            try:
+                if action in ACTIONS:
+                    if ACTIONS[action][0]!=module or user["role"] not in ACTIONS[action][1]:
+                        raise HTTPException(403,"Action unavailable for this module or role.")
+                    text=None
+                    upload=form.get("pdf")
+                    if action=="apply" and getattr(upload,"filename",""):
+                        raw=await upload.read(2_000_001)
+                        if len(raw)>2_000_000:
+                            raise HTTPException(422,"Use a PDF or text upload of at most 2 MB.")
+                        try:
+                            if raw.startswith(b"%PDF"):
+                                text=extract_pdf(raw)
+                            elif upload.filename.lower().endswith(".txt"):
+                                text=raw.decode("utf-8-sig").strip()[:12000]
+                                if not text or "\x00" in text:
+                                    raise ValueError("The text file has no readable content.")
+                            else:
+                                raise ValueError("Use a readable PDF or UTF-8 text file.")
+                        except ValueError as exc:
+                            raise HTTPException(422,str(exc)) from exc
+                    with database() as db:
+                        execute(db,user,form,text)
+                    return RedirectResponse("/?module="+module+"&saved=1",303)
+                result=await assist(module,form)
+                if action=="draft":
+                    submitted["description"]=result["draft"]
+            except HTTPException as exc:
+                error,status=exc.detail,exc.status_code
+    with database() as db:
+        data=get_view(db,user,module,q[:100],submitted,result,error)
+    return render("workspace.html",status,**data,csrf=digest("form:"+token),
+                  saved=request.query_params.get("saved")=="1")
+
+
+if __name__=="__main__":
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--provision",choices=ROLES)
+    parser.add_argument("--email")
+    args=parser.parse_args()
+    if args.provision:
+        from getpass import getpass
+        provision(args.provision,args.email or "",getpass("Synthetic account password: "))
+    else:
+        import uvicorn
+        uvicorn.run(app,host="127.0.0.1",port=int(os.getenv("TALENT_PORT","3102")))

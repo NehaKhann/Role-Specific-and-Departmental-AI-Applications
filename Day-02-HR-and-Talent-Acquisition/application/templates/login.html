@@ -1,0 +1,5 @@
+﻿<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>TalentMatch AI · Sign in</title><link rel="stylesheet" href="/static/style.css"></head>
+<body class="login"><main><p class="eyebrow">Day 02 · Human Resources &amp; Talent Acquisition</p><h1>TalentMatch AI</h1><p>Sign in to the synthetic workforce and recruitment workspace.</p>
+{% if error %}<p class="alert" role="alert">{{error}}</p>{% endif %}
+<form method="post" action="/login"><label>Synthetic email<input name="email" type="email" maxlength="120" required autocomplete="username"></label>
+<label>Password<input name="password" type="password" maxlength="256" required autocomplete="current-password"></label><button>Sign in</button></form></main></body></html>

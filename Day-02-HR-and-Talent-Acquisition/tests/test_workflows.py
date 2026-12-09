@@ -1,0 +1,111 @@
+﻿import os
+import re
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"application"))
+from fastapi.testclient import TestClient
+from app import app
+from auth import provision
+from intelligence import embeddings, generate, policy_answer, workforce_forecast
+from storage import database
+from workspace import PAGES
+
+PASSWORD="test-only-local-password"
+
+class TalentTest(unittest.TestCase):
+    def setUp(self):
+        folder=self.enterContext(tempfile.TemporaryDirectory())
+        self.enterContext(patch.dict(os.environ,{"TALENT_DB":str(Path(folder)/"test.sqlite")}))
+        self.client=self.enterContext(TestClient(app))
+        for name,role in (("admin","Administrator"),("person","Applicant"),("recruiter","Recruiter"),
+                          ("manager","Hiring manager"),("employee","Employee")):
+            provision(role,name+"@example.test",PASSWORD)
+
+    def sign_in(self,name):
+        response=self.client.post("/login",data={"email":name+"@example.test","password":PASSWORD},follow_redirects=False)
+        self.assertEqual(response.status_code,303)
+        self.assertIn("httponly",response.headers["set-cookie"].lower())
+
+    def send(self,module,action,expected=303,files=None,**data):
+        page=self.client.get("/",params={"module":module})
+        token=re.search(r'name="csrf" value="([^"]+)',page.text).group(1)
+        response=self.client.post("/",params={"module":module},data={"csrf":token,"action":action,**data},
+                                  files=files,follow_redirects=False)
+        self.assertEqual(response.status_code,expected,response.text[:300])
+        return response
+
+    def test_pages_and_roles(self):
+        self.assertEqual(self.client.get("/",follow_redirects=False).status_code,303)
+        self.assertEqual(self.client.post("/login",data={"email":"admin@example.test","password":"wrong"}).status_code,401)
+        self.sign_in("admin")
+        for name in PAGES:
+            self.assertEqual(self.client.get("/",params={"module":name}).status_code,200,name)
+        self.assertEqual(self.client.post("/?module=jobs",data={"action":"job"}).status_code,403)
+        self.sign_in("person")
+        self.assertEqual(self.client.get("/?module=employees").status_code,403)
+        self.sign_in("employee")
+        self.assertEqual(self.client.get("/?module=applications").status_code,403)
+
+    def test_recruitment_onboarding_and_records(self):
+        self.sign_in("admin")
+        self.send("planning","plan",department="Planning",positions="2",rationale="Synthetic demand")
+        self.send("jobs","job",plan="2",title="Test Analyst",skills="Python, SQL",description="Reviewed duties")
+        self.send("jobs","job-status",id="2",status="Open")
+        self.sign_in("person")
+        self.send("portal","apply",name="Synthetic Candidate",job="2",files={"pdf":("bad.pdf",b"bad","application/pdf")},expected=422)
+        self.send("portal","apply",name="Synthetic Candidate",job="2",files={"pdf":("sample.txt",b"Python reports; SQL validation.","text/plain")})
+        self.send("portal","apply",name="Synthetic Candidate",job="2",resume="Duplicate",expected=409)
+        self.sign_in("recruiter")
+        self.send("interviews","interview",candidate="1",meeting="2027-01-12",interviewer="Synthetic Reviewer",expected=409)
+        self.send("applications","review",id="1",review_note="Checked job skills in synthetic evidence.")
+        self.send("interviews","interview",candidate="1",meeting="2027-01-12",interviewer="Synthetic Reviewer")
+        self.send("interviews","interview-status",id="1",status="Completed")
+        self.send("offers","offer",candidate="1",terms="Synthetic draft")
+        self.send("offers","offer-status",id="1",status="Approved",expected=403)
+        self.sign_in("manager")
+        self.send("offers","offer-status",id="1",status="Approved")
+        self.send("employees","employee",offer="1",department="Planning",start="2027-02-01",skills="Python")
+        self.send("employees","employee",offer="1",department="Planning",start="2027-02-01",skills="Python",expected=409)
+        self.send("onboarding","task",id="1",status="Completed",expected=409)
+        self.send("onboarding","task",id="1",status="In progress")
+        self.send("onboarding","task",id="1",status="Completed")
+        self.send("leave","leave",employee="2",start="2027-03-02",finish="2027-03-01",expected=422)
+        self.send("leave","leave",employee="2",start="2027-03-01",finish="2027-03-02")
+        self.send("leave","leave-status",id="1",status="Approved")
+        self.send("performance","performance",employee="2",feedback="Human review",goal="Improve reporting practice")
+        self.send("learning","learning",employee="2",skill="SQL",activity="Synthetic database training")
+        with database() as db:
+            self.assertEqual(db.execute("SELECT count(*) FROM tasks").fetchone()[0],3)
+            self.assertEqual(db.execute("SELECT count(*) FROM notifications").fetchone()[0],3)
+            self.assertEqual(db.execute("SELECT status FROM tasks WHERE id=1").fetchone()[0],"Completed")
+            self.assertGreaterEqual(db.execute("SELECT count(*) FROM audit").fetchone()[0],15)
+
+    def test_baseline_and_fallback(self):
+        evaluations,errors,estimate=workforce_forecast()
+        self.assertEqual(len(evaluations),4)
+        self.assertTrue(all(error>=0 for error in errors))
+        self.assertGreater(estimate,0)
+        self.sign_in("admin")
+        with patch("app.generate",return_value=None):
+            answer=self.send("jobs","draft",expected=200,title="Analyst",skills="Python")
+            self.assertIn("Deterministic template",answer.text)
+
+    def test_live_models_when_requested(self):
+        if os.getenv("TALENT_LIVE_TEST")!="1":
+            self.skipTest("Live model suite explicitly opt-in")
+        vectors=embeddings(["Information security training","Summer beach forecast"])
+        self.assertIsNotNone(vectors)
+        self.assertGreater(len(vectors[0]),32)
+        self.assertTrue(generate("Reply in one sentence about synthetic recruitment."))
+        answer,sources=policy_answer("When must a new hire finish security training?")
+        self.assertIn("Local model",answer)
+        self.assertIn("P01",{source[0] for source in sources})
+        answer,sources=policy_answer("What is the orbital period of Neptune?")
+        self.assertFalse(sources)
+
+if __name__=="__main__":
+    unittest.main()

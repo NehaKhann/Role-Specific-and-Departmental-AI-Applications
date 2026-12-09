@@ -1,0 +1,52 @@
+from pathlib import Path
+from io import BytesIO
+from zipfile import ZipFile
+from xml.etree import ElementTree as ET
+from PIL import Image, ImageDraw
+from reportlab.pdfgen import canvas
+from reportlab.lib.utils import ImageReader
+
+P = Path(__file__).resolve().parents[1]
+STEM = P / "output/Day_02_TalentMatch_AI"
+NS = {"a": "http://schemas.openxmlformats.org/drawingml/2006/main",
+      "p": "http://schemas.openxmlformats.org/presentationml/2006/main"}
+
+def verify():
+    with ZipFile(STEM.with_suffix(".pptx")) as deck:
+        for folder, prefix in (("slides", "slide"), ("notesSlides", "notesSlide")):
+            assert sum(f.startswith(f"ppt/{folder}/{prefix}") and f.endswith(".xml") for f in deck.namelist()) == 50
+        for i in range(1, 51):
+            slide = ET.fromstring(deck.read(f"ppt/slides/slide{i}.xml"))
+            assert f"{i+50:03} / 250" in [node.text for node in slide.findall(".//a:t", NS)]
+            if i in (1, 30):
+                assert slide.find(".//p:video/p:cMediaNode", NS).get("vol") == "0"
+                assert slide.find(".//p:video/p:cMediaNode/p:cTn/p:stCondLst/p:cond", NS).get("delay") == "0"
+                assert b".mp4" in deck.read(f"ppt/slides/_rels/slide{i}.xml.rels")
+        assert sum(f.endswith(".mp4") for f in deck.namelist()) == 2
+        assert sum(f.endswith(".gif") for f in deck.namelist()) == 2
+
+def export():
+    verify()
+    pdf = canvas.Canvas(str(STEM.with_suffix(".pdf")), pagesize=(960, 540))
+    contact = Image.new("RGB", (1600, 1920), "#303638")
+    draw = ImageDraw.Draw(contact)
+    for i in range(1, 51):
+        frame = Image.open(P / f"previews/slide-{i}.png").convert("RGB")
+        if i in (1, 30):
+            name = "opening" if i == 1 else "product"
+            poster = Image.open(P.parent / f"assets/videos/{name}.png").convert("RGB")
+            x, y = round(frame.width * 3.17/13.333333), round(frame.height * 2.72/7.5)
+            size = round(frame.width * 7/13.333333), round(frame.height * 3.94/7.5)
+            frame.paste(poster.resize(size, Image.Resampling.LANCZOS), (x, y))
+        pdf.drawImage(ImageReader(frame), 0, 0, width=960, height=540)
+        pdf.showPage()
+        frame.thumbnail((304, 171), Image.Resampling.LANCZOS)
+        x, y = ((i-1) % 5)*320+8, ((i-1)//5)*192+3
+        contact.paste(frame, (x,y))
+        draw.text((x,y+173), str(i+50).zfill(3), fill="white")
+    pdf.save()
+    contact.save(P / "output/CONTACT_SHEET.jpg", quality=90)
+    print("50 slides, 50 notes, 2 muted autoplay video records, 2 GIFs, 50 static PDF pages")
+
+if __name__ == "__main__":
+    export()

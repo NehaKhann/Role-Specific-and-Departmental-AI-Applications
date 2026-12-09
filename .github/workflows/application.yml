@@ -11,6 +11,9 @@ jobs:
       OMP_NUM_THREADS: '2'
       NEXT_TELEMETRY_DISABLED: '1'
       SCIQ_REQUIRE_NATIVE_ROUTING: '1'
+    defaults:
+      run:
+        working-directory: Day-01-Supply-Chain-Warehouse-and-Logistics
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,8 +26,8 @@ jobs:
       - run: uv sync --locked
       - run: uv run --no-sync python -m unittest discover -s application/tests -v
       - run: npm ci --ignore-scripts --no-audit --no-fund
-        working-directory: application/frontend
+        working-directory: Day-01-Supply-Chain-Warehouse-and-Logistics/application/frontend
       - run: npm run build
-        working-directory: application/frontend
+        working-directory: Day-01-Supply-Chain-Warehouse-and-Logistics/application/frontend
       - run: npm run typecheck
-        working-directory: application/frontend
+        working-directory: Day-01-Supply-Chain-Warehouse-and-Logistics/application/frontend

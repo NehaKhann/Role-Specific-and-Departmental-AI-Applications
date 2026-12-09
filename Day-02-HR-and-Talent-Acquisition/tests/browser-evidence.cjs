@@ -1,0 +1,130 @@
+const assert=require("node:assert/strict");
+const fs=require("node:fs/promises");
+const path=require("node:path");
+const {chromium}=require("playwright");
+const base=process.env.TALENT_EVIDENCE_URL??"http://127.0.0.1:3103";
+const folder="assets/images";
+const id=()=>Date.now();
+
+async function main(){
+ const secret=process.env.TALENT_EVIDENCE_PASSWORD??JSON.parse(await fs.readFile(".evidence-session.local","utf8")).password;
+ const browser=await chromium.launch({executablePath:process.env.SCIQ_CHROMIUM,headless:true});
+ const context=await browser.newContext({viewport:{width:1360,height:900}});
+ const page=await context.newPage();
+ page.setDefaultTimeout(60000);
+ const go=async(module)=>{await page.goto(base+"/?module="+module);assert.equal(await page.locator("h1").count(),1)};
+ const login=async(name)=>{
+  await page.goto(base+"/login");
+  await page.getByLabel("Synthetic email").fill(name+"@example.test");
+  await page.getByLabel("Password").fill(secret);
+  await page.getByRole("button",{name:"Sign in",exact:true}).click();
+  await page.locator("nav").waitFor();
+ };
+ const capture=async(name,locator=page.locator("main"))=>{
+  await locator.screenshot({path:path.join(folder,name+".png"),animations:"disabled"});
+  console.log("Captured "+name);
+ };
+ const section=title=>page.locator("section").filter({has:page.getByRole("heading",{name:title,exact:true})});
+ const button=(name)=>page.getByRole("button",{name,exact:true});
+ const saved=()=>page.getByRole("status").filter({hasText:"Saved and recorded"}).waitFor();
+ async function transition(status){
+  const row=page.getByRole("row").filter({has:page.getByRole("button",{name:"Record status",exact:true})}).first();
+  await row.locator('select[name="status"]').selectOption(status);
+  await row.getByRole("button",{name:"Record status"}).click(); await saved();
+ }
+ try{
+  await login("admin");
+  await capture("01-dashboard");
+  await go("planning");await capture("02-planning",section("Aggregate staffing forecast"));
+  await page.getByLabel("Department",{exact:true}).fill("Synthetic Operations");
+  await page.getByLabel("Positions requested").fill("2");
+  await page.getByLabel("Business reason").fill("Support a synthetic reporting workload.");
+  await button("Save staffing requirement").click();await saved();
+  await go("jobs");
+  await page.getByLabel("Workforce requirement").selectOption("2");
+  await page.getByLabel("Vacancy title").fill("Synthetic Reporting Analyst");
+  await page.getByLabel("Work skills, separated by commas").fill("Python, SQL, reporting");
+  await button("Generate local draft").click();
+  await page.getByText("Local Ollama draft",{exact:true}).waitFor();
+  await capture("16-local-draft",section("Save draft"));
+  const description=page.getByLabel("Editable description");
+  assert.ok((await description.inputValue()).length>30);
+  await description.fill((await description.inputValue())+"\nReviewed for the synthetic case.");
+  await button("Save draft").click();await saved();await transition("Open");
+  await capture("03-jobs",section("Stored records"));
+
+  await login("applicant");
+  await go("portal");
+  await page.getByLabel("Open vacancy").selectOption("2");
+  await page.getByLabel("Synthetic name").fill("Synthetic Candidate A");
+  await page.getByLabel(/Optional text-based PDF/).setInputFiles("assets/images/synthetic-resume.pdf");
+  await capture("04-portal",section("Submit synthetic application"));
+  await button("Submit synthetic application").click();await saved();
+  assert.equal((await page.request.get(base+"/?module=employees")).status(),403);
+
+  await login("recruiter");
+  await go("skills");
+  await page.locator('select[name="candidate"]').selectOption("1");
+  await button("Retrieve skills evidence").click();
+  await page.getByRole("heading",{name:"Advisory semantic passages"}).waitFor();
+  await page.getByText("Python: built recurring operations reports.",{exact:true}).first().waitFor();
+  await capture("06-skills",section("Review evidence"));
+  await go("applications");
+  await page.locator('select[name="id"]').selectOption("1");
+  await page.getByLabel("Evidence reviewed or clarification needed").fill("Checked documented Python and SQL examples.");
+  await button("Record human review").click();await saved();
+  await capture("05-applications",section("Stored records"));
+  await go("interviews");
+  await page.locator('select[name="candidate"]').selectOption("1");
+  await page.getByLabel("Interview date").fill("2027-01-12");
+  await page.getByLabel("Synthetic interviewer").fill("Synthetic hiring lead");
+  await button("Schedule interview").click();await saved();await transition("Completed");
+  await capture("07-interviews",section("Stored records"));
+  await go("offers");
+  await page.locator('select[name="candidate"]').selectOption("1");
+  await page.getByLabel("Simulated terms").fill("Full-time simulated training scenario.");
+  await button("Save offer for human decision").click();await saved();
+
+  await login("manager");await go("offers");await transition("Approved");
+  await capture("08-offers",section("Stored records"));
+  await go("employees");
+  await page.getByLabel("Approved offer").selectOption("1");
+  await page.getByLabel("Start date").fill("2027-02-01");
+  await page.getByLabel("Department",{exact:true}).fill("Synthetic Operations");
+  await page.getByLabel("Human-confirmed work skills").fill("Python");
+  await button("Create employee and onboarding tasks").click();await saved();
+  await capture("10-employees",section("Stored records"));
+  await go("onboarding");await transition("In progress");await transition("Completed");
+  await capture("09-onboarding",section("Stored records"));
+  await go("leave");
+  await page.getByLabel("Active synthetic employee").selectOption("2");
+  await page.getByLabel("First day").fill("2027-03-01");await page.getByLabel("Last day").fill("2027-03-02");
+  await button("Record leave request").click();await saved();await transition("Approved");
+  await capture("11-leave",section("Stored records"));
+  await go("performance");
+  await page.getByLabel("Active synthetic employee").selectOption("2");
+  await page.getByLabel("Human-authored feedback").fill("Discussed reporting validation steps.");
+  await page.getByLabel("Development goal").fill("Practise reconciliations.");
+  await button("Save development record").click();await saved();await transition("Reviewed");
+  await capture("12-performance",section("Stored records"));
+  await go("learning");
+  await section("Compare training needs").getByLabel("Active synthetic employee").selectOption("2");
+  await page.getByLabel("Expected work skills, separated by commas").fill("Python, SQL");
+  await button("Compare training needs").click();
+  await page.getByText(/missing match suggests/).waitFor();
+  await capture("13-learning",section("Review evidence"));
+  await section("Save agreed training").getByLabel("Active synthetic employee").selectOption("2");
+  await page.getByLabel("Skill to develop").fill("SQL");
+  await page.getByLabel("Training activity").fill("Database validation practice");
+  await button("Save agreed training").click();await saved();
+  await go("analytics");await capture("14-analytics",section("Workflow audit"));
+  await go("assistant");await page.getByLabel("Synthetic policy question").fill("When must a new hire finish security training?");
+  await button("Retrieve and answer").click();
+  await page.getByText(/Local model, with cited synthetic policy evidence/).waitFor();
+  await capture("15-assistant",section("Review evidence"));
+  await page.setViewportSize({width:390,height:820});
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  console.log("End-to-end browser scenario and mobile width check passed.");
+ }finally{await browser.close();}
+}
+main().catch(e=>{console.error(e);process.exitCode=1;});

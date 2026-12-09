@@ -1,0 +1,13 @@
+.venv/
+.deps/
+.uv-cache/
+__pycache__/
+*.pyc
+data/
+*.sqlite*
+*.local
+.env
+.env.*
+!.env.example
+recording-frames/
+presentation/previews/slide-*.png
