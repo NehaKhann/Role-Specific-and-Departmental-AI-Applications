@@ -43,7 +43,7 @@ const liveCues={
   6:'00:00–00:35. Introduce one decision per mandatory topic, then move to the inventory control demonstration.',
   24:'00:35–02:00. Explain the three standalone order quantities and show saved evidence or the tested local calculator. Show the two owner-observed JSON outcomes. The website feed is a separate boundary.',
   32:'02:00–03:00. Compare the three Colab holdout errors and explain the independent 277-unit inventory example.',
-  44:'03:00–03:55. Show app route fallback and saved selection options. Mention the independently verified Colab 45.17 to 36.20 km comparison separately.',
+  44:'03:00–03:55. Show the actual runtime solver and save a feasible plan for the selected orders. Mention the independently verified Colab 45.17 to 36.20 km comparison separately.',
   45:'03:55–05:00. Point to the inspection alert and false alerts, summarise the four decisions and transition to the next department.',
 };
 

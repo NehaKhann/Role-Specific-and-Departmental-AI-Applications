@@ -1,70 +1,80 @@
-// Use the local application and a fresh disposable synthetic database.
-const assert = require('node:assert/strict');
-const fs = require('node:fs/promises');
-const path = require('node:path');
-const { chromium } = require('playwright');
-
-const root = path.resolve(__dirname, '../..');
-const imageFolder = path.join(root, 'presentation', 'evidence');
-const captureList = [
-  ['Overview', 'Stock risks', 'dashboard', 'header.heading'],
-  ['Forecasting', 'Actual and predicted demand', 'forecasting'],
-  ['Inventory', 'Inventory records', 'inventory'],
-  ['Reorder approvals', 'Simulated approvals', 'approvals'],
-  ['Warehouse', 'Zone performance', 'warehouse'],
-  ['Route planning', 'Baseline and solver route', 'routing'],
-  ['Maintenance', 'Equipment monitoring', 'maintenance'],
-  ['Suppliers', 'Supplier comparison', 'suppliers'],
-  ['Shipments', 'Simulated shipment timelines', 'shipments'],
-  ['Assistant', 'Application data', 'assistant'],
-];
-
-async function main() {
-  await fs.mkdir(imageFolder, { recursive: true });
-  const browser = await chromium.launch({ executablePath: process.env.SCIQ_CHROMIUM,
-    args: ['--no-sandbox'] });
-  try {
-    const page = await browser.newPage({ viewport: { width: 1260, height: 900 }, deviceScaleFactor: 1 });
-    const url = process.env.SCIQ_BROWSER_URL ?? 'http://127.0.0.1:3100';
-    await page.goto(url);
-    const json = async (service, body) => {
-      const response = body ? await page.request.post(url + '/api' + service, { data: body }) :
-        await page.request.get(url + '/api' + service);
-      assert.ok(response.ok(), service + ' returned ' + response.status());
-      return response.json();
-    };
-    const paths = { forecast: '/forecast/GLV-101', inventory: '/inventory?search=GLV-101',
-      routes: '/routes', maintenance: '/maintenance', supplier: '/suppliers', warehouse: '/warehouse',
-      shipments: '/shipments' };
-    const evidence = {};
-    for (const [key, endpoint] of Object.entries(paths)) {
-      evidence[key] = await json(endpoint);
-    }
-    evidence.maintenance = evidence.maintenance.map(({ asset, risk, test }) => ({ asset, risk, test }));
-    delete evidence.forecast.history;
-    evidence.inventory = evidence.inventory[0];
-    if ((await json('/proposals')).items.length) throw new Error('Capture requires an unused disposable database.');
-    for (const [module, heading, filename] of captureList) {
-      if (filename === 'approvals') {
-        const proposal = await json('/proposals', { sku: evidence.inventory.sku, revision: evidence.inventory.revision });
-        await json('/proposals/' + proposal.id + '/decision', {
-          action: 'approved', reason: 'Reviewed 6.86-day coverage against 8-day lead time',
-        });
-      }
-      await page.getByRole('button', { name: module, exact: true }).click();
-      if (filename === 'assistant') await page.getByRole('button', { name: 'Ask', exact: true }).click();
-      const anchor = page.getByRole('heading', { name: heading, exact: true });
-      await anchor.waitFor({ timeout: 30000 });
-      await page.getByText('Loading records…', { exact: true }).first().waitFor({ state: 'hidden' });
-      const target = filename === 'dashboard' || filename === 'shipments'
-        ? page.locator('main.workspace') : anchor.locator('..');
-      await target.screenshot({ path: path.join(imageFolder, filename + '.png'), animations: 'disabled' });
-      console.log('Captured ' + module);
-    }
-    await fs.writeFile(path.join(imageFolder, 'synthetic-results.json'), JSON.stringify(evidence, null, 2) + '\n');
-  } finally {
-    await browser.close();
-  }
-}
-
-main().catch(error => { console.error(error); process.exitCode = 1; });
+const {chromium}=require("playwright");
+const assert=require("node:assert/strict");
+const path=require("node:path");
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.SCIQ_CHROMIUM,headless:true});
+ try{
+ const page=await browser.newPage({viewport:{width:1440,height:1000}});
+ const web=process.env.SCIQ_BROWSER_URL;
+ const host=process.env.SCIQ_CAPTURE_API;
+ assert.ok(web && host && process.env.SCIQ_DISPOSABLE_DB==="1","Set isolated web and API endpoints and confirm a disposable database.");
+ const api=async (endpoint,options)=>{
+  const response=await page.request.fetch(host+endpoint,options);
+  assert.ok(response.ok(),endpoint+" "+response.status());
+  return response.json();
+ };
+ await page.route("**/api/**",async route=>{
+  const url=new URL(route.request().url());
+  await route.fulfill({response:await route.fetch({url:host+url.pathname.slice(4)+url.search})});
+ });
+ await page.goto(web);
+ const module=name=>page.getByRole("button",{name,exact:true}).click();
+ const folder=path.resolve(__dirname,"../evidence");
+ const capture=async (heading,file,crop)=>{
+  const title=page.getByRole("heading",{name:heading,exact:true});
+  await title.waitFor();
+  const section=title.locator("..");
+  const target=crop?section.locator(crop).first():section;
+  await target.screenshot({path:path.join(folder,file+".png"),animations:"disabled"});
+ };
+ await page.getByRole("heading",{name:"Stock risks",exact:true}).waitFor();
+ await page.locator(".metrics").first().screenshot({path:path.join(folder,"dashboard.png")});
+ await module("Forecasting");
+ const baseline=await api("/forecast/GLV-101?horizon=12");
+ await capture("Historical Forecasting Accuracy","forecasting",".table-scroll");
+ await page.getByLabel("Corrected actual demand").fill("45");
+ await page.getByRole("button",{name:"Update Demand and Recalculate"}).click();
+ await page.getByRole("heading",{name:/Before and after/}).waitFor();
+ await page.getByRole("heading",{name:/Before and after/}).locator("+ div").screenshot({path:path.join(folder,"forecast-correction.png")});
+ const corrected=await api("/forecast/GLV-101?horizon=12");
+ assert.equal(corrected.evaluation.at(-1).actual,246);
+ await api("/forecast/GLV-101/history",{method:"PATCH",data:{day:"2026-09-30",units:17,revision:corrected.revision}});
+ await module("Inventory");
+ await capture("Inventory records","inventory",".table-scroll");
+ const glove=(await api("/inventory?search=GLV-101"))[0];
+ const proposal=await api("/proposals",{method:"POST",data:{sku:glove.sku,revision:glove.revision}});
+ await api("/proposals/"+proposal.id+"/decision",{method:"POST",data:{action:"approved",reason:"Synthetic review for the presentation"}});
+ await module("Reorder approvals");
+ await capture("Simulated approvals","approvals",".table-scroll");
+ await module("Warehouse");
+ await capture("Storage and picking comparisons","warehouse",".policy-bars");
+ await module("Suppliers");
+ await capture("Supplier comparison","suppliers",".table-scroll");
+ await module("Route planning");
+ await capture("Baseline sequence","routing","svg");
+ await page.getByRole("button",{name:"Compare fleet alternatives"}).click();
+ await page.getByText(/Assigned capacity shortage/).waitFor();
+ const fleet=page.getByRole("table").filter({has:page.getByRole("columnheader",{name:"Unassigned crates",exact:true})});
+ await fleet.screenshot({path:path.join(folder,"fleet-planner.png")});
+ await module("Shipments");
+ await page.locator("article").filter({hasText:"SHP-412"}).getByText(/Delivered early/).waitFor();
+ await page.locator("article").filter({hasText:"SHP-412"}).screenshot({path:path.join(folder,"shipments.png")});
+ await module("Maintenance");
+ await page.getByLabel("Simulated scenario").selectOption("Multiple abnormalities");
+ await page.getByRole("button",{name:"Start monitoring"}).click();
+ await page.getByRole("heading",{name:/Alert .*open/}).waitFor();
+ await page.getByRole("button",{name:"Stop monitoring"}).click();
+ await page.getByLabel("Inspection findings").fill("Synthetic inspection acknowledged");
+ await page.getByRole("button",{name:"Save alert review"}).click();
+ await page.getByRole("heading",{name:/Alert .*acknowledged/}).waitFor();
+ await capture("Live equipment monitoring","maintenance",".table-scroll");
+ await module("Assistant");
+ await page.getByRole("button",{name:"Ask",exact:true}).click();
+ const outcome=page.getByRole("heading",{name:/^(Live model response|Application data)$/});
+ await outcome.waitFor({timeout:45000});
+ const live=(await outcome.textContent())==="Live model response";
+ assert.ok(live,"Fresh assistant evidence requires live Ollama inference.");
+ await outcome.locator("..").screenshot({path:path.join(folder,live?"assistant.png":"assistant-current-fallback.png")});
+ console.log(JSON.stringify({live,before:baseline.mae,after:corrected.mae,forecastBefore:baseline.forecast,forecastAfter:corrected.forecast}));
+ }finally{await browser.close();}
+})().catch(error=>{console.error(error);process.exitCode=1});

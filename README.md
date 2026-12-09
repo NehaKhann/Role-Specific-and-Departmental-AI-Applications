@@ -114,3 +114,5 @@ The datasets and purchasing actions are simulated. Route distances exclude road 
 | [Documentation](documentation/) | Technical architecture, [ten-module walkthrough](documentation/USER_WALKTHROUGH.md) and [audit](documentation/FINAL_GITHUB_AUDIT.md) |
 
 The repository is private. The owner must grant access before panel members can open GitHub or its linked Colab notebooks.
+
+For the latest website evidence and slide changes, see the [presentation synchronization report](documentation/PRESENTATION_SYNCHRONIZATION.md) and the [visual evidence manifest](documentation/VISUAL_ASSET_MANIFEST.md).

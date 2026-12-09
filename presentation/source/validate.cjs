@@ -66,7 +66,7 @@ async function main() {
     for (const term of terms) assert.ok(slideTexts[slide-1].includes(term), term);
   }
   assert.equal(new Set([...Object.values(screenshots).map(row=>row[0]),
-    ...Object.values(pairs).flat().map(row=>row[0]), ...showcase.map(row=>row[0])]).size,11);
+    ...Object.values(pairs).flat().map(row=>row[0]), ...showcase.map(row=>row[0])]).size,12);
   for (const keyword of ['Executive dashboard', 'demand forecasting', 'inventory intelligence',
     'Reorder recommendations and approval automation', 'warehouse intelligence', 'delivery route optimisation',
     'Predictive maintenance', 'supplier performance', 'logistics visibility', 'AI operations assistant',
@@ -88,7 +88,7 @@ async function main() {
   }
   assert.equal(end, 5 * 60);
   assert.deepEqual([...selected],[...essential]);
-  console.log('Passed: 50 ordered widescreen slides, native editable elements, bounds, 50 note sections and manifest rows, native chart, eleven actual app captures, evidence labels, and a five-slide/five-minute schedule.');
+  console.log('Passed: 50 ordered widescreen slides, native editable elements, bounds, 50 note sections and manifest rows, native chart, twelve actual app captures, evidence labels, and a five-slide/five-minute schedule.');
 }
 
 main().catch(error => {

@@ -139,7 +139,6 @@ function layouts(deck) {
       text(s,'SupplyChain IQ  /  verified module capture',1.10,5.88,7.58,.38,{color:bronze,bold:true,fontSize:14});
     }
     if(name==='inventory') {
-      outline(s,.97,4.53,7.74,.66,copper);
       text(s,'GLV-101 highlight / 120 on hand, 6.86 days and 200-unit trigger',1.02,5.76,7.65,.41,
         {fontSize:14,bold:true,color:bronze});
     }
@@ -294,12 +293,12 @@ function layouts(deck) {
         ['dashboard','shipments','routing','forecasting'].includes(name)),
         altText:'Actual SupplyChain IQ '+name+' module on synthetic data'});
       const captions={
-        dashboard:'Counts flag shortages, open reviews and operating exceptions.',
-        forecasting:'Pick a horizon and compare held-out errors before using the forecast.',
-        warehouse:'Compare storage utilisation and picking time by zone.',
-        suppliers:'Compare deliveries, lead time and quality using recorded receipts.',
-        'fleet-planner':'Change capacity or orders, then compare add and replace plans.',
-        shipments:'Append a milestone to update the shipment history.',
+        dashboard:'Stock risks, pending reviews, shipment alerts and equipment alerts guide the next action.',
+        forecasting:'Compare errors on periods with actuals. Future forecast errors wait for recorded demand.',
+        warehouse:'Utilisation = on-hand stock divided by capacity. The line marks 100%.',
+        suppliers:'Risk combines on-time in-full shortfall (65%), rejects (25%) and lead-time excess (10%).',
+        'fleet-planner':'Nine crates exceed the eight assigned. Add or replace a vehicle to restore feasibility.',
+        shipments:'Delivery at 14:26 versus 16:00 promised means 1 hour 34 minutes early.',
       };
       if(captions[name]) text(s,captions[name],x+.14,5.95,5.4,.42,{fontSize:12,bold:true,color:bronze});
     });
@@ -409,8 +408,8 @@ function layouts(deck) {
   }
   function appDemo(s) {
     const metrics=[
-      ['6.61 vs 9.16','Baseline / ML MAE'],['150 units','App simulated draft'],
-      ['30 → 29 km','Synthetic exact fallback'],['Alert acknowledged','Technician records findings'],
+      ['17 to 45 units','Baseline forecast 210 to 222; MAE 6.61 to 13.61'],['150 units','App simulated draft'],
+      ['30 → 29 km','Native OR-Tools; 75 to 73 min'],['Alert acknowledged','Technician records findings'],
     ];
     showcase.forEach(([name,label],i)=>{
       const x=.80+(i%2)*6.00, y=2.87+Math.floor(i/2)*1.86;

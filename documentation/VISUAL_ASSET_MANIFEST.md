@@ -50,7 +50,7 @@ PNG exhibits are original Colab exports, actual local application captures or cl
 | 44 | Route Optimisation and Logistics Visibility | Two actual application captures | Actual app captures: presentation/evidence/fleet-planner.png, presentation/evidence/shipments.png | — |
 | 45 | Predictive Maintenance and Live Equipment Monitoring | Annotated actual application capture | Actual app captures: presentation/evidence/maintenance.png | — |
 | 46 | AI Operations Assistant | Actual live UI capture and verified provider result | Actual app captures: presentation/evidence/assistant.png | — |
-| 47 | End-to-End Application Demonstration | Four-application-screen evidence sequence | Actual app captures: presentation/evidence/forecasting.png, presentation/evidence/approvals.png, presentation/evidence/routing.png, presentation/evidence/maintenance.png | — |
+| 47 | End-to-End Application Demonstration | Four-application-screen evidence sequence | Actual app captures: presentation/evidence/forecast-correction.png, presentation/evidence/approvals.png, presentation/evidence/routing.png, presentation/evidence/maintenance.png | — |
 | 48 | Measuring Business Value and Verified Results | Ruled evidence rows | Native editable PowerPoint | — |
 | 49 | Proposed Physical Equipment Integration | Proposed equipment-to-technician architecture | Native editable PowerPoint | — |
 | 50 | Conclusion: From AI Knowledge to Practical Implementation | Editorial close | Native editable PowerPoint | — |

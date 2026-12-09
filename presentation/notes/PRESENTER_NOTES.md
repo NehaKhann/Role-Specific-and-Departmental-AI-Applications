@@ -390,7 +390,7 @@ Transition — Next, introduce Complete System Architecture.
 
 Main point — Next.js proxies local REST to FastAPI. SQLite records simulated decisions.
 
-Discussion — The native windows import remains blocked. Exact enumeration serves the small fixture there. The local Ollama service returned a verified scoped action. The token-protected n8n feed was tested at the API boundary; workflow delivery remains unverified.
+Discussion — The final capture used native OR-Tools. When Windows Code Integrity restricts native loading, exact enumeration serves the bounded fixture. The local Ollama service returned a verified scoped action. The token-protected n8n feed was tested at the API boundary; workflow delivery remains unverified.
 
 Panel cue — Reference slide. Open if the panel asks for detail on Complete System Architecture.
 
@@ -418,9 +418,9 @@ Transition — Next, introduce Executive Dashboard and Demand Forecasting.
 
 ## 40. Executive Dashboard and Demand Forecasting
 
-Main point — Operational queues and a chronological forecast comparison share one local data source.
+Main point — Use a 28-day average or gradient-boosted trees. Compare historical errors before using predicted demand.
 
-Discussion — Use the actual application captures. State the 6.61 versus 9.16 MAE comparison before moving to the policy baseline.
+Discussion — The forecast horizon is the number of predicted days. Training windows expand across earlier dates and are evaluated against later recorded totals. Mean absolute error averages misses; root mean squared error weights larger misses more. Stable recent demand can favour a simple average. Future actuals are unknown.
 
 Panel cue — Reference slide. Open if the panel asks for detail on Executive Dashboard and Demand Forecasting.
 
@@ -448,9 +448,9 @@ Transition — Next, introduce Warehouse Analytics and Supplier Performance.
 
 ## 43. Warehouse Analytics and Supplier Performance
 
-Main point — Operating KPIs explain where an exception came from.
+Main point — Use recorded picks and receipts to prioritise a storage, picking or supplier review.
 
-Discussion — Compare pick p90, storage load and receipt measures with their sample sizes. A supervisor or buyer decides whether to intervene.
+Discussion — Utilisation is stock divided by capacity. On-time picks are stored flags. The 90th percentile is the pick at the rounded-up 90 percent rank after sorting durations. Slow picking takes precedence over storage recommendations. Supplier risk is rule-based, not machine learning.
 
 Panel cue — Reference slide. Open if the panel asks for detail on Warehouse Analytics and Supplier Performance.
 
@@ -458,19 +458,19 @@ Transition — Next, introduce Route Optimisation and Logistics Visibility.
 
 ## 44. Route Optimisation and Logistics Visibility
 
-Main point — Edit delivery orders, compare fleet recovery and save a simulated plan.
+Main point — Plan capacity and shift limits, then review separately recorded shipment milestones.
 
-Discussion — The fleet planner capture and API verified 9 crates against 8 assigned capacity. Fleet and delivery settings persist, including coordinates and selected orders. Add or replace suggestions recovered feasible 37 km routes in the app fixture. All selections are simulated. Windows native loading remains blocked.
+Discussion — The current capture shows native OR-Tools. If native loading fails, the exact fallback checks the bounded fixture. A route adds two travel minutes per synthetic kilometre and five service minutes per stop. Fleet alternatives add or swap one spare. Shipment delay compares the promise with the simulation clock or the recorded delivery time. These modules have no automated hand-off.
 
-Panel cue — 03:00–03:55. Show app route fallback and saved selection options. Mention the independently verified Colab 45.17 to 36.20 km comparison separately.
+Panel cue — 03:00–03:55. Show the actual runtime solver and save a feasible plan for the selected orders. Mention the independently verified Colab 45.17 to 36.20 km comparison separately.
 
 Transition — Next, introduce Predictive Maintenance and Live Equipment Monitoring.
 
 ## 45. Predictive Maintenance and Live Equipment Monitoring
 
-Main point — Score simulated sensor readings with Isolation Forest and record technician review.
+Main point — Isolation Forest flags unusual readings for human review. It cannot establish a fault or a failure date.
 
-Discussion — The actual browser run stored a synthetic abnormal reading, created an alert and recorded an acknowledgement. The integration retrains from the supplied 200-row conveyor history. The earlier app holdout and independent notebook have separate evaluation results.
+Discussion — The live simulator uses temperature, vibration and current from synthetic readings. The cached live model was trained on 200 normal conveyor records. Historical application testing uses separate assets and models. Acknowledge, investigate and resolve an alert. Perfect recall can still include false alerts.
 
 Panel cue — 03:55–05:00. Point to the inspection alert and false alerts, summarise the four decisions and transition to the next department.
 
@@ -488,9 +488,9 @@ Transition — Next, introduce End-to-End Application Demonstration.
 
 ## 47. End-to-End Application Demonstration
 
-Main point — Connect the four mandatory decisions through one operator review.
+Main point — Correct demand, review stock, plan deliveries and investigate abnormal equipment readings.
 
-Discussion — Read the demand comparison, review the app’s 150-unit glove draft and simulated approval, check the fallback route, then inspect the equipment alert before dispatch. At 220 units the app suppresses the glove draft. Use the captured views as a timed backup.
+Discussion — Correcting 17 to 45 units raised the final historical test total from 218 to 246. Baseline absolute error moved 13.57 to 41.57 and model mean absolute error moved 9.16 to 16.16. Future baseline 210 to 222 and model 214.90 to 201.20 are forecasts without known actuals. The stock example uses the restored seed separately.
 
 Panel cue — Reference slide. Open if the panel asks for detail on End-to-End Application Demonstration.
 
