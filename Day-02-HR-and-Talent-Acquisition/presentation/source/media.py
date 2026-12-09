@@ -1,99 +1,179 @@
-"""Create silent offline motion graphics and browser-capture sequences."""
+﻿"""Compose original scored films and teaching animations from local evidence."""
+from io import BytesIO
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from tempfile import TemporaryDirectory
+import math
 import os
 import subprocess
+import wave
 
-ROOT=Path(__file__).resolve().parents[2]
-SIZE=(960,540)
-FPS=12
-DARK="#191d20"; IVORY="#f5f0e6"; LIME="#c3dd78"; COPPER="#b77950"
-FONTS=Path(os.environ.get("WINDIR", "C:/Windows"))/"Fonts"
-HEAD=ImageFont.truetype(str(FONTS/"georgia.ttf"),42)
-SMALL=ImageFont.truetype(str(FONTS/"arial.ttf"),22)
-LABEL=ImageFont.truetype(str(FONTS/"arialbd.ttf"),15)
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 
-def illustration(draw, progress, calm=False):
-    for i in range(5):
-        x=610+i*48; y=340-i*15 if calm else 240+(i%3)*48
-        draw.rounded_rectangle((x,y,x+68,y+91),radius=5,fill=IVORY,outline=COPPER,width=2)
-        for j in range(3): draw.line((x+10,y+18+11*j,x+54,y+18+11*j),fill=COPPER,width=2)
-    x=591+int(14*progress)
-    draw.ellipse((x-28,173,x+28,229),fill="#d5a37c")
-    draw.rounded_rectangle((x-46,230,x+46,330),radius=24,fill=LIME if calm else COPPER)
-    draw.arc((x-10,198,x+10,214),0 if calm else 180,180 if calm else 360,fill=DARK,width=2)
-    draw.rounded_rectangle((555,321,904,344),radius=4,fill="#755844")
+ROOT = Path(__file__).resolve().parents[2]
+SIZE = 1920, 1080
+FPS = 24
+DARK, IVORY, LIME, COPPER = "#191d20", "#f5f0e6", "#c3dd78", "#b77950"
+FONTS = Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts"
+TITLE = ImageFont.truetype(str(FONTS / "georgia.ttf"), 68)
+BODY = ImageFont.truetype(str(FONTS / "arial.ttf"), 40)
+LABEL = ImageFont.truetype(str(FONTS / "arialbd.ttf"), 28)
+VIDEOS = ROOT / "assets/videos"
+STILLS = ROOT / "assets/images"
+RECORDINGS = ROOT / "recording-frames"
 
-def frame(title, caption, image, progress, calm):
-    canvas=Image.new("RGB",SIZE,DARK)
-    d=ImageDraw.Draw(canvas)
-    d.text((42,29),"TALENTMATCH AI  /  HUMAN RESOURCES",font=LABEL,fill=LIME)
-    d.line((42,57,918,57),fill=COPPER,width=2)
-    if image:
-        fitted=ImageOps.contain(image,(844,351))
-        canvas.paste(fitted,((960-fitted.width)//2,75+(351-fitted.height)//2))
-        d.text((42,437),title,font=SMALL,fill=IVORY)
-        d.text((42,474),caption,font=LABEL,fill=LIME)
+OPENING = [
+    (6, "The inbox grows", "Applications, interviews and paperwork compete for attention.", "pressure"),
+    (6, "A decision waits", "Manual screening delays the next step.", "pressure"),
+    (6, "A shared workflow", "Connect evidence, actions and human accountability.", "01-dashboard"),
+    (6, "Human Resources and Talent Acquisition", "DAY 02   /   TALENTMATCH AI", "calm"),
+]
+PRODUCT = [
+    (8, "Every decision needs attention", "Illustrated scenario   /   Recruitment and onboarding overlap.", "pressure"),
+    (7, "TalentMatch AI", "A single workspace for recruitment and workforce decisions.", "01-dashboard"),
+    (7, "Draft a job description", "Start with a local model draft and edit the final text.", "16-local-draft"),
+    (7, "Read a synthetic resume", "Submit a document and extract readable text.", "04-portal"),
+    (7, "Review matching evidence", "Compare direct matches and semantically related passages.", "06-skills"),
+    (7, "Record the recruiter review", "A person records the evidence and advances the application.", "05-applications"),
+    (7, "Schedule an interview", "Track the appointment and the human decision.", "07-interviews"),
+    (7, "Assign onboarding work", "Generate due dates and simulated reminders after offer approval.", "09-onboarding"),
+    (7, "Identify a training need", "Compare required skills with confirmed work evidence.", "13-learning"),
+    (7, "Plan future staffing", "Compare the trend model with a historical baseline.", "02-planning"),
+    (7, "Ask an HR policy question", "Read the local answer alongside its retrieved citations.", "15-assistant"),
+    (12, "TalentMatch AI", "Intelligent human resources and workforce management.", "calm"),
+]
+
+def score(path, scenes):
+    """Original synthesized underscore with cues at each scene cut."""
+    rate = 24000
+    seconds = sum(scene[0] for scene in scenes)
+    t = np.arange(seconds * rate, dtype=np.float64) / rate
+    signal = np.zeros_like(t)
+    chords = [(130.81,155.56,196.0), (103.83,130.81,155.56),
+              (116.54,146.83,174.61), (98,123.47,146.83)]
+    start = 0
+    for i, (length, _, _, _) in enumerate(scenes):
+        section = slice(start * rate, (start + length) * rate)
+        x = t[section] - start
+        frequencies = chords[i % len(chords)] if i < len(scenes)-1 else (130.81,164.81,196.0)
+        envelope = np.minimum(1,x*2) * np.minimum(1,(length-x)*2)
+        pulse = np.exp(-(x % .5) * 6)
+        texture = sum(np.sin(2*np.pi*f*x) + .14*np.sin(4*np.pi*f*x) for f in frequencies)
+        bell = .085*np.sin(2*np.pi*frequencies[2]*4*x)*np.exp(-x*3)
+        signal[section] = .09*texture*envelope*(.7+.3*pulse) + bell
+        start += length
+    fade = np.minimum(t*2, 1) * np.minimum((seconds-t)/1.5, 1)
+    with wave.open(str(path), "wb") as out:
+        out.setparams((1,2,rate,0,"NONE",""))
+        out.writeframes((np.clip(signal*fade,-1,1)*32767).astype("<i2").tobytes())
+
+def scene_images(asset, office):
+    if asset in office:
+        return [office[asset]]
+    files = sorted((RECORDINGS / asset).glob("*.jpg"))
+    return [Image.open(f).convert("RGB") for f in files] or [Image.open(STILLS / (asset+".png")).convert("RGB")]
+
+def frame(source, title, summary, asset, phase, chapter):
+    canvas = Image.new("RGB", SIZE, DARK)
+    ill = asset in ("pressure","calm")
+    if ill:
+        zoom = 1 + phase*.13
+        width = int(source.width/zoom)
+        height = int(source.height/zoom)
+        left, top = (source.width-width)//2, (source.height-height)//2
+        portrait = source.crop((left,top,left+width,top+height))
+        canvas.paste(ImageOps.fit(portrait,(920,1080),centering=(.53,.35)), (1000,0))
     else:
-        illustration(d,progress,calm)
-        d.multiline_text((42,160),title,font=HEAD,fill=IVORY,spacing=12)
-        d.multiline_text((44,320),caption,font=SMALL,fill=LIME,spacing=6)
-    d.rectangle((42,523,42+int(876*progress),527),fill=COPPER)
+        shown = ImageOps.contain(source, (1688,760), Image.Resampling.BICUBIC)
+        canvas.paste(shown, ((1920-shown.width)//2, 94+(760-shown.height)//2))
+    d = ImageDraw.Draw(canvas)
+    d.text((64,35),"TALENTMATCH AI  /  HUMAN RESOURCES",font=LABEL,fill=LIME)
+    d.line((64,78,950 if ill else 1856,78),fill=COPPER,width=3)
+    if ill:
+        import textwrap
+        d.multiline_text((64,275),textwrap.fill(title, 22),font=TITLE,fill=IVORY,spacing=17)
+        d.multiline_text((68,625),textwrap.fill(summary, 37),font=BODY,fill=LIME,spacing=12)
+        d.text((68,980),"ILLUSTRATIVE SCENE",font=LABEL,fill=IVORY)
+    else:
+        d.text((112,875),title,font=TITLE,fill=IVORY)
+        d.text((116,973),summary,font=BODY,fill=LIME)
+    d.rectangle((66,1045,66+int((850 if ill else 1788)*chapter),1050),fill=COPPER)
     return canvas
 
-def video(name, scenes):
-    output=ROOT/"assets/videos"/(name+".mp4")
-    ffmpeg=os.environ["TALENT_FFMPEG"]
-    args=[ffmpeg,"-hide_banner","-loglevel","error","-y","-f","image2pipe","-vcodec","mjpeg",
-          "-r",str(FPS),"-i","pipe:0","-an","-c:v","libx264","-preset","fast","-crf","20","-pix_fmt","yuv420p","-movflags","+faststart",str(output)]
-    total=sum(scene[0] for scene in scenes)*FPS
-    with subprocess.Popen(args,stdin=subprocess.PIPE) as process:
+def movie(name, scenes, office, silent=False):
+    output=VIDEOS/(name+".mp4")
+    frames=sum(x[0] for x in scenes)*FPS
+    with TemporaryDirectory() as temp:
+        args=[os.environ["TALENT_FFMPEG"],"-hide_banner","-loglevel","error","-y",
+              "-f","image2pipe","-vcodec","mjpeg","-r",str(FPS),"-i","pipe:0"]
+        if silent:
+            args += ["-an"]
+        else:
+            music=Path(temp)/"original.wav"
+            score(music,scenes)
+            args += ["-i",str(music),"-c:a","aac","-b:a","128k"]
+        args += ["-c:v","libx264","-preset","ultrafast","-crf","23","-threads","3",
+                 "-pix_fmt","yuv420p","-movflags","+faststart",str(output)]
         elapsed=0
-        for seconds,title,caption,asset,calm in scenes:
-            image=None
-            if asset:
-                with Image.open(ROOT/"assets/images"/(asset+".png")) as source: image=source.convert("RGB")
-            recorded=sorted((ROOT/"recording-frames"/(asset or "missing")).glob("*.jpg"))
-            segment=[]
-            for source in recorded:
-                with Image.open(source) as shot:
-                    segment.append(shot.convert("RGB"))
-            for step in range(seconds*FPS):
-                shown=segment[min(len(segment)-1,step*len(segment)//(seconds*FPS))] if segment else image
-                rendered=frame(title,caption,shown,elapsed/(total-1),calm)
-                if elapsed==0: rendered.save(output.with_suffix(".png"))
-                from io import BytesIO
-                buffer=BytesIO()
-                rendered.save(buffer,format="JPEG",quality=88)
-                process.stdin.write(buffer.getvalue())
-                elapsed+=1
-        process.stdin.close()
-        if process.wait():
-            raise RuntimeError("Encoding failed: "+name)
-    print(f"{name}: {total/FPS:.0f}s, no audio")
+        preceding=None
+        with subprocess.Popen(args,stdin=subprocess.PIPE) as process:
+            for length,title,caption,asset in scenes:
+                sources=scene_images(asset,office)
+                for i in range(length*FPS):
+                    phase=i/(length*FPS-1)
+                    frame_source=sources[min(len(sources)-1,int(phase*len(sources)))]
+                    rendered=frame(frame_source,title,caption,asset,phase,elapsed/(frames-1))
+                    if elapsed==0:
+                        rendered.save(output.with_suffix(".png"))
+                    if preceding is not None and i<12:
+                        rendered=Image.blend(preceding,rendered,i/12)
+                    if i==length*FPS-1:
+                        preceding=rendered
+                    buffer=BytesIO()
+                    rendered.save(buffer,format="JPEG",quality=84)
+                    process.stdin.write(buffer.getvalue())
+                    elapsed+=1
+            process.stdin.close()
+            if process.wait():
+                raise RuntimeError("Encoding failed: "+name)
+    print(name, frames/FPS, "seconds", "silent" if silent else "original score")
 
-def gif(name, scenes):
-    frames=[frame(title,caption,None,i/(len(scenes)-1),i==len(scenes)-1).resize((480,270)) for i,(title,caption) in enumerate(scenes)]
-    frames[0].save(ROOT/"assets/gifs"/(name+".gif"),save_all=True,append_images=frames[1:],duration=1350,loop=0)
+GIFS = {
+ "resume-pipeline": ("Extract document text","Find job-related evidence","Review before acting"),
+ "onboarding-flow": ("Approve simulated offer","Assign tasks and due dates","Track completion"),
+ "embedding-match": ("Embed a job requirement","Compare passage vectors","Check the source text"),
+ "local-generation": ("Write a role brief","Draft with local Qwen","Edit before approval"),
+ "policy-retrieval": ("Retrieve policy passages","Generate with context","Cite or abstain"),
+ "workforce-holdout": ("Train on earlier periods","Predict the next holdout","Compare absolute errors"),
+ "human-review": ("Read the extracted evidence","Document clarifications","Record a human review"),
+ "training-gap": ("Set expected work skills","Compare confirmed skills","Agree a learning activity"),
+ "recruitment-stages": ("Create a staffing plan","Review interviews and offers","Onboard after approval"),
+}
+
+def gif(name, steps):
+    frames=[]
+    title=ImageFont.truetype(str(FONTS/"georgia.ttf"),31)
+    regular=ImageFont.truetype(str(FONTS/"arialbd.ttf"),16)
+    for index,step in enumerate(steps):
+        for tick in range(8):
+            canvas=Image.new("RGB",(720,220),DARK)
+            d=ImageDraw.Draw(canvas)
+            d.text((26,23),"TALENTMATCH AI",font=regular,fill=LIME)
+            d.text((26,84),step,font=title,fill=IVORY)
+            for stage in range(3):
+                x=26+stage*222
+                d.rectangle((x,176,x+207,180),fill=COPPER if stage==index else "#515753")
+                if stage==index:
+                    d.rectangle((x,176,x+int(207*(tick+1)/8),181),fill=LIME)
+            frames.append(canvas)
+    frames[0].save(ROOT/"assets/gifs"/(name+".gif"),save_all=True,append_images=frames[1:],duration=160,loop=0)
 
 if __name__=="__main__":
-    video("opening",[
-      (6,"A busy HR office","Applications arrive across channels.",None,False),
-      (6,"Work awaits a decision","Manual checks and onboarding hand-offs stack up.",None,False),
-      (6,"A shared workflow","Record evidence and assign a human reviewer.",None,True),
-      (6,"Day 02\nTalentMatch AI","Human Resources and Talent Acquisition",None,True)])
-    video("product",[
-      (5,"Work keeps piling up","Illustrative synthetic HR scenario.",None,False),
-      (4,"TalentMatch AI","A local, connected HR workspace.","01-dashboard",True),
-      (4,"Draft a vacancy","Actual editable local draft.","16-local-draft",True),
-      (4,"Submit a synthetic résumé","Actual candidate portal with document upload.","04-portal",True),
-      (4,"Review evidence","Actual skills and semantic passage comparison.","06-skills",True),
-      (4,"Record a human review","Actual applicant tracking record.","05-applications",True),
-      (4,"Schedule an interview","Actual interview workflow.","07-interviews",True),
-      (4,"Onboard after approval","Actual assigned tasks and simulated reminders.","09-onboarding",True),
-      (4,"Plan development","Actual skills gap evidence.","13-learning",True),
-      (4,"Monitor the workforce","Actual staffing evaluation and audit view.","02-planning",True),
-      (4,"Ask a policy question","Actual source-grounded response.","15-assistant",True),
-      (5,"More visible decisions","Illustrative workflow outcome, not measured savings.",None,True)])
-    gif("resume-pipeline",[("Extract","Read synthetic PDF or text."),("Compare","Check skills and related passages."),("Review","A person confirms relevant evidence.")])
-    gif("onboarding-flow",[("Approve","A human reviews the synthetic offer."),("Assign","Create the employee and tasks."),("Complete","Track deadlines, ownership and progress.")])
+    office_image=Image.open(STILLS/"illustrative-hr-scenes.png").convert("RGB")
+    w,h=office_image.size
+    office={"pressure":office_image.crop((0,0,w//2,h)), "calm":office_image.crop((w//2,0,w,h))}
+    movie("opening",OPENING,office)
+    movie("product",PRODUCT,office)
+    movie("ambient",[(4,"A shared workflow","Illustrative office scene","calm")],office,silent=True)
+    for name,steps in GIFS.items():
+        gif(name,steps)

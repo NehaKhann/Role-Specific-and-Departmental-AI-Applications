@@ -31,3 +31,5 @@ flowchart LR
 - Workforce planning. Fit a lightweight linear model to aggregate synthetic staffing. Compare chronological held-out errors with the immediately preceding observation. Mean absolute error averages the absolute differences between observations and model estimates.
 - Onboarding. An approved simulated offer creates at most one employee. A single transaction creates tasks and local reminder records. No external messaging or n8n integration is claimed.
 - Access. The backend enforces permissions for five account roles. SQLite stores password hashes and session records. The local prototype assumes loopback access. Production deployment would need managed identity, transport security, least-privilege accounts, policy review and independent auditing.
+
+The [generated SQLite ERD](DATABASE_ERD.md) lists every implemented primary key, foreign key and cardinality. The presentation derives its permission matrix directly from application/auth.py and its keys from SQLite metadata.

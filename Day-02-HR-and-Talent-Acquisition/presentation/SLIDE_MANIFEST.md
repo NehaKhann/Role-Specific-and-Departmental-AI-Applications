@@ -22,14 +22,14 @@
 | 068 | Onboarding automation | image: 09-onboarding |
 | 069 | Training needs analysis | image: 13-learning |
 | 070 | Fairness, privacy and responsible AI | compare: Model role: retrieve evidence, draft language and report aggregate results./Human role: check the source, decide and document the reasons. |
-| 071 | TalentMatch AI solution | image: 01-dashboard |
+| 071 | Introducing TalentMatch AI | compare: Business objective: Give HR a shared view of evidence and the next action./Design scope: Local synthetic data, editable drafts, role checks and reversible test runs. |
 | 072 | Business and software requirements | compare: Functional: shortlist evidence, draft, human approval, onboarding and learning./Operational: local execution, role restrictions, synthetic data and traceable changes. |
 | 073 | Fifteen connected HR modules | compare: Plan and recruit: Dashboard, Planning, Jobs, Portal, Applications, Skills, Interviews, Offers./Operate and develop: Onboarding, Employees, Leave, Performance, Learning, Analytics, Assistant. |
-| 074 | User roles and access permissions | flow: Sign in > Stored session > Module permission > Action permission > Audit |
+| 074 | User roles and access permissions | matrix: Role map derived from application/auth.py. |
 | 075 | Complete system architecture | flow: Browser > FastAPI and role checks > SQLite and audit > Local Ollama when requested |
-| 076 | Frontend, backend and application interfaces | compare: Read: request a permitted module, query related records and render a page./Write: validate permissions and input, commit an atomic change, then reload its view. |
-| 077 | Database entity relationships | flow: Plan > Vacancy > Application > Interview and offer > Employee > Tasks and learning |
-| 078 | AI services and integration architecture | flow: Text or records > Local inference > Evidence or citation check > Human review |
+| 076 | Frontend, backend and REST interface | layers: Jinja forms, FastAPI validation and transactional SQLite storage. |
+| 077 | SQLite entity relationships | erd: Keys and cardinalities compiled from SQLite PRAGMA metadata. |
+| 078 | Six AI and automation pipelines | pipelines: Document processing, embeddings, generation, retrieval, forecasting and automation. |
 | 079 | Recruitment and onboarding data flow | flow: Candidate > Recruiter review > Interview > Offer decision > Employee and tasks |
 | 080 | TalentMatch AI product walkthrough | video: product |
 | 081 | Executive HR dashboard | image: 01-dashboard |

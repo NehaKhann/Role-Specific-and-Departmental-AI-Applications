@@ -120,10 +120,10 @@ Main point: Use synthetic data and job-related evidence. Humans decide hiring an
 Evidence: Model role: retrieve evidence, draft language and report aggregate results.|Human role: check the source, decide and document the reasons..
 All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
 
-## 071. TalentMatch AI solution
+## 071. Introducing TalentMatch AI
 
-Main point: One local workspace models recruitment and workforce records from the first requirement to development after onboarding.
-Evidence: 01-dashboard.
+Main point: The software connects staffing, recruitment, onboarding and learning while recording human decisions.
+Evidence: Business objective: Give HR a shared view of evidence and the next action.|Design scope: Local synthetic data, editable drafts, role checks and reversible test runs..
 All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
 
 ## 072. Business and software requirements
@@ -140,8 +140,8 @@ All records in this case are synthetic. Explain the human review boundary and th
 
 ## 074. User roles and access permissions
 
-Main point: Server checks restrict access for administrators, recruiters, hiring managers, employees and applicants. Applicants see their own submissions.
-Evidence: Sign in > Stored session > Module permission > Action permission > Audit.
+Main point: Five synthetic roles limit what users can open and which actions they can take.
+Evidence: Role map derived from application/auth.py..
 All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
 
 ## 075. Complete system architecture
@@ -150,22 +150,22 @@ Main point: A server-rendered interface submits local requests to FastAPI. SQLit
 Evidence: Browser > FastAPI and role checks > SQLite and audit > Local Ollama when requested.
 All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
 
-## 076. Frontend, backend and application interfaces
+## 076. Frontend, backend and REST interface
 
-Main point: Jinja renders business forms and tables. FastAPI serves the local workflow endpoints and handles validation, session checks and record updates.
-Evidence: Read: request a permitted module, query related records and render a page.|Write: validate permissions and input, commit an atomic change, then reload its view..
+Main point: A browser submits forms to FastAPI. The local HTTP interface also exposes a health endpoint and API documentation.
+Evidence: Jinja forms, FastAPI validation and transactional SQLite storage..
 All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
 
-## 077. Database entity relationships
+## 077. SQLite entity relationships
 
-Main point: Vacancies inherit workforce requirements. Candidate applications connect to interviews and offers. Accepted workflow decisions permit linked employee records and tasks.
-Evidence: Plan > Vacancy > Application > Interview and offer > Employee > Tasks and learning.
+Main point: The implemented schema connects fourteen tables through primary keys, foreign keys and relationship cardinalities.
+Evidence: Keys and cardinalities compiled from SQLite PRAGMA metadata..
 All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
 
-## 078. AI services and integration architecture
+## 078. Six AI and automation pipelines
 
-Main point: The local model assists with drafts and cited policy answers. Separate evidence checks determine what can be shown.
-Evidence: Text or records > Local inference > Evidence or citation check > Human review.
+Main point: Each pipeline produces evidence, an editable draft, an aggregate estimate or a stored workflow action.
+Evidence: Document processing, embeddings, generation, retrieval, forecasting and automation..
 All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
 
 ## 079. Recruitment and onboarding data flow

@@ -13,6 +13,8 @@ STAFF = {ADMIN, MANAGER, RECRUITER}
 ACTIONS = {
     "plan": ("planning", {ADMIN, MANAGER}),
     "job": ("jobs", {ADMIN, RECRUITER}),
+    "job-edit": ("jobs", {ADMIN, RECRUITER}),
+    "employee-edit": ("employees", {ADMIN, MANAGER}),
     "job-status": ("jobs", {ADMIN, RECRUITER}),
     "apply": ("portal", {"Applicant"}),
     "review": ("applications", {ADMIN, RECRUITER}),
@@ -100,6 +102,18 @@ def execute(db, user, form, resume=None):
             get(db,"plans",plan)
             key = insert("INSERT INTO jobs(plan_id,title,skills,description) VALUES(?,?,?,?)",
                          (plan,field(form,"title"),field(form,"skills"),field(form,"description",5000)))
+        elif action == "job-edit":
+            key = number(form,"id")
+            if get(db,"jobs",key)["status"] != "Draft":
+                raise HTTPException(409,"Only draft vacancies can be edited.")
+            db.execute("UPDATE jobs SET title=?,skills=?,description=? WHERE id=?",
+                       (field(form,"title"),field(form,"skills"),field(form,"description",5000),key))
+        elif action == "employee-edit":
+            key = number(form,"id")
+            if get(db,"employees",key)["status"] != "Active":
+                raise HTTPException(409,"Reactivate the employee before editing work details.")
+            db.execute("UPDATE employees SET department=?,skills=? WHERE id=?",
+                       (field(form,"department"),field(form,"skills"),key))
         elif action == "apply":
             job = get(db,"jobs",number(form,"job"))
             if job["status"] != "Open":

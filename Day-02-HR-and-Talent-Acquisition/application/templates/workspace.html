@@ -11,6 +11,13 @@
 <p>Each test fits to periods before that observation. The baseline repeats the most recent known staffing level. Mean absolute error is the average miss in people across the last four periods.</p>
 <div class="metrics"><div><strong>{{"%.2f"|format(forecast[1][0])}}</strong>Baseline error</div><div><strong>{{"%.2f"|format(forecast[1][1])}}</strong>Trend model error</div><div><strong>{{"%.2f"|format(forecast[2])}}</strong>Next-period trend estimate</div></div>
 <div class="scroll"><table><thead><tr><th>Holdout period</th><th>Actual</th><th>Last observation</th><th>Linear regression</th></tr></thead><tbody>{% for i,a,b,m in forecast[0] %}<tr><td>{{i}}</td><td>{{a}}</td><td>{{b}}</td><td>{{"%.2f"|format(m)}}</td></tr>{% endfor %}</tbody></table></div>
+<div class="holdout-bars" aria-label="Absolute error by historical period">
+{% for i,a,b,m in forecast[0] %}
+<div><strong>Period {{i}}</strong>
+<label>Last-observation error <meter min="0" max="{{[(a-b)|abs, (a-m)|abs, 1]|max}}" value="{{(a-b)|abs}}"></meter> {{(a-b)|abs}} people</label>
+<label>Trend model error <meter min="0" max="{{[(a-b)|abs, (a-m)|abs, 1]|max}}" value="{{(a-m)|abs}}"></meter> {{"%.2f"|format((a-m)|abs)}} people</label>
+</div>{% endfor %}</div>
+<p>Each pair uses a shared scale for that period. The table provides the underlying values.</p>
 <p>These synthetic estimates support aggregate planning. Future errors are unknown until observations arrive.</p></section>{% endif %}
 {% if result %}
 <section class="evidence"><h2>Review evidence</h2><p class="answer">{{result.text}}</p>
@@ -35,10 +42,37 @@
 <label>Context<textarea name="context" rows="3" maxlength="1000" required></textarea></label>
 <button name="action" value="{{'interview-draft' if module=='interviews' else 'onboarding-draft' if module=='onboarding' else 'communication'}}">Draft with Ollama</button></form></section>{% endif %}
 {% if heads %}<section><h2>Stored records</h2>
+<p>{{ {
+"planning":"A requested position is a proposed staffing need. The business reason supports human review.",
+"jobs":"Required skills guide review. Update a draft before opening it. Open and closed vacancies retain the reviewed text.",
+"applications":"Human reviewed means a recruiter has checked the evidence. A review does not make a hiring decision.",
+"interviews":"The stored date and interviewer describe the appointment. Record completion before drafting an offer.",
+"offers":"Terms are simulated. A hiring manager or administrator approves or withdraws pending offers.",
+"employees":"Documented skills are human-confirmed. Active profiles can be updated without changing their recruitment history.",
+"onboarding":"The responsible role owns the task. Due dates are generated from the employee start date. Reminder entries are local records.",
+"leave":"Start and end dates define the request. This table does not track attendance punches.",
+"performance":"Feedback and goals are entered by a person. Reviewed indicates a recorded human review.",
+"learning":"A training record links an agreed activity to a skill. Status tracks participation without assigning an AI performance rating.",
+"portal":"This table contains submissions owned by your account. Status reflects the recruitment workflow."
+}.get(module,"") }}</p>
 {% if module!='portal' %}<form class="inline" method="get"><input type="hidden" name="module" value="{{module}}"><label>Search current records<input name="q" value="{{query}}" maxlength="100"></label><button>Search</button></form>{% endif %}
 <div class="scroll"><table><thead><tr>{% for label in heads %}<th>{{label}}</th>{% endfor %}{% if status_actions %}<th>Human update</th>{% endif %}</tr></thead>
 <tbody>{% for row in rows %}<tr>{% for cell in row %}<td>{{cell}}</td>{% endfor %}
-{% if status_actions %}<td>{% set current_status=row[-2] if module=="onboarding" else row[-1] %}{% for action,transitions in status_actions %}{% if current_status in transitions %}
+{% if status_actions %}<td>{% set current_status=row[-2] if module=="onboarding" else row[-1] %}{% if (can_edit_job and module=="jobs" and current_status=="Draft") or (can_edit_employee and module=="employees" and current_status=="Active") %}
+<details class="record-edit"><summary>Edit stored details</summary>
+<form method="post"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="id" value="{{row[0]}}">
+{% if module=="jobs" %}
+<label>Stored vacancy title<input name="title" required maxlength="200" value="{{row[1]}}"></label>
+<label>Stored required skills<input name="skills" required maxlength="200" value="{{row[2]}}"></label>
+<label>Stored editable description<textarea name="description" rows="4" required maxlength="5000">{{row[3]}}</textarea></label>
+<button name="action" value="job-edit">Update draft vacancy</button>
+{% else %}
+<label>Stored employee department<input name="department" required maxlength="200" value="{{row[2]}}"></label>
+<label>Stored human-confirmed skills<input name="skills" required maxlength="200" value="{{row[3]}}"></label>
+<button name="action" value="employee-edit">Update work details</button>
+{% endif %}
+</form></details>{% endif %}
+{% for action,transitions in status_actions %}{% if current_status in transitions %}
 <form method="post" class="inline"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="id" value="{{row[0]}}">
 <label>Next status<select name="status">{% for status in transitions[current_status]|sort %}<option>{{status}}</option>{% endfor %}</select></label>
 <button name="action" value="{{action}}">Record status</button></form>{% else %}<span class="muted">No next action</span>{% endif %}{% endfor %}</td>{% endif %}

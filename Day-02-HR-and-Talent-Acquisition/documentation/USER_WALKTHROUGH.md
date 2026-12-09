@@ -35,3 +35,17 @@ Have local Ollama running with qwen2.5:3b and all-minilm when using local genera
 | Learning and Development | Compare required skills with confirmed evidence, agree an appropriate learning activity and save it. |
 | Workforce Analytics | Inspect aggregate counts and audit entries. Entries associate an actor, operation and stored record. |
 | HR Assistant | Ask when new hires must finish security training. Review the cited policy passages. Try a question about Neptune to see abstention. |
+
+## Windows launcher without PowerShell scripts
+
+Run these commands from the Day 2 folder in Command Prompt. If the existing project dependencies are available in a Python environment, set TALENT_PYTHON to its executable. When installation is needed, the first command provisions the pinned dependencies.
+
+~~~cmd
+START.cmd --install
+START.cmd --provision Administrator --email admin@example.test
+START.cmd
+~~~
+
+Enter a new local password at the prompt. Open http://127.0.0.1:3102. Stop the foreground server with Ctrl+C. Set TALENT_DB before launch if you want a separate synthetic database. This launcher does not change Windows execution policy.
+
+In Jobs and Vacancies, expand Edit stored details on a draft vacancy to revise its title, required skills and description before opening it. In Employee Management, the same control updates the department and confirmed work skills of an active synthetic employee. Each update appears in the audit. Opening a vacancy or deactivating an employee changes which edits are allowed.

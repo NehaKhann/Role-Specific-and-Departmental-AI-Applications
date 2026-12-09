@@ -110,7 +110,8 @@ def get_view(db, user, module, query="", submitted=None, result=None, error=None
             counts.append(("Completed tasks",db.execute("SELECT COUNT(*) FROM tasks WHERE status='Completed'").fetchone()[0]))
     audit=db.execute("SELECT created,actor,action,entity,record FROM audit ORDER BY id DESC LIMIT 8").fetchall() if module=="analytics" and staff else []
     return dict(module=module,pages=PAGES,permitted=permitted,user=user,rows=rows,heads=heads,query=query,forms=available,
-                status_actions=status_actions,counts=counts,audit=audit,result=result,error=error,submitted=submitted or {},
+                status_actions=status_actions,can_edit_job=allowed("job-edit"),
+                can_edit_employee=allowed("employee-edit"),counts=counts,audit=audit,result=result,error=error,submitted=submitted or {},
                 forecast=workforce_forecast() if module=="planning" else None)
 
 
