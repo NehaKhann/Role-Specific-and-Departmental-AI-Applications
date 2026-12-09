@@ -20,6 +20,6 @@ Use [the Windows setup instructions](USER_WALKTHROUGH.md). A direct Python launc
 
 ## Repository
 
-[Role-Specific-and-Departmental-AI-Applications](https://github.com/NehaKhann/Role-Specific-and-Departmental-AI-Applications) is the renamed private repository. The commit containing this file is available through the repository commit history. See the final batch report for the pushed commit and GitHub Actions result.
+[Role-Specific-and-Departmental-AI-Applications](https://github.com/NehaKhann/Role-Specific-and-Departmental-AI-Applications) is the renamed private repository. Implementation commit: 4ebaf14534ec8ffa0c8bfde4652f9e042993ac6a. GitHub Actions application, presentation and TalentMatch AI checks all passed on that commit.
 
 Batch 02 review priorities are desktop PowerPoint playback, readability of the densest screenshots and the scope of any additional record editing required for the panel.

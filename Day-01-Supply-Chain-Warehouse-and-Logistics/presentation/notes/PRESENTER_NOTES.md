@@ -240,7 +240,7 @@ Panel cue — Reference slide. Open if the panel asks for detail on Actual n8n W
 
 Transition — Next, introduce Live n8n Approval and Rejection.
 
-Reference — https://github.com/NehaKhann/supplychain-iq/tree/main/demos/n8n
+Reference — https://github.com/NehaKhann/Role-Specific-and-Departmental-AI-Applications/tree/main/Day-01-Supply-Chain-Warehouse-and-Logistics/demos/n8n
 
 ## 24. Live n8n Approval and Rejection
 
@@ -252,7 +252,7 @@ Panel cue — 00:35–02:00. Explain the three standalone order quantities and s
 
 Transition — Next, introduce Ollama for Local Supply Chain Analysis.
 
-Reference — https://github.com/NehaKhann/supplychain-iq/blob/main/demos/n8n/README.md
+Reference — https://github.com/NehaKhann/Role-Specific-and-Departmental-AI-Applications/blob/main/Day-01-Supply-Chain-Warehouse-and-Logistics/demos/n8n/README.md
 
 ## 25. Ollama for Local Supply Chain Analysis
 
@@ -318,7 +318,7 @@ Panel cue — Reference slide. Open if the panel asks for detail on Route Visual
 
 Transition — Next, introduce Scikit-learn for Forecasting and Maintenance.
 
-Reference — https://github.com/NehaKhann/supplychain-iq/blob/main/demos/route-optimisation/SupplyChain_IQ_Route_Optimization.ipynb
+Reference — https://github.com/NehaKhann/Role-Specific-and-Departmental-AI-Applications/blob/main/Day-01-Supply-Chain-Warehouse-and-Logistics/demos/route-optimisation/SupplyChain_IQ_Route_Optimization.ipynb
 
 ## 31. Scikit-learn for Forecasting and Maintenance
 
@@ -340,7 +340,7 @@ Panel cue — 02:00–03:00. Compare the three Colab holdout errors and explain 
 
 Transition — Next, introduce My Predictive Maintenance Implementation.
 
-Reference — https://github.com/NehaKhann/supplychain-iq/blob/main/demos/forecasting/SupplyChain_IQ_Demand_Forecasting.ipynb
+Reference — https://github.com/NehaKhann/Role-Specific-and-Departmental-AI-Applications/blob/main/Day-01-Supply-Chain-Warehouse-and-Logistics/demos/forecasting/SupplyChain_IQ_Demand_Forecasting.ipynb
 
 ## 33. My Predictive Maintenance Implementation
 
@@ -352,7 +352,7 @@ Panel cue — Reference slide. Open if the panel asks for detail on My Predictiv
 
 Transition — Next, introduce Commercial Enterprise Solutions and Industry Landscape.
 
-Reference — https://github.com/NehaKhann/supplychain-iq/blob/main/demos/predictive-maintenance/SupplyChain_IQ_Predictive_Maintenance.ipynb
+Reference — https://github.com/NehaKhann/Role-Specific-and-Departmental-AI-Applications/blob/main/Day-01-Supply-Chain-Warehouse-and-Logistics/demos/predictive-maintenance/SupplyChain_IQ_Predictive_Maintenance.ipynb
 
 ## 34. Commercial Enterprise Solutions and Industry Landscape
 

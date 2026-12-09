@@ -13,11 +13,11 @@ const sources = {
   21: ['n8n Wait node','https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.wait/'],
   25: ['Ollama model tags','https://ollama.com/library/qwen2.5/tags'],
   28: ['Google OR-Tools vehicle routing','https://developers.google.com/optimization/routing'],
-  23: ['n8n workflow export','https://github.com/NehaKhann/supplychain-iq/tree/main/demos/n8n'],
-  24: ['n8n live evidence index','https://github.com/NehaKhann/supplychain-iq/blob/main/demos/n8n/README.md'],
-  30: ['Routing notebook','https://github.com/NehaKhann/supplychain-iq/blob/main/demos/route-optimisation/SupplyChain_IQ_Route_Optimization.ipynb'],
-  32: ['Forecast notebook','https://github.com/NehaKhann/supplychain-iq/blob/main/demos/forecasting/SupplyChain_IQ_Demand_Forecasting.ipynb'],
-  33: ['Maintenance notebook','https://github.com/NehaKhann/supplychain-iq/blob/main/demos/predictive-maintenance/SupplyChain_IQ_Predictive_Maintenance.ipynb'],
+  23: ['n8n workflow export','https://github.com/NehaKhann/Role-Specific-and-Departmental-AI-Applications/tree/main/Day-01-Supply-Chain-Warehouse-and-Logistics/demos/n8n'],
+  24: ['n8n live evidence index','https://github.com/NehaKhann/Role-Specific-and-Departmental-AI-Applications/blob/main/Day-01-Supply-Chain-Warehouse-and-Logistics/demos/n8n/README.md'],
+  30: ['Routing notebook','https://github.com/NehaKhann/Role-Specific-and-Departmental-AI-Applications/blob/main/Day-01-Supply-Chain-Warehouse-and-Logistics/demos/route-optimisation/SupplyChain_IQ_Route_Optimization.ipynb'],
+  32: ['Forecast notebook','https://github.com/NehaKhann/Role-Specific-and-Departmental-AI-Applications/blob/main/Day-01-Supply-Chain-Warehouse-and-Logistics/demos/forecasting/SupplyChain_IQ_Demand_Forecasting.ipynb'],
+  33: ['Maintenance notebook','https://github.com/NehaKhann/Role-Specific-and-Departmental-AI-Applications/blob/main/Day-01-Supply-Chain-Warehouse-and-Logistics/demos/predictive-maintenance/SupplyChain_IQ_Predictive_Maintenance.ipynb'],
   34: ['SAP Integrated Business Planning','https://www.sap.com/products/scm/integrated-business-planning.html'],
 };
 const slides = fs.readFileSync(path.join(__dirname,'slides.txt'),'utf8').trim().split(/\r?\n/)
