@@ -28,9 +28,9 @@
 | 124 | Jasper hands-on demonstration | placeholder |
 | 125 | Zendesk AI business application | placeholder |
 | 126 | Zendesk AI hands-on demonstration | placeholder |
-| 127 | Introducing Customer360 AI | columns |
-| 128 | Prototype software requirements | rows |
-| 129 | Implemented system architecture | columns |
+| 127 | What the prototype uses for data | rows |
+| 128 | From prototype to production | rows |
+| 129 | Implemented system architecture | architecture |
 | 130 | Implemented requests and data paths | rows |
 | 131 | Proposed database design | rows |
 | 132 | Human review and escalation | columns |

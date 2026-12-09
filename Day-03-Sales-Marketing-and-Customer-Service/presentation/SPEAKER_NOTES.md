@@ -193,28 +193,27 @@ Reserved for owner-provided screenshots, inputs, outputs and findings.
 
 Evidence and access findings will be supplied by the owner in Batch 02.
 
-## 127 Introducing Customer360 AI
+## 127 What the prototype uses for data
 
-A prototype joins sales, marketing and customer experience around shared synthetic accounts.
+Synthetic records are invented demonstration data, with no real customer information.
 
-Scope - Fifteen interactive workspaces and four working local AI workflows.
-Boundary - Simulations preview decisions. No external actions or transactional backend.
+What is fictional - Account names, lead activity, campaign results, customer feedback and support tickets.
+What works - Four AI workflows respond to inputs. Filters and charts use the demonstration records.
+What is simulated - Workflow previews show a proposed action. They do not save changes or contact customers.
 
-## 128 Prototype software requirements
+## 128 From prototype to production
 
-Prioritise real inference, visible evidence and an efficient offline demonstration.
+Future work would turn the demonstration into a persistent, controlled commercial application.
 
-Functional - Search records, view charts, evaluate leads, draft copy, analyse feedback and answer policy questions.
-Operational - Loopback host, synthetic fixtures, visible model limits and readable responsive forms.
-Deferred - Persistent transactions, access control and enterprise integrations.
+1. Store and protect records - Add a database for accounts, opportunities and tickets, and preserve changes with an audit trail.
+2. Control access and approvals - Add sign-in, role permissions and human approval before outreach or service actions.
+3. Integrate and validate - Connect approved CRM and support systems. Test models on representative authorised data and monitor errors.
 
 ## 129 Implemented system architecture
 
-FastAPI renders Jinja pages and validates four model actions. Local files supply synthetic records and portable model weights.
+The browser talks to FastAPI. Models and demo records are handled locally.
 
-Browser - Forms, chart summaries, searchable tables and simulation previews.
-FastAPI - Routing, validation, scikit-learn inference and synthetic fixtures.
-Local Ollama - Qwen generation and all-minilm embeddings via loopback HTTP.
+Browser sends validated requests to FastAPI. FastAPI reads fictional fixtures and portable classifier weights. It also calls Ollama over loopback HTTP for draft generation and semantic policy retrieval.
 
 ## 130 Implemented requests and data paths
 

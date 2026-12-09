@@ -86,6 +86,25 @@ def panels(slide,data,kind,dark):
             box(slide,x,y+.16,width-.30,.68,label,25,ink,"Georgia")
             box(slide,x,y+.85,width-.33,.72 if kind=="four" else 1.42,detail,17,"D9D5C9" if dark else MUTED)
 
+def architecture(slide):
+    entities=(
+      (.84,3.35,2.98,"Browser","Forms, charts and searchable tables"),
+      (4.62,3.35,3.57,"FastAPI","Validates requests and renders results"),
+      (9.05,3.35,3.47,"Local Ollama","Qwen drafts and all-minilm embeddings"),
+      (4.62,5.14,3.57,"Local files","Fictional records, policies and model weights"),
+    )
+    rule(slide,3.82,3.89,4.62,3.89,BRONZE)
+    rule(slide,8.19,3.89,9.05,3.89,BRONZE)
+    rule(slide,6.4,4.42,6.4,5.14,BRONZE)
+    for x,y,w,title,detail in entities:
+        rectangle(slide,x,y,w,1.07,PAPER)
+        rectangle(slide,x,y,.045,1.07,COPPER)
+        box(slide,x+.18,y+.10,w-.33,.42,title,26,DARK,"Georgia")
+        box(slide,x+.18,y+.56,w-.32,.40,detail,14,MUTED)
+    box(slide,3.83,3.52,.73,.26,"HTTP",10,BRONZE,bold=True)
+    box(slide,8.21,3.52,.81,.26,"Loopback",10,BRONZE,bold=True)
+    box(slide,6.62,4.60,2.30,.34,"Reads fixtures and weights",12,MUTED)
+
 def placeholder(slide,data):
     rectangle(slide,.82,3.05,11.7,3.21,PAPER)
     rule(slide,1.03,3.39,12.24,3.39,COPPER)
@@ -135,6 +154,8 @@ def main():
             module=modules[n-135]
             capture(slide,n-134,module)
             note=" ".join(module[3:])+" "+("Working local AI." if data in WORKING else "Interactive prototype with synthetic records.")
+        elif kind=="architecture":
+            architecture(slide);note=data
         elif kind=="placeholder":
             placeholder(slide,data);note="Evidence and access findings will be supplied by the owner in Batch 02."
         else:
