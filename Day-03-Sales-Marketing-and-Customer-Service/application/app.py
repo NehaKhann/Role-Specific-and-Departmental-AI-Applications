@@ -12,6 +12,7 @@ from fastapi.templating import Jinja2Templates
 from sklearn.linear_model import LinearRegression
 from starlette.concurrency import run_in_threadpool
 
+from guides import GUIDES
 from ai import draft, lead, sentiment, support, weights
 from data import CAMPAIGNS, CUSTOMERS, FEATURE_LABELS, FEEDBACK, LEADS, PIPE, POLICIES, SALES, TICKETS
 
@@ -83,7 +84,7 @@ def records(module):
         chart_title="Feedback by reviewer label";chart=counts(FEEDBACK,4)
         resolution=sum(r[3]=="Resolved" for r in TICKETS)/len(TICKETS)
         values=[("Feedback items",len(FEEDBACK)),("Resolved ticket share",f"{100*resolution:.0f}%"),
-                ("Open high priority",sum(r[3]!="Resolved" and r[4]=="High" for r in TICKETS))]
+                ("Open high or critical",sum(r[3]!="Resolved" and r[4] in ("High","Critical") for r in TICKETS))]
         tables=[table("Feedback ID|Account|Channel|Comment|Reviewer label",FEEDBACK,"Voice of customer")]
     elif module=="tickets":
         chart_title="Ticket count by status";chart=counts(TICKETS,3)
@@ -140,7 +141,7 @@ async def page(request:Request,module:str="dashboard"):
     model_path={"sentiment":"sentiment_model.json","scoring":"lead_model.json"}.get(module)
     model_metrics=weights(model_path)["metrics"] if model_path else None
     return templates.TemplateResponse(request,"workspace.html",dict(module=module,modules=MODULES,
-        working=module in WORKING,result=result,error=error,form=form,measures=measures,chart=chart,
+        guide=GUIDES[module],working=module in WORKING,result=result,error=error,form=form,measures=measures,chart=chart,
         chart_title=chart_title,tables=tables,leads=LEADS,metrics=model_metrics),status_code=status)
 
 if __name__=="__main__":

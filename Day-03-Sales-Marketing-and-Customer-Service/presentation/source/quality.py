@@ -18,6 +18,7 @@ def verify():
         assert sum(x.startswith("ppt/notesSlides/notesSlide") and x.endswith(".xml") for x in z.namelist())==50
         assert ET.fromstring(z.read("ppt/presProps.xml")).find("p:showPr",NS).get("showMediaCtrls")=="1"
         assert sum(x.endswith(".mp4") for x in z.namelist())==2
+        assert sum(x.endswith(".gif") for x in z.namelist())==6
         for index in range(1,51):
             slide=ET.fromstring(z.read(f"ppt/slides/slide{index}.xml"))
             words=[x.text for x in slide.findall(".//a:t",NS)]

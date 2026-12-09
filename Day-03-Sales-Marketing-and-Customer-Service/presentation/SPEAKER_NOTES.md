@@ -22,131 +22,130 @@ Acquire - Capture a lead and identify the next conversation.
 Convert - Qualify and track a deal stage.
 Retain - Resolve issues and carry the context forward.
 
-## 104 Where sales loses context
+## 104 A busy lead is not always a good lead
 
-Sellers need reliable activity and fit information before deciding which accounts to contact.
+The sales team has more inbound leads than it can follow up today.
 
-Normal case - An active lead has strong business fit and recent engagement.
-Exception - High site activity without a documented fit needs review.
-Decision - Use a score as a prioritisation input and inspect the recorded evidence.
+Normal case - An engaged account with qualifying fit warrants a conversation.
+Exception - High visits with weak fit can reflect comparison shopping or research.
+Decision - Review account evidence before using a probability to prioritise outreach.
 
-## 105 Marketing trade-offs
+## 105 A campaign can get clicks and miss its goal
 
-Reach and conversion answer different questions. Context determines whether spend is effective.
+Paid search can bring traffic while a partner email converts a more qualified audience.
 
-Reach - Impressions tell you how often the campaign appeared.
-Response - Clicks and conversions describe actions taken.
-Cost - Spend divided by conversions helps compare campaigns with comparable goals.
+Field operations - 710 clicks produced 29 conversions from $5,100 spend.
+Partner launch - 721 clicks produced 58 conversions from $2,250 spend.
+Decision - Compare cost per conversion only when the target action and attribution rules are comparable.
 
-## 106 Service exceptions need context
+## 106 Resolve routine questions and escalate exceptions
 
-A queue shows the issue, account and priority. Policy documents guide the response.
+Service teams need customer context and the applicable policy before acting.
 
-Ordinary question - Retrieve an approved policy and offer the next step.
-Exception - A duplicate invoice goes to billing for verification and human action.
+Routine question - An unopened-hardware return can be checked against CS-01.
+Critical exception - The export still fails after a workaround. Confirm impact and escalate to a specialist.
 
-## 107 Four working AI workflows
+## 107 Four AI workflows and the decisions they support
 
-Customer360 implements generation, sentiment classification, lead classification and a grounded support assistant.
+The same synthetic commercial workspace exposes four working inference paths.
 
-Content - Local Qwen drafts editable marketing content.
-Sentiment - An offline text classifier flags feedback for review.
-Lead scoring - Scikit-learn estimates conversion from synthetic signals.
-Service assistant - Semantic retrieval retrieves and cites policy excerpts.
+Lead scoring - Inspect conversion estimates and feature contributions.
+Sentiment - Route negative or uncertain feedback for human review.
+Drafting - Generate editable campaign material from approved facts.
+Support - Retrieve policy passages before suggesting a cited response.
 
-## 108 How the methods differ
+## 108 From customer signal to human decision
 
-Generation, statistical classification and semantic retrieval solve different commercial tasks.
+Different methods transform different kinds of input.
 
-Generation - Produce editable language from a bounded brief.
-Classification - Estimate a label or probability from trained model weights.
-Retrieval - Find semantically related policies, then pass them to the local generator.
+Classify - Lead signals and feedback text yield a probability. Inspect drivers and model evaluation.
+Generate - Qwen drafts language from a campaign brief. Marketers verify claims.
+Retrieve and generate - Embedding similarity retrieves policies, then Qwen drafts a cited answer.
 
-## 109 Lead scoring inputs
+## 109 How lead signals change log-odds
 
-The model uses engagement, visits, business fit and days idle. Training uses a reproducible fictional conversion process.
+Standardise engagement, visits, fit and idle days against historical training statistics.
 
-Standardisation - Subtract the training mean and divide by the training scale.
-Model - Logistic regression combines the four weighted features.
-Decision - Use human qualification and outreach judgement.
+Scale - Subtract each training mean and divide by its training standard deviation.
+Weigh - Multiply each standardised value by its fitted logistic coefficient.
+Interpret - Add contributions to the intercept and apply a sigmoid. Positive contributions increase the score.
 
-## 110 A lead scoring example
+## 110 Three actual lead scores
 
-A live case scored engagement 82, 12 visits, fit 91 and 3 idle days.
+Each case ran through the same frozen model. These are synthetic conversion estimates.
 
-Output - The fitted model estimated 99.1% on the synthetic population.
-Largest drivers - Fit +1.79, recency +1.50 and engagement +1.29 model log-odds units.
-Interpretation - An extreme estimate on simulated data requires human review before action.
+[{'input': {'engagement': 82, 'visits': 12, 'fit': 91, 'days_idle': 3}, 'output': {'probability': 0.9907842847730153, 'effects': [['Business fit score', 1.7946056593383957], ['Days since last activity', 1.5019126609247555], ['Engagement score', 1.2887157867914587], ['Site visits', -0.046395968006788905]]}}, {'input': {'engagement': 52, 'visits': 12, 'fit': 60, 'days_idle': 26}, 'output': {'probability': 0.5092025455139326, 'effects': [['Engagement score', -0.15747399888474178], ['Days since last activity', 0.1082292772581663], ['Site visits', -0.046395968006788905], ['Business fit score', -0.006293464680711991]]}}, {'input': {'engagement': 20, 'visits': 1, 'fit': 35, 'days_idle': 50}, 'output': {'probability': 0.0040457931717122935, 'effects': [['Engagement score', -1.7000764369393555], ['Business fit score', -1.4586314679219279], ['Days since last activity', -1.3460490361330573], ['Site visits', -1.1400152138810986]]}}]
 
-## 111 Lead classifier evaluation
+## 111 Lead model evaluation on 120 held-out records
 
-The holdout contains 120 synthetic examples and was not used to fit the model.
+The classifier reached 80.0% accuracy versus 52.5% for a majority baseline.
 
-Accuracy - 80.0% for the classifier versus 52.5% for a majority baseline.
-Ranking - ROC area 0.874 and F1 0.810.
-Confusion matrix - 45 true negatives, 12 false positives, 12 false negatives and 51 true positives.
+Rows are actual outcomes. Columns are predicted outcomes. {'accuracy': 0.8, 'f1': 0.8095238095238095, 'roc_auc': 0.8741297688666111, 'matrix': [[45, 12], [12, 51]], 'test_size': 120, 'baseline_accuracy': 0.525, 'train_size': 360, 'precision': 0.8095238095238095, 'recall': 0.8095238095238095}
 
-## 112 From review text to sentiment
+## 112 How the sentiment model was pretrained
 
-A compact pretrained TF-IDF logistic classifier runs locally from JSON weights.
+UCI Sentiment Labelled Sentences contains reviews labelled positive or negative.
 
-Pretraining - Public UCI positive and negative review sentences, deduplicated before split.
-Inference - Word and two-word terms produce signed contributions to log-odds.
-Review band - Scores from 40% to 60% or no known vocabulary require inspection.
+Preprocessing - Trim and case-fold. Group exact text matches and exclude conflicting labels.
+Evaluation - Stratified 80/20 split, random seed 360. Fit TF-IDF and logistic regression on training only.
+Holdout - 596 rows, 83.6% accuracy, F1 0.833 and ROC-AUC 0.901.
+Source: UCI Sentiment Labelled Sentences (CC BY 4.0), https://archive.ics.uci.edu/dataset/331/sentiment+labelled+sentences.
 
-## 113 A feedback classification example
+## 113 Three real sentiment outputs
 
-The export issue received a negative label from the locally stored model.
+The score estimates positive probability. The review band is an application decision, not a trained neutral label.
 
-Actual input - The update broke our exports. Support was slow and frustrating.
-Actual output - 30.3% estimated positive probability. The term slow contributed -0.48.
-Interpretation - Review the issue and its context. The score does not establish urgency or cause.
+[{'input': {'feedback': 'Excellent support. I love the dashboard and the team was very helpful.'}, 'output': {'label': 'Positive', 'probability': 0.884343120156967, 'terms': [['love', 0.666755375305546], ['excellent', 0.642544013310106], ['love the', 0.29071016949859974], ['and', 0.273243414478656], ['and the', 0.18955627683916476]]}}, {'input': {'feedback': 'The update broke our exports. Support was slow and frustrating.'}, 'output': {'label': 'Negative', 'probability': 0.30303187218940525, 'terms': [['slow', -0.47710354870123634], ['and', 0.28750370886150867], ['broke', -0.17046269073952602], ['was', -0.1527963135306392], ['support', -0.14416015744326213]]}}, {'input': {'feedback': 'The team replied on Tuesday. They sent the updated report.'}, 'output': {'label': 'Review needed', 'probability': 0.4443022309982034, 'terms': [['on', -0.11022544202658592], ['the', -0.10516598446614406], ['they', 0.08590558993909665]]}}]
 
-## 114 Sentiment evaluation and transfer limit
+## 114 Why the classifier routes uncertain feedback
 
-Review-benchmark performance is measured separately from customer feedback in the prototype.
+The review band is designed for triage, and benchmark results do not validate service decisions.
 
-Holdout - 596 benchmark examples, 83.6% accuracy and F1 0.833.
-Ranking - ROC area 0.901 on the binary benchmark.
-Limits - No trained neutral class. Sarcasm, industry language and new products can shift performance.
+Review band - Between 40% and 60% positive probability is uncertain. No known terms also triggers review.
+Dataset limit - The trained model has only positive and negative classes. Mixed feedback, sarcasm and new product language need review.
+Source: UCI Sentiment Labelled Sentences (CC BY 4.0), https://archive.ics.uci.edu/dataset/331/sentiment+labelled+sentences.
 
-## 115 Generative AI for approved campaign briefs
+## 115 Actual Qwen draft from an approved brief
 
-A local model produces draft copy that marketers can review and edit.
+The email, landing page and social update all used approved webinar facts.
 
-Actual brief - Invite warehouse operations managers to a free, 20-minute webinar on inventory reporting.
-Actual output - Qwen drafted an invitation mentioning inventory alerts and cycle-count review.
-Review finding - The draft included an unapproved contact placeholder. Remove it and verify registration details.
+Prompt excerpt - Write a concise, editable Email draft for warehouse operations managers. Use only the approved facts below.
+Facts - Free 20-minute webinar on inventory reporting, alert setup and cycle-count review.
+Observed email excerpt - Subject: Invitation to Free Webinar: Enhance Inventory Reporting with Alert Setup and Cycle-Count Review Dear Warehouse Operations Managers, I hope this email finds you well....
+Complete original prompts and outputs are in data/batch02_evidence.json. Editorial examples are suggestions for human review.
 
-## 116 Safe ownership of generated copy
+## 116 Three actual formats and editorial corrections
 
-The app keeps the prompt and editable response visible so a marketer can inspect them.
+Published copy would require human approval. Complete prompts, unedited responses and suggested revisions accompany the deck.
 
-Use approved facts - Supply audience, channel and factual brief.
-Check the draft - Review claims, placeholders and compliance before copying into a campaign.
+Email - Subject: Invitation to Free Webinar: Enhance Inventory Reporting with Alert Setup and Cycle-Count... Review: remove unsupported dates and contact details.
+Landing page - Webinar Invitation for Warehouse Operations Managers Elevate Your Warehouse Operations with Expert... Review: retain only approved claims.
+Social update - Hey Team, Looking to optimize our inventory management? Join us for a free 20-minute webinar on... Review: shorten the copy and verify the call to action.
+Suggested editorial revisions: {'status': 'Suggested editorial revisions for a human reviewer. Publication was not approved or performed.', 'Email': 'Subject: Free inventory reporting webinar. Join a free 20-minute session on inventory alerts and cycle-count review. Register to attend.', 'Landing page': 'Inventory reporting webinar. Learn about alert setup and cycle-count review in this free 20-minute session. Register to attend.', 'Social update': 'Free 20-minute webinar for warehouse operations managers: inventory alerts and cycle-count review. Register to attend.', 'changes': 'Preserve the approved audience, cost, duration and topics. Omit unapproved dates, URLs, contacts, affiliations and outcome claims.'}
+Complete original prompts and outputs are in data/batch02_evidence.json. Editorial examples are suggestions for human review.
 
-## 117 Semantic retrieval in customer support
+## 117 How the chatbot finds policy evidence
 
-Meaning-based retrieval selects related policy excerpts from the synthetic support knowledge base.
+A question is embedded with all-minilm, ranked by cosine similarity and answered by local Qwen.
 
-Embed - Local all-minilm represents the question and policies as vectors.
-Retrieve - Cosine scores identify up to two relevant passages above the threshold.
-Generate - Local Qwen answers from retrieved context. Unknown citation IDs are rejected.
+Retrieve - Select up to two passages with cosine similarity at least 0.35.
+Generate - Supply the selected excerpts and question to Qwen.
+Validate - If no source passes or the cited IDs are invalid, present an escalation or retrieved excerpts only.
 
-## 118 A grounded support answer
+## 118 Two actual supported chatbot questions
 
-The real local answer cited the policy for unopened hardware.
+A reader can inspect both the answer and the retrieved policy excerpts.
 
-Question - How many days after delivery can I return unopened hardware?
-Retrieved - CS-01 Returns scored 0.87. CS-05 Shipping scored 0.36.
-Answer - The model cited CS-01 and gave 30 calendar days. A specialist authorizes returns.
+Unopened return - CS-01 Returns scored 0.87. Its excerpt allows returns within 30 calendar days with original order number.
+Password reset - CS-02 scored 0.74. The reset link expires after 30 minutes.
+Interpretation - Check eligibility and the policy passage. The app cannot authorise a return or reset an account.
 
-## 119 When the answer needs a person
+## 119 Unsupported question routed to a person
 
-The prototype validates the cited IDs. Correct citations still require source verification.
+The assistant withheld a generated answer when the policy library did not cover the question.
 
-Weak evidence - Withhold a generated answer if no passage passes relevance or citation checks.
-Policy exception - Escalate duplicate invoices or critical issues. Chat does not send refunds or change records.
+Executed input - What is the orbital period of Neptune in Earth years?
+Observed outcome - No sufficiently related policy was retrieved. Ask a support specialist.
 
 ## 120 Evidence and business value
 
@@ -211,25 +210,23 @@ Future work would turn the demonstration into a persistent, controlled commercia
 
 ## 129 Implemented system architecture
 
-The browser talks to FastAPI. Models and demo records are handled locally.
+FastAPI handles browser requests, local files and four working inference flows.
 
-Browser sends validated requests to FastAPI. FastAPI reads fictional fixtures and portable classifier weights. It also calls Ollama over loopback HTTP for draft generation and semantic policy retrieval.
+FastAPI validates HTTP form values and renders results. It reads classifier weights for lead scoring and sentiment. Ollama handles text generation and embedding-based retrieval. There is no transactional database.
 
-## 130 Implemented requests and data paths
+## 130 Actual HTTP requests and responses
 
-The four working AI actions run through the same validated browser request boundary.
+FastAPI returns HTML for module actions and JSON for the health endpoint.
 
-Read - GET module pages renders fixture rows and metrics.
-Model action - POST form returns a result and the underlying evidence on the same page.
-External boundary - Ollama runs locally. No CRM, email, billing or support-platform action is performed.
+Readiness - GET /health returned 200 with status ok and service customer360.
+Working inference - POST /?module=scoring with engagement 52, visits 12, fit 60 and idle days 26 returned 200 HTML with 50.9%.
+Validation and simulation - Invalid engagement 900 returned 422. POST to the simulated pipeline returned 405.
 
-## 131 Proposed database design
+## 131 Proposed commercial data relationships
 
-The prototype uses local files. These relationships define a possible transactional version.
+The running prototype uses local files. This ERD shows a possible future transactional database.
 
-Sales - Account 1 to many Lead and Opportunity. Opportunity has a stage and close date.
-Marketing - Campaign 1 to many CampaignEvent. Event records impressions, clicks or conversions.
-Service - Account 1 to many Ticket and Feedback. PolicyArticle supplies support evidence.
+All PKs and FKs shown are proposed. Account has many leads, opportunities, feedback items and tickets. Campaign has many events. A policy article can appear in many retrieval traces.
 
 ## 132 Human review and escalation
 
@@ -256,97 +253,97 @@ Embedded original film. Business scenes are illustrative. The product film uses 
 
 Disconnected reporting
 
-Unify commercial indicators Open pipeline, active campaigns and service backlog Fixture aggregation Direct attention to the work that needs investigation Interactive prototype with synthetic records.
+Eight nonclosed opportunities sum to $420,000. Unresolved tickets require follow-up. Unify commercial indicators Open pipeline, active campaigns and service backlog Fixture aggregation Direct attention to the work that needs investigation Interactive prototype with synthetic records.
 
 ## 136 Lead Management
 
 Fragmented engagement records
 
-Show each lead and qualifying signals together Search by account, source or stage Fixture rows and client-side search Prioritise a follow-up conversation Interactive prototype with synthetic records.
+Example: filter Partner referral to find leads from one acquisition channel. Show each lead and qualifying signals together Search by account, source or stage Fixture rows and client-side search Prioritise a follow-up conversation Interactive prototype with synthetic records.
 
 ## 137 AI Lead Scoring
 
 Inconsistent qualification
 
-Estimate a probability and identify its drivers Change four features or load a synthetic lead Scikit-learn logistic regression Inspect prioritisation evidence Working local AI.
+Captured case: 99.1%. Business fit and recent activity provide the largest positive effects. Estimate a probability and identify its drivers Change four features or load a synthetic lead Scikit-learn logistic regression Inspect prioritisation evidence Working local AI.
 
 ## 138 Sales Pipeline
 
 Unclear deal-stage exposure
 
-Compare opportunity value by stage Filter and preview a human review or escalation Fixture aggregation and simulation Prepare a pipeline review Interactive prototype with synthetic records.
+Preview escalation for a stalled deal. No opportunity status is written. Compare opportunity value by stage Filter and preview a human review or escalation Fixture aggregation and simulation Prepare a pipeline review Interactive prototype with synthetic records.
 
 ## 139 Customer Relationship Management
 
 Missing account context
 
-Show account value, health and next action Search accounts and inspect renewal risks Shared fictional account identities Plan the next account conversation Interactive prototype with synthetic records.
+Filter At risk to find accounts that need a renewal conversation. Show account value, health and next action Search accounts and inspect renewal risks Shared fictional account identities Plan the next account conversation Interactive prototype with synthetic records.
 
 ## 140 Sales Forecasting
 
 Planning needs historical context
 
-Estimate a next-month revenue trend Compare stored monthly figures and prediction Illustrative linear trend Ground planning discussions in observations Interactive prototype with synthetic records.
+The observed series ends at $158,000. The next period is an illustrative trend, without holdout validation. Estimate a next-month revenue trend Compare stored monthly figures and prediction Illustrative linear trend Ground planning discussions in observations Interactive prototype with synthetic records.
 
 ## 141 Marketing Campaign Management
 
 Campaign work crosses channels
 
-Track campaign status and rehearsal actions Search campaigns and preview the next step Synthetic metrics and client-side simulation Prepare operational reviews Interactive prototype with synthetic records.
+Trial nurture is planned. Cost per conversion is undefined when there are zero conversions. Track campaign status and rehearsal actions Search campaigns and preview the next step Synthetic metrics and client-side simulation Prepare operational reviews Interactive prototype with synthetic records.
 
 ## 142 AI Content Generation Studio
 
 Drafting from an approved brief takes time
 
-Generate an editable first draft Enter channel, audience and facts, then inspect the response Local Ollama Qwen 2.5 3B Start a draft and verify the claims Working local AI.
+Open the actual prompt and edit the response. Three complete outputs are recorded in the evidence file. Generate an editable first draft Enter channel, audience and facts, then inspect the response Local Ollama Qwen 2.5 3B Start a draft and verify the claims Working local AI.
 
 ## 143 Customer Segmentation
 
 One message misses different needs
 
-Organise accounts by documented segment Filter Growth, Enterprise or Small business Assigned fixture groups and counts Compare audiences before deciding on outreach Interactive prototype with synthetic records.
+Growth, Enterprise and Small business are predefined account groups. The chart counts accounts without clustering. Organise accounts by documented segment Filter Growth, Enterprise or Small business Assigned fixture groups and counts Compare audiences before deciding on outreach Interactive prototype with synthetic records.
 
 ## 144 Campaign Performance Analytics
 
 Reach and outcomes are conflated
 
-Show conversion efficiency with funnel context Compare impressions, clicks, conversions and cost Deterministic calculation Review campaign performance Interactive prototype with synthetic records.
+Partner launch: $2,250 divided by 58 conversions is about $39 per conversion. Show conversion efficiency with funnel context Compare impressions, clicks, conversions and cost Deterministic calculation Review campaign performance Interactive prototype with synthetic records.
 
 ## 145 Customer Feedback Management
 
 Comments arrive in multiple channels
 
-Create a searchable feedback view Read comments and human reviewer labels Synthetic comments and filter Identify patterns for investigation Interactive prototype with synthetic records.
+Juniper Mill reports helpful service but an unresolved export issue. Read the full comment. Create a searchable feedback view Read comments and human reviewer labels Synthetic comments and filter Identify patterns for investigation Interactive prototype with synthetic records.
 
 ## 146 AI Sentiment Analysis
 
 Feedback volume makes triage slow
 
-Estimate a sentiment label and explain the score Submit English text and inspect influential terms Pretrained TF-IDF logistic classifier Prioritise comments for closer review Working local AI.
+The export complaint scored 30.3% positive. The review band is not a trained third class. Estimate a sentiment label and explain the score Submit English text and inspect influential terms Pretrained TF-IDF logistic classifier Prioritise comments for closer review Working local AI.
 
 ## 147 Support Ticket Management
 
 Unresolved exceptions become hard to see
 
-Combine status, priority and time open Filter the queue and preview escalation Simulated service workflow Explore an exception before real routing Interactive prototype with synthetic records.
+T-707 is critical and escalated, with 64 hours open in the synthetic snapshot. Combine status, priority and time open Filter the queue and preview escalation Simulated service workflow Explore an exception before real routing Interactive prototype with synthetic records.
 
 ## 148 Intelligent Customer Service Chatbot
 
 Agents need approved policy context
 
-Retrieve and cite relevant support passages Ask a question and check the cited response Local embeddings and retrieval-augmented generation Confirm an answer against source policy Working local AI.
+CS-01 supports the 30-day answer. Open the excerpt to check eligibility. Retrieve and cite relevant support passages Ask a question and check the cited response Local embeddings and retrieval-augmented generation Confirm an answer against source policy Working local AI.
 
 ## 149 Customer Experience Analytics
 
 Service teams need a single review view
 
-Connect feedback themes with ticket outcomes Track resolution share and high-priority work Fixture aggregation Spot where follow-up may help Interactive prototype with synthetic records.
+Three of eight tickets are resolved. The 38% display is rounded, from 37.5%. Connect feedback themes with ticket outcomes Track resolution share and high-priority work Fixture aggregation Spot where follow-up may help Interactive prototype with synthetic records.
 
-## 150 Customer360 AI supports four decisions
+## 150 Four decisions Customer360 AI supports
 
-Use the evidence and keep accountability with the responsible commercial team.
+The working AI responds to inputs. The commercial team decides what action to take.
 
-Lead scoring - Inspect synthetic conversion drivers.
-Content - Review editable locally generated copy.
-Sentiment - Read the source comment and decide what needs attention.
-Support - Verify the cited policy and escalate exceptions.
+Prioritise outreach - Compare a lead estimate with real qualification evidence.
+Review campaign copy - Correct the editable draft using approved facts.
+Triage feedback - Read flagged feedback and assign human follow-up.
+Check service policy - Verify the cited excerpt and escalate exceptions.

@@ -26,6 +26,7 @@ const base=process.env.C360_URL||"http://127.0.0.1:3113";
   await cdp.send("Page.startScreencast",{format:"jpeg",quality:86,maxWidth:1360,maxHeight:790,everyNthFrame:2});
   const response=await page.goto(base+"/?module="+route);
   assert.equal(response.status(),200);
+  assert.equal(await page.getByRole("region",{name:"How to read this module"}).count(),1);
   const demo=demos[route];
   if(demo){
    const [label,name,value,expect]=demo;
@@ -49,8 +50,14 @@ const base=process.env.C360_URL||"http://127.0.0.1:3113";
     await filter.evaluate(el=>el.scrollIntoView({block:"center",behavior:"instant"}));
     await filter.pressSequentially("Alder",{delay:40});
     await page.waitForTimeout(200);
+    assert.ok((await page.locator("[data-count]").first().innerText()).includes("records"));
     await filter.fill("");
    }
+  }
+  if(["pipeline","campaigns","tickets"].includes(route)){
+    await page.locator("[data-simulation]").selectOption("Escalate an exception");
+    await page.getByRole("button",{name:"Preview",exact:true}).click();
+    assert.match(await page.locator("[data-message]").innerText(),/No records were changed/);
   }
   await cdp.send("Page.stopScreencast");key=null;
   await Promise.all(pending);pending=[];
@@ -59,7 +66,7 @@ const base=process.env.C360_URL||"http://127.0.0.1:3113";
  await page.setViewportSize({width:390,height:844});
  await page.goto(base+"/?module=tickets");
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
- evidence.browser={modules:routes.length,mobile_width:390,passed:true};
+ evidence.browser={modules:routes.length,mobile_width:390,simulations_checked:3,passed:true};
  await fs.writeFile("data/verified_demo.json",JSON.stringify(evidence,null,2)+"\n");
  }finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1});

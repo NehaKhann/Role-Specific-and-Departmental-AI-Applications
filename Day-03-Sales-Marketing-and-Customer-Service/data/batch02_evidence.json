@@ -1,0 +1,423 @@
+{
+  "lead": [
+    {
+      "input": {
+        "engagement": 82,
+        "visits": 12,
+        "fit": 91,
+        "days_idle": 3
+      },
+      "output": {
+        "probability": 0.9907842847730153,
+        "effects": [
+          [
+            "Business fit score",
+            1.7946056593383957
+          ],
+          [
+            "Days since last activity",
+            1.5019126609247555
+          ],
+          [
+            "Engagement score",
+            1.2887157867914587
+          ],
+          [
+            "Site visits",
+            -0.046395968006788905
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "engagement": 52,
+        "visits": 12,
+        "fit": 60,
+        "days_idle": 26
+      },
+      "output": {
+        "probability": 0.5092025455139326,
+        "effects": [
+          [
+            "Engagement score",
+            -0.15747399888474178
+          ],
+          [
+            "Days since last activity",
+            0.1082292772581663
+          ],
+          [
+            "Site visits",
+            -0.046395968006788905
+          ],
+          [
+            "Business fit score",
+            -0.006293464680711991
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "engagement": 20,
+        "visits": 1,
+        "fit": 35,
+        "days_idle": 50
+      },
+      "output": {
+        "probability": 0.0040457931717122935,
+        "effects": [
+          [
+            "Engagement score",
+            -1.7000764369393555
+          ],
+          [
+            "Business fit score",
+            -1.4586314679219279
+          ],
+          [
+            "Days since last activity",
+            -1.3460490361330573
+          ],
+          [
+            "Site visits",
+            -1.1400152138810986
+          ]
+        ]
+      }
+    }
+  ],
+  "sentiment": [
+    {
+      "input": {
+        "feedback": "Excellent support. I love the dashboard and the team was very helpful."
+      },
+      "output": {
+        "label": "Positive",
+        "probability": 0.884343120156967,
+        "terms": [
+          [
+            "love",
+            0.666755375305546
+          ],
+          [
+            "excellent",
+            0.642544013310106
+          ],
+          [
+            "love the",
+            0.29071016949859974
+          ],
+          [
+            "and",
+            0.273243414478656
+          ],
+          [
+            "and the",
+            0.18955627683916476
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "feedback": "The update broke our exports. Support was slow and frustrating."
+      },
+      "output": {
+        "label": "Negative",
+        "probability": 0.30303187218940525,
+        "terms": [
+          [
+            "slow",
+            -0.47710354870123634
+          ],
+          [
+            "and",
+            0.28750370886150867
+          ],
+          [
+            "broke",
+            -0.17046269073952602
+          ],
+          [
+            "was",
+            -0.1527963135306392
+          ],
+          [
+            "support",
+            -0.14416015744326213
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "feedback": "The report arrived Tuesday. We forwarded it to finance."
+      },
+      "output": {
+        "label": "Review needed",
+        "probability": 0.4003195957666431,
+        "terms": [
+          [
+            "it to",
+            -0.13344962104812513
+          ],
+          [
+            "we",
+            -0.09212720575777843
+          ],
+          [
+            "to",
+            -0.08647223199638819
+          ],
+          [
+            "arrived",
+            0.07022392794830719
+          ],
+          [
+            "it",
+            -0.03592691573882364
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "feedback": "The team replied on Tuesday. They sent the updated report."
+      },
+      "output": {
+        "label": "Review needed",
+        "probability": 0.4443022309982034,
+        "terms": [
+          [
+            "on",
+            -0.11022544202658592
+          ],
+          [
+            "the",
+            -0.10516598446614406
+          ],
+          [
+            "they",
+            0.08590558993909665
+          ]
+        ]
+      }
+    },
+    {
+      "input": {
+        "feedback": "We received the report and reviewed it yesterday."
+      },
+      "output": {
+        "label": "Review needed",
+        "probability": 0.4981482567490715,
+        "terms": [
+          [
+            "and",
+            0.4266368437328948
+          ],
+          [
+            "we received",
+            -0.125356275498591
+          ],
+          [
+            "we",
+            -0.08879910954599884
+          ],
+          [
+            "received",
+            -0.06003916331635482
+          ],
+          [
+            "it",
+            -0.03462905555531093
+          ]
+        ]
+      }
+    }
+  ],
+  "studio": [
+    {
+      "input": {
+        "channel": "Email",
+        "audience": "warehouse operations managers",
+        "brief": "Invite teams to a free 20-minute webinar on inventory reporting. It covers alert setup and cycle-count review. Ask readers to register."
+      },
+      "output": {
+        "prompt": "Write a concise, editable Email draft for warehouse operations managers. Use only the approved facts below. Avoid unsupported claims, prices, or promises.\nBrief: Invite teams to a free 20-minute webinar on inventory reporting. It covers alert setup and cycle-count review. Ask readers to register.",
+        "text": "Subject: Invitation to Free Webinar: Enhance Inventory Reporting with Alert Setup and Cycle-Count Review\n\nDear Warehouse Operations Managers,\n\nI hope this email finds you well.\n\nWe are excited to invite you to a free 20-minute webinar designed to help improve your inventory reporting processes. The webinar will cover essential topics such as setting up alerts for real-time inventory updates and reviewing cycle-counts to ensure accuracy and efficiency.\n\nKey Highlights:\n- Setting up effective inventory alerts to stay informed about stock levels in real-time.\n- Reviewing cycle-counts to maintain accuracy and efficiency in your inventory management.\n\nYour participation is highly valued, and we believe this webinar will be beneficial for your team. Please register for the webinar by clicking the link below to secure your spot.\n\n[Webinar Registration Link]\n\nWe look forward to your participation and appreciate your time.\n\nBest regards,\n\n[Your Name]\n[Your Position]"
+      }
+    },
+    {
+      "input": {
+        "channel": "Landing page",
+        "audience": "warehouse operations managers",
+        "brief": "Invite teams to a free 20-minute webinar on inventory reporting. It covers alert setup and cycle-count review. Ask readers to register."
+      },
+      "output": {
+        "prompt": "Write a concise, editable Landing page draft for warehouse operations managers. Use only the approved facts below. Avoid unsupported claims, prices, or promises.\nBrief: Invite teams to a free 20-minute webinar on inventory reporting. It covers alert setup and cycle-count review. Ask readers to register.",
+        "text": "### Webinar Invitation for Warehouse Operations Managers\n\n#### Elevate Your Warehouse Operations with Expert Insights\n\nAre you looking to optimize your warehouse operations and streamline your inventory management? Join us for a free 20-minute webinar designed specifically for warehouse operations managers like you.\n\n**Key Topics Covered:**\n- **Alert Setup:** Learn how to set up and manage inventory alerts to ensure you're always aware of stock levels.\n- **Cycle-Count Review:** Discover best practices for conducting cycle-counts to maintain accuracy and efficiency in your inventory management.\n\n#### Why Attend?\n\n- **Expert Guidance:** Gain insights from industry experts who have successfully implemented these practices.\n- **Practical Tips:** Take away actionable tips and strategies to improve your warehouse operations.\n- **Networking Opportunity:** Connect with other warehouse operations managers and share your experiences.\n\n#### Register Now\n\nDon’t miss this opportunity to learn from the best. Register for your"
+      }
+    },
+    {
+      "input": {
+        "channel": "Social update",
+        "audience": "warehouse operations managers",
+        "brief": "Invite teams to a free 20-minute webinar on inventory reporting. It covers alert setup and cycle-count review. Ask readers to register."
+      },
+      "output": {
+        "prompt": "Write a concise, editable Social update draft for warehouse operations managers. Use only the approved facts below. Avoid unsupported claims, prices, or promises.\nBrief: Invite teams to a free 20-minute webinar on inventory reporting. It covers alert setup and cycle-count review. Ask readers to register.",
+        "text": "Hey Team,\n\nLooking to optimize our inventory management? Join us for a free 20-minute webinar on inventory reporting. We'll cover setting up alerts and reviewing cycle counts. This session is a great opportunity to enhance our operations. Register now to secure your spot!\n\n#WarehouseOps #InventoryManagement #Webinar"
+      }
+    }
+  ],
+  "rag": [
+    {
+      "input": {
+        "question": "How many days after delivery can I return unopened hardware?"
+      },
+      "output": {
+        "text": "[CS-01] Returns can be made within 30 calendar days of delivery.",
+        "sources": [
+          [
+            "CS-01",
+            "Returns",
+            "Unopened hardware can be returned within 30 calendar days of delivery. The customer needs the original order number. A support specialist authorizes returns.",
+            0.8682655695371153
+          ],
+          [
+            "CS-05",
+            "Shipping",
+            "Standard dispatch takes two business days after order confirmation. Tracking appears in the order details once the parcel is handed to the carrier.",
+            0.3584531854928302
+          ]
+        ],
+        "generated": true
+      }
+    },
+    {
+      "input": {
+        "question": "How long does a password reset link remain valid?"
+      },
+      "output": {
+        "text": "[CS-02] The password reset link remains valid for 30 minutes.",
+        "sources": [
+          [
+            "CS-02",
+            "Password reset",
+            "Select Forgot password on the sign-in page. A reset link is sent to the registered email and expires after 30 minutes. Support never asks for your password.",
+            0.7386729222294565
+          ]
+        ],
+        "generated": true
+      }
+    },
+    {
+      "input": {
+        "question": "What is the orbital period of Neptune in Earth years?"
+      },
+      "output": {
+        "text": "No sufficiently related policy was retrieved. Ask a support specialist.",
+        "sources": [],
+        "generated": false
+      }
+    }
+  ],
+  "metrics": {
+    "lead": {
+      "accuracy": 0.8,
+      "f1": 0.8095238095238095,
+      "roc_auc": 0.8741297688666111,
+      "matrix": [
+        [
+          45,
+          12
+        ],
+        [
+          12,
+          51
+        ]
+      ],
+      "test_size": 120,
+      "baseline_accuracy": 0.525,
+      "train_size": 360,
+      "precision": 0.8095238095238095,
+      "recall": 0.8095238095238095
+    },
+    "sentiment": {
+      "accuracy": 0.8355704697986577,
+      "f1": 0.8327645051194539,
+      "roc_auc": 0.901389577046079,
+      "matrix": [
+        [
+          254,
+          44
+        ],
+        [
+          54,
+          244
+        ]
+      ],
+      "test_size": 596,
+      "train_size": 2383
+    }
+  },
+  "editorial_example": {
+    "status": "Suggested editorial revisions for a human reviewer. Publication was not approved or performed.",
+    "Email": "Subject: Free inventory reporting webinar. Join a free 20-minute session on inventory alerts and cycle-count review. Register to attend.",
+    "Landing page": "Inventory reporting webinar. Learn about alert setup and cycle-count review in this free 20-minute session. Register to attend.",
+    "Social update": "Free 20-minute webinar for warehouse operations managers: inventory alerts and cycle-count review. Register to attend.",
+    "changes": "Preserve the approved audience, cost, duration and topics. Omit unapproved dates, URLs, contacts, affiliations and outcome claims."
+  },
+  "http": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "form": null,
+      "status": 200,
+      "content_type": "application/json",
+      "excerpt": {
+        "status": "ok",
+        "service": "customer360",
+        "local": true
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/?module=scoring",
+      "form": {
+        "engagement": 52,
+        "visits": 12,
+        "fit": 60,
+        "days_idle": 26
+      },
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "excerpt": "Estimated conversion likelihood"
+    },
+    {
+      "method": "POST",
+      "path": "/?module=scoring",
+      "form": {
+        "engagement": "900",
+        "visits": "8",
+        "fit": "60",
+        "days_idle": "26"
+      },
+      "status": 422,
+      "content_type": "text/html; charset=utf-8",
+      "excerpt": "Check that all fields contain valid values within the displayed limits."
+    },
+    {
+      "method": "POST",
+      "path": "/?module=pipeline",
+      "form": {},
+      "status": 405,
+      "content_type": "application/json",
+      "excerpt": {
+        "detail": "This prototype does not accept submissions"
+      }
+    }
+  ]
+}

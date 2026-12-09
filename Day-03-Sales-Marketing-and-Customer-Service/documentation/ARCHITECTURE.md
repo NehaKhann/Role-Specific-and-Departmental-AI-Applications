@@ -32,3 +32,21 @@ erDiagram
 ~~~
 
 Suggested fields include an account ID and segment, a lead ID with activity and fit signals, opportunity stage and value, campaign event type and timestamp, ticket priority and status, feedback comment, and policy version. Access controls, writes, audit storage and integrations would be part of a later transactional implementation.
+
+## Proposed primary and foreign keys
+
+All entities below are future design. The deployed prototype reads fixture and model files. Each non-null child foreign key references exactly one parent row; a parent can have zero or more associated rows.
+
+| Entity | Primary key | Foreign key |
+|---|---|---|
+| Account | account_id | None |
+| Lead | lead_id | account_id to Account |
+| Opportunity | opportunity_id | account_id to Account |
+| Ticket | ticket_id | account_id to Account |
+| Feedback | feedback_id | account_id to Account |
+| Campaign | campaign_id | None |
+| Campaign Event | event_id | campaign_id to Campaign |
+| Policy Article | policy_id | None |
+| Retrieval Trace | trace_id | policy_id to Policy Article |
+
+The final ERD depicts one row per retrieved article in a trace. The prototype does not persist these records. The verified HTTP examples include GET /health returning 200 JSON, POST /?module=scoring returning 200 HTML, invalid scoring input returning 422, and POST to the simulated pipeline returning 405.

@@ -2,8 +2,9 @@
 <body><div class="shell"><aside><a href="/" class="brand">Customer360<span> AI</span></a><p>Sales, marketing and service</p><nav aria-label="Workspace">
 {% for key, entry in modules.items() %}
 <a href="/?module={{key}}" {% if key==module %}aria-current="page"{% endif %}>{{entry[0]}}</a>{% endfor %}</nav></aside>
-<main><header><div class="heading">{{modules[module][1]}} <span>{{"Working AI" if working else "Interactive prototype"}}</span></div><h1>{{modules[module][0]}}</h1><p>{{modules[module][2]}}</p></header>
+<main><header><div class="heading">{{modules[module][1]}} <span>{{"Working AI" if working else "Interactive simulation" if module in ("pipeline","campaigns","tickets") else "Deterministic prototype"}}</span></div><h1>{{modules[module][0]}}</h1><p>{{modules[module][2]}}</p></header>
 <section class="metrics" aria-label="Key metrics">{% for name,value in measures %}<div><span>{{name}}</span><strong>{{value}}</strong></div>{% endfor %}</section>
+<section class="explain" aria-label="How to read this module"><strong>How to read this view</strong><p>{{guide[0]}}</p><p><strong>Example decision</strong> {{guide[1]}}</p></section>
 {% if working %}<section class="panel lab"><h2>Run a synthetic example</h2>
 {% if error %}<p class="error" role="alert">{{error}}</p>{% endif %}
 <form method="post">
@@ -26,7 +27,7 @@
 {% elif module=="studio" %}<label>Editable local draft<textarea rows="8">{{result.text}}</textarea></label><details><summary>View submitted prompt</summary><pre>{{result.prompt}}</pre></details><p>Review facts and tone before reuse. This prototype sends no messages.</p>
 {% else %}<p class="answer">{{result.text}}</p>{% for code,title,body,score in result.sources %}<p><b>[{{code}}] {{title}}</b> / cosine {{'%.2f'|format(score)}}<br>{{body}}</p>{% endfor %}<p>A source citation lets you check the policy. Refer ambiguous cases to a specialist.</p>{% endif %}
 </section>{% endif %}
-{% if metrics %}<p class="small">Offline held-out evaluation / {{metrics.test_size}} observations / accuracy {{'%.1f'|format(metrics.accuracy*100)}}% / precision-recall balance (F1) {{'%.2f'|format(metrics.f1)}} / ranking area (ROC AUC) {{'%.2f'|format(metrics.roc_auc)}}{% if metrics.baseline_accuracy is defined %} / majority baseline {{'%.1f'|format(metrics.baseline_accuracy*100)}}%{% endif %}</p>{% endif %}
+{% if metrics %}<p class="small">Offline held-out evaluation / {{metrics.test_size}} observations / accuracy {{'%.1f'|format(metrics.accuracy*100)}}% / precision-recall balance (F1) {{'%.2f'|format(metrics.f1)}} / ranking area (ROC AUC) {{'%.2f'|format(metrics.roc_auc)}}{% if metrics.baseline_accuracy is defined %} / majority baseline {{'%.1f'|format(metrics.baseline_accuracy*100)}}% / precision {{'%.2f'|format(metrics.matrix[1][1]/(metrics.matrix[1][1]+metrics.matrix[0][1]))}} / recall {{'%.2f'|format(metrics.matrix[1][1]/(metrics.matrix[1][1]+metrics.matrix[1][0]))}}{% endif %}</p>{% endif %}
 </section>{% endif %}
 <section class="panel viz"><h2>{{chart_title}}</h2><div class="chart">{% set largest=chart|map(attribute=1)|max %}{% for label,count in chart %}<div><span>{{label}}</span><meter min="0" max="{{largest}}" value="{{count}}">{{count}}</meter><b>{{count}}{{"k" if module in ("dashboard","pipeline","forecast") else ""}}</b></div>{% endfor %}</div></section>
 {% for title,columns,rows in tables %}<section class="panel"><div class="tools"><h2>{{title}}</h2><label>Filter records<input type="search" data-filter placeholder="Search table" aria-label="Filter records"></label></div><div class="scroll"><table><thead><tr>{% for col in columns %}<th>{{col}}</th>{% endfor %}</tr></thead><tbody>{% for row in rows %}<tr>{% for value in row %}<td>{{value}}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div><p class="small" data-count>{{rows|length}} records</p>

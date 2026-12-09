@@ -35,6 +35,8 @@ FEEDBACK=(
     ("F-504","Delta Grove","Chat","Support solved my issue quickly. I love the new dashboard.","Positive"),
     ("F-505","Elm Harbor","Survey","The delivery was late and the replacement process was terrible.","Negative"),
     ("F-506","Fable Transit","Email","I received the new dashboard but haven't used it yet.","Review needed"),
+    ("F-507","Juniper Mill","Survey","The agent was helpful, but I still cannot export the report.","Review needed"),
+    ("F-508","Granite Ledger","Chat","The new team invite worked and the instructions were clear.","Positive"),
 )
 TICKETS=(
     ("T-701","Baylight Studio","Export fails after update","Open","High",27),
@@ -43,6 +45,8 @@ TICKETS=(
     ("T-704","Elm Harbor","Duplicate renewal invoice","Escalated","High",51),
     ("T-705","Delta Grove","Download usage report","Resolved","Normal",9),
     ("T-706","Ivory Peak","Account access review","Open","High",19),
+    ("T-707","Juniper Mill","Export still failing after workaround","Escalated","Critical",64),
+    ("T-708","Granite Ledger","Confirm team invitation","Resolved","Normal",3),
 )
 SALES=(108,112,117,114,125,133,129,138,142,151,147,158)
 POLICIES={

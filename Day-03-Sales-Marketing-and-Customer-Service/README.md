@@ -22,3 +22,5 @@ Open http://127.0.0.1:3103/. Override C360_PORT or C360_PYTHON to reuse another 
 Run `python -m unittest discover -s tests -v`. Set C360_LIVE=1 for the two live Ollama checks. The browser capture script uses an isolated local server, a local Chromium executable and Playwright from an installed runtime. It writes screenshots and verified responses. Recordings and runtime caches stay outside Git.
 
 For local capture, set C360_URL, C360_CHROMIUM and the installed Playwright module path. Run tests/browser.cjs to refresh the high-resolution screenshots and genuine browser recording frames. The presentation source uses the generated evidence, local PowerPoint tools and an installed ffmpeg with H.264 and AAC support. Set TALENT_FFMPEG to that ffmpeg path when running presentation/source/media.py opening product. Run presentation/source/build.py, then export-previews.cjs and quality.py to verify the deck and produce the PDF.
+
+- [Batch 02 handover](documentation/BATCH_02_HANDOVER.md) and [complete executed AI examples](data/batch02_evidence.json).
