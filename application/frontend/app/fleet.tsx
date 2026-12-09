@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Form, mutate, Panel, Resource, Table, useResource } from "./common";
+import { formatNumber, Form, mutate, Panel, Resource, Table, useResource } from "./common";
 
 const customers = [
   {id:"NORTH", name:"North hub", x:31, y:23, selected:true},
@@ -38,7 +38,9 @@ function FleetForm({initial}: {initial: Inputs}) {
 
   return <>
     <Panel title="Fleet recovery planner">
-      <p>Edit synthetic demand and vehicle availability. Maintenance vehicles are excluded from every proposed plan.</p>
+      <p>Select deliveries and compare the assigned fleet against adding one spare or swapping one assigned vehicle for a spare. The planner covers up to four orders and six vehicles and excludes maintenance vehicles. Routes use synthetic kilometres, two travel minutes per kilometre and five service minutes per visited stop. Live traffic, road networks, delivery time windows and monetary costs are outside this model.</p>
+      <p>Include selects an order for planning. Name identifies the stop, demand is its crate load, and horizontal/vertical coordinates place it on the simulated map. Add creates a draft row. Remove drops the row when you compare; clearing Include retains the order for later. Compare saves the inputs and calculates alternatives.</p>
+      <p>Vehicle identifiers distinguish vehicles. Capacity is the crate limit. Assigned vehicles start in the baseline, available vehicles can be evaluated as spares, and maintenance vehicles are excluded. Add vehicle creates a draft; Remove drops it from the next comparison. Shift minutes sets the maximum travel plus service time per vehicle.</p>
       <Form run={async fields => {
         const inputs: Inputs = {
           demands: initial.demands,
@@ -92,10 +94,12 @@ function FleetForm({initial}: {initial: Inputs}) {
         {error && <p role="alert">{error}</p>}
         <button>Compare fleet alternatives</button>
       </Form>
+      {snapshot && <FleetSummary inputs={snapshot.inputs} />}
+      {snapshot && <p>Plan names identify the assigned fleet, a spare added, or an assigned vehicle replaced. Assigned / used counts all considered vehicles and those actually routed. Utilisation divides selected demand by plan capacity. Distance adds vehicle trips. Unassigned crates are demand left unserved, including all selected demand when no complete result is available. Engine identifies the runtime solver when one was called.</p>}
       {snapshot && <Table heads={["Plan", "Result", "Assigned / used", "Capacity utilisation", "Synthetic km", "Unassigned crates", "Engine"]}
         rows={snapshot.result.plans.map(plan => [
           plan.id, plan.reason ?? plan.status, plan.assigned_vehicles + " / " + (plan.vehicles_used ?? "—"),
-          plan.capacity_utilisation === null ? "—" : plan.capacity_utilisation + "%",
+          plan.capacity_utilisation === null ? "—" : formatNumber(plan.capacity_utilisation) + "%",
           plan.distance_km ?? "—", plan.unassigned_demand, plan.engine === "enumeration" ? "Exact fallback" : plan.engine ?? "—",
         ])} />}
       {snapshot?.result.plans.some(plan => plan.status === "feasible") && <Form
@@ -111,7 +115,15 @@ function FleetForm({initial}: {initial: Inputs}) {
           </select>
         </label>
         <button>Save simulated selection</button>
+        <p>Select a feasible option and save it as a simulated dispatch decision. A shorter route can still need more vehicles or have a higher operating cost.</p>
       </Form>}
+      {snapshot?.result.plans.map(plan=><details key={plan.id} className="decision-note">
+        <summary>{plan.id}: {plan.status==="feasible"?"feasible":plan.reason??plan.status}</summary>
+        {plan.trips && <Table heads={["Vehicle assignment","Delivery sequence","Load (crates)","Capacity (crates)","Utilisation","Synthetic km","Travel and service (minutes)"]}
+          rows={plan.trips.map(trip=>[trip.vehicle,trip.stops.join(" > "),trip.load,trip.capacity,
+            formatNumber(trip.load/trip.capacity*100)+"%",trip.distance_km,trip.minutes])}/>}
+        <p>{plan.trips ? "Routes return to the depot. Compare time, load and vehicle count alongside distance." : "No trip assignments were returned."} Unassigned demand: {plan.unassigned_demand} crates.</p>
+      </details>)}
       {preview?.trips && <Table heads={["Vehicle", "Visiting sequence", "Load", "Synthetic km", "Minutes"]}
         rows={preview.trips.map(trip => [trip.vehicle, trip.stops.join(" → "), trip.load + " / " + trip.capacity,
           trip.distance_km, trip.minutes])} />}
@@ -120,4 +132,13 @@ function FleetForm({initial}: {initial: Inputs}) {
       </p>}</Resource>
     </Panel>
   </>;
+}
+
+function FleetSummary({inputs}: {inputs: Inputs}) {
+  const demand=inputs.orders?.reduce((sum,order)=>sum+(order.selected?order.demand:0),0) ?? inputs.demands.reduce((a,b)=>a+b,0);
+  const capacity=(status:string)=>inputs.fleet.filter(vehicle=>vehicle.status===status).reduce((sum,vehicle)=>sum+vehicle.capacity,0);
+  const assigned=capacity("assigned");
+  const maintenance=inputs.fleet.filter(vehicle=>vehicle.status==="maintenance").length;
+  return <p className="decision-note">Selected demand: {demand} crates. Assigned capacity: {assigned} crates. Available spare capacity: {capacity("available")} crates.
+    Maintenance vehicles excluded: {maintenance}. Assigned capacity {assigned<demand?"shortage":"surplus"}: {Math.abs(assigned-demand)} crates.</p>;
 }

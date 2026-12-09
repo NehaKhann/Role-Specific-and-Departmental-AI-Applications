@@ -3,7 +3,9 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 
 export function display(value: string) { return value.replaceAll("_", " "); }
-export function percentage(value: number | null) { return value === null ? "—" : Math.round(value * 100) + "%"; }
+const numberFormatter = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
+export function formatNumber(value: number) { return numberFormatter.format(value); }
+export function percentage(value: number | null) { return value === null ? "Unavailable" : formatNumber(value * 100) + "%"; }
 
 export async function api<T>(path: string, options?: RequestInit): Promise<T> {
   const response = await fetch("/api" + path, {
@@ -92,9 +94,9 @@ export function Table({ heads, rows, empty = "No matching records." }: {
   </table></div>;
 }
 
-export function Chart({ series, label, pointLabels, axisLabel }: {
+export function Chart({ series, label, pointLabels, axisLabel, flaggedPoints }: {
   label: string; series: { name: string; colour: string; values: number[] }[];
-  pointLabels?: string[]; axisLabel?: string;
+  pointLabels?: string[]; axisLabel?: string; flaggedPoints?: boolean[];
 }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const [point, setPoint] = useState(0);
@@ -136,11 +138,19 @@ export function Chart({ series, label, pointLabels, axisLabel }: {
         ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fill();
       }
     }
+    flaggedPoints?.forEach((flagged, index) => {
+      if (!flagged) return;
+      const values = series[0].values;
+      const x = left + (right - left) * index / Math.max(1, values.length - 1);
+      const y = bottom - (bottom - top) * values[index] / max;
+      ctx.fillStyle = "#943b29";
+      ctx.beginPath(); ctx.arc(x, y, 4, 0, 2 * Math.PI); ctx.fill();
+    });
     if (axisLabel) {
       ctx.fillStyle = "#554e44";
       ctx.fillText(axisLabel, left, height - 5);
     }
-  }, [series, pointLabels, selected, axisLabel]);
+  }, [series, pointLabels, selected, axisLabel, flaggedPoints]);
   return <figure><canvas ref={ref} width={760} height={230} aria-label={label} role="img"
     onPointerMove={pointLabels ? event => {
       const bounds = event.currentTarget.getBoundingClientRect();
@@ -151,7 +161,7 @@ export function Chart({ series, label, pointLabels, axisLabel }: {
     <figcaption>
       <div className="legend">{series.map(item => <span key={item.name}><i style={{ background: item.colour }} />{item.name}</span>)}</div>
       {pointLabels && selected >= 0 && <div className="forecast-chart-detail">
-        <span><strong>{pointLabels[selected]}</strong> · {series.map(item => item.name + ": " + item.values[selected].toFixed(2) + " units").join(" · ")}</span>
+        <span><strong>{pointLabels[selected]}</strong> · {series.map(item => item.name + ": " + formatNumber(item.values[selected]) + " units").join(" · ")}</span>
         {pointLabels.length > 1 && <label>Explore chart dates
           <input type="range" min="0" max={pointLabels.length - 1} value={selected}
             aria-valuetext={pointLabels[selected]} onChange={event => setPoint(Number(event.target.value))} />

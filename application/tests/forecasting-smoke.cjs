@@ -7,6 +7,7 @@ const base = process.env.SCIQ_BROWSER_URL;
 if (!base || process.env.SCIQ_DISPOSABLE_DB !== "1") {
   throw new Error("Set SCIQ_BROWSER_URL and confirm a disposable database with SCIQ_DISPOSABLE_DB=1.");
 }
+const format = new Intl.NumberFormat("en-US", {maximumFractionDigits:2}).format;
 const history = base + "/api/forecast/GLV-101/history";
 const forecast = (product, horizon) => base + "/api/forecast/" + product + "?horizon=" + horizon;
 
@@ -39,14 +40,14 @@ async function main() {
     await editor.getByRole("heading", {name:/Before and after/}).waitFor();
     const after = await (await page.request.get(forecast("GLV-101", 12))).json();
     assert.equal(after.history.at(-1).units, 45);
-    assert.match(await accuracy.getByRole("row").filter({hasText:"2026-09-19"}).textContent(), /246\.00.*41\.57/);
+    assert.match(await accuracy.getByRole("row").filter({hasText:"2026-09-19"}).textContent(), /246.*41\.57/);
     assert.deepEqual(await accuracy.getByRole("row").filter({hasText:"MAE"}).getByRole("cell").allTextContents(),
       ["MAE","","","","13.61","","16.16"]);
     for (const metric of ["forecast","mae","rmse"]) {
       for (const [key,label] of [["baseline","Historical average"],["ml","Machine learning (ML)"]]) {
         const row = editor.getByRole("row").filter({hasText:label+" · "+(metric==="forecast"?"future forecast":"historical "+metric.toUpperCase())});
         assert.deepEqual((await row.getByRole("cell").allTextContents()).slice(1,3),
-          [initial[metric][key].toFixed(2),after[metric][key].toFixed(2)]);
+          [format(initial[metric][key]),format(after[metric][key])]);
       }
     }
     const invalid = await page.request.patch(history, {data:{day:date,units:-1,revision:after.revision}});

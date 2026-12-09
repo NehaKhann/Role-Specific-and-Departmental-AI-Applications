@@ -32,7 +32,7 @@ export type Equipment = {
   asset: string; risk: string; recommendation: string;
   test: { samples: number; injected: number; true_positive: number; false_positive: number;
     precision: number | null; recall: number | null };
-  readings: { day: string; vibration: number; temperature: number; anomaly: boolean }[];
+  readings: { day: string; vibration: number; temperature: number; load: number; score: number; injected: number; anomaly: boolean }[];
 };
 export type Supplier = {
   supplier: string; samples: number; otif: number; lead_days: number; reject_rate: number; risk: number;

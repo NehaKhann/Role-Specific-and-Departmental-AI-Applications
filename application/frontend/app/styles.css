@@ -80,3 +80,20 @@ canvas { display:block; width:100%; max-width:900px; height:auto; }
 .inventory-process { display:grid; gap:8px; padding-left:22px; margin:10px 0; }
 
 @media (min-width:1440px) { .inventory-scroll-hint { display:none; } }
+
+.metric { min-width:0; overflow-wrap:anywhere; }
+.metric strong { font-size:clamp(22px,3vw,33px); }
+.decision-note { border-left:3px solid #b77950; padding:8px 12px; margin:12px 0; }
+.panel h3 { margin:12px 0 6px; }
+.panel p + .table-scroll { margin-top:10px; }
+.panel table td { overflow-wrap:anywhere; }
+.panel table td strong { white-space:normal; }
+.policy-bars { display:grid; gap:8px; margin:12px 0; }
+.policy-bar { display:grid; grid-template-columns:minmax(105px,150px) minmax(60px,1fr) minmax(54px,max-content); align-items:center; gap:8px; }
+.policy-track { position:relative; background:#ede5d6; height:15px; }
+.policy-fill { display:block; height:100%; background:#965a37; }
+.policy-threshold { position:absolute; inset-block:-3px; width:2px; background:#191d20; }
+.route-diagram { width:100%; height:auto; max-width:550px; background:#f0ebdf; }
+.metric .tag { white-space:normal; max-width:100%; }
+.shipment-milestones { border-left:2px solid #b77950; list-style:none; margin-left:8px !important; margin-bottom:12px !important; }
+.shipment-milestones li::marker { color:#965a37; content:"•  "; }

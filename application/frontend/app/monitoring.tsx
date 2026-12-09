@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Chart, Form, mutate, Panel, Resource, Table, useResource } from "./common";
+import { Chart, formatNumber, Form, mutate, Panel, Resource, Table, useResource } from "./common";
 
 const scenarios = {
   Normal: { temperature: 60, vibration: 2.5, current: 10 },
@@ -56,6 +56,7 @@ export function EquipmentMonitoring() {
 
   return <Panel title="Live equipment monitoring">
     <p>Synthetic conveyor sensors. Each reading is stored and scored by Isolation Forest before the dashboard updates.</p>
+    <p>Register equipment with a unique identifier (uppercase letters, digits or hyphens) and a name. Active equipment can receive simulated readings; inactive equipment cannot. Save equipment registers an identifier or updates its name and availability.</p>
     <Form run={async fields => {
       const id = String(fields.get("asset")).trim().toUpperCase();
       await mutate("/monitoring/equipment/" + encodeURIComponent(id), {
@@ -86,12 +87,23 @@ export function EquipmentMonitoring() {
           <button disabled={!data.equipment.some(item => item.active && item.id === asset)}
             onClick={() => { setMessage(""); setRunning(true); }}>Start monitoring</button>
         </fieldset>
-        {latest[0] && <p><strong>Latest prediction:</strong> {latest[0].abnormal ? "Abnormal" : "Normal"} · {latest[0].score} anomaly score · {latest[0].at}</p>}
-        {trend.length > 1 && <Chart label="Temperature trend in degrees Celsius" series={[
-          {name:"Temperature (°C)",colour:"#a76135",values:trend.map(row => row.temperature)},
-        ]} />}
-        <Table heads={["Temperature (°C)", "Vibration (mm/s)", "Current (A)", "Prediction"]}
-          rows={latest.slice(0,5).map(row => [row.temperature, row.vibration, row.current, row.abnormal ? "Abnormal" : "Normal"])} />
+        <p>Select an active asset, a normal or abnormal synthetic scenario, and the interval between readings. Start runs up to 12 readings. Stop prevents new requests; an already submitted reading may finish.</p>
+        <p>Timestamp is the time stored in Coordinated Universal Time. Temperature measures heat, vibration measures movement, and current measures electrical draw. The anomaly score reverses the model's decision function; positive scores indicate stronger abnormal signals. Classification uses the model prediction. It is not a diagnosis.</p>
+        {!latest.length && <p>No readings for this asset. Start monitoring to generate synthetic records.</p>}
+        {trend.length > 0 && <div className="split">
+          {([["temperature","Temperature","Degrees Celsius"],["vibration","Vibration","Millimetres per second"],["current","Electrical current","Amperes"]] as const).map(([key,label,units])=>
+            <div key={key}><h3>{label}</h3><Chart label={label+" among recent stored readings"} axisLabel={units}
+              pointLabels={trend.map(r=>r.at+" | "+(r.abnormal?"Flagged":"Normal")+" | score "+formatNumber(r.score))}
+              flaggedPoints={trend.map(r=>Boolean(r.abnormal))}
+              series={[{name:label,colour:"#965a37",values:trend.map(r=>r[key])}]}/></div>)}
+        </div>}
+        <Table heads={["Timestamp (UTC)", "Temperature (degrees Celsius)", "Vibration (millimetres per second)", "Current (amperes)", "Anomaly score", "Model classification"]}
+          rows={latest.slice(0,5).map(row=>[row.at,formatNumber(row.temperature),formatNumber(row.vibration),formatNumber(row.current),formatNumber(row.score),row.abnormal?"Abnormal":"Normal"])}
+          empty="No stored readings for the selected equipment." />
+        <h3>Maintenance alert management</h3>
+        <p>Abnormal predictions can open one unresolved alert per asset. Further readings are stored without duplicating that alert. Acknowledge to accept review, investigate to record follow-up, and resolve to close it. You may resolve after acknowledgement or investigation. Save alert review records the selected status and nonblank findings. A resolved alert cannot be reopened.</p>
+        <p>The alert suggests inspecting sensors whose readings differ from normal training means by at least three standard deviations. If none meets that rule, inspect the combined pattern and check the sensors.</p>
+        {!data.alerts.some(alert=>alert.asset===asset) && <p>No stored alerts for this asset.</p>}
         {data.alerts.filter(alert => alert.asset === asset).map(alert => <section key={alert.id}>
           <h3>Alert {alert.id} · {alert.status}</h3><p>{alert.recommendation}</p>
           {alert.findings && <p>Inspection findings: {alert.findings}</p>}

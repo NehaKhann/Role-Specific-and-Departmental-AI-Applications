@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { api, Chart, Form, mutate, Panel, Resource, Table, useResource } from "./common";
+import { api, Chart, formatNumber, Form, mutate, Panel, Resource, Table, useResource } from "./common";
 import type { Forecast, Inventory } from "./model";
 
-const format = (value: number) => value.toFixed(2);
+const format = formatNumber;
 const methods = [
   { key: "baseline", label: "Historical average" },
   { key: "ml", label: "Machine learning (ML)" },
@@ -30,9 +30,7 @@ export function Forecasting() {
           {Array.from({ length: 28 }, (_, index) => <option key={index}>{index + 1}</option>)}
         </select></label>
       </div>
-      <details><summary>What is a forecast horizon?</summary>
-        <p>It is the number of days covered by one prediction. Historical comparisons use testing periods of the same length.</p>
-      </details>
+      <p>Choose a product to use its own demand history. Set the horizon to match your planning window. Each forecast and each historical testing period covers that many days.</p>
     </Panel>
     <ForecastResults key={sku + ":" + horizon} sku={sku} horizon={horizon} />
   </>;
@@ -81,10 +79,11 @@ function ForecastResults({sku, horizon}: {sku: string; horizon: number}) {
         <div className="metrics">{methods.map(({key, label}) =>
           <div className="metric" key={key}><strong>{format(data.forecast[key])}</strong>{label} prediction</div>)}</div>
         <p>Actual future demand is unknown. Prediction errors become available only after actual demand has been recorded.</p>
-        <details><summary>How do the two forecasting methods work?</summary>
+        <div className="decision-note">
           <p><strong>Historical average (moving average).</strong> Average the last 28 days available at the prediction date, then multiply by the horizon.</p>
-          <p><strong>Machine learning (ML).</strong> A gradient-boosted tree model uses recent demand, demand a week earlier, and 7-day and 28-day averages to predict the period total.</p>
-        </details>
+          <p><strong>Machine learning (ML).</strong> A histogram gradient boosting regression model uses recent demand, demand a week earlier, and 7-day and 28-day averages to predict the period total.</p>
+          <p>For this product, the baseline uses {data.history.slice(-28).reduce((sum, row) => sum + row.units, 0)} units across the latest 28 days. Divide by 28, then multiply by {data.horizon} days to get {format(data.forecast.baseline)} forecast units. Use both totals to assess stock needs over the planned period.</p>
+        </div>
       </Panel>
       <Panel title="Forecasting Timeline">
         <ol className="forecast-timeline">
@@ -93,10 +92,10 @@ function ForecastResults({sku, horizon}: {sku: string; horizon: number}) {
           <li><strong>Last recorded demand</strong><span>{lastDate}</span></li>
           <li><strong>Future forecast</strong><span>{start} to {end}</span></li>
         </ol>
-        <details open><summary>What are training data, testing data and historical backtesting?</summary>
+        <div className="decision-note">
           <p>Training data are earlier demand records used to learn patterns and calculate the moving average. Testing data are the actual demand totals recorded during each later test period.</p>
           <p>Backtesting simulates a forecast at each previous start date, using only information available before that date. The model training window expands for later periods. Earlier testing outcomes can be used for later training once they are known.</p>
-        </details>
+        </div>
       </Panel>
       <Panel title="Historical Forecasting Accuracy">
         <p>{tests.length} historical testing periods of {data.horizon} days each. Lower errors indicate better historical accuracy and provide no guarantee of future performance.</p>
@@ -106,7 +105,9 @@ function ForecastResults({sku, horizon}: {sku: string; horizon: number}) {
             <p>RMSE {format(data.rmse[key])} units</p>
             {preferred.key === key && <span className="tag">Lowest historical MAE</span>}
           </div>)}</div>
+        <p>Mean absolute error (MAE) is the average size of a miss. Root mean squared error (RMSE) gives larger misses more weight. Review both before selecting a planning estimate. A recent average can win when demand is stable, history is limited or a more complex model learns patterns that do not repeat.</p>
         <h3>Historical backtest: actual and predicted totals</h3>
+        <p>Compare the actual line with both predictions across the same dates. The gap shows the size of the miss. Use the date control for exact values.</p>
         <Chart label="Actual and predicted totals for historical testing periods"
           pointLabels={tests.map(row => row.day + " to " + row.end)} axisLabel="Units per testing period"
           series={[
@@ -122,6 +123,8 @@ function ForecastResults({sku, horizon}: {sku: string; horizon: number}) {
             [<strong>MAE</strong>, "", "", "", <strong>{format(data.mae.baseline)}</strong>,
               "", <strong>{format(data.mae.ml)}</strong>],
           ]} />
+        <p>Start and end identify the testing dates. Actual Demand totals the recorded units. Moving Average Prediction and ML Prediction show each method's estimated total. Their error columns show the difference in units, ignoring direction. The final row averages each error column.</p>
+        <p>In the first period, the baseline compared {format(tests[0].actual)} actual units with {format(tests[0].baseline)} predicted units, an absolute error of {format(tests[0].baselineError)} units.</p>
         <p>Absolute Error = |Actual Demand − Predicted Demand|</p>
         <p>MAE = Sum of Absolute Errors ÷ Number of Testing Periods</p>
         <p>RMSE = Square Root of the Mean Squared Errors</p>
@@ -130,12 +133,10 @@ function ForecastResults({sku, horizon}: {sku: string; horizon: number}) {
             format(key === "baseline" ? row.baselineError : row.mlError)).join(" + ")}) ÷ {tests.length} = {format(data.mae[key])} units.</p>)}
           <p>Intermediate values here are rounded to two decimals for display. The calculation uses the full precision of each error.</p>
         </details>
-        <details><summary>How should I interpret MAE and RMSE?</summary>
-          <p>Mean Absolute Error (MAE) is the typical size of a miss in demand units. Root Mean Squared Error (RMSE) gives larger misses more weight. Both metrics here use historical periods.</p>
-        </details>
+        <p>Inventory Intelligence uses the recent 28-day average and its own stock policy. Changing the forecast horizon or choosing a model here does not set the replenishment quantity.</p>
       </Panel>
       <Panel title="Recorded Daily Demand">
-        <p>These filters change the chart view only.</p>
+        <p>Display from and Display through limit the dates shown. Each plotted value is recorded daily demand in units. Scan for unusual demand before reviewing the predictions. These controls only change the chart view.</p>
         <div className="controls">
           <label>Display from <input type="date" value={from} onChange={event => setFrom(event.target.value)} /></label>
           <label>Display through <input type="date" value={through} onChange={event => setThrough(event.target.value)} /></label>
@@ -146,7 +147,7 @@ function ForecastResults({sku, horizon}: {sku: string; horizon: number}) {
           ]} /> : <p>No historical records in this display range.</p>}
       </Panel>
       <Panel title="Correct Historical Demand">
-        <p>Correct an existing historical demand record. Future predictions are recalculated from the updated data.</p>
+        <p>Select a recorded date to see its existing actual demand. Enter the corrected whole-unit count and select Update Demand and Recalculate to save it and recompute forecasts and historical errors. Use this for a verified recording correction.</p>
         <Form run={async fields => {
           const corrected = Number(fields.get("units"));
           await mutate(`/forecast/${encodeURIComponent(sku)}/history`, {
@@ -175,7 +176,7 @@ function ForecastResults({sku, horizon}: {sku: string; horizon: number}) {
               changeRow(`${label} · ${metric === "forecast" ? "future forecast" : "historical " + metric.toUpperCase()}`,
                 correction.before[metric][key], updated[metric][key]))),
           ]} />
-          <p>Some measures can remain unchanged after a correction. Changes are calculated before rounding.</p>
+          <p>Previous and Updated are the values immediately before and after the save. Change is Updated minus Previous, before display rounding. Some measures may stay the same.</p>
         </>}
       </Panel>
     </>;
@@ -184,5 +185,5 @@ function ForecastResults({sku, horizon}: {sku: string; horizon: number}) {
 
 function changeRow(label: string, before: number, after: number) {
   const change = format(after - before);
-  return [label, format(before), format(after), after > before && change !== "0.00" ? "+" + change : change.replace(/^-0\.00$/, "0.00")];
+  return [label, format(before), format(after), after > before && change !== "0" ? "+" + change : change.replace(/^-0$/, "0")];
 }

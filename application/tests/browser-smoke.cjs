@@ -26,7 +26,7 @@ async function main() {
       ["Reorder approvals", "Simulated approvals", "approvals"],
       ["Warehouse", "Zone performance", "warehouse"],
       ["Route planning", "Baseline and solver route", "routing"],
-      ["Maintenance", "Synthetic holdout checks", "maintenance"],
+      ["Maintenance", "Historical Model Performance — Synthetic Testing", "maintenance"],
       ["Suppliers", "Supplier comparison", "suppliers"],
       ["Shipments", "Simulated shipment timelines", "shipments"],
       ["Assistant", "Ask about operations", "assistant"],

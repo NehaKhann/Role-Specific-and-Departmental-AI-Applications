@@ -1,4 +1,4 @@
-﻿# SupplyChain IQ user walkthrough
+# SupplyChain IQ user walkthrough
 
 ## Start on Windows
 
@@ -49,17 +49,25 @@ Inventory uses up to 28 recorded daily demand values. The selected Forecasting h
 
 At 120 gloves, open Reorder approvals, create the 150-unit proposal, choose Approve or Reject, and enter a reason such as “Checked synthetic stock”. The decision and revision are recorded in SQLite audit rows. `GET /proposals`, `POST /proposals`, and `POST /proposals/{id}/decision` expose the operations. Change on-hand stock after creating another proposal to see the stale guard. Duplicate decisions are rejected. This is the app workflow. The separate n8n 435-unit simulation uses its own dataset. **Panel question:** Which record is authoritative, and what prevents stale approvals?
 
+The recommendation compares the reorder point (when to review) with target stock (where to replenish). Worked examples and the bar comparison use live inventory records. Create proposal, choose a decision and record a nonblank reason. Verify Pending, Approved, Rejected and Stale in the table and review the matching audit record. The website records simulated decisions only. Standalone n8n approval and rejection are separately verified.
+
 ## 5. Warehouse
 
 Open Warehouse to compare zone storage utilisation, on-time picks and the 90th percentile of pick duration. This read-only view derives zone metrics from item capacity and pick records through `GET /warehouse`. Change a stock quantity in Inventory and compare the affected zone. Variation is expected when the database already contains edits. **Panel question:** Why distinguish high utilisation from slow picking?
+
+Use the capacity threshold and overcapacity units to assess storage. The on-time comparison uses stored pick flags and the 90th percentile uses the sorted duration at the rounded-up 90% rank. Update a disposable count in Inventory to see the zone utilisation change. If slow picks exceed the 25-minute rule, review work release and slotting first.
 
 ## 6. Route planning
 
 Load the fleet recovery planner, enter the default order demands of 3, 2 and 4 crates, and compare two assigned 4-crate vehicles with a 6-crate spare. The assigned fleet is infeasible. Add or replace a vehicle in the comparison and save a feasible simulated selection. Change a quantity, coordinate or order selection and compare again. `GET /routes` is the baseline route demo. `GET/PUT /fleet-plans/inputs`, `POST /fleet-plans` and `GET /fleet-plans/selection` persist planning inputs and results. Maintenance vehicles are excluded. The app supports at most four orders and six vehicles. Windows may use labelled exact enumeration. **Panel question:** Why compare fleet count as well as synthetic kilometres?
 
+Calculate the single-vehicle route with capacity 10 and shift 120, then use a 1-crate capacity or a 40-minute shift to test an infeasible result. Compare baseline and solver segment tables, distance and duration. In Fleet Recovery Planning, compare assigned, add-spare and replace-vehicle options. Expand a plan to see its trips and save a feasible simulated selection. Maintenance vehicles are excluded. The original single-vehicle matrix is fixed; edited fleet coordinates use rounded, scaled straight-line distances.
+
 ## 7. Maintenance
 
 Choose the synthetic conveyor and Multiple abnormalities. Start monitoring, inspect the stored abnormal reading, stop monitoring and acknowledge the alert with a fictional finding. Review it through investigation and resolution. `GET /monitoring`, `PUT /monitoring/equipment/{asset}`, `POST /monitoring/equipment/{asset}/readings` and `POST /monitoring/alerts/{id}` persist state. Isolation Forest learns a baseline from synthetic readings. The simulator stops after a bounded run and suppresses multiple open alerts for the same asset. Register and activate an asset before submitting readings. **Panel question:** How does an anomaly justify inspection without confirming a fault?
+
+The live simulator starts with CV-001. Register an active item, select Normal, start and stop, then try Multiple abnormalities. Look at timestamps, captured measurements, scores and classifications. Record a technician acknowledgement, investigation and resolution in order. Historical performance covers other assets with separate models. Use the confusion tables to compare false alerts and missed anomalies. The page describes a proposed physical installation; readings today are simulated.
 
 ## 8. Suppliers
 
@@ -68,6 +76,8 @@ Open Suppliers and compare sample count, on-time-in-full delivery, lead time, re
 ## 9. Shipments
 
 Open Shipments and choose a synthetic shipment with an open timeline. Add an Exception event with a later time than the last recorded event and a detail such as “Demo capacity delay”. Reopen the module to confirm persistence. `GET /shipments` and `POST /shipments/{id}/events` read and append milestones. If validation fails, check the event sequence and timestamp. No live tracking source is connected. **Panel question:** What observed event changed the shipment state or delay indicator?
+
+The shipment summary counts latest milestones. Delay is measured against the simulated reference clock for open shipments and against the actual recorded delivery timestamp for completed shipments. Exceptions and delays can overlap. Review the worked timestamp comparison before adding a later simulated event. Delivery closes the timeline. Routes and shipment tracking remain separate, with no live carrier or vehicle feed.
 
 ## 10. Assistant
 

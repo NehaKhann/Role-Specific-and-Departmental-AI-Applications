@@ -1,7 +1,7 @@
 "use client";
 
-import { Chart, Form, mutate, Panel, Resource, Table, Tag, useResource } from "./common";
-import type { Approvals, Dashboard, Inventory } from "./model";
+import { Chart, Panel, Resource, Table, Tag, useResource } from "./common";
+import type { Dashboard } from "./model";
 
 export function Executive() {
   const data = useResource<Dashboard>("/dashboard");
@@ -27,28 +27,4 @@ export function Executive() {
   }}</Resource>;
 }
 
-export function Reorders() {
-  const items = useResource<Inventory[]>("/inventory?risk=Shortage");
-  const approvals = useResource<Approvals>("/proposals");
-  return <>
-    <Panel title="Policy recommendations"><Resource result={items}>{rows => <Table
-      heads={["Item", "Position", "Trigger", "Target", "Draft units", "Action"]}
-      rows={rows.filter(row => row.suggested > 0).map(row => [row.name, row.position, row.reorder_point, row.target, row.suggested,
-        <Form run={() => mutate("/proposals", { sku: row.sku, revision: row.revision })} done={approvals.refresh} success="Proposal record available.">
-          <button>Create proposal</button>
-        </Form>])} empty="No reorder quantities meet the current policy." />}</Resource></Panel>
-    <Resource result={approvals}>{data => <>
-      <Panel title="Simulated approvals"><Table heads={["Proposal", "Product", "Units", "Status", "Review"]} rows={data.items.map(row => [
-        "#" + row.id, row.name, row.quantity, <Tag value={row.status} />, row.status === "pending"
-          ? <Form key={row.id} run={fields => mutate(`/proposals/${row.id}/decision`, {
-            action: String(fields.get("action")), reason: String(fields.get("reason")),
-          })} done={approvals.refresh}>
-            <label>Decision<select name="action"><option value="approved">Approve</option><option value="rejected">Reject</option></select></label>
-            <label>Reason<input name="reason" required minLength={3} maxLength={200} /></label><button>Record decision</button>
-          </Form> : "—",
-      ])} empty="Create a proposal to begin review." /></Panel>
-      <Panel title="Audit trail"><Table heads={["UTC time", "Proposal", "Event", "Actor", "Reason"]}
-        rows={data.audit.map(row => [row.at, "#" + row.proposal_id, row.event, row.actor, row.reason])} /></Panel>
-    </>}</Resource>
-  </>;
-}
+export { Reorders } from './reorders';
