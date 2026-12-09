@@ -17,12 +17,12 @@ The [PowerPoint](../presentation/output/Day_03_Customer360_AI.pptx) and [PDF](..
 
 Chromium visited all 15 modules, executed the four AI forms, checked three simulation previews, and verified the 390-pixel viewport. Four automated tests passed locally with live Ollama enabled. All slides were rendered and visually reviewed, with static video and GIF content in the PDF reference version.
 
-## Outstanding panel evidence
+## Commercial tool evidence
 
-Slides 121 through 126 remain editable placeholders awaiting owner-provided Salesforce Einstein, Jasper and Zendesk AI evidence, or evidence for the approved alternatives.
+Slides 121–126 now document standalone experiments with Apollo AI, HubSpot Breeze and Tidio Lyro. [View the masked source captures, exact prompts and limitations](commercial-ai-tools/README.md).
 
 [Private portfolio repository](https://github.com/NehaKhann/Role-Specific-and-Departmental-AI-Applications)
 
 Desktop PowerPoint showed both retained films advancing on slides 101 and 134. The two embedded MP4s match the Batch 01 files. Both AAC soundtracks decoded with measurable signal. Physical speaker output was not independently monitored.
 
-The standalone reference edit expands visible explanations throughout the Day 3 deck. Each of the 15 demonstration slides states the commercial problem, what the interface shows, a specific decision example and implementation status. Technical slides explain inputs, transformations, metrics and limitations. The exact same two videos and six reserved layouts remain in the 50-slide deck. All slides were re-rendered and reviewed.
+The standalone reference edit expands visible explanations throughout the Day 3 deck. Each of the 15 demonstration slides states the commercial problem, what the interface shows, a specific decision example and implementation status. Technical slides explain inputs, transformations, metrics and limitations. The two original videos remain embedded in the 50-slide deck. All slides were re-rendered and reviewed.

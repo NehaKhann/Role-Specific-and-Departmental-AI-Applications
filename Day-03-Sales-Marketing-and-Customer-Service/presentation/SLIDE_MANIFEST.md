@@ -22,12 +22,12 @@
 | 118 | Check the chatbot's answers against policy | rows |
 | 119 | What happens when a question has no source | rows |
 | 120 | Where the prototype can help teams | four |
-| 121 | Salesforce Einstein business application | placeholder |
-| 122 | Salesforce Einstein hands-on demonstration | placeholder |
-| 123 | Jasper business application | placeholder |
-| 124 | Jasper hands-on demonstration | placeholder |
-| 125 | Zendesk AI business application | placeholder |
-| 126 | Zendesk AI hands-on demonstration | placeholder |
+| 121 | Apollo AI — Intelligent Sales Prospecting | Genuine commercial-tool screenshot evidence |
+| 122 | Apollo AI — Verified Prospecting Results | Genuine commercial-tool screenshot evidence |
+| 123 | HubSpot Breeze — Marketing Content Generation | Genuine commercial-tool screenshot evidence |
+| 124 | HubSpot Breeze — Marketing Email Preview | Genuine commercial-tool screenshot evidence |
+| 125 | Tidio Lyro — Knowledge-Based Customer Support | Genuine commercial-tool screenshot evidence |
+| 126 | Tidio Lyro — Verified Chatbot Testing | Genuine commercial-tool screenshot evidence |
 | 127 | What is real and what is simulated | rows |
 | 128 | What a production version would need | rows |
 | 129 | How the running prototype is connected | architecture |

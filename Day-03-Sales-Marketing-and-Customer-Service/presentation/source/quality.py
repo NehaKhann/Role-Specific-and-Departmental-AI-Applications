@@ -24,7 +24,9 @@ def verify():
             words=[x.text for x in slide.findall(".//a:t",NS)]
             assert f"{index+100:03} / 250" in words
             if 21<=index<=26:
-                assert "Evidence pending" in words
+                assert "Evidence pending" not in words
+                assert slide.findall(".//p:pic",NS)
+                assert "INDEPENDENT COMMERCIAL TOOL EXPERIMENTS" in " ".join(words)
             if index in VIDEOS:
                 rels=ET.fromstring(z.read(f"ppt/slides/_rels/slide{index}.xml.rels"))
                 paths={normpath(join("ppt/slides",r.get("Target"))) for r in rels if r.get("Target","").endswith(".mp4")}
@@ -52,7 +54,7 @@ def export():
         sheet.paste(frame,(x,y));draw.text((x,y+173),str(n+100),fill="white")
     pdf.save()
     sheet.save(P/"output/CONTACT_SHEET.jpg",quality=90)
-    print("50 slides and notes, 6 placeholders, 2 embedded offline films, 50 PDF pages")
+    print("50 slides and notes, 6 hands-on evidence slides, 2 embedded offline films, 50 PDF pages")
 
 if __name__=="__main__":
     export()

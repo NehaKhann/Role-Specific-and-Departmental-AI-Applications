@@ -159,41 +159,55 @@ Marketing - Draft from approved event facts, then check links and claims before 
 Feedback - Read comments flagged as negative or uncertain and investigate the underlying issue.
 Service - Verify a policy citation before advising a customer or suggesting escalation.
 
-## 121 Salesforce Einstein business application
+## 121 Apollo AI | Intelligent Sales Prospecting
 
-Reserved for owner-led commercial-tool exploration in Batch 02.
+Sales teams can spend hours identifying suitable buyers. Apollo was selected to turn a written market brief into criteria for searching its existing contact database.
 
-This space is reserved for the owner's commercial tool experiment. No tool findings are reported.
+This was a standalone Apollo workspace experiment. The exact submitted prompt was:
+Customer360 AI is a fictional AI-powered CRM platform currently at the prototype stage, with no public website yet. It offers lead scoring, marketing content generation, sentiment analysis and customer support. Find potential buyers at retail, e-commerce and technology companies in Malaysia with 20–250 employees. Prioritise founders, sales managers and marketing directors. Use this description instead of a website URL.
+The Context Center screenshot shows Apollo built a company profile from the written description because the prototype had no site. An ideal customer profile sets criteria for which companies and roles to look for. The user reviewed the generated profile before searching.
 
-## 122 Salesforce Einstein hands-on demonstration
+Official reference: https://knowledge.apollo.io/hc/en-us/articles/30893173191309-Configure-the-AI-Context-Center-to-Optimize-Apollo-AI
 
-Reserved for owner-provided screenshots, inputs, outputs and findings.
+## 122 Apollo AI | Verified Prospecting Results
 
-This space is reserved for the owner's commercial tool experiment. No tool findings are reported.
+Apollo reported 656 potential contacts and confirmed that 25 were saved to Malaysia SMB Buyers — Customer360 AI.
 
-## 123 Jasper business application
+The save confirmation and selected company and role rows are separate captures from the Apollo workspace. The pool size is Apollo's reported match count. The example roles are candidate prospects, not verified buyers. A sales team could review fit and permissions before adding approved records to a CRM and evaluating a separate predictive scoring model. No outreach, CRM import, export, full-list validation or predictive model training or evaluation took place. Credit claims are omitted.
 
-Reserved for owner-led commercial-tool exploration in Batch 02.
+Official reference: https://knowledge.apollo.io/hc/en-us/articles/30893173191309-Configure-the-AI-Context-Center-to-Optimize-Apollo-AI
 
-This space is reserved for the owner's commercial tool experiment. No tool findings are reported.
+## 123 HubSpot Breeze | Marketing Content Generation
 
-## 124 Jasper hands-on demonstration
+Drafting a campaign by hand takes time. Breeze was selected to test how a marketing brief becomes an editable subject line and email within HubSpot.
 
-Reserved for owner-provided screenshots, inputs, outputs and findings.
+The exact prompt is visible on the slide. Breeze generated the product introduction and a request for a demonstration. The human reviewed product claims, placed the result manually in a marketing email template, checked the subject and added branding. No campaign was sent or measured.
 
-This space is reserved for the owner's commercial tool experiment. No tool findings are reported.
+Official reference: https://www.hubspot.com/products/marketing/ai-email-writer
 
-## 125 Zendesk AI business application
+## 124 HubSpot Breeze | Marketing Email Preview
 
-Reserved for owner-led commercial-tool exploration in Batch 02.
+The branded preview shows how the draft would appear in HubSpot’s email template. The subject, feature list and requested next action are visible.
 
-This space is reserved for the owner's commercial tool experiment. No tool findings are reported.
+The human copied the reviewed text into the template, adjusted formatting, checked the subject and inserted the Customer360 AI logo. The preview shows the subject and four capabilities, plus the call to action to request a demonstration. The masked field is intentionally preserved. This was a preview only. There was no email send and no verification of the link or measurement of campaign outcomes.
 
-## 126 Zendesk AI hands-on demonstration
+Official reference: https://www.hubspot.com/products/marketing/ai-email-writer
 
-Reserved for owner-provided screenshots, inputs, outputs and findings.
+## 125 Tidio Lyro | Knowledge-Based Customer Support
 
-This space is reserved for the owner's commercial tool experiment. No tool findings are reported.
+Support teams repeatedly answer the same product questions. Lyro was selected to test whether manually supplied answers could support useful responses.
+
+The before-configuration result is a user-recorded text observation: Lyro could not answer the Customer360 AI question. Five frequently asked questions were added manually. The screenshot displays five enabled manual items and a sixth unrelated portfolio website source. The workflow diagram is conceptual and describes using supplied information as context, without claims about Lyro's model internals. No underlying model was retrained and source isolation was not verified.
+
+Official reference: https://help.tidio.com/articles/lyro-data-sources/
+
+## 126 Tidio Lyro | Verified Chatbot Testing
+
+Three post-configuration checks passed: product knowledge, subscription pricing and an unsupported integration question.
+
+The product capture shows three entries and the heading of the fourth, with its description clipped in the original. The chatbot's wording about neutral feedback is not a technical description of the prototype's binary sentiment classifier and uncertainty band. The paraphrased pricing question produced the expected unannounced pricing and prototype status. The SAP and Salesforce response explicitly acknowledged missing information. The interface showed Talk to a person and the operator-only Create answer suggestion. Human transfer and live website deployment were not tested. These three checks are not an accuracy benchmark.
+
+Official reference: https://help.tidio.com/articles/lyro-data-sources/
 
 ## 127 What is real and what is simulated
 
