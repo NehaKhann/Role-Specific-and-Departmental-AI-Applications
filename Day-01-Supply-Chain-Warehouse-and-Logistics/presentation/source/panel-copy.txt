@@ -29,7 +29,7 @@
 029 Six customers need 27 crates. The manual grouping exceeded one van’s 15-crate limit. Moving stops between routes made it possible to serve the same orders within capacity.
 030 The independent Colab run reduced the illustrative distance from 45.17 to 36.20 km (about 19.86%). Adding a vehicle reached 31.32 km. Replacement returned to 36.20 km using the tested fleet options.
 031 Scikit-learn is a Python library for building and evaluating models. Use later demand periods to test forecasts and separate sensor readings to check whether an anomaly detector generalises.
-032 Mean absolute error (MAE) averages misses in units. Random Forest was lowest at 5.66 on this test. Root mean squared error (RMSE) gives large misses extra weight by squaring errors before averaging.
+032 Mean absolute error (MAE) averages misses in units. Random Forest was lowest at 5.66 on this test. Root mean squared error (RMSE) takes the square root of the average squared miss, giving larger misses more weight.
 033 Of 50 held-out readings, 47 were classified correctly. Recall was 10/10 injected anomalies. Precision was 10/13 alerts. The F1 score balances precision and recall, so false alerts still lower it.
 034 Commercial planning, warehouse and transport platforms cover different decisions. The examples show where these capabilities fit. Suitability would require evaluation against the organisation’s data and workflows.
 035 SupplyChain IQ brings demand, stock, routes and maintenance into one local workspace. People inspect the evidence and confirm simulated decisions using synthetic records.

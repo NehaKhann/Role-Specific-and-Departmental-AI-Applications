@@ -171,7 +171,7 @@ def chart(slide, data):
         plotted.format.line.width=Pt(2)
     diagram.value_axis.minimum_scale=min(45,min(row[1] for row in values["periods"])-2)
     diagram.value_axis.maximum_scale=max(row[1] for row in values["periods"])+3
-    box(slide,9.15,3.12,3.2,.55,"Historical error",21,"854C2C",bold=True)
+    box(slide,9.15,3.12,3.2,.55,"Errors and forecast",21,"854C2C",bold=True)
     box(slide,9.15,3.88,3.2,1.71,
         f'Baseline MAE {values["mae"][0]:.2f}\nLinear trend MAE {values["mae"][1]:.2f}\nNext estimate {values["estimate"]:.2f} people',18)
 

@@ -133,7 +133,7 @@ def score_examples(slide,sentiment=False):
         rectangle(slide,3.03,y+.58,7.2,.09,LINE)
         rectangle(slide,3.03,y+.58,max(.025,7.2*score),.09,COPPER if i==2 else GREEN)
         box(slide,10.65,y+.18,1.8,.48,f"{score:.1%}",26,BRONZE,"Georgia",align=PP_ALIGN.RIGHT)
-    label="The third comment is uncertain. Read the original text before assigning a label." if sentiment else "Use the score to guide qualification. It does not establish a buyer's intent."
+    label="The review band flags uncertainty in a two-class model. Read the comment before assigning a label." if sentiment else "Use the score to guide qualification. It does not establish a buyer's intent."
     box(slide,.88,6.30,11.55,.26,label,13,MUTED)
 
 def confusion(slide):
