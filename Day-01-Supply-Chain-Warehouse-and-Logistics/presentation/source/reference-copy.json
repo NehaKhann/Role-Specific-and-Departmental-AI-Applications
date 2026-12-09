@@ -1,0 +1,70 @@
+{
+  "15": {
+    "3": "Daily demand is the daily usage rate. Lead time is the wait for supply, safety stock is a buffer, and the review period is the interval used in the standalone target.",
+    "9": "Standalone n8n",
+    "10": "Trigger if demand > 0 and on-hand ≤ round up(demand × lead time + safety stock). Target = round up(demand × (lead time + review period) + safety stock).",
+    "13": "Website policy",
+    "14": "Trigger if position (on-hand + inbound − backorders) ≤ reorder point. Target = round up(demand × max(12 days, lead time) + safety stock).",
+    "17": "Days of coverage",
+    "18": "On-hand ÷ daily demand. No finite coverage is shown at zero demand.",
+    "21": "Website glove example",
+    "22": "17.5/day × 8 days + 60 = 200 trigger. Position 120 ≤ 200. Target = 17.5 × 12 + 60 = 270, so draft 150 units."
+  },
+  "28": {
+    "3": "This business problem is known as the Capacitated Vehicle Routing Problem (CVRP). Google OR-Tools can help solve it without requiring us to train an AI model."
+  },
+  "29": {
+    "3": "Six customers need 27 crates. Two vans carry at most 15 crates each. The first geographic grouping overloaded one van. The separate, feasible manual reassignment is the baseline."
+  },
+  "30": {
+    "3": "On the feasible Colab tests, routes fell from 45.17 to 36.20 synthetic straight-line km (about 19.86%). These figures do not measure road travel or establish a global optimum."
+  },
+  "32": {
+    "3": "From 180 synthetic demand days, 173 usable feature rows remained. Train Random Forest on the first 138 and test on the next 35. Baselines use the previous week or a moving average."
+  },
+  "33": {
+    "3": "Train Isolation Forest on 200 normal readings of temperature, vibration and current. Test 50 unseen readings, including 10 injected anomalies. A flag calls for inspection."
+  },
+  "37": {
+    "9": "Browser requests through a proxy",
+    "12": "JSON responses and input checks",
+    "15": "Read / write stored records",
+    "23": "Forecast, anomaly and fleet services",
+    "27": "Local Ollama · cited records",
+    "31": "Protected data feed tested\nLive consumer pending"
+  },
+  "38": {
+    "3": "A Representational State Transfer application programming interface (REST API) uses HTTP methods for reading or editing resources. SQLite links operational records using stored keys.",
+    "9": "Product → demand",
+    "10": "products.sku → demand.sku. One product can have many date-stamped demand observations.",
+    "13": "Forecast API",
+    "14": "GET /forecast/{sku} reads demand and returns totals for the selected horizon.",
+    "17": "Stock update API",
+    "18": "PATCH /inventory/{sku} validates a stock revision and marks affected pending proposals stale.",
+    "21": "Proposal → audit",
+    "22": "proposals.id → audit.proposal_id. Each proposal can have several decision and revision events."
+  },
+  "40": {
+    "3": "Four separate 12-day historical windows compare actual totals with the prior 28-day mean × 12 and histogram gradient boosting. A future 12-day forecast has no actual yet.",
+    "11": "The daily stock rate uses the latest 28 actual days. Forecasts inform buyer review.",
+    "16": "Mean absolute error: 6.61 baseline vs 9.16 model. Root mean squared error weighs larger misses."
+  },
+  "43": {
+    "3": "On-time in-full (OTIF) is the share of receipt lines that meet both the due date and ordered quantity. Lead time averages receipt days, and reject rate divides rejected by delivered units.",
+    "16": "Atlas: 75% OTIF, 1.77% rejects, 6 days → 20.7/100. Higher scores prompt earlier review."
+  },
+  "44": {
+    "3": "The saved fleet capture used native OR-Tools. The same native engine passed Linux continuous integration (CI). When Windows blocks native loading, the app enumerates feasible routes for small fleets.",
+    "8": "Saved capture · native OR-Tools",
+    "11": "Nine crates exceeded the eight assigned. A spare or replacement made the plan feasible."
+  },
+  "47": {
+    "2": "Four Verified Application Actions",
+    "3": "These captures show separate states from the synthetic browser walkthrough. The 150-unit draft is a separate stock snapshot. The routing and maintenance actions are independent.",
+    "13": "Separate stock snapshot",
+    "16": "Simulated draft in a different state"
+  },
+  "48": {
+    "3": "Compare results only within their evidence sets. The website forecast is a separate test, the standalone route uses synthetic distances, and approved orders have no external effect."
+  }
+}

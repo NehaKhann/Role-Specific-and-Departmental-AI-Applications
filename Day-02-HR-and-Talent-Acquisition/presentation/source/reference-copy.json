@@ -1,0 +1,39 @@
+{
+  "58": {
+    "7": "pypdf extracts digital text. Phrase matching finds résumé evidence. Ollama all-minilm embeddings compare passages with role criteria.",
+    "11": "Local Qwen drafts text. Retrieval ranks stored policy chunks by cosine similarity and supplies selected excerpts to Qwen.",
+    "15": "Linear regression estimates aggregate staffing. Fixed Python rules schedule onboarding in SQLite after human approval."
+  },
+  "59": {
+    "11": "pypdf extracts embedded text; whitespace is cleaned and job-skill phrases are matched. This digital path does not perform optical character recognition (OCR)."
+  },
+  "60": {
+    "15": "Python 0.47 measures similarity between a requirement and its source passage. It is not 47% qualified or a prediction of job performance. A recruiter checks the passage."
+  },
+  "61": {
+    "14": "Observed Qwen sentence",
+    "15": "“This role requires expertise in Python and SQL to generate accurate and insightful reports that support strategic decision-making.”"
+  },
+  "62": {
+    "3": "Retrieval-augmented generation (RAG) retrieves policy evidence first. The question and selected passage go to Qwen, which returns an answer with the policy identifier.",
+    "11": "all-minilm embeds question and policy chunks. Cosine similarity ranks excerpts. P01 states the seven-day rule."
+  },
+  "63": {
+    "3": "Across four later months, the previous observation missed by 1.50 people on average and linear regression missed by 1.05. The 53.26 estimate is for total staffing."
+  },
+  "64": {
+    "15": "Fixed rules add 0, 1 and 7 days to the employee start date. A duplicate employee is blocked. A task owner tracks completion."
+  },
+  "67": {
+    "8": "“This role requires expertise in Python and SQL to generate accurate and insightful reports that support strategic decision-making.”"
+  },
+  "68": {
+    "3": "For the 1 February 2027 start, the rules assigned account setup on day 0, orientation on day 1 and security training on day 7. Reminder records stay local."
+  },
+  "69": {
+    "3": "Compare confirmed skills with role requirements. Exact normalised skills identify SQL as missing. Catalogue matching suggests SQL Foundations, then a manager decides whether to create a training activity."
+  },
+  "96": {
+    "3": "Workforce request #8 led to vacancy #14 and application #49. A recruiter reviewed evidence, interview #34 was completed, offer #21 was accepted, and employee #53 received three tasks."
+  }
+}

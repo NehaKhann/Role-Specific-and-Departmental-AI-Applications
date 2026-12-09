@@ -1,0 +1,38 @@
+{
+  "109": {
+    "11": "Standardise each input with its training mean and spread, multiply by its learned weight, then add the starting value.",
+    "15": "High case log-odds: start 0.139 + engagement 1.289 − visits 0.046 + fit 1.795 + recency 1.502 = 4.678 (rounded). The logistic function maps this to 99.1%."
+  },
+  "110": {
+    "3": "The three scores come from a classifier trained on fictional outcomes. Use them to prioritise investigation. They are not validated probabilities of real customer conversion."
+  },
+  "112": {
+    "11": "Term frequency–inverse document frequency (TF-IDF) weights words and pairs by frequency and how unusual they are across reviews. Logistic regression learns from those numbers.",
+    "15": "The stratified split preserved both labels. Train on 2,383 sentences (80%); test on 596 (20%). Test accuracy was 83.6% on public reviews."
+  },
+  "114": {
+    "15": "On 596 held-out UCI reviews, 498 were correct (83.6%). There were 44 false positive and 54 false negative labels. A support agent reviews the actual issue before routing it."
+  },
+  "115": {
+    "11": "Generated subject: “Invitation to Free Webinar: Enhance Inventory Reporting with Alert Setup and Cycle-Count Review”",
+    "15": "The draft included a registration-link placeholder. An editor verifies factual claims and substitutes only approved details. The prototype sends nothing."
+  },
+  "116": {
+    "7": "Actual subject: “Invitation to Free Webinar: Enhance Inventory Reporting with Alert Setup and Cycle-Count Review.” Verify registration details.",
+    "11": "Actual heading: “Elevate Your Warehouse Operations with Expert Insights”. Remove claims about experts or networking unless confirmed.",
+    "15": "Actual sentence: “Join us for a free 20-minute webinar on inventory reporting.” Verify registration details and shorten the final post."
+  },
+  "117": {
+    "11": "Cosine similarity compares vector directions. Pass at most two passages scoring at least 0.35. This cutoff is a prototype heuristic; no threshold benchmark was run."
+  },
+  "140": {
+    "15": "The latest month was USD 158,000. Extending the fitted line one month gives USD 160,212. Check promotions and lost deals before planning."
+  },
+  "150": {
+    "3": "Four working AI paths were tested on local and sample data. Apollo, Breeze and Lyro were separate demonstrations. The prototype has no production database or operational integrations.",
+    "6": "Lead scoring classified 96 of 120 fictional holdouts correctly. Use a score to choose what to verify.",
+    "9": "Local Qwen generated editable marketing drafts. Review the facts and registration details before release.",
+    "12": "Sentiment classified 498 of 596 public reviews correctly. Inspect uncertain comments and underlying service issues.",
+    "15": "The chatbot cited retrieved support policies and abstained when no relevant passage was found."
+  }
+}
