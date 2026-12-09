@@ -13,11 +13,15 @@ NS = {"a": "http://schemas.openxmlformats.org/drawingml/2006/main",
 
 def verify():
     with ZipFile(STEM.with_suffix(".pptx")) as deck:
+        dimensions = ET.fromstring(deck.read("ppt/presentation.xml")).find("p:sldSz", NS)
+        assert (dimensions.get("cx"), dimensions.get("cy")) == ("12192000", "6858000")
         for folder, prefix in (("slides", "slide"), ("notesSlides", "notesSlide")):
             assert sum(f.startswith(f"ppt/{folder}/{prefix}") and f.endswith(".xml") for f in deck.namelist()) == 50
         for i in range(1, 51):
             slide = ET.fromstring(deck.read(f"ppt/slides/slide{i}.xml"))
             assert f"{i+50:03} / 250" in [node.text for node in slide.findall(".//a:t", NS)]
+            if i + 50 in (51, 58, 71, 80, 81, 96, 100):
+                assert slide.find("p:transition/p:fade", NS) is not None
             if i in (1, 30):
                 assert slide.find(".//p:video/p:cMediaNode", NS).get("vol") == "0"
                 assert slide.find(".//p:video/p:cMediaNode/p:cTn/p:stCondLst/p:cond", NS).get("delay") == "0"

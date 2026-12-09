@@ -45,10 +45,10 @@ All records in this case are synthetic. Explain the human review boundary and th
 ## 058. AI technologies in HR
 
 Main point: Different technologies solve different problems. Each output needs checks suited to its business purpose.
-Evidence: Language processing, embeddings and local text generation support unstructured information.|Aggregate forecasting and rules-based automation support planning and repeatable steps..
+Evidence: Documents and language: Extract evidence, compare related text and draft editable content.|Planning and workflow: Estimate aggregate staffing and automate repeatable steps..
 All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
 
-## 059. Natural Language Processing and résumé processing
+## 059. Natural Language Processing for résumés
 
 Main point: Convert text-based PDF, UTF-8 text or pasted résumé content into inspectable passages. Scanned PDFs need manual transcription.
 Evidence: Upload synthetic CV > Validate size and format > Extract text > Locate skills > Check source.

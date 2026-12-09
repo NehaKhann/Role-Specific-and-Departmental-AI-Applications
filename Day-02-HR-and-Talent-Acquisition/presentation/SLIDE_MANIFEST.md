@@ -9,8 +9,8 @@
 | 055 | Manual recruitment and employee management | flow: Collect evidence > Compare requirements > Schedule a review > Record human decision |
 | 056 | AI opportunities across Human Resources | compare: Recruitment: extract supporting résumé passages and draft role descriptions./Workforce: compare aggregate staffing forecasts, monitor onboarding and identify training gaps. |
 | 057 | From administrative work to workforce decisions | flow: Stored business record > Assisted interpretation > Human action > Audit |
-| 058 | AI technologies in HR | compare: Language processing, embeddings and local text generation support unstructured information./Aggregate forecasting and rules-based automation support planning and repeatable steps. |
-| 059 | Natural Language Processing and résumé processing | flow: Upload synthetic CV > Validate size and format > Extract text > Locate skills > Check source |
+| 058 | AI technologies in HR | compare: Documents and language: Extract evidence, compare related text and draft editable content./Planning and workflow: Estimate aggregate staffing and automate repeatable steps. |
+| 059 | Natural Language Processing for résumés | flow: Upload synthetic CV > Validate size and format > Extract text > Locate skills > Check source |
 | 060 | Semantic embeddings and similarity | flow: Required skill and résumé passages > Local all-minilm vectors > Cosine similarity > Human evidence check |
 | 061 | Generative AI and local language models | flow: Job brief > Local Qwen model > Editable draft > Human review |
 | 062 | Retrieval-Augmented Generation | flow: Policy text > Sentence chunks > Embedding retrieval > Local generation > Citation check or abstain |

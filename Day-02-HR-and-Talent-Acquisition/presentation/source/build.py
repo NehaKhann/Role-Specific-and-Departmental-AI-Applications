@@ -5,22 +5,28 @@ from pptx import Presentation
 from pptx.chart.data import CategoryChartData
 from pptx.dml.color import RGBColor
 from pptx.enum.chart import XL_CHART_TYPE
-from pptx.enum.shapes import MSO_SHAPE
+from pptx.enum.shapes import MSO_SHAPE, MSO_CONNECTOR
+from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
+from pptx.oxml.xmlchemy import OxmlElement
 from pptx.util import Inches, Pt
 
 ROOT=Path(__file__).resolve().parents[2]
 SLIDES=ROOT/"presentation/source/slides.txt"
 OUTPUT=ROOT/"presentation/output/Day_02_TalentMatch_AI.pptx"
-DARK="191D20"; IVORY="F5F0E6"; COPPER="B77950"; LIME="C3DD78"; PAPER="FFFBF3"; LINE="DDD2C3"
+DARK="191D20"; IVORY="F5F0E6"; COPPER="B77950"; LIME="C3DD78"; PAPER="FFFCF5"; LINE="D9D0C1"
+SLATE="303638"; BRONZE="854C2C"; MUTED="5A584E"; GREEN="617B2C"
 
 def colour(hex_value): return RGBColor.from_string(hex_value)
 
-def box(slide,x,y,w,h,value,size=18,ink=DARK,font="Arial",bold=False):
+def box(slide,x,y,w,h,value,size=18,ink=DARK,font="Arial",bold=False,align=PP_ALIGN.LEFT,spacing=0):
     text=slide.shapes.add_textbox(Inches(x),Inches(y),Inches(w),Inches(h)).text_frame
     text.clear(); text.word_wrap=True
-    text.margin_left=Inches(.02); text.margin_right=Inches(.02)
-    p=text.paragraphs[0]; p.text=value
+    text.margin_left=text.margin_right=text.margin_top=text.margin_bottom=0
+    text.vertical_anchor=MSO_ANCHOR.MIDDLE
+    p=text.paragraphs[0]; p.text=value; p.alignment=align
     p.font.name=font; p.font.size=Pt(size); p.font.bold=bold; p.font.color.rgb=colour(ink)
+    if spacing:
+        p.font._element.set("spc", str(round(spacing * 100)))
 
 def rectangle(slide,x,y,w,h,fill):
     shape=slide.shapes.add_shape(MSO_SHAPE.RECTANGLE,Inches(x),Inches(y),Inches(w),Inches(h))
@@ -31,14 +37,38 @@ def picture(slide,file,x,y,w,h):
     width=min(w,h*iw/ih); height=width*ih/iw
     return slide.shapes.add_picture(str(file),Inches(x+(w-width)/2),Inches(y+(h-height)/2),Inches(width),Inches(height))
 
-def flow(slide, steps):
+def rule(slide,x1,y1,x2,y2,ink=LINE):
+    connector=slide.shapes.add_connector(MSO_CONNECTOR.STRAIGHT,Inches(x1),Inches(y1),Inches(x2),Inches(y2))
+    connector.line.color.rgb=colour(ink)
+    connector.line.width=Pt(1)
+
+def flow(slide, steps, dark=False):
+    accent=LIME if dark else BRONZE
+    ink=IVORY if dark else DARK
     width=11.7/len(steps)
     for n, step in enumerate(steps):
         x=.83+n*width
-        rectangle(slide,x,3.08,width-.26,.04,COPPER)
-        box(slide,x,3.26,width-.28,.34,f"{n+1:02}",14,"854C2C",bold=True)
-        box(slide,x,3.83,width-.28,1.25,step,20,DARK,bold=True)
-        if n<len(steps)-1: box(slide,x+width-.28,4.06,.3,.35,"→",12,"854C2C")
+        rectangle(slide,x,3.08,width-.26,.04,LIME if dark else COPPER)
+        box(slide,x,3.26,width-.28,.34,f"{n+1:02}",14,accent,bold=True)
+        box(slide,x,3.83,width-.28,1.25,step,20,ink,bold=True)
+        if n<len(steps)-1: box(slide,x+width-.28,4.06,.3,.35,"→",12,accent)
+
+def architecture(slide):
+    for x,y,w,label,description in (
+        (.8,4.0,3.13,"Browser","Jinja pages and forms"),
+        (4.56,4.0,3.5,"FastAPI","Session, role and workflow checks"),
+        (9.15,3.13,3.36,"SQLite","HR records, states and audit"),
+        (9.15,5.03,3.36,"Local Ollama","Embeddings and editable drafts"),
+    ):
+        rectangle(slide,x,y,w,1.06,PAPER)
+        rectangle(slide,x,y,.046,1.06,COPPER)
+        box(slide,x+.19,y+.11,w-.34,.42,label,26,DARK,"Georgia")
+        box(slide,x+.19,y+.59,w-.34,.34,description,15,MUTED)
+    rule(slide,3.93,4.53,4.56,4.53,BRONZE)
+    rule(slide,8.06,4.53,8.6,4.53,BRONZE)
+    rule(slide,8.6,3.66,8.6,5.56,BRONZE)
+    rule(slide,8.6,3.66,9.15,3.66,BRONZE)
+    rule(slide,8.6,5.56,9.15,5.56,BRONZE)
 
 def comparison(slide, items):
     for i,item in enumerate(items):
@@ -60,6 +90,13 @@ def chart(slide, data):
     diagram=slide.shapes.add_chart(XL_CHART_TYPE.LINE_MARKERS, Inches(.9), Inches(3.0), Inches(7.9), Inches(3.4), series).chart
     diagram.has_legend=True
     diagram.legend.include_in_layout=False
+    diagram.legend.font.name="Arial"
+    for axis in (diagram.category_axis,diagram.value_axis):
+        axis.tick_labels.font.name="Arial"
+        axis.tick_labels.font.size=Pt(11)
+    for plotted,ink in zip(diagram.series,(DARK,COPPER,GREEN)):
+        plotted.format.line.color.rgb=colour(ink)
+        plotted.format.line.width=Pt(2)
     diagram.value_axis.minimum_scale=45
     diagram.value_axis.maximum_scale=65
     box(slide,9.15,3.12,3.2,.55,"Historical error",21,"854C2C",bold=True)
@@ -88,23 +125,35 @@ def movie(slide,name):
     for media in slide._element.xpath(".//p:video/p:cMediaNode"):
         media.set("vol","0")
 
+def fade(slide):
+    transition=OxmlElement("p:transition")
+    transition.set("spd","med")
+    transition.set("advClick","1")
+    transition.append(OxmlElement("p:fade"))
+    slide._element.insert_element_before(transition,"p:timing","p:extLst")
+
 def main():
     slides=[line.split("|",3) for line in SLIDES.read_text(encoding="utf-8-sig").splitlines() if line.strip()]
     assert len(slides)==50
-    deck=Presentation(); deck.slide_width=Inches(13.333333); deck.slide_height=Inches(7.5)
+    deck=Presentation(); deck.slide_width=12192000; deck.slide_height=6858000
     notes=[];manifest=["# Day 02 slide manifest","","| Slide | Title | Evidence or layout |","|---|---|---|"]
     for n,(title,caption,kind,data) in enumerate(slides,51):
         slide=deck.slides.add_slide(deck.slide_layouts[6])
         part=1 if n<=57 else 2 if n<=70 else 3 if n<=80 else 4 if n<=95 else 5
-        dark=n in (51,58,71,80)
+        sections=("BUSINESS AND OPERATIONAL THEORY","AI CONCEPTS AND APPLICATIONS",
+                  "SOFTWARE PLANNING AND ARCHITECTURE","MY CUSTOM SOFTWARE DEVELOPMENT",
+                  "BUSINESS VALUE AND CONCLUSION")
+        dark=n in (51,58,71,80,81,96,100)
         slide.background.fill.solid();slide.background.fill.fore_color.rgb=colour(DARK if dark else IVORY)
-        ink=IVORY if dark else DARK; accent=LIME if dark else "854C2C"
-        rectangle(slide,.76,.44,.27,.055,accent)
-        box(slide,1.12,.28,11,.33,f"DAY 02  /  PART {part}  /  HUMAN RESOURCES AND TALENT ACQUISITION",11,accent,bold=True)
-        box(slide,.78,.8,11.7,1.12,title,36 if len(title)<50 else 30,ink,"Georgia")
-        box(slide,.8,1.98,11.63,.66,caption,17,ink)
-        if kind=="flow":
-            flow(slide,data.split(" > "))
+        ink=IVORY if dark else DARK; accent=LIME if dark else BRONZE
+        rectangle(slide,.76,.43,.26,.052,accent)
+        box(slide,1.16,.29,11.12,.35,f"DAY 02 / {part:02} / {sections[part-1]}",11,accent,bold=True,spacing=1.5)
+        box(slide,.76,.76,11.79,1.23,title,31 if len(title)>57 else 39,ink,"Georgia")
+        box(slide,.79,2.09,11.79,.62,caption,19,"D9D5C9" if dark else MUTED)
+        if n==75:
+            architecture(slide)
+        elif kind=="flow":
+            flow(slide,data.split(" > "),dark)
         elif kind=="compare":
             comparison(slide,data.split("|"))
         elif kind=="image":
@@ -116,9 +165,12 @@ def main():
         if n in (59,68):
             gif=ROOT/"assets/gifs"/("resume-pipeline.gif" if n==59 else "onboarding-flow.gif")
             if gif.is_file(): picture(slide,gif,9.2 if n==68 else 4.96,3.75 if n==68 else 5.08,3.0,1.66)
-        rectangle(slide,.77,6.86,11.81,.01,COPPER if dark else LINE)
-        box(slide,.79,6.99,10,.25,"TALENTMATCH AI  /  INDUSTRIAL INTELLIGENCE",10,accent,bold=True)
-        box(slide,11.65,6.99,.9,.25,f"{n:03} / 250",10,ink,bold=True)
+        if n in (51,58,71,80,81,96,100):
+            fade(slide)
+        rule(slide,.76,6.84,12.58,6.84,"515753" if dark else LINE)
+        footer="TALENTMATCH AI / ACTUAL CAPTURE / SYNTHETIC DATA" if kind=="image" else "TALENTMATCH AI / INDUSTRIAL INTELLIGENCE"
+        box(slide,.76,6.99,7.2,.24,footer,10,accent,bold=True,spacing=.8)
+        box(slide,11.53,6.99,1.05,.24,f"{n:03} / 250",10,ink,bold=True,align=PP_ALIGN.RIGHT)
         body=f"Main point: {caption}\nEvidence: {data}.\nAll records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide."
         slide.notes_slide.notes_text_frame.text=body
         notes.append(f"## {n:03}. {title}\n\n{body}\n")
