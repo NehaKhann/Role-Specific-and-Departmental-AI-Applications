@@ -1,7 +1,8 @@
 """Generate the editable Day 03 deck. Evidence is captured before this build."""
 from pathlib import Path
 from io import BytesIO
-from refine import update, E, M, ANNOTATIONS, GIFS
+from refine import update, E, M, GIFS
+from standalone import rewrite
 from PIL import Image
 from pptx import Presentation
 from pptx.dml.color import RGBColor
@@ -78,15 +79,15 @@ def panels(slide,data,kind,dark):
             y=2.93+i*1.04
             rule(slide,.82,y,12.5,y,"515753" if dark else LINE)
             rectangle(slide,.82,y+.20,.048,.56,accent)
-            box(slide,1.03,y+.13,3.11,.75,label,18,ink,bold=True)
-            box(slide,4.24,y+.12,8.12,.79,detail,17,"D9D5C9" if dark else MUTED)
+            box(slide,1.03,y+.13,3.11,.75,label,17,ink,bold=True)
+            box(slide,4.24,y+.12,8.12,.79,detail,16,"D9D5C9" if dark else MUTED)
         else:
             cols=2 if kind=="four" else len(items)
             width=11.82/cols
             x=.82+i%cols*width;y=3.02+(i//cols)*1.61
             rule(slide,x,y,x+width-.26,y,LIME if dark else COPPER)
             box(slide,x,y+.16,width-.30,.68,label,25,ink,"Georgia")
-            box(slide,x,y+.85,width-.33,.72 if kind=="four" else 1.42,detail,17,"D9D5C9" if dark else MUTED)
+            box(slide,x,y+.81,width-.33,.78 if kind=="four" else 1.42,detail,16,"D9D5C9" if dark else MUTED)
 
 def architecture(slide):
     entities=(
@@ -103,9 +104,9 @@ def architecture(slide):
         rectangle(slide,x,y,.045,1.07,COPPER)
         box(slide,x+.18,y+.10,w-.33,.42,title,26,DARK,"Georgia")
         box(slide,x+.18,y+.56,w-.32,.40,detail,14,MUTED)
-    box(slide,3.83,3.52,.73,.26,"HTTP",10,BRONZE,bold=True)
-    box(slide,8.21,3.52,.81,.26,"Loopback",10,BRONZE,bold=True)
-    box(slide,6.62,4.60,2.30,.34,"Reads fixtures and weights",12,MUTED)
+    box(slide,3.83,3.52,.73,.26,"Web request",10,BRONZE,bold=True)
+    box(slide,8.21,3.52,.81,.26,"Same PC",10,BRONZE,bold=True)
+    box(slide,6.62,4.60,2.30,.34,"Reads data and learned weights",12,MUTED)
 
 def placeholder(slide,data):
     rectangle(slide,.82,3.05,11.7,3.21,PAPER)
@@ -132,7 +133,7 @@ def score_examples(slide,sentiment=False):
         rectangle(slide,3.03,y+.58,7.2,.09,LINE)
         rectangle(slide,3.03,y+.58,max(.025,7.2*score),.09,COPPER if i==2 else GREEN)
         box(slide,10.65,y+.18,1.8,.48,f"{score:.1%}",26,BRONZE,"Georgia",align=PP_ALIGN.RIGHT)
-    label="Bars show positive-class probability. The third case was uncertain." if sentiment else "High / medium / low labels describe these demo cases only."
+    label="The third comment is uncertain. Read the original text before assigning a label." if sentiment else "Use the score to guide qualification. It does not establish a buyer's intent."
     box(slide,.88,6.30,11.55,.26,label,13,MUTED)
 
 def confusion(slide):
@@ -149,10 +150,10 @@ def confusion(slide):
     for i,(name,explanation) in enumerate((
         ("Precision 0.810","Of predicted conversions, 51 of 63 actually converted."),
         ("Recall 0.810","Of actual conversions, the model found 51 of 63."),
-        ("F1 0.810 / ROC-AUC 0.874","F1 balances precision and recall. ROC-AUC measures ranking across thresholds."))):
+        ("F1 0.810 / ROC-AUC 0.874","F1 combines precision and recall. The area under the receiver operating characteristic curve measures how well the model ranks conversions."))):
         y=3.11+i*1.02
         box(slide,7.83,y,4.66,.29,name,16,DARK,bold=True)
-        box(slide,7.83,y+.35,4.58,.55,explanation,14,MUTED)
+        box(slide,7.83,y+.35,4.58,.65,explanation,13,MUTED)
     box(slide,.88,6.12,11,.31,"12 false positives and 12 false negatives. The evaluation used synthetic labels.",14,MUTED)
 
 def erd(slide):
@@ -179,26 +180,31 @@ def erd(slide):
             rectangle(slide,x,y,1.99,.78,PAPER)
             box(slide,x+.08,y+.07,1.85,.26,title,14,DARK,"Georgia")
             box(slide,x+.08,y+.38,1.85,.35,"PK "+key+"\nFK "+fk,9.5,MUTED)
-    box(slide,.85,6.31,11.63,.26,"One parent can have zero or more matching children. Each child references one parent. PK = primary key. FK = foreign key.",12,MUTED)
+    box(slide,.85,6.18,11.63,.48,"A primary key (PK) identifies a record. A foreign key (FK) links it to a parent. Each parent can have zero or more children.",13,MUTED)
 
 def capture(slide,index,module):
-    key,title,problem,solution,interface,method,value=module
-    rectangle(slide,.82,2.92,11.68,3.72,PAPER)
+    key,title,problem,solution,interface,example,status=module
+    rectangle(slide,.81,2.95,6.27,3.65,PAPER)
+    if index==1:
+        rectangle(slide,7.24,2.91,5.37,3.72,PAPER)
     pic=ROOT/"assets/images"/f"{index:02}-{key}.png"
     with Image.open(pic) as im:
-        # Trim navigation so the evidence in the main workspace occupies more slide area.
-        main=im.crop((round(im.width*.172),0,im.width,im.height))
-        focus=BytesIO();main.save(focus,format="PNG");focus.seek(0)
-        ratio=main.width/main.height
-        h=3.47;w=h*ratio
-        slide.shapes.add_picture(focus,Inches(.99+(7.1-w)/2), Inches(3.00), Inches(w), Inches(h))
-    rule(slide,8.42,3.25,12.2,3.25,COPPER)
-    status="Working AI" if key in WORKING else "Simulation" if key in ("pipeline","campaigns","tickets") else "Deterministic prototype"
-    box(slide,8.42,3.38,3.78,.46,status,21,BRONZE,"Georgia")
-    box(slide,8.42,3.91,3.77,.69,interface,15,DARK)
-    box(slide,8.42,4.66,3.77,.82,ANNOTATIONS[key],14,BRONZE)
-    box(slide,8.42,5.60,3.77,.62,value,14,MUTED)
-    box(slide,.99,6.48,7.25,.14,"ACTUAL LOCAL CAPTURE / SYNTHETIC BUSINESS RECORDS",8,BRONZE,bold=True)
+        focus=im.crop((round(im.width*.172),0,im.width,im.height))
+        stream=BytesIO();focus.save(stream,format="PNG");stream.seek(0)
+        ratio=focus.width/focus.height
+        h=min(3.27,5.98/ratio)
+        w=h*ratio
+        slide.shapes.add_picture(stream,Inches(.94+(6.0-w)/2), Inches(3.08),Inches(w), Inches(h))
+    box(slide,.98,6.42,5.95,.14,"ACTUAL WEBSITE CAPTURE / FICTIONAL BUSINESS DATA",8,BRONZE,bold=True)
+    for y,label,body,height in (
+        (2.97,"What the module does",solution,.53),
+        (3.80,"How to use the screen",interface,.65),
+        (4.72,"Example and decision",example,.77),
+        (5.86,"Implementation status",status,.50),
+    ):
+        rule(slide,7.37,y,12.47,y,COPPER)
+        box(slide,7.38,y+.07,5.06,.21,label,13,BRONZE,bold=True)
+        box(slide,7.38,y+.30,5.06,height,body,12.5,DARK)
 
 def main():
     modules=[line.split("|") for line in (SLIDES.parent/"modules.txt").read_text(encoding="ascii").splitlines() if line]
@@ -208,6 +214,7 @@ def main():
        "Lead scoring=Inspect synthetic conversion drivers.~Content=Review editable locally generated copy.~Sentiment=Read the source comment and decide what needs attention.~Support=Verify the cited policy and escalate exceptions."))
     assert len(slides)==50 and len(modules)==15
     update(slides)
+    rewrite(slides)
     deck=Presentation();deck.slide_width=12192000;deck.slide_height=6858000
     props=deck.part.part_related_by(RT.PRES_PROPS)
     root=etree.fromstring(props.blob)
@@ -231,7 +238,7 @@ def main():
         elif kind=="capture":
             module=modules[n-135]
             capture(slide,n-134,module)
-            note=ANNOTATIONS[data]+" "+" ".join(module[3:])+" "+("Working local AI." if data in WORKING else "Interactive prototype with synthetic records.")
+            note=" ".join(module[3:])+" "+("Working local AI." if data in WORKING else "Interactive prototype with synthetic records.")
         elif kind=="architecture":
             architecture(slide);note=data
         elif kind=="leadcases":
@@ -243,11 +250,11 @@ def main():
         elif kind=="erd":
             erd(slide);note=data
         elif kind=="placeholder":
-            placeholder(slide,data);note="Evidence and access findings will be supplied by the owner in Batch 02."
+            placeholder(slide,data);note="This space is reserved for the owner's commercial tool experiment. No tool findings are reported."
         else:
             panels(slide,data,kind,dark);note="\n".join(x.replace("="," - ",1) for x in data.split("~"))
         if n==112:
-            box(slide,.85,6.27,6.6,.25,"Source: UCI Sentiment Labelled Sentences (CC BY 4.0)",12,BRONZE)
+            box(slide,.85,6.27,6.6,.25,"Source: UCI Sentiment Labelled Sentences",12,BRONZE)
             slide.shapes[-1].text_frame.paragraphs[0].runs[0].hyperlink.address="https://archive.ics.uci.edu/dataset/331/sentiment+labelled+sentences"
         if n==116:
             note += "\nSuggested editorial revisions: "+str(E["editorial_example"])
@@ -260,7 +267,7 @@ def main():
         box(slide,.76,6.99,7.2,.24,label,10,accent,bold=True,spacing=.8)
         box(slide,11.53,6.99,1.05,.24,f"{n:03} / 250",10,ink,bold=True,align=PP_ALIGN.RIGHT)
         if n in (112,114):
-            note += "\nSource: UCI Sentiment Labelled Sentences (CC BY 4.0), https://archive.ics.uci.edu/dataset/331/sentiment+labelled+sentences."
+            note += "\nSource: UCI Sentiment Labelled Sentences, https://archive.ics.uci.edu/dataset/331/sentiment+labelled+sentences."
         if n in (115,116):
             note += "\nComplete original prompts and outputs are in data/batch02_evidence.json. Editorial examples are suggestions for human review."
         slide.notes_slide.notes_text_frame.text=sub+"\n"+note
@@ -270,7 +277,7 @@ def main():
     p=OUTPUT.parent.parent
     (p/"SPEAKER_NOTES.md").write_text("# Day 03 speaker notes\n\n"+"\n".join(notes),encoding="utf8")
     (p/"SLIDE_MANIFEST.md").write_text("# Day 03 slide manifest\n\n| Slide | Topic | Exhibit |\n|---|---|---|\n"+"\n".join(manifest)+"\n",encoding="utf8")
-    guide=["# Prototype module guide","","| Module | Business problem | Proposed solution | Interface | Technology | Expected value | Status |",
+    guide=["# Prototype module guide","","| Module | Business problem | Proposed solution | Interface | Worked example and decision | Implementation details | Status |",
            "|---|---|---|---|---|---|---|"]
     for key,*row in modules:
         guide.append("| "+" | ".join(row+["Working local AI" if key in WORKING else "Interactive prototype"])+" |")

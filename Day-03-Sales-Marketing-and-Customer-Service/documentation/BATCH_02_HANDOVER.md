@@ -24,3 +24,5 @@ Slides 121 through 126 remain editable placeholders awaiting owner-provided Sale
 [Private portfolio repository](https://github.com/NehaKhann/Role-Specific-and-Departmental-AI-Applications)
 
 Desktop PowerPoint showed both retained films advancing on slides 101 and 134. The two embedded MP4s match the Batch 01 files. Both AAC soundtracks decoded with measurable signal. Physical speaker output was not independently monitored.
+
+The standalone reference edit expands visible explanations throughout the Day 3 deck. Each of the 15 demonstration slides states the commercial problem, what the interface shows, a specific decision example and implementation status. Technical slides explain inputs, transformations, metrics and limitations. The exact same two videos and six reserved layouts remain in the 50-slide deck. All slides were re-rendered and reviewed.
