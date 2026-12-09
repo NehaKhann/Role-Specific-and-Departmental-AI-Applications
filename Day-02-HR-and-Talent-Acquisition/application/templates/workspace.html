@@ -7,6 +7,31 @@
 {% if error %}<p class="alert" role="alert">{{error}}</p>{% elif saved %}<p class="success" role="status">Saved and recorded in the local audit trail.</p>{% endif %}
 {% if counts %}<section class="metrics" aria-label="Workspace summaries">{% for name,count in counts %}<div><strong>{{count}}</strong>{{name}}</div>{% endfor %}</section>{% endif %}
 {% if module=="analytics" %}<section><h2>Workflow audit</h2><p>Review recorded actions from the synthetic workspace. Counts reflect stored records.</p><div class="scroll"><table><thead><tr><th>Time (UTC)</th><th>Account number</th><th>Action</th><th>Area</th><th>Record</th></tr></thead><tbody>{% for row in audit %}<tr>{% for value in row %}<td>{{value}}</td>{% endfor %}</tr>{% else %}<tr><td colspan="5">No recorded actions.</td></tr>{% endfor %}</tbody></table></div></section>{% endif %}
+{% for title, values in charts %}
+<section><h2>{{title}}</h2><p>Counts come from the current synthetic database.</p>
+<div class="demo-bars">{% set maximum=values|map(attribute=1)|max if values else 1 %}
+{% for label,count in values %}<div><span>{{label}}</span><meter min="0" max="{{maximum}}" value="{{count}}">{{count}}</meter><strong>{{count}}</strong></div>{% else %}<p>No records in this view.</p>{% endfor %}
+</div></section>{% endfor %}
+{% if onboarding_progress %}
+<section><h2>New-hire progress</h2><p>Progress counts completed tasks against all assigned tasks. Overdue tasks have a past due date and remain incomplete.</p>
+<div class="scroll"><table><thead><tr><th>Employee</th><th>Progress</th><th>Overdue tasks</th></tr></thead><tbody>
+{% for row in onboarding_progress %}<tr><td>{{row.name}}</td><td><progress value="{{row.completed}}" max="{{row.assigned}}"></progress> {{row.completed}} of {{row.assigned}}</td><td>{{row.overdue}}</td></tr>{% endfor %}
+</tbody></table></div></section>{% endif %}
+{% if training %}
+{% set summary, assignments, catalog = training %}
+<section><h2>Learning progress and priorities</h2><p><a href="#gaps">Compare skills and recommend courses</a> / <a href="#course-catalogue">Browse the course catalogue</a></p>
+<p>Completion rate is completed assignments divided by all assigned training. Past-due incomplete assignments are overdue. Upcoming work is due today or later. Course completion records activity. Managers confirm proficiency separately.</p>
+<div class="metrics" aria-label="Training summary">{% for label,value in summary.items() %}<div><strong>{{value}}{{"%" if label=="Completion rate" else ""}}</strong>{{label}}</div>{% endfor %}</div>
+<form class="inline" method="get"><input type="hidden" name="module" value="learning"><label>Filter training by employee, skill, priority or timing<input name="q" value="{{query}}" maxlength="100"></label><button>Filter training</button></form>
+<div class="scroll assignment-list" tabindex="0" aria-label="Training assignments"><table><thead><tr><th>Employee</th><th>Course and target skill</th><th>Skills evidence</th><th>Priority</th><th>Deadline</th><th>Progress</th><th>Timing</th></tr></thead><tbody>
+{% for row in assignments %}<tr><td>{{row.name}}<br><small>{{row.department}}</small></td><td>{{row.activity}}<br><small>{{row.skill}}</small></td><td>{{row.gap}}</td><td>{{row.priority or "Unassigned"}}</td><td>{{row.due or "None"}}</td><td>{% if row.progress is not none %}<progress value="{{row.progress}}" max="100"></progress> {{row.progress}}%{% else %}No unit tracking{% endif %}<br><small>{{row.status}}</small></td><td><span class="training-timing {{row.timing|lower}}">{{row.timing}}</span></td></tr>
+{% else %}<tr><td colspan="7">No assignments match your filters.</td></tr>{% endfor %}
+</tbody></table></div></section>
+<section id="course-catalogue"><h2>Course catalogue</h2><p>Use Compare training needs to retrieve courses for skills with missing evidence. Check the recommendation with the employee before assigning training.</p>
+<ul class="course-catalogue">{% for title,skill,units in catalog %}<li><strong>{{title}}</strong><br>{{skill}} / {{units}} units</li>{% else %}<li>No courses have been loaded yet.</li>{% endfor %}</ul></section>
+{% endif %}
+{% if policies %}<section><h2>Synthetic policy library</h2><p>The assistant retrieves and cites stored passages from these policy records. Use the policy text to verify answers before acting.</p>
+<dl>{% for code,title,text in policies %}<dt><strong>{{code}} / {{title}}</strong></dt><dd>{{text}}</dd>{% endfor %}</dl></section>{% endif %}
 {% if forecast %}<section><h2>Aggregate staffing forecast</h2>
 <p>Each test fits to periods before that observation. The baseline repeats the most recent known staffing level. Mean absolute error is the average miss in people across the last four periods.</p>
 <div class="metrics"><div><strong>{{"%.2f"|format(forecast[1][0])}}</strong>Baseline error</div><div><strong>{{"%.2f"|format(forecast[1][1])}}</strong>Trend model error</div><div><strong>{{"%.2f"|format(forecast[2])}}</strong>Next-period trend estimate</div></div>
@@ -18,6 +43,10 @@
 <label>Trend model error <meter min="0" max="{{[(a-b)|abs, (a-m)|abs, 1]|max}}" value="{{(a-m)|abs}}"></meter> {{"%.2f"|format((a-m)|abs)}} people</label>
 </div>{% endfor %}</div>
 <p>Each pair uses a shared scale for that period. The table provides the underlying values.</p>
+<details><summary>View all {{forecast[3]|length}} stored staffing observations</summary>
+<div class="scroll"><table><thead><tr><th>Month</th><th>Observed headcount</th></tr></thead><tbody>
+{% for month,headcount in forecast[3] %}<tr><td>{{month}}</td><td>{{headcount}}</td></tr>{% endfor %}
+</tbody></table></div></details>
 <p>These synthetic estimates support aggregate planning. Future errors are unknown until observations arrive.</p></section>{% endif %}
 {% if result %}
 <section class="evidence"><h2>Review evidence</h2><p class="answer">{{result.text}}</p>
@@ -25,10 +54,13 @@
 {% if result.literal %}<table><thead><tr><th>Required skill</th><th>Literal evidence</th></tr></thead><tbody>{% for skill,line in result.literal %}<tr><td>{{skill}}</td><td>{{line or "No literal match; verify with a person."}}</td></tr>{% endfor %}</tbody></table>{% endif %}
 {% if result.semantic %}<h3>Advisory semantic passages</h3><p>Cosine similarity compares the direction of embedding vectors. Related wording can score highly even when evidence is insufficient. Review each passage; the score never changes an application status.</p><table><tbody>{% for skill,passage,score in result.semantic %}<tr><th>{{skill}}</th><td><meter min="-1" max="1" value="{{score}}"></meter> {{"%.2f"|format(score)}}</td><td>{{passage}}</td></tr>{% endfor %}</tbody></table>
 {% elif result.show_semantic %}<p>Embeddings are unavailable. Literal evidence is shown separately above.</p>{% endif %}
+{% if result.show_courses %}<h3>Recommended catalogue courses</h3>
+<p>These courses match skills missing from the selected employee's documented evidence. A manager confirms whether training is needed.</p>
+<ul>{% for title,skill,units in result.courses %}<li><strong>{{title}}</strong> / {{skill}} / {{units}} units</li>{% else %}<li>No catalogue course matches the identified gaps.</li>{% endfor %}</ul>{% endif %}
 {% if result.sources %}<h3>Retrieved passages</h3>{% for code,title,passage in result.sources %}<p><strong>[{{code}}] {{title}}</strong> · {{passage}}</p>{% endfor %}{% endif %}</section>
 {% endif %}
 {% for action,button,fields in forms %}
-<section><h2>{{button}}</h2><form method="post" {% if action=="apply" %}enctype="multipart/form-data"{% endif %}>
+<section id="{{action}}"><h2>{{button}}</h2>{% if action=="match" %}<p>Direct matches count explicit skill mentions in each stored resume. Read the evidence and use semantic comparisons for related wording. Review is always human-led.</p>{% endif %}<form method="post" {% if action=="apply" %}enctype="multipart/form-data"{% endif %}>
 <input type="hidden" name="csrf" value="{{csrf}}">
 {% for key,label,kind,options in fields %}<label>{{label}}
 {% if kind=="select" %}<select name="{{key}}" required>{% for value,name in options %}<option value="{{value}}" {% if submitted.get(key)==value|string %}selected{% endif %}>#{{value}} · {{name}}</option>{% else %}<option value="">No eligible records</option>{% endfor %}</select>
@@ -47,7 +79,7 @@
 "jobs":"Required skills guide review. Update a draft before opening it. Open and closed vacancies retain the reviewed text.",
 "applications":"Human reviewed means a recruiter has checked the evidence. A review does not make a hiring decision.",
 "interviews":"The stored date and interviewer describe the appointment. Record completion before drafting an offer.",
-"offers":"Terms are simulated. A hiring manager or administrator approves or withdraws pending offers.",
+"offers":"Terms are simulated. A hiring manager or administrator records approval, rejection or withdrawal. Acceptance records the candidate decision before confirming onboarding.",
 "employees":"Documented skills are human-confirmed. Active profiles can be updated without changing their recruitment history.",
 "onboarding":"The responsible role owns the task. Due dates are generated from the employee start date. Reminder entries are local records.",
 "leave":"Start and end dates define the request. This table does not track attendance punches.",

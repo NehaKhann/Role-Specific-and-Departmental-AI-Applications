@@ -1,4 +1,4 @@
-﻿"""Atomic human decisions and the connected recruitment workflow."""
+"""Atomic human decisions and the connected recruitment workflow."""
 from datetime import date, timedelta
 import sqlite3
 from fastapi import HTTPException
@@ -36,9 +36,9 @@ ACTIONS = {
 TRANSITIONS = {
     "job-status": ("jobs", {"Draft": {"Open"}, "Open": {"Closed"}}),
     "interview-status": ("interviews", {"Scheduled": {"Completed", "Cancelled"}}),
-    "offer-status": ("offers", {"Pending review": {"Approved","Withdrawn"}}),
+    "offer-status": ("offers", {"Pending review": {"Approved","Rejected","Withdrawn"}, "Approved": {"Accepted","Rejected","Withdrawn"}}),
     "task": ("tasks", {"Pending": {"In progress"}, "In progress": {"Completed"}}),
-    "leave-status": ("leave_requests", {"Requested": {"Approved","Declined"}}),
+    "leave-status": ("leave_requests", {"Requested": {"Approved","Rejected","Declined"}}),
     "performance-status": ("performance", {"Draft": {"Reviewed"}}),
     "learning-status": ("learning", {"Planned": {"In progress"}, "In progress": {"Completed"}}),
     "employee-status": ("employees", {"Active": {"Inactive"}, "Inactive": {"Active"}}),
@@ -93,7 +93,12 @@ def execute(db, user, form, resume=None):
     try:
         if action in TRANSITIONS:
             table, transitions = TRANSITIONS[action]
-            key = change(db, table, number(form, "id"), field(form,"status"), transitions)
+            key = number(form,"id")
+            status = field(form,"status")
+            if action == "offer-status" and status in {"Rejected","Withdrawn"} and db.execute(
+                    "SELECT 1 FROM employees WHERE candidate=(SELECT candidate FROM offers WHERE id=?)",(key,)).fetchone():
+                raise HTTPException(409,"An employee record already exists for this offer.")
+            change(db,table,key,status,transitions)
         elif action == "plan":
             key = insert("INSERT INTO plans(department,positions,rationale) VALUES(?,?,?)",
                          (field(form,"department"),number(form,"positions",1,200),field(form,"rationale",1000)))
@@ -138,7 +143,7 @@ def execute(db, user, form, resume=None):
             key = insert("INSERT INTO offers(candidate,terms) VALUES(?,?)",(candidate["id"],field(form,"terms",1000)))
         elif action == "employee":
             offer = get(db,"offers",number(form,"offer"))
-            if offer["status"] != "Approved":
+            if offer["status"] not in ("Approved","Accepted"):
                 raise HTTPException(409, "A human manager must approve the offer before employee creation.")
             candidate = get(db,"candidates",offer["candidate"])
             start = day(form,"start")

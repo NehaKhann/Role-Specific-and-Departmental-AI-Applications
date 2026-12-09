@@ -20,10 +20,10 @@ PAGES = {
 QUERIES = {
  "planning": ("SELECT id,department,positions,rationale FROM plans ORDER BY id DESC","Number|Department|Requested positions|Business reason"),
  "jobs": ("SELECT id,title,skills,description,status FROM jobs ORDER BY id DESC","Number|Vacancy|Required skills|Reviewed description|Status"),
- "applications": ("SELECT c.id,c.name,j.title,c.status FROM candidates c JOIN jobs j ON j.id=c.job_id ORDER BY c.id DESC","Number|Synthetic candidate|Vacancy|Status"),
+ "applications": ("SELECT c.id,c.name,j.title,coalesce(d.qualification,'Unrecorded'),coalesce(d.years,'-'),c.status FROM candidates c JOIN jobs j ON j.id=c.job_id LEFT JOIN candidate_details d ON c.id=d.candidate ORDER BY c.id DESC","Number|Synthetic candidate|Vacancy|Qualification|Years of experience|Status"),
  "interviews": ("SELECT i.id,c.name,i.meeting,i.interviewer,i.status FROM interviews i JOIN candidates c ON c.id=i.candidate ORDER BY i.id DESC","Number|Synthetic candidate|Date|Interviewer|Status"),
  "offers": ("SELECT o.id,c.name,o.terms,o.status FROM offers o JOIN candidates c ON c.id=o.candidate ORDER BY o.id DESC","Number|Synthetic candidate|Terms|Status"),
- "employees": ("SELECT id,name,department,skills,status FROM employees ORDER BY id DESC","Number|Synthetic employee|Department|Documented skills|Status"),
+ "employees": ("SELECT e.id,e.name,e.department,e.skills,coalesce(d.job_title,'Unrecorded'),coalesce(d.experience_level,'Unrecorded'),coalesce(d.years,'-'),e.status FROM employees e LEFT JOIN employee_details d ON e.id=d.employee ORDER BY e.id DESC","Number|Synthetic employee|Department|Documented skills|Role|Experience level|Years of experience|Status"),
  "onboarding": ("SELECT t.id,e.name,t.title,t.owner,t.due,t.status,n.message FROM tasks t JOIN employees e ON e.id=t.employee LEFT JOIN notifications n ON n.task=t.id ORDER BY t.due,t.id","Number|Synthetic employee|Task|Role responsible|Due date|Status|Local reminder record"),
  "leave": ("SELECT l.id,e.name,l.start,l.finish,l.status FROM leave_requests l JOIN employees e ON e.id=l.employee ORDER BY l.id DESC","Number|Synthetic employee|Start date|End date|Status"),
  "performance": ("SELECT p.id,e.name,p.feedback,p.goal,p.status FROM performance p JOIN employees e ON e.id=p.employee ORDER BY p.id DESC","Number|Synthetic employee|Human feedback|Development goal|Status"),

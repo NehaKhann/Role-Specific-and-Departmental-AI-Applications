@@ -6,3 +6,15 @@
 .holdout-bars div { border-top: 2px solid #b77950; padding-top: .6rem; }
 .holdout-bars label { font-size: .82rem; }
 .holdout-bars meter { width: 100%; display: block; }
+
+.demo-bars { display:grid; gap:.55rem; }
+.demo-bars div { display:grid; grid-template-columns:minmax(7rem,1.2fr) minmax(5rem,2fr) auto; gap:.6rem; align-items:center; }
+.demo-bars meter, .demo-bars progress { width:100%; }
+.training-timing { border-radius:4px; padding:.17em .5em; background:#e7ecd9; color:#303638; white-space:nowrap; }
+.training-timing.overdue { background:#f1d8cb; color:#703019; }
+.training-timing.completed { background:#dbe9bb; color:#303638; }
+.course-catalogue { padding:0; list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(12rem,1fr)); gap:.8rem; }
+.course-catalogue li { border-top:2px solid #b77950; padding:.55rem; }
+
+.assignment-list { max-height: 28rem; overflow:auto; }
+.assignment-list thead th { position:sticky; top:0; background:#f5f0e6; z-index:1; }

@@ -5,14 +5,8 @@ import re
 from urllib.request import Request, urlopen
 from urllib.error import URLError
 
-POLICIES = {
-    "P01": ("Security onboarding", "New hires must complete security training within seven days. Account access follows manager approval."),
-    "P02": ("Leave", "Employees should submit planned leave at least five working days before the requested start. The hiring manager reviews and records a decision."),
-    "P03": ("Recruitment", "Hiring decisions require documented human review. Skills evidence and model suggestions alone cannot determine an outcome."),
-    "P04": ("Learning", "Managers and employees may agree skills-development goals and record course completion. Human review is required before treating a record as evidence of proficiency."),
-    "P05": ("Data handling", "Recruitment records are available only to authorised staff. Use fictional candidate and employee data in this demonstration."),
-}
-SERIES = (40, 42, 43, 45, 46, 48, 49, 51, 50, 52, 54, 55, 56, 58, 57, 60)
+from demo_data import VERSION
+from storage import database
 
 
 def ollama(endpoint, payload, timeout=22):
@@ -65,8 +59,10 @@ def semantic_evidence(required, resume):
 
 def policy_answer(question):
     from sklearn.metrics.pairwise import cosine_similarity
-    # Each synthetic policy is split at sentence boundaries into independently cited passages.
-    chunks = [(code, title, part.strip()) for code, (title, text) in POLICIES.items()
+    # Split stored synthetic policies into independently cited passages.
+    with database() as db:
+        policies=db.execute("SELECT code,title,text FROM hr_policies ORDER BY code").fetchall()
+    chunks = [(code, title, part.strip()) for code,title,text in policies
               for part in re.split(r"(?<=\.)\s+", text)]
     vectors = embeddings([question] + [f"{title}. {text}" for _,title,text in chunks])
     if vectors is None:
@@ -89,14 +85,19 @@ def workforce_forecast():
     from sklearn.linear_model import LinearRegression
     from statistics import mean
 
-    scores = []
-    for index in range(len(SERIES)-4, len(SERIES)):
-        earlier = SERIES[:index]
-        model = LinearRegression().fit([[i] for i in range(index)], earlier)
-        scores.append((index+1, SERIES[index], earlier[-1], float(model.predict([[index]])[0])))
-    model = LinearRegression().fit([[i] for i in range(len(SERIES))], SERIES)
-    mae = tuple(mean(abs(row[index]-row[1]) for row in scores) for index in (2,3))
-    return scores, mae, float(model.predict([[len(SERIES)]])[0])
+    with database() as db:
+        series=VERSION if db.execute("SELECT 1 FROM workforce_history WHERE series=?",(VERSION,)).fetchone() else "baseline"
+        observations=db.execute("SELECT month,headcount FROM workforce_history WHERE series=? ORDER BY month",(series,)).fetchall()
+    if len(observations)<6:
+        return None
+    values=[row["headcount"] for row in observations]
+    scores=[]
+    for index in range(len(values)-4,len(values)):
+        model=LinearRegression().fit([[i] for i in range(index)],values[:index])
+        scores.append((observations[index]["month"],values[index],values[index-1],float(model.predict([[index]])[0])))
+    model=LinearRegression().fit([[i] for i in range(len(values))],values)
+    mae=tuple(mean(abs(row[index]-row[1]) for row in scores) for index in (2,3))
+    return scores,mae,float(model.predict([[len(values)]])[0]),observations
 
 
 def extract_pdf(raw):

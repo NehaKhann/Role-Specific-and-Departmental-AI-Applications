@@ -1,4 +1,4 @@
-﻿"""Relational storage for the synthetic local TalentMatch workflow."""
+"""Relational storage for the synthetic local TalentMatch workflow."""
 from contextlib import contextmanager
 import os
 from pathlib import Path
@@ -32,11 +32,25 @@ CREATE TABLE IF NOT EXISTS learning(id INTEGER PRIMARY KEY, employee INTEGER NOT
  activity TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'Planned', UNIQUE(employee,skill));
 CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY, actor INTEGER NOT NULL REFERENCES users, action TEXT NOT NULL,
  entity TEXT NOT NULL, record INTEGER NOT NULL, created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+
+CREATE TABLE IF NOT EXISTS demo_datasets(name TEXT PRIMARY KEY);
+CREATE TABLE IF NOT EXISTS candidate_details(candidate INTEGER PRIMARY KEY REFERENCES candidates,
+ qualification TEXT NOT NULL, years INTEGER NOT NULL CHECK(years>=0));
+CREATE TABLE IF NOT EXISTS employee_details(employee INTEGER PRIMARY KEY REFERENCES employees,
+ job_title TEXT NOT NULL, experience_level TEXT NOT NULL, years INTEGER NOT NULL CHECK(years>=0));
+CREATE TABLE IF NOT EXISTS workforce_history(series TEXT NOT NULL, month TEXT NOT NULL,
+ headcount INTEGER NOT NULL CHECK(headcount>=0), PRIMARY KEY(series,month));
+CREATE TABLE IF NOT EXISTS hr_policies(code TEXT PRIMARY KEY, title TEXT NOT NULL, text TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS courses(id INTEGER PRIMARY KEY, title TEXT NOT NULL UNIQUE, skill TEXT NOT NULL,
+ total_units INTEGER NOT NULL CHECK(total_units>0));
+CREATE TABLE IF NOT EXISTS training_details(learning_id INTEGER PRIMARY KEY REFERENCES learning,
+ course INTEGER NOT NULL REFERENCES courses, due TEXT NOT NULL, priority TEXT NOT NULL,
+ finished_units INTEGER NOT NULL DEFAULT 0 CHECK(finished_units>=0));
 """
 
 @contextmanager
-def database():
-    path = Path(os.environ.get("TALENT_DB", ROOT / "data" / "talentmatch.sqlite"))
+def database(path=None):
+    path = Path(path or os.environ.get("TALENT_DB", ROOT / "data" / "talentmatch.sqlite"))
     path.parent.mkdir(parents=True, exist_ok=True)
     connection = sqlite3.connect(path, timeout=10)
     connection.row_factory = sqlite3.Row
@@ -48,9 +62,11 @@ def database():
         connection.close()
 
 
-def initialise():
-    with database() as db:
+def initialise(path=None):
+    from demo_data import base_reference_data
+    with database(path) as db:
         db.executescript(SCHEMA)
+        base_reference_data(db)
         db.execute("INSERT OR IGNORE INTO plans VALUES (1,'Operational Analytics',2,'Support incoming reporting work')")
         db.execute("INSERT OR IGNORE INTO jobs VALUES (1,1,'Operations Analyst','Python, SQL, reporting',"
                    "'Build recurring reports and review data quality with operations stakeholders.','Open')")

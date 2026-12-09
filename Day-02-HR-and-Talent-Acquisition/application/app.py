@@ -13,6 +13,7 @@ from starlette.concurrency import run_in_threadpool
 
 from auth import can_view, digest, login, provision, require_user, ROLES
 from actions import ACTIONS, TRANSITIONS, execute, field, get, number
+from demo_views import learning_view, onboarding_checklist, recommended_courses, walkthrough_charts
 from intelligence import extract_pdf, generate, policy_answer, semantic_evidence, skill_evidence, workforce_forecast
 from storage import database, initialise
 from workspace import PAGES, QUERIES, forms
@@ -91,12 +92,21 @@ def get_view(db, user, module, query="", submitted=None, result=None, error=None
     if module=="portal":
         heads=["Number","Vacancy","Status"]
         rows=db.execute("SELECT c.id,j.title,c.status FROM candidates c JOIN jobs j ON c.job_id=j.id WHERE c.owner=?",(user["id"],)).fetchall()
+    candidates=opts("SELECT id,name FROM candidates ORDER BY id DESC") if staff else []
+    if module=="skills" and staff:
+        evidence_rows=db.execute("""SELECT c.id,c.name,j.title,j.skills,c.resume
+            FROM candidates c JOIN jobs j ON j.id=c.job_id ORDER BY c.id DESC""").fetchall()
+        candidates=[]
+        for key,name,title,criteria,resume in evidence_rows:
+            matches=skill_evidence(criteria,resume)
+            found=sum(bool(passage) for _,passage in matches)
+            candidates.append((key,f"{name} / {title} / {found} of {len(matches)} direct matches"))
     available=forms(module,
         opts("SELECT id,department FROM plans") if staff else [],
         opts("SELECT id,title FROM jobs WHERE status='Open'"),
-        opts("SELECT id,name FROM candidates") if staff else [],
+        candidates,
         opts("SELECT id,name FROM employees WHERE status='Active'") if staff else [],
-        opts("SELECT id,'Approved offer #'||id FROM offers WHERE status='Approved'") if staff else [])
+        opts("SELECT o.id,o.status||' offer for '||c.name FROM offers o JOIN candidates c ON c.id=o.candidate WHERE o.status IN ('Approved','Accepted') AND NOT EXISTS (SELECT 1 FROM employees e WHERE e.candidate=o.candidate)") if staff else [])
     aids={"match":"skills","gaps":"learning","ask":"assistant"}
     available=[entry for entry in available if allowed(entry[0]) or aids.get(entry[0])==module]
     status_actions=[(action, transitions) for action,(_,transitions) in TRANSITIONS.items()
@@ -110,6 +120,10 @@ def get_view(db, user, module, query="", submitted=None, result=None, error=None
             counts.append(("Completed tasks",db.execute("SELECT COUNT(*) FROM tasks WHERE status='Completed'").fetchone()[0]))
     audit=db.execute("SELECT created,actor,action,entity,record FROM audit ORDER BY id DESC LIMIT 8").fetchall() if module=="analytics" and staff else []
     return dict(module=module,pages=PAGES,permitted=permitted,user=user,rows=rows,heads=heads,query=query,forms=available,
+                charts=walkthrough_charts(db,module) if staff else (),
+                onboarding_progress=onboarding_checklist(db) if module=="onboarding" and staff else (),
+                training=learning_view(db,query) if module=="learning" and staff else None,
+                policies=db.execute("SELECT code,title,text FROM hr_policies ORDER BY code").fetchall() if module=="assistant" else (),
                 status_actions=status_actions,can_edit_job=allowed("job-edit"),
                 can_edit_employee=allowed("employee-edit"),counts=counts,audit=audit,result=result,error=error,submitted=submitted or {},
                 forecast=workforce_forecast() if module=="planning" else None)
@@ -143,8 +157,10 @@ async def assist(module, form):
         with database() as db:
             employee=get(db,"employees",number(form,"employee"))
         literal=skill_evidence(field(form,"required"),employee["skills"])
-        return {"text":"Text evidence comparison. A missing match suggests a training discussion; confirm evidence with the employee.",
-                "literal":literal}
+        with database() as db:
+            courses=recommended_courses(db,literal)
+        return {"text":"Text evidence comparison. A missing match suggests a training discussion. Confirm evidence with the employee.",
+                "literal":literal,"courses":courses,"show_courses":True}
     if action=="ask" and module=="assistant":
         answer,sources=await run_in_threadpool(policy_answer,field(form,"question",500))
         return {"text":answer,"sources":sources}

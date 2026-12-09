@@ -1,4 +1,4 @@
-﻿import os
+import os
 import re
 import sys
 import tempfile
@@ -90,7 +90,7 @@ class TalentTest(unittest.TestCase):
             self.assertGreaterEqual(db.execute("SELECT count(*) FROM audit").fetchone()[0],15)
 
     def test_baseline_and_fallback(self):
-        evaluations,errors,estimate=workforce_forecast()
+        evaluations,errors,estimate,_=workforce_forecast()
         self.assertEqual(len(evaluations),4)
         self.assertTrue(all(error>=0 for error in errors))
         self.assertGreater(estimate,0)
@@ -98,6 +98,39 @@ class TalentTest(unittest.TestCase):
         with patch("app.generate",return_value=None):
             answer=self.send("jobs","draft",expected=200,title="Analyst",skills="Python")
             self.assertIn("Deterministic template",answer.text)
+
+    def test_rich_demo_preserves_records_and_drives_views(self):
+        from demo_data import install_demo
+        provision("Applicant","applicant@example.test",PASSWORD)
+        with database() as db:
+            db.execute("UPDATE employees SET department='Preserved department' WHERE id=1")
+        self.assertTrue(install_demo())
+        self.assertFalse(install_demo())
+        with database() as db:
+            self.assertEqual(db.execute("SELECT count(*) FROM employee_details").fetchone()[0],51)
+            self.assertEqual(db.execute("SELECT count(*) FROM candidate_details").fetchone()[0],48)
+            self.assertEqual(db.execute("SELECT count(*) FROM jobs").fetchone()[0],13)
+            self.assertEqual(db.execute("SELECT count(*) FROM courses").fetchone()[0],12)
+            self.assertEqual(db.execute("SELECT department FROM employees WHERE id=1").fetchone()[0],"Preserved department")
+            self.assertEqual(db.execute("PRAGMA foreign_key_check").fetchall(),[])
+            states={row[0] for row in db.execute("SELECT DISTINCT status FROM offers")}
+            self.assertTrue({"Pending review","Accepted","Approved","Rejected"} <= states)
+            self.assertEqual(len(workforce_forecast()[3]),24)
+        self.sign_in("applicant")
+        self.assertIn("Workforce Analyst",self.client.get("/?module=portal").text)
+        self.sign_in("admin")
+        for name in PAGES:
+            self.assertEqual(self.client.get("/?module="+name).status_code,200,name)
+        from datetime import date
+        with patch("demo_views.date") as clock:
+            clock.today.return_value=date(2026,12,9)
+            training=self.client.get("/?module=learning&q=overdue").text
+        self.assertIn("Learning progress and priorities",training)
+        self.assertIn('class="training-timing overdue"',training)
+        self.assertNotIn('class="training-timing completed"',training)
+        result=self.send("learning","gaps",expected=200,employee="1",required="SQL")
+        self.assertIn("Recommended catalogue courses",result.text)
+        self.assertIn("SQL Foundations",result.text)
 
     def test_live_models_when_requested(self):
         if os.getenv("TALENT_LIVE_TEST")!="1":

@@ -49,3 +49,16 @@ START.cmd
 Enter a new local password at the prompt. Open http://127.0.0.1:3102. Stop the foreground server with Ctrl+C. Set TALENT_DB before launch if you want a separate synthetic database. This launcher does not change Windows execution policy.
 
 In Jobs and Vacancies, expand Edit stored details on a draft vacancy to revise its title, required skills and description before opening it. In Employee Management, the same control updates the department and confirmed work skills of an active synthetic employee. Each update appears in the audit. Opening a vacancy or deactivating an employee changes which edits are allowed.
+## Rich synthetic walkthrough
+
+From the Day 2 folder, use the same Python environment that runs the app:
+
+~~~cmd
+.venv\Scripts\python.exe application\demo_data.py
+~~~
+
+Set TALENT_DB to an isolated SQLite path to reproduce the catalogue independently. The installer creates a version marker in the same transaction as the new records. Repeating it preserves earlier records, accounts and edits. The data describes a fictional scenario anchored on 9 December 2026. Deadlines are compared with the current local date.
+
+The seed adds 51 employee profiles, 12 vacancies, 48 candidates, 33 interviews, 20 offers, 36 onboarding tasks, 34 leave requests, 45 performance records, 78 training assignments, 12 courses and 24 monthly staffing observations. Role permissions apply throughout. The existing synthetic applicant account can see its demonstration submissions, and the Administrator can see all 15 modules.
+
+In Learning and Development, search for Overdue, Upcoming, Required, a department or an employee. Use Compare skills and recommend courses to match missing documented skills to the stored course catalogue. The completion rate counts completed assignments divided by total assignments. Individual progress reflects stored completed units, with completed assignments displayed as 100 percent. Forecasting uses stored monthly observations, while the dashboard and analytics aggregate the current operational database.
