@@ -1,0 +1,50 @@
+051 Manual résumé screening and scattered records slow interviews and onboarding. The opening film introduces how artificial intelligence can support these industry workflows before the product case study.
+052 Start with staffing and hiring problems, then follow six technical methods into the software. The browser evidence shows how people check outputs and complete a connected recruitment case.
+053 A workforce forecast informs whether to request a hire. Hiring creates an onboarding workload, and confirmed employee skills help decide which training the team needs.
+054 Recruiters may read résumés manually, schedule in email and track decisions in spreadsheets. When the records disagree, managers have to reconstruct why a candidate advanced or a task was missed.
+055 A cancelled interview needs rescheduling or closure. Missing résumé evidence needs follow-up, and a declined offer returns the vacancy to review. A person chooses the next action in each case.
+056 Screen résumé evidence, draft job descriptions, schedule onboarding tasks and compare confirmed skills with training needs. Each output supports a decision a person can inspect and own.
+057 Follow a staffing request into a vacancy and through human review. The linked hiring result creates an employee record, which the team uses to assign onboarding and training.
+058 Natural language processing extracts text, embeddings compare meaning, a language model drafts, retrieval grounds policy answers, regression estimates staffing, and workflow rules schedule tasks.
+059 The browser case uploaded a fictional, text-based Portable Document Format (PDF) résumé. The extractor read its text and displayed supporting passages for review. A scanned image needs separate text recognition.
+060 An embedding represents text as a vector of numbers. Cosine similarity compares vector directions. The example checks Python, Structured Query Language (SQL) and reporting against the résumé.
+061 A vacancy brief gives Qwen the role and skills it should describe. Read the editable output, correct unsupported requirements, then save the reviewed version before opening the vacancy.
+062 Retrieval-augmented generation (RAG) finds related sections of stored policies and passes them to a language model. Read its citation and source passage before acting on an answer.
+063 Mean absolute error (MAE) is the average miss in headcount. Across four later months, the fitted trend missed by about 1.05 people on average versus 1.50 for the last-observation baseline.
+064 After the recorded hiring decision, one SQLite transaction creates the employee, task dates and local reminders. Fixed rules give the same schedule for the same inputs.
+065 Read extracted résumé passages next to job requirements. For example, visible Python evidence can support a screening note, while an unverified skill stays open for follow-up.
+066 Inspect the passage behind each similarity score and compare it with the role requirement. Record the recruiter’s review to advance the application. A score alone cannot approve or reject anyone.
+067 Compare the generated job description with the staffing brief. Edit duties and required skills before publication. The browser case persisted a reviewed version of the draft.
+068 An accepted offer and recorded start date create assigned onboarding tasks and deadlines. The manager can follow pending work. Reminder records are simulated locally.
+069 The example confirms Python and identifies Structured Query Language (SQL) as a missing role requirement. A manager checks for overlooked evidence and chooses whether to assign training.
+070 Base reviews on job-related evidence and keep synthetic records separate from real employee data. People review relevance and fairness and decide hiring, performance and development outcomes.
+071 TalentMatch AI links staffing, hiring and employee development in a local site. Recruiters inspect evidence, managers record decisions, and task owners track their onboarding work.
+072 The four core functions need linked records, permission checks on the server and explanations users can audit. Synthetic inputs support training and repeatable demonstrations.
+073 The fifteen modules cover staffing, recruitment, employee records, leave, development, analytics and policy help. Shared identifiers let reviewers locate the records behind a decision.
+074 Administrators, recruiters, hiring managers, employees and applicants have separate permissions. The server checks the signed-in role when a page or action is requested.
+075 The browser submits forms to FastAPI. SQLite stores records and links. The backend calls local Ollama for embeddings and language generation and displays the result for review.
+076 A Hypertext Transfer Protocol (HTTP) request carries the submitted form or page address. The server checks the session, permission and inputs. A forbidden request returns 403 and a duplicate conflict returns 409.
+077 A primary key identifies one record. A foreign key connects it to another table. For example, one vacancy can receive multiple applications, each linked to that vacancy’s identifier.
+078 Read each pipeline as input, processing step and output. A draft or model score needs interpretation. A workflow rule creates a stored action only when its trigger conditions are met.
+079 Follow the accepted offer to the employee record and onboarding tasks. The linked identifiers let a manager trace each assigned task back to the original hiring decision.
+080 The product film follows a synthetic case in the running website, from vacancy drafting and résumé evidence to onboarding tasks and training decisions. Use the succeeding slides to inspect individual screens.
+081 The dashboard counts open vacancies, applications, active employees and incomplete onboarding tasks from the demonstration database. Higher counts identify areas to inspect rather than explain their causes.
+082 Inspect 24 historical staffing observations and the four later test months. Linear regression extends the fitted trend. About 53 people is the next-period estimate, subject to hiring plans and changing conditions.
+083 Link a new vacancy to a staffing request, review the generated job description and open the vacancy. In the recorded case, vacancy #14 traces back to request #8.
+084 Select an open vacancy and submit fictional résumé text or a text-based PDF. The portal shows your saved applications and current status. Repeat submissions to the same vacancy are blocked.
+085 Open the candidate’s application, check the supporting records and save a review note. The status shows whether the case is ready for interview scheduling.
+086 Compare the extracted Python and SQL passages with the role requirements and inspect related semantic evidence. Use missing or ambiguous evidence to plan recruiter follow-up.
+087 For a reviewed application, schedule an interview and record completion or cancellation. In the recorded case, interview #34 completed, which made the application eligible for an offer.
+088 Create a simulated offer after the interview is completed. A manager or administrator can approve or withdraw it. Check the candidate response before creating an employee record.
+089 Check assignees, due dates and status. In the recorded case, account setup was completed and manager orientation and security training remained pending for follow-up.
+090 Use the accepted offer to create the linked employee and confirm skills with supporting evidence. Managers can use the resulting skills record to plan development.
+091 Submit date ranges, check the requested days and record a manager decision. The two-day example was approved. Attendance clocking is outside the implemented workflow.
+092 A person records development feedback and reviews the employee’s performance record. Use the notes to agree follow-up. The site does not generate employee ratings.
+093 Compare confirmed skills against role requirements and check the recommended course. Save the agreed training activity and track progress alongside completion, deadlines and priority.
+094 Review the stored totals and audit trail to see who did what and which record changed. Use the counts to locate workload or follow-up needs before drawing conclusions.
+095 Ask an onboarding policy question, read the generated response and verify the cited policy passage. If the stored policies provide insufficient evidence, the assistant can decline to answer.
+096 Staffing request #8 led to vacancy #14, candidate #49, completed interview #34, accepted offer #21 and employee #53. The same browser case then showed the linked onboarding tasks.
+097 Verification used an isolated synthetic database and local model calls. The checks cover extraction, similarity, drafting, cited retrieval, workforce forecasting, and rule-based tasks and permissions.
+098 A recruiter can see evidence behind a review, a manager can trace approvals and a task owner can see deadlines. These demonstrated capabilities support follow-up. No productivity gains were measured.
+099 Before deploying with real employee data, integrate organisational identity, review privacy and retention, strengthen audit controls, and validate fairness and model quality on suitable data.
+100 Recruiters inspect résumé evidence and edit AI-drafted job descriptions. Accepted offers create dated onboarding tasks. Managers compare confirmed skills with job needs before assigning training.

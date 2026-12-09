@@ -1,0 +1,50 @@
+001 Four decisions connect the warehouse to the customer: estimate future demand, buy enough stock, plan deliveries that fit, and investigate unusual equipment readings.
+002 Read the operating theory first, then compare the standalone tool experiments with the custom website. The results come from separate synthetic datasets, so compare figures within each example.
+003 Demand starts the plan. Buying and receiving make stock available, picking prepares the order, and dispatch and delivery records show whether the customer received it as promised.
+004 If demand is underestimated, buyers can order too little and warehouse staff can run out during picking. A route that exceeds vehicle capacity can leave orders behind even if its distance looks short.
+005 A planner can count stock and apply a fixed reorder level in a spreadsheet. When demand rises or suppliers take longer, the same threshold can trigger a purchase too late.
+006 Use a demand forecast to estimate units, a reorder rule to flag shortages, a route solver to check delivery constraints, and sensor analysis to prioritise equipment inspections.
+007 A reactive team expedites stock after a shortage. An earlier warning gives the buyer time to check incoming stock, confirm lead time with the supplier and decide whether to order.
+008 A predictive model estimates an outcome from examples. A language model drafts text. An optimisation solver calculates a feasible plan, while workflow automation carries out defined steps.
+009 A language model can turn inventory figures into a summary. An agent can take further steps through authorised tools. Keep quantities in the source records and require approval before consequential actions.
+010 Train a model on available historical inputs, such as earlier demand, then test it on later observations it has never seen. Compare against a simple baseline before relying on an estimate.
+011 Optimisation selects a plan under constraints, such as vehicle capacity. Automation follows a defined sequence, such as calculating stock risk, putting a proposal in a queue and waiting for approval.
+012 Forecast demand by item and location for a defined number of future days. Compare the model with a simple forecast such as the recent average, then use the better-supported estimate to review stock.
+013 At each historical test date, predict with information available that day and compare against actual demand. Average the absolute misses to see a typical error in units, then forecast the future separately.
+014 A warehouse can run out before a supplier delivery even when stock remains today. Compare stock coverage in days with replenishment time. Excess stock ties up space and cash.
+015 Reorder point = demand during supplier lead time + safety stock. Target stock also covers demand until the next review. Draft quantity is the positive difference between target and inventory position.
+016 Receiving and location records show stock movement. Pick duration shows how long staff take to collect items for orders. The 90th percentile is the time within which 90% of recorded picks finished.
+017 Compare delivery sequences against capacity and shift limits. A feasible plan meets those limits and serves the required stops. Review distance alongside staffing and vehicle cost before dispatch.
+018 Track milestones against the promised delivery time and check supplier receipts against expectations. A missed milestone prompts follow-up. The demonstration uses stored events and synthetic dates.
+019 Isolation Forest separates rare sensor patterns in fewer steps. A flagged reading prompts inspection. It cannot confirm a fault or predict its date.
+020 Give each exception a named owner. A buyer confirms stock before approving a draft order, a dispatcher checks the route, and a technician investigates unusual readings before taking action.
+021 n8n is a workflow tool that links calculations, reports and approval steps. In this independent test it replaced repeated spreadsheet checks with a buyer review when stock fell below the reorder threshold.
+022 This standalone workflow compares on-hand stock with the reorder point and rounds stock targets up to whole units. Raising glove demand from 20 to 25 units a day raises the proposal from 160 to 220 gloves.
+023 Read the canvas left to right: calculate stock, separate at-risk and healthy items, combine the results, send figures to Ollama for a summary, and pass the verified report to a manager.
+024 Approval and rejection were exercised on the same five-product report. Three flagged items totalled 435 units. Approval generated a simulated purchase order. Rejection stopped that branch.
+025 Ollama runs a language model locally. The workflow sends inventory facts to its application programming interface (API) and validates the structured response before displaying management advice.
+026 An independent PowerShell request sent the inventory report to the local model. Compare its answer with the source: 160 gloves + 155 goggles + 120 vests = 435 units proposed for review.
+027 The workflow sends the calculated figures to Ollama, checks the returned numbers against the report, and uses a fallback if the response fails validation. A manager still decides whether to proceed.
+028 The Capacitated Vehicle Routing Problem assigns stops to vehicles and sequences visits while respecting each vehicle’s load limit. Google OR-Tools searches for feasible routes from demand and distance inputs.
+029 Six customers need 27 crates. The manual grouping exceeded one van’s 15-crate limit. Moving stops between routes made it possible to serve the same orders within capacity.
+030 The independent Colab run reduced the illustrative distance from 45.17 to 36.20 km (about 19.86%). Adding a vehicle reached 31.32 km. Replacement returned to 36.20 km using the tested fleet options.
+031 Scikit-learn is a Python library for building and evaluating models. Use later demand periods to test forecasts and separate sensor readings to check whether an anomaly detector generalises.
+032 Mean absolute error (MAE) averages misses in units. Random Forest was lowest at 5.66 on this test. Root mean squared error (RMSE) gives large misses extra weight by squaring errors before averaging.
+033 Of 50 held-out readings, 47 were classified correctly. Recall was 10/10 injected anomalies. Precision was 10/13 alerts. The F1 score balances precision and recall, so false alerts still lower it.
+034 Commercial planning, warehouse and transport platforms cover different decisions. The examples show where these capabilities fit. Suitability would require evaluation against the organisation’s data and workflows.
+035 SupplyChain IQ brings demand, stock, routes and maintenance into one local workspace. People inspect the evidence and confirm simulated decisions using synthetic records.
+036 The ten modules cover operating decisions from demand to equipment monitoring. Shared records let users trace changes such as a stock update into the next inventory decision.
+037 The browser uses Next.js to relay requests to FastAPI. SQLite stores synthetic records and decisions. Local Ollama supplies text analysis. The n8n data endpoint was tested separately.
+038 The website sends Hypertext Transfer Protocol (HTTP) requests to FastAPI. It checks inputs and reads or writes SQLite. A stock update records a revision so reviewers can trace a later decision.
+039 Each result names its method and data scope. Read the standalone experiment separately from the application feature, and check the active solver or fallback when interpreting a result.
+040 Choose a product and horizon. The site compares a 28-day moving average with gradient-boosted trees on historical data. Compare their errors before treating the separate future estimate as a planning input.
+041 For GLV-101, 120 units at 17.5 units per day cover 6.86 days. Inventory position is 120, below the 200-unit trigger. Ordering 150 would bring position up to the 270-unit target.
+042 Review the stock facts and proposed quantity before deciding. The site records who approved or rejected a specific version of the proposal. Approval is simulated and sends no real order.
+043 Divide stock by storage capacity to check zone utilisation. Review pick times for bottlenecks. On-time in-full (OTIF) counts receipts that arrive by the deadline and meet the ordered quantity.
+044 Choose deliveries and verify stops, vehicle loads and shift duration. On Windows the app can use exact enumeration when native OR-Tools is unavailable. Shipment status is tracked separately from the saved route.
+045 Start simulated monitoring, inspect timestamped sensor readings and review model alerts. A technician can acknowledge, investigate and resolve an alert after checking the equipment context.
+046 Ask a question using the available operational records and review the suggested action against those records. The local model provides advice. Decisions remain with the responsible operator.
+047 The sequence shows how a planner checks demand, a buyer reviews stock, a dispatcher checks routes and a technician investigates readings. Each screen supports a separate decision within the same site.
+048 The application’s historical average missed by 6.61 units versus 9.16 for the model on the selected example. Use the lower tested error to guide baseline choice. All results use synthetic records.
+049 A future Internet of Things (IoT) gateway could collect readings from physical sensors and send them to storage for scoring. Today the simulator supplies readings and technicians review the alerts.
+050 Forecast demand early, review stock against lead time, select feasible delivery routes and investigate unusual readings. The experiments show how to check each result before using it to support a decision.
