@@ -1,301 +1,201 @@
 # Day 02 speaker notes
 
-## 051. The transformation of Human Resources
+## 051. Artificial intelligence in Human Resources
 
-Main point: A synthetic operations case study showing how a shared workflow can move routine records out of fragmented paperwork.
-Evidence: opening.
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+Open with industry pressures: application volume, disconnected workflows and manual reviews. The film uses illustrative scenes and establishes the human decision boundary.
 
 ## 052. Day 2 roadmap
 
-Main point: Follow workforce decisions through AI methods, software design, working modules and verified results.
-Evidence: Business problem > AI methods > Architecture > Website > Evidence.
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+Introduce the four applications, the six technical methods and the order of the walkthrough. Architecture precedes the software evidence.
 
-## 053. The end-to-end HR ecosystem
+## 053. One decision changes the next HR step
 
-Main point: Workforce plans justify vacancies. Recruiters check evidence. Managers record decisions and set up onboarding.
-Evidence: Plan roles > Open vacancies > Review applications > Onboard employees > Develop skills.
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+A staffing requirement becomes a vacancy and a candidate record. The same recruitment decisions determine what reaches onboarding.
 
-## 054. Traditional HR operations and challenges
+## 054. Where traditional HR gets stuck
 
-Main point: Paper, inboxes and spreadsheets make it hard to see which applications are ready, who owns a task or why a decision was made.
-Evidence: Fragmented records: repeated data entry and unclear ownership|Integrated records: shared status, explicit responsibility and a recorded decision.
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+Explain the cost of reviewing disconnected forms: a recruiter may repeat checks and a manager can lose a decision's rationale.
 
-## 055. Manual recruitment and employee management
+## 055. Exceptions still need human judgement
 
-Main point: A recruiter must read each résumé against the same job criteria while a manager coordinates interviews and reviews offers.
-Evidence: Collect evidence > Compare requirements > Schedule a review > Record human decision.
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+Use missing qualification evidence as an exception. The recruiter asks for clarification and records the response before advancing.
 
-## 056. AI opportunities across Human Resources
+## 056. Four mandatory HR applications
 
-Main point: Use AI where it can provide evidence or drafts, then define who validates the output.
-Evidence: Recruitment: extract supporting résumé passages and draft role descriptions.|Workforce: compare aggregate staffing forecasts, monitor onboarding and identify training gaps..
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+Distinguish the job description draft, evidence-assisted screening, task generation and training recommendations as separate decisions.
 
-## 057. From administrative work to workforce decisions
+## 057. From administrative work to decisions
 
-Main point: Record the source, show the result and route consequential actions to an accountable human.
-Evidence: Stored business record > Assisted interpretation > Human action > Audit.
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+Explain how role permission, dated tasks and audit event records make handoffs traceable.
 
-## 058. AI technologies in HR
+## 058. Six technologies, six outputs
 
-Main point: Different technologies solve different problems. Each output needs checks suited to its business purpose.
-Evidence: Documents and language: Extract evidence, compare related text and draft editable content.|Planning and workflow: Estimate aggregate staffing and automate repeatable steps..
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+Group the six methods by output: extracted text, similarity, editable drafts, cited retrieval, aggregate forecasts and deterministic actions.
 
-## 059. Natural Language Processing for résumés
+## 059. From an uploaded PDF to inspectable text
 
-Main point: Convert text-based PDF, UTF-8 text or pasted résumé content into inspectable passages. Scanned PDFs need manual transcription.
-Evidence: Upload synthetic CV > Validate size and format > Extract text > Locate skills > Check source.
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+The uploaded PDF is text-based. Extraction yields source sentences, which can be inspected without trusting a model prediction.
 
-## 060. Semantic embeddings and similarity
+## 060. What the similarity scores mean
 
-Main point: A local embedding model maps phrases to numerical vectors. Cosine similarity helps find related wording, even when literal keywords differ.
-Evidence: Required skill and résumé passages > Local all-minilm vectors > Cosine similarity > Human evidence check.
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+Cosine similarity compares embeddings. A close vector does not certify experience and no score determines candidate status.
 
-## 061. Generative AI and local language models
+## 061. A role brief becomes an editable draft
 
-Main point: Ollama runs an installed language model locally to draft editable content. A separately labelled template is available when inference is unavailable.
-Evidence: Job brief > Local Qwen model > Editable draft > Human review.
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+The prompt specifies job-related skills and asks the model to avoid invented terms. The captured local draft was edited before saving.
 
-## 062. Retrieval-Augmented Generation
+## 062. A policy answer with an inspectable source
 
-Main point: Retrieve relevant synthetic policy passages by their embeddings. Send only retrieved context to the model and check its citations before showing generated guidance.
-Evidence: Policy text > Sentence chunks > Embedding retrieval > Local generation > Citation check or abstain.
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+A question is embedded and compared with stored policy chunks. Source IDs validate reference use, but they do not prove every generated claim.
 
-## 063. Predictive machine learning for staffing
+## 063. Holdout results for workforce planning
 
-Main point: Evaluate an aggregate linear trend against a last-observation baseline using four chronological holdouts. Retest on actual planning data before relying on either method.
-Evidence: Forecast chart.
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+Explain chronological holdouts. At each cutoff the trend fits prior months only. Average the four absolute misses in people.
 
-## 064. Intelligent HR automation
+## 064. Rules generate the onboarding schedule
 
-Main point: When a human-approved offer becomes an employee record, create task owners, due dates and simulated reminders in one database transaction.
-Evidence: Approved offer > Employee created > Three onboarding tasks > Progress and review.
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+The task rules run after a stored offer decision. Database transactions preserve the employee, tasks and reminder records together.
 
-## 065. AI résumé screening
+## 065. Resume screening starts with source evidence
 
-Main point: Show candidate evidence next to job criteria. A missing match asks a recruiter to verify the record; it does not justify adverse action.
-Evidence: 06-skills.
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+The application separates extracted words from an employment decision. A reviewer checks evidence and can request clarification.
 
-## 066. Candidate skills matching and human review
+## 066. A similarity score supports review
 
-Main point: Literal matches and embedding-related passages are separate. A high similarity score does not certify proficiency or rank applications.
-Evidence: 06-skills.
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+Point to the real direct and semantic passages side by side. A mismatch is a prompt to inspect the original resume.
 
-## 067. AI job description drafting
+## 067. Review the generated description before opening
 
-Main point: Provide a title and job-related work skills. Review and edit the generated text before opening a vacancy.
-Evidence: 16-local-draft.
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+Use the captured prompt inputs and draft response, then explain why opening a vacancy requires human review of the edited text.
 
-## 068. Onboarding automation
+## 068. Automatic reminders from a recorded start date
 
-Main point: Account setup is due on the start date, manager orientation the next day and security training within seven days in the prototype.
-Evidence: 09-onboarding.
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+The scenario creates three tasks using the stored start date. Completion comes from workflow status and is visible in the task rows.
 
-## 069. Training needs analysis
+## 069. A real skills gap suggests a course
 
-Main point: Compare expected skills against human-confirmed employee evidence and use gaps to propose a learning conversation.
-Evidence: 13-learning.
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+Explain the observed Python evidence and the SQL gap. The course recommendation is a catalogue lookup against missing skills.
 
 ## 070. Fairness, privacy and responsible AI
 
-Main point: Use synthetic data and job-related evidence. Humans decide hiring and development outcomes and should check relevance, consistency and fairness.
-Evidence: Model role: retrieve evidence, draft language and report aggregate results.|Human role: check the source, decide and document the reasons..
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+The prototype uses fictional records and limits permissions locally. Review practices and data quality must be evaluated before production.
 
 ## 071. Introducing TalentMatch AI
 
-Main point: The software connects staffing, recruitment, onboarding and learning while recording human decisions.
-Evidence: Business objective: Give HR a shared view of evidence and the next action.|Design scope: Local synthetic data, editable drafts, role checks and reversible test runs..
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+Define the problem as handoff integrity across staffing, recruitment, onboarding and development records.
 
 ## 072. Business and software requirements
 
-Main point: The four core demonstrations need connected data, accountable role boundaries and explanatory results.
-Evidence: Functional: shortlist evidence, draft, human approval, onboarding and learning.|Operational: local execution, role restrictions, synthetic data and traceable changes..
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+Separate the workflow requirements from deployment constraints. Transactions, synthetic data and role checks support a controlled demonstration.
 
 ## 073. Fifteen connected HR modules
 
-Main point: The app covers the recruitment pipeline, workforce records and AI assistance in one interface.
-Evidence: Plan and recruit: Dashboard, Planning, Jobs, Portal, Applications, Skills, Interviews, Offers.|Operate and develop: Onboarding, Employees, Leave, Performance, Learning, Analytics, Assistant..
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+Trace the three departmental groups and identify which workflow produces each important record.
 
 ## 074. User roles and access permissions
 
-Main point: Five synthetic roles limit what users can open and which actions they can take.
-Evidence: Role map derived from application/auth.py..
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+The matrix is generated from the actual module permissions. Backend action checks are more restrictive than module access.
 
 ## 075. Complete system architecture
 
-Main point: A server-rendered interface submits local requests to FastAPI. SQLite records relationships and transitions. Ollama handles embeddings and generated drafts.
-Evidence: Browser > FastAPI and role checks > SQLite and audit > Local Ollama when requested.
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+FastAPI uses SQLite for all stored HR decisions and loopback Ollama for local inference. The two services have separate failure modes.
 
-## 076. Frontend, backend and REST interface
+## 076. Frontend, backend and HTTP responses
 
-Main point: A browser submits forms to FastAPI. The local HTTP interface also exposes a health endpoint and API documentation.
-Evidence: Jinja forms, FastAPI validation and transactional SQLite storage..
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+Explain the observed status codes. A health request is anonymous, software actions require a session, and a duplicate operation is rejected.
 
 ## 077. SQLite entity relationships
 
-Main point: The implemented schema connects fourteen tables through primary keys, foreign keys and relationship cardinalities.
-Evidence: Keys and cardinalities compiled from SQLite PRAGMA metadata..
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+Follow the foreign keys from staffing plans to jobs, candidates and employees. Additional detail, policy, history and training entities are in the generated schema guide.
 
 ## 078. Six AI and automation pipelines
 
-Main point: Each pipeline produces evidence, an editable draft, an aggregate estimate or a stored workflow action.
-Evidence: Document processing, embeddings, generation, retrieval, forecasting and automation..
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+Identify precisely which pipelines call Qwen, which use embeddings, which fit a trend, and which execute only database rules.
 
-## 079. Recruitment and onboarding data flow
+## 079. The approved case becomes onboarding work
 
-Main point: A reviewed application proceeds to interview, then a human reviews the offer. Creating the employee from that offer generates tracked onboarding tasks.
-Evidence: Candidate > Recruiter review > Interview > Offer decision > Employee and tasks.
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+Track the same recorded IDs through the workflow and point out the offer approval and acceptance checkpoints.
 
-## 080. TalentMatch AI product walkthrough
+## 080. TalentMatch AI product advertisement
 
-Main point: A synthetic manager scenario moves from fragmented paperwork to a guided local workspace. Software images are captured from the working application.
-Evidence: product.
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+This 90-second film follows an entirely separate product story with genuine browser recording frames and a distinct original score.
 
 ## 081. Executive HR dashboard
 
-Main point: The live dashboard counts open vacancies, stored applications, active employees and incomplete onboarding work.
-Evidence: 01-dashboard.
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+Open vacancies, applications, headcount and unfinished onboarding tasks are independent database counts. The case adds one application.
 
 ## 082. Workforce planning
 
-Main point: Compare the last-observation baseline with linear regression on known historical totals. Next-period figures are estimates.
-Evidence: 02-planning.
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+The application shows 24 stored monthly observations. Read test errors separately from the next staffing estimate.
 
 ## 083. Jobs and vacancies
 
-Main point: Link a vacancy to a staffing requirement, save a human-edited description and open it to synthetic applications.
-Evidence: 03-jobs.
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+Show the newly opened synthetic vacancy and explain how the editable draft precedes publication.
 
 ## 084. Candidate application portal
 
-Main point: Select an open vacancy and submit fictional résumé text or a text-based PDF. Repeat submissions to the same vacancy are blocked.
-Evidence: 04-portal.
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+The applicant sees their own submissions. The case uploads a text-based PDF and the saved application appears with its vacancy.
 
 ## 085. Applicant tracking system
 
-Main point: Record review notes and check the resulting application status before scheduling an interview.
-Evidence: 05-applications.
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+The review is a human action, recorded after looking at the source. Human reviewed does not mean hired.
 
 ## 086. Résumé screening and skills matching
 
-Main point: The captured PDF includes Python and SQL evidence. See literal passages and related semantic passages without using a score to decide hiring.
-Evidence: 06-skills.
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+Read the extracted evidence and similarity scores for individual requirements. Do not interpret cosine similarity as a probability.
 
 ## 087. Interview management
 
-Main point: Only reviewed applications can be scheduled. A human records completion or cancellation.
-Evidence: 07-interviews.
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+The interview is linked to the same candidate. The completed status is required before drafting an offer in this workflow.
 
 ## 088. Offer management
 
-Main point: Create a simulated offer after the completed interview. Only a manager or administrator can approve or withdraw it.
-Evidence: 08-offers.
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+The manager approves the simulated offer and records acceptance. The software never sends an actual offer.
 
 ## 089. Employee onboarding
 
-Main point: The employee transition creates assigned tasks, deadlines and local simulated reminder records. Track work from pending to completion.
-Evidence: 09-onboarding.
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+The hiring decision creates three dated onboarding tasks. The browser walkthrough completes one task; the other two remain visible.
 
 ## 090. Employee management
 
-Main point: Create a linked employee record from an approved offer and record human-confirmed skills.
-Evidence: 10-employees.
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+The employee record stores the department and human-confirmed Python skill. It is linked to the candidate via a foreign key.
 
-## 091. Attendance and leave
+## 091. Leave requests and decisions
 
-Main point: Record date ranges and simulated approval or decline. A leave request with the end before the start is rejected.
-Evidence: 11-leave.
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+The implementation records leave requests and decisions. Attendance punches, shift clocking and payroll calculations are outside its scope.
 
 ## 092. Performance management
 
-Main point: Capture development feedback authored and reviewed by a person. The model does not assess an employee's performance.
-Evidence: 12-performance.
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+A manager records a development goal and marks the performance record reviewed. The model does not rate the employee.
 
 ## 093. Learning and development
 
-Main point: Compare requested skills against confirmed evidence, then save an agreed training activity.
-Evidence: 13-learning.
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+Timing is calculated against the local date and unit progress comes from stored assignment data. Look at overdue and completion together.
 
 ## 094. Workforce analytics
 
-Main point: Review stored counts and recent audit entries. The audit indicates the actor, event, area and record.
-Evidence: 14-analytics.
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+Recent audit entries show actor, action, area and record. Use those links to trace a decision back to operational data.
 
 ## 095. AI human resources policy assistant
 
-Main point: The model answers using retrieved synthetic passages and bracketed source references. Unsupported questions can trigger abstention.
-Evidence: 15-assistant.
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+The assistant cites the security onboarding passage. The source says seven days, and users can check the citation directly.
 
-## 096. End-to-end TalentMatch AI demonstration
+## 096. One verified case, six linked records
 
-Main point: The synthetic scenario connected a staffing request, a drafted vacancy, text extraction and skills evidence, review, interview, offer and onboarding.
-Evidence: Staffing need > Job and résumé > Human approval > Employee tasks > Skills development.
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+Follow the job, application, interview, offer, employee and task IDs from one completed Chromium workflow.
 
-## 097. Verified AI performance and testing
+## 097. What the verification covered
 
-Main point: Workforce estimates use chronological evaluation. Separate functional tests exercise roles, uploads, state transitions and persisted records.
-Evidence: Results chart.
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+Summarise the evidence types and distinguish deterministic process checks from local model verification.
 
 ## 098. Business value and operational decisions
 
-Main point: Explicit evidence, approved decisions and defined task owners improve process visibility in the demonstration.
-Evidence: Review conditions: check what is known before acting.|Measure in deployment: time, data quality, false matches and user outcomes. No productivity claims were measured here..
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+Explain the operational value as clearer records and easier review. No time savings or hiring quality gains were measured.
 
 ## 099. Enterprise deployment and limitations
 
-Main point: Production rollout would require identity integration, stronger audit and data retention, privacy review, and validated model performance.
-Evidence: Today: local synthetic workspace, human decisions and bounded automation.|Before deployment: organisational controls, load testing, fairness review and incident response..
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+Production use would require identity integration, security and fairness review, observed outcomes and validation on approved data.
 
-## 100. Transforming Human Resources with Artificial Intelligence
+## 100. Four ways TalentMatch AI supports HR
 
-Main point: Use the evidence, understand its limits, and keep accountable decisions with people.
-Evidence: Find the evidence > Review the decision > Record the outcome.
-All records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide.
+Close with the four practical applications and name their human review points. Focus on evidence, workflow and decision responsibility.

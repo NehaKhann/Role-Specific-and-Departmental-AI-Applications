@@ -1,0 +1,37 @@
+{
+  "plan": 8,
+  "interview": [
+    34,
+    "Completed"
+  ],
+  "offer": [
+    21,
+    "Accepted"
+  ],
+  "employee": [
+    53,
+    "Portfolio Scenario Operations",
+    "Python"
+  ],
+  "tasks": [
+    [
+      "Account setup",
+      "2027-02-01",
+      "Completed"
+    ],
+    [
+      "Manager orientation",
+      "2027-02-02",
+      "Pending"
+    ],
+    [
+      "Security training",
+      "2027-02-08",
+      "Pending"
+    ]
+  ],
+  "http": {
+    "blocked": 403,
+    "duplicate": 409
+  }
+}

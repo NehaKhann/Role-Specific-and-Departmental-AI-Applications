@@ -1,4 +1,4 @@
-﻿"""Compose original scored films and teaching animations from local evidence."""
+"""Compose original scored films and teaching animations from local evidence."""
 from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -23,10 +23,9 @@ STILLS = ROOT / "assets/images"
 RECORDINGS = ROOT / "recording-frames"
 
 OPENING = [
-    (6, "The inbox grows", "Applications, interviews and paperwork compete for attention.", "pressure"),
-    (6, "A decision waits", "Manual screening delays the next step.", "pressure"),
-    (6, "A shared workflow", "Connect evidence, actions and human accountability.", "01-dashboard"),
-    (6, "Human Resources and Talent Acquisition", "DAY 02   /   TALENTMATCH AI", "calm"),
+    (7, "Recruitment under pressure", "Applications arrive faster than teams can review them.", "industry-office"),
+    (7, "Manual screening creates queues", "People cross-check evidence and coordinate interviews across disconnected records.", "industry-paper"),
+    (10, "Artificial intelligence in HR", "Extract evidence, draft communications and identify development needs. People decide.", "industry-team"),
 ]
 PRODUCT = [
     (8, "Every decision needs attention", "Illustrated scenario   /   Recruitment and onboarding overlap.", "pressure"),
@@ -43,7 +42,7 @@ PRODUCT = [
     (12, "TalentMatch AI", "Intelligent human resources and workforce management.", "calm"),
 ]
 
-def score(path, scenes):
+def score(path, scenes, documentary=False):
     """Original synthesized underscore with cues at each scene cut."""
     rate = 24000
     seconds = sum(scene[0] for scene in scenes)
@@ -51,6 +50,8 @@ def score(path, scenes):
     signal = np.zeros_like(t)
     chords = [(130.81,155.56,196.0), (103.83,130.81,155.56),
               (116.54,146.83,174.61), (98,123.47,146.83)]
+    if documentary:
+        chords=[(110,130.81,164.81),(87.31,130.81,174.61),(98,146.83,196)]
     start = 0
     for i, (length, _, _, _) in enumerate(scenes):
         section = slice(start * rate, (start + length) * rate)
@@ -60,7 +61,12 @@ def score(path, scenes):
         pulse = np.exp(-(x % .5) * 6)
         texture = sum(np.sin(2*np.pi*f*x) + .14*np.sin(4*np.pi*f*x) for f in frequencies)
         bell = .085*np.sin(2*np.pi*frequencies[2]*4*x)*np.exp(-x*3)
-        signal[section] = .09*texture*envelope*(.7+.3*pulse) + bell
+        if documentary:
+            swell=.68+.32*np.sin(np.pi*x/length)**2
+            signal[section]=.074*texture*envelope*swell + .24*bell
+        else:
+            bass=.045*np.sin(2*np.pi*frequencies[0]*.5*x)*np.exp(-(x % .5)*5)
+            signal[section]=.085*texture*envelope*(.63+.37*pulse)+bell+bass
         start += length
     fade = np.minimum(t*2, 1) * np.minimum((seconds-t)/1.5, 1)
     with wave.open(str(path), "wb") as out:
@@ -73,7 +79,26 @@ def scene_images(asset, office):
     files = sorted((RECORDINGS / asset).glob("*.jpg"))
     return [Image.open(f).convert("RGB") for f in files] or [Image.open(STILLS / (asset+".png")).convert("RGB")]
 
+def documentary_frame(source,title,summary,phase,chapter):
+    import textwrap
+    width=round(source.width/(1+.14*phase))
+    height=round(source.height/(1+.14*phase))
+    x=max(0,round((source.width-width)*(.28+.44*phase)))
+    y=max(0,(source.height-height)//2)
+    photo=source.crop((x,y,x+width,y+height))
+    canvas=Image.new("RGB",SIZE,"#18242c")
+    canvas.paste(ImageOps.fit(photo,(1000,1080),centering=(.50,.39)),(920,0))
+    d=ImageDraw.Draw(canvas)
+    d.rectangle((75,86,215,94),fill="#7fc5bc")
+    d.text((75,122),"HUMAN RESOURCES  /  INDUSTRY OVERVIEW",font=LABEL,fill="#a4ded7")
+    d.multiline_text((72,295),textwrap.fill(title,23),font=TITLE,fill="#f1f6f7",spacing=16)
+    d.multiline_text((78,625),textwrap.fill(summary,37),font=BODY,fill="#c1d4db",spacing=13)
+    d.text((78,1002),"ILLUSTRATED INDUSTRY SCENE",font=LABEL,fill="#a4ded7")
+    return canvas
+
 def frame(source, title, summary, asset, phase, chapter):
+    if asset.startswith("industry-"):
+        return documentary_frame(source,title,summary,phase,chapter)
     canvas = Image.new("RGB", SIZE, DARK)
     ill = asset in ("pressure","calm")
     if ill:
@@ -110,9 +135,9 @@ def movie(name, scenes, office, silent=False):
             args += ["-an"]
         else:
             music=Path(temp)/"original.wav"
-            score(music,scenes)
+            score(music,scenes,documentary=name=="opening")
             args += ["-i",str(music),"-c:a","aac","-b:a","128k"]
-        args += ["-c:v","libx264","-preset","ultrafast","-crf","23","-threads","3",
+        args += ["-c:v","libx264","-preset","veryfast","-crf","23","-threads","3",
                  "-pix_fmt","yuv420p","-movflags","+faststart",str(output)]
         elapsed=0
         preceding=None
@@ -169,11 +194,27 @@ def gif(name, steps):
     frames[0].save(ROOT/"assets/gifs"/(name+".gif"),save_all=True,append_images=frames[1:],duration=160,loop=0)
 
 if __name__=="__main__":
+    import argparse
+    cli=argparse.ArgumentParser()
+    cli.add_argument("films",nargs="*",choices=("opening","product","ambient","gifs"))
+    chosen=cli.parse_args().films
     office_image=Image.open(STILLS/"illustrative-hr-scenes.png").convert("RGB")
     w,h=office_image.size
     office={"pressure":office_image.crop((0,0,w//2,h)), "calm":office_image.crop((w//2,0,w,h))}
-    movie("opening",OPENING,office)
-    movie("product",PRODUCT,office)
-    movie("ambient",[(4,"A shared workflow","Illustrative office scene","calm")],office,silent=True)
-    for name,steps in GIFS.items():
-        gif(name,steps)
+    industry=Image.open(STILLS/"hr-industry-documentary.png").convert("RGB")
+    iw,ih=industry.size
+    for index,scene in enumerate(("industry-office","industry-paper","industry-team")):
+        office[scene]=industry.crop((iw*index//3,0,iw*(index+1)//3,ih))
+    if "opening" in chosen:
+        movie("opening",OPENING,office)
+    if "product" in chosen:
+        required={asset for _,_,_,asset in PRODUCT if asset not in office}
+        missing=[asset for asset in sorted(required) if not any((RECORDINGS/asset).glob("*.jpg"))]
+        if missing:
+            raise SystemExit("Record the required browser scenes first: "+", ".join(missing))
+        movie("product",PRODUCT,office)
+    if "ambient" in chosen:
+        movie("ambient",[(4,"A shared workflow","Illustrative office scene","calm")],office,silent=True)
+    if "gifs" in chosen:
+        for name,steps in GIFS.items():
+            gif(name,steps)

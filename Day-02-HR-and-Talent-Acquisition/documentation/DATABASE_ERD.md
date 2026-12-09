@@ -72,6 +72,36 @@ erDiagram
         integer actor FK
     }
     users ||--o{ audit : "actor"
+    demo_datasets {
+        integer name PK
+    }
+    candidate_details {
+        integer candidate PK
+        integer candidate FK
+    }
+    candidates |o--o{ candidate_details : "candidate"
+    employee_details {
+        integer employee PK
+        integer employee FK
+    }
+    employees |o--o{ employee_details : "employee"
+    workforce_history {
+        integer series PK
+        integer month PK
+    }
+    hr_policies {
+        integer code PK
+    }
+    courses {
+        integer id PK
+    }
+    training_details {
+        integer learning_id PK
+        integer course FK
+        integer learning_id FK
+    }
+    courses ||--o{ training_details : "course"
+    learning |o--o{ training_details : "learning_id"
 ~~~
 
 Audit entity and record are polymorphic labels. Only audit.actor is a foreign key. The approved offer triggers employee creation, while employees.candidate references the candidate directly.

@@ -1,0 +1,48 @@
+{
+  "draft": "**Synthetic Portfolio Reporting Analyst**\n\n**Job Overview:**\nThe Synthetic Portfolio Reporting Analyst is responsible for developing and maintaining sophisticated reporting tools and models to analyze and present financial portfolio data. This role requires expertise in Python and SQL to generate accurate and insightful reports that support strategic decision-making. The ideal candidate will work closely with portfolio managers, analysts, and other stakeholders to ensure that the reports meet their needs and are delivered in a timely manner.\n\n**Key Responsibilities:**\n\n1. **Develop Synthetic Portfolio Models:** Utilize Python and SQL to create and refine models that simulate various scenarios for synthetic portfolio performance and risk analysis.\n\n2. **Generate Custom Reports:** Use data visualization tools and reporting software to create custom dashboards and reports that present financial data in a clear and understandable manner.\n\n3. **Maintain and Optimize Reporting Systems:** Continuously improve existing reporting systems and integrate new features that enhance data accuracy and reporting efficiency.\n\n4. **Support Portfolio Management:** Collaborate with portfolio managers and analysts to understand their reporting needs and develop solutions that meet their requirements.\n\n5. **Ensure Regulatory Compliance:** Maintain and adhere to regulatory standards and guidelines to ensure all reports are compliant and accurate.\n\n**Required Skills:**\n\n- Proficiency in Python and SQL for data manipulation and analysis.\n- Experience with data visualization tools such as Tableau, Power BI, or similar.\n- Ability to develop and maintain SQL databases.\n- Knowledge of financial concepts, including portfolio management, risk management, and financial modeling.\n- Strong analytical and problem",
+  "job": 14,
+  "candidate": 49,
+  "skills": [
+    [
+      [
+        "Python",
+        "Python: built recurring operations reports."
+      ],
+      [
+        "SQL",
+        "SQL: validated inventory extracts."
+      ],
+      [
+        "reporting",
+        "Reporting: reconciled reporting discrepancies."
+      ]
+    ],
+    [
+      [
+        "Python",
+        "0.47",
+        "Python: built recurring operations reports."
+      ],
+      [
+        "SQL",
+        "0.49",
+        "SQL: validated inventory extracts."
+      ],
+      [
+        "reporting",
+        "0.61",
+        "Reporting: reconciled reporting discrepancies."
+      ]
+    ]
+  ],
+  "offer": 21,
+  "employee": 53,
+  "policy": "Review evidence\n\nLocal model, with cited synthetic policy evidence: [P01] Security onboarding: New hires must complete security training within seven days.\n\nRetrieved passages\n\n[P01] Security onboarding · New hires must complete security training within seven days.\n\n[P03] Recruitment · Hiring decisions require documented human review.",
+  "health": {
+    "status": 200,
+    "body": {
+      "status": "ok",
+      "scope": "synthetic local demonstration"
+    }
+  }
+}

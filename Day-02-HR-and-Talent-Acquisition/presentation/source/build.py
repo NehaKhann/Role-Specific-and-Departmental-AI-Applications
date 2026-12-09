@@ -8,8 +8,11 @@ from pptx.enum.chart import XL_CHART_TYPE
 from pptx.enum.shapes import MSO_SHAPE, MSO_CONNECTOR
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.oxml.xmlchemy import OxmlElement
+from pptx.opc.constants import RELATIONSHIP_TYPE as RT
+from lxml import etree
 from pptx.util import Inches, Pt
 from exhibits import MODULE_GROUPS, PIPELINES, PAGES, ROLES, schema_rows, write_schema
+from final_content import NOTES, artifact, final_content
 
 ROOT=Path(__file__).resolve().parents[2]
 SLIDES=ROOT/"presentation/source/slides.txt"
@@ -166,35 +169,77 @@ def chart(slide, data):
     for plotted,ink in zip(diagram.series,(DARK,COPPER,GREEN)):
         plotted.format.line.color.rgb=colour(ink)
         plotted.format.line.width=Pt(2)
-    diagram.value_axis.minimum_scale=45
-    diagram.value_axis.maximum_scale=65
+    diagram.value_axis.minimum_scale=min(45,min(row[1] for row in values["periods"])-2)
+    diagram.value_axis.maximum_scale=max(row[1] for row in values["periods"])+3
     box(slide,9.15,3.12,3.2,.55,"Historical error",21,"854C2C",bold=True)
     box(slide,9.15,3.88,3.2,1.71,
         f'Baseline MAE {values["mae"][0]:.2f}\nLinear trend MAE {values["mae"][1]:.2f}\nNext estimate {values["estimate"]:.2f} people',18)
 
-EVIDENCE_NOTES = {
-    82: ("0.77 people","Historical mean absolute error for the trend model across four held-out periods. The last-observation baseline averaged 1.75."),
-    83: ("Draft > Open","Reviewers can change a vacancy title, skills and description while it is a draft. Opening the vacancy preserves the reviewed text."),
-    86: ("Verify the passage","The uploaded synthetic PDF records Python and SQL evidence. Similarity ranks passages for inspection and does not change candidate status."),
-    89: ("Three assigned tasks","Account setup at day zero, manager orientation the next day and security training by day seven."),
-    93: ("Review the SQL gap","In this example, the confirmed evidence includes Python. The unconfirmed SQL requirement supports a learning conversation."),
-    95: ("Policy P01","The local model cites the synthetic security training policy. Users can read the passage before acting on the answer."),
-}
+def bands(slide,data,dark=False):
+    items=[entry.split("=",1) for entry in data.split("|")]
+    ink=IVORY if dark else DARK
+    accent=LIME if dark else BRONZE
+    for index,(label,detail) in enumerate(items):
+        y=2.94+1.04*index
+        rule(slide,.82,y,12.48,y,"515753" if dark else LINE)
+        rectangle(slide,.82,y+.22,.048,.55,accent)
+        box(slide,1.03,y+.14,3.35,.71,label,17,ink,bold=True)
+        box(slide,4.49,y+.11,7.91,.76,detail,17,"D9D5C9" if dark else MUTED)
 
-def capture(slide,key,number=None):
+def four(slide,data,dark=False):
+    for index,entry in enumerate(data.split("|")):
+        label,detail=entry.split("=",1)
+        x=.82+(index%2)*6.01
+        y=3.00+(index//2)*1.65
+        rule(slide,x,y,x+5.64,y,LIME if dark else COPPER)
+        box(slide,x,y+.15,5.6,.48,label,24,IVORY if dark else DARK,"Georgia")
+        box(slide,x,y+.67,5.52,.69,detail,17,"D9D5C9" if dark else MUTED)
+
+def linked_evidence(slide):
+    case=artifact("final-workflow-records.json")
+    browser=artifact("final-browser-evidence.json")
+    cards=(
+       ("Plan to application",f"Plan #{case['plan']} / vacancy #{browser['job']} / application #{browser['candidate']}","05-applications"),
+       ("Interview to decision",f"Completed interview #{case['interview'][0]} / accepted offer #{case['offer'][0]}","08-offers"),
+       ("Hire to onboarding",f"Employee #{case['employee'][0]} / three tasks / one completed","09-onboarding"),
+    )
+    for i,(heading,value,key) in enumerate(cards):
+        x=.8+i*4.04
+        rule(slide,x,3.04,x+3.71,3.04,LIME)
+        box(slide,x,3.22,3.7,.6,heading,23,IVORY,"Georgia")
+        box(slide,x,3.88,3.65,.73,value,16,IVORY)
+        picture(slide,ROOT/"assets/images"/(key+".png"),x,4.77,3.67,1.58)
+
+def verification(slide):
+    forecast=artifact("workforce.json")["mae"]
+    checks=(
+        ("Document NLP","PDF upload returned inspectable Python and SQL passages."),
+        ("Semantic matching","Local embeddings returned per-skill cosine similarity."),
+        ("Generative AI","Qwen produced a real editable job description draft."),
+        ("Policy retrieval","The local answer cited stored synthetic policy P01."),
+        ("Workforce forecasting",f"Mean absolute error: {forecast[0]:.2f} baseline / {forecast[1]:.2f} trend."),
+        ("Workflow rules","Accepted offer linked to an employee and three tasks."),
+    )
+    for i,(name,result) in enumerate(checks):
+        x=.80+(i%2)*6.0
+        y=2.92+(i//2)*.93
+        rule(slide,x,y,x+5.6,y,COPPER)
+        box(slide,x,y+.1,5.6,.30,name,17,DARK,bold=True)
+        box(slide,x,y+.44,5.55,.39,result,14,MUTED)
+    box(slide,.8,6.05,11.75,.57,"Five automated tests with live inference. Chromium covered all 15 modules, an applicant permission denial and the linked recruitment workflow.",15,BRONZE,bold=True)
+
+def capture(slide,key,n,annotations):
     file=ROOT/"assets/images"/(key+".png")
-    rectangle(slide,.82,2.94,11.72,3.6,PAPER)
-    if file.is_file():
-        inset=number in EVIDENCE_NOTES or number in (66,68,69)
-        picture(slide,file,.98,3.02,7.82 if inset else 11.39,3.16)
-        if number in EVIDENCE_NOTES:
-            name,detail=EVIDENCE_NOTES[number]
-            rule(slide,9.02,3.52,12.15,3.52,COPPER)
-            box(slide,9.02,3.69,3.13,.60,name,23,BRONZE,"Georgia")
-            box(slide,9.02,4.47,3.12,1.32,detail,15,MUTED)
-        box(slide,1.02,6.2,10,.23,"ACTUAL LOCAL BROWSER CAPTURE  /  SYNTHETIC RECORDS",9,BRONZE,bold=True)
-    else:
-        box(slide,1.02,4,11,1.4,"Browser evidence unavailable for this view.",22)
+    assert file.is_file(),file
+    rectangle(slide,.82,2.90,11.72,3.77,PAPER)
+    note=annotations.get(n)
+    picture(slide,file,.96,2.98,8.1 if note else 11.4,3.51)
+    if note:
+        title,detail=note
+        rule(slide,9.16,3.32,12.26,3.32,COPPER)
+        box(slide,9.16,3.52,3.08,.59,title,22,BRONZE,"Georgia")
+        box(slide,9.16,4.25,3.11,1.45,detail,16,MUTED)
+    box(slide,1.0,6.49,9,.13,"LOCAL BROWSER CAPTURE / SYNTHETIC DATA",8,BRONZE,bold=True)
 
 def movie(slide,name,silent=False):
     path=ROOT/"assets/videos"/(name+".mp4")
@@ -221,8 +266,18 @@ def fade(slide):
 
 def main():
     slides=[line.split("|",3) for line in SLIDES.read_text(encoding="utf-8-sig").splitlines() if line.strip()]
-    assert len(slides)==50
+    assert len(slides)==len(NOTES)==50
+    annotations=final_content(slides)
     deck=Presentation(); deck.slide_width=12192000; deck.slide_height=6858000
+    properties=deck.part.part_related_by(RT.PRES_PROPS)
+    props=etree.fromstring(properties.blob)
+    namespace="{http://schemas.openxmlformats.org/presentationml/2006/main}"
+    show=props.find(namespace+"showPr")
+    if show is None:
+        show=etree.Element(namespace+"showPr")
+        props.insert(0,show)
+    show.set("showMediaCtrls","1")
+    properties._blob=etree.tostring(props,encoding="UTF-8",xml_declaration=True,standalone=True)
     notes=[];manifest=["# Day 02 slide manifest","","| Slide | Title | Evidence or layout |","|---|---|---|"]
     for n,(title,caption,kind,data) in enumerate(slides,51):
         slide=deck.slides.add_slide(deck.slide_layouts[6])
@@ -237,14 +292,22 @@ def main():
         box(slide,1.16,.29,11.12,.35,f"DAY 02 / {part:02} / {sections[part-1]}",11,accent,bold=True,spacing=1.5)
         box(slide,.76,.76,11.79,1.23,title,31 if len(title)>57 else 39,ink,"Georgia")
         box(slide,.79,2.09,11.79,.62,caption,19,"D9D5C9" if dark else MUTED)
-        if n in (73,74,75,76,77,78):
-            {73:module_map,74:permissions,75:architecture,76:service_layers,77:erd,78:pipelines}[n](slide)
+        if n in (73,74,75,77,78):
+            {73:module_map,74:permissions,75:architecture,77:erd,78:pipelines}[n](slide)
+        elif n==96:
+            linked_evidence(slide)
+        elif n==97:
+            verification(slide)
         elif kind=="flow":
             flow(slide,data.split(" > "),dark)
+        elif kind=="bands":
+            bands(slide,data,dark)
+        elif kind=="four":
+            four(slide,data,dark)
         elif kind=="compare":
             comparison(slide,data.split("|"))
         elif kind=="image":
-            capture(slide,data,n)
+            capture(slide,data,n,annotations)
         elif kind=="video":
             movie(slide,data)
         elif kind=="chart":
@@ -255,20 +318,22 @@ def main():
             gif=ROOT/"assets/gifs"/(animations[n]+".gif")
             if gif.is_file():
                 if n in (66,68,69):
-                    picture(slide,gif,8.93,4.04,3.19,1.12)
+                    picture(slide,gif,9.17,5.88,3.08,.86)
                 elif n==63:
                     picture(slide,gif,9.13,5.61,3.22,.98)
                 else:
-                    picture(slide,gif,4.29,5.22,4.75,1.45)
+                    picture(slide,gif,9.04,6.13,3.06,.65)
         if n==57:
             movie(slide,"ambient",silent=True)
         if n in (51,58,71,80,81,96,100):
             fade(slide)
         rule(slide,.76,6.84,12.58,6.84,"515753" if dark else LINE)
         footer="TALENTMATCH AI / ACTUAL CAPTURE / SYNTHETIC DATA" if kind=="image" else "TALENTMATCH AI / INDUSTRIAL INTELLIGENCE"
+        if n==51:
+            footer="HUMAN RESOURCES / INDUSTRIAL INTELLIGENCE"
         box(slide,.76,6.99,7.2,.24,footer,10,accent,bold=True,spacing=.8)
         box(slide,11.53,6.99,1.05,.24,f"{n:03} / 250",10,ink,bold=True,align=PP_ALIGN.RIGHT)
-        body=f"Main point: {caption}\nEvidence: {data}.\nAll records in this case are synthetic. Explain the human review boundary and the limitation stated on the slide."
+        body=NOTES[n-51]
         slide.notes_slide.notes_text_frame.text=body
         notes.append(f"## {n:03}. {title}\n\n{body}\n")
         manifest.append(f"| {n:03} | {title} | {kind}: {data.replace('|', '/')} |")

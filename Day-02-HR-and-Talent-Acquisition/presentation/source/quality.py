@@ -1,4 +1,5 @@
 from pathlib import Path
+from posixpath import join, normpath
 from io import BytesIO
 from zipfile import ZipFile
 from xml.etree import ElementTree as ET
@@ -13,6 +14,7 @@ NS = {"a": "http://schemas.openxmlformats.org/drawingml/2006/main",
 
 def verify():
     with ZipFile(STEM.with_suffix(".pptx")) as deck:
+        assert ET.fromstring(deck.read("ppt/presProps.xml")).find("p:showPr",NS).get("showMediaCtrls")=="1"
         dimensions = ET.fromstring(deck.read("ppt/presentation.xml")).find("p:sldSz", NS)
         assert (dimensions.get("cx"), dimensions.get("cy")) == ("12192000", "6858000")
         for folder, prefix in (("slides", "slide"), ("notesSlides", "notesSlide")):
@@ -30,6 +32,13 @@ def verify():
         assert ambient.find(".//p:video/p:cMediaNode",NS).get("vol")=="0"
         assert ambient.find(".//p:video/p:cMediaNode/p:cTn",NS).get("repeatCount")=="indefinite"
         assert sum(f.endswith(".mp4") for f in deck.namelist()) == 3
+        for slide_number,name in ((1,"opening"),(30,"product")):
+            payload=(P.parent / "assets/videos" / (name+".mp4")).read_bytes()
+            relationships=ET.fromstring(deck.read(f"ppt/slides/_rels/slide{slide_number}.xml.rels"))
+            targets={normpath(join("ppt/slides",r.get("Target"))) for r in relationships
+                     if r.get("Target","").endswith(".mp4") and r.get("TargetMode")!="External"}
+            assert len(targets)==1
+            assert deck.read(targets.pop())==payload
         assert sum(f.endswith(".gif") for f in deck.namelist()) == 9
 
 def export():
