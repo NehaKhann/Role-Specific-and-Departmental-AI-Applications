@@ -1,0 +1,20 @@
+Field,Value
+Purchase Order Number,CBG-PO-20449
+Po Date,07/13/2026
+Name,Vantage Label & Print LLC
+Address,[redacted]
+Supplier Id,S-1180
+Phone,[redacted]
+Buyer,[redacted]
+Currency,USD
+Total,"32,160.00"
+
+Line Items
+Line Item,Description,Quantity,Unit Price,Line Total
+VLP-1002,"Pressure sensitive bottle label, 4.5 x 3 in, 8 colour","180,000",0.0425,"7,650.00"
+VLP-1140,"Shrink sleeve, 500 ml PET, full body","96,000",0.0685,"6,576.00"
+VLP-2210,"Carton, 12 pack, litho laminated","12,000",0.8400,"10,080.00"
+VLP-3050,"Neck hanger tag, coated one side","24,000",0.0310,744.00
+VLP-4415,"Case label, thermal transfer, 4 x 6 in",240,18.50,"4,440.00"
+VLP-5501,"Prepress plate set, 8 colour",6,285.00,"1,710.00"
+VLP-6320,"Promotional coupon insert, perforated","50,000",0.0192,960.00

@@ -108,31 +108,45 @@ A synthetic company policy decides when a transaction or document needs review.
 
 The model can explain a source. The rule engine and human decision govern the recorded workflow. Real legal compliance needs separate review.
 
-## 168 Nanonets for invoice extraction
+## 168 Nanonets Trail | Invoice-to-PO matching
 
-Planned experiment. Test whether a document extraction service returns supplier, order, tax and total from a fictional invoice.
+Companies in the sample: Cortland Beverage Group Inc. and Vantage Label & Print LLC. Opened the Invoice to Purchase Order Match example, processed CBG-PO-20449 and VLP-88214, downloaded the structured CSV and reviewed the comparison. The genuine comparison shows all seven items matched financially at USD 32,160. The initial output marked the invoice PO number absent, while the original invoice says Your PO number CBG-PO-20449. Finance should manually verify document references before approving. A PO sets the agreed items, quantities and prices; the invoice requests payment. In two-way matching these documents are compared before authorised approval. No payment was made. Evidence: original-po-capture.png, extraction-capture.png, initial-comparison-capture.png and sample-invoice-01.pdf.
 
-Compare each extracted field with the original, including deliberate arithmetic and format issues. Tool access and execution remain pending.
-Official reference: https://docs.nanonets.com/docs/nanonets-overview
+Official tool reference: https://trail.nanonets.com/
 
-## 169 Nanonets hands-on results
+## 169 Nanonets Trail | Detecting overcharges
 
-Evidence pending. Reserve space for the uploaded fictional invoice and source comparison.
+The recorded second-test analysis supplied with the experiment was: “Completed the two-way invoice-to-PO comparison. The PO reference and all seven line items are present, but the invoice exceeds the PO by $2,040: $840 from 1,000 extra carton units and $1,200 from the higher case-label unit price. Payment is recommended to be held for review pending approval or correction of these exceptions.” The comparison screenshot independently supports the two financial discrepancies and the hold recommendation. The modified invoice and the recorded analysis show the PO reference. No full second comparison export was available. Five of seven lines matched according to the experiment record. The increased carton quantity was 1,000 at USD 0.84. The unchanged case-label quantity was 240, with price USD 5 higher per roll. The hypothetical hold was not executed. Evidence: test-invoice-discrepancy.pdf and discrepancy-capture.png.
 
-Report field-level correctness, corrections and limits only after execution.
+Official tool reference: https://trail.nanonets.com/
 
-## 170 LegalOn for contract review
+## 170 GO Review | Contract risk assessment
 
-Planned experiment. Compare a synthetic supplier agreement against a legal review playbook.
+Workflow: upload the fictional supplier agreement; inspect the suggested type; correct Payment Plan Agreement to Manufacturing Supply Agreement; review findings; ask the assistant from the buyer perspective; refer proposed wording to legal counsel. The captured severity summary explicitly says neutral, so the 11 findings are not attributed to a buyer-specific rerun. Five intended risks were identified: unilateral price increase clause 2, daily penalty clause 3, unilateral termination clause 5, unlimited buyer liability clause 6 and confidentiality in the separate missing-provisions section as reported in the experiment brief. Additional checks concerned goods defects, inspection, intellectual property, delivery, warranties, dispute resolution and regulatory obligations. Missing-provisions capture was not supplied. Five of five in one fictional agreement is not a legal-accuracy measure. Evidence: classification-capture.png, risk-summary-capture.png and Sample_Supplier_Agreement.pdf.
 
-Capture which clause is highlighted, the proposed action and the rationale. Tool access and execution remain pending.
-Official reference: https://www.legalontech.com/
+Official tool reference: https://go.law/review/
 
-## 171 LegalOn hands-on results
+## 171 GO Review | Negotiation assistance
 
-Evidence pending. Reserve space for the clause excerpt, test setup and recommendation.
+Exact prompt:
+I am the buyer. What are the five most important changes I should negotiate before signing this supplier agreement? Reference the original clauses, explain the financial and operational risks, and provide proposed replacement wording.
 
-Compare the output with the exact agreement clause before describing any outcome.
+Complete generated response:
+The five biggest points to focus on are clauses 2, 3, 5, and 6, because those drive most of the financial and operational risk identified in Findings 1, 2, 3, 6, 7, 8, 9, and 11.
+
+First, clause 2 on pricing is a major issue because it lets the supplier raise prices at any time, without notice or consent, and even apply those increases to orders already accepted. That creates immediate budgeting risk and makes purchase orders unreliable, which is exactly the concern in Findings 1, 2, and 11. A cleaner replacement would be: “Supplier may change prices only by giving at least 30 days’ prior written notice to Buyer. Any price change will apply only to purchase orders issued after the effective date of the change. Prices in any purchase order already accepted by Supplier will remain fixed for that purchase order unless Buyer agrees otherwise in writing.”
+
+Second, clause 3 on late payment is unusually harsh. A 5% per day penalty with no cap can become enormous very quickly, which is the issue flagged in Finding 3. A more balanced version would be: “Invoices are payable within 30 calendar days of receipt. Any overdue amount will accrue interest at the lesser of 1% per month or the maximum rate permitted by applicable law, calculated on a daily basis from the due date until paid.” That still gives the supplier protection for late payment, but avoids a punitive result.
+
+Third, clause 5 on termination is very one-sided because the supplier can end the agreement immediately for any reason, while the buyer cannot terminate even if the supplier fails to perform. That creates serious supply-chain disruption risk and removes a basic remedy if deliveries fail, as noted in Findings 6 and 7. A more balanced replacement would be: “Either party may terminate this agreement for material breach by the other party if the breach is not cured within 30 days after written notice. Buyer may terminate immediately if Supplier becomes insolvent or repeatedly fails to deliver conforming goods on time. Either party may terminate for convenience on 60 days’ prior written notice, but termination will not affect any purchase order already accepted unless the parties agree otherwise in writing.”
+
+Fourth, clause 6 on indemnity is extremely broad because it makes the buyer cover “all claims” including losses caused by the supplier’s own negligence. That can shift third-party claims and litigation costs onto the buyer even where the supplier caused the problem, which is the concern in Finding 8. A narrower replacement would be: “Each party will indemnify the other against third-party claims, losses, and expenses to the extent caused by the indemnifying party’s negligence, wilful misconduct, or breach of this agreement. Buyer will have no obligation to indemnify Supplier for claims arising from Supplier’s own negligence, misconduct, or breach.”
+
+Fifth, clause 6 should also be revised on liability caps because it gives the buyer unlimited exposure while capping the supplier at MYR 100, which is effectively no real recovery if the supplier causes loss through delay, defects, or non-performance. That is the imbalance described in Finding 9. A more workable version would be: “Except for fraud, wilful misconduct, confidentiality breaches, and indemnity obligations expressly stated in this agreement, each party’s total liability arising out of this agreement will not exceed the total amounts paid or payable by Buyer under this agreement in the 12 months preceding the claim.” If you want to assess whether there should also be stronger quality remedies in clause 4, the review flags that too in Findings 4 and 5, but from the excerpt shown, the five points above are the most commercially significant.
+
+Illustration only: MYR 10,000 × 5% = MYR 500 per day; 10 days = MYR 5,000 without compounding. A full month at 1% equals MYR 100, subject to applicable law. The assistant did not propose a standalone confidentiality clause. No contract was signed, legal review purchased or enforceability established. Evidence: go-review-conversation.json.
+
+Official tool reference: https://go.law/review/
 
 ## 172 Prophet forecasting methodology
 

@@ -25,7 +25,7 @@ REFS = {
     159:("Microsoft Windows OCR","https://learn.microsoft.com/en-us/uwp/api/windows.media.ocr.ocrengine"),
     161:("Ollama API","https://docs.ollama.com/api/introduction"),
     168:("Nanonets documentation","https://docs.nanonets.com/docs/nanonets-overview"),
-    170:("LegalOn product documentation","https://www.legalontech.com/"),
+    170:("GO Review documentation","https://go.law/review/"),
     172:("Prophet documentation","https://meta.github.io/prophet/docs/quick_start.html"),
     174:("PyOD documentation","https://pyod.readthedocs.io/en/latest/"),
     176:("Dify documentation","https://docs.dify.ai/en/home"),
@@ -245,6 +245,11 @@ def main():
         notes.append(f"## {n} {title}\n\n{slide.notes_slide.notes_text_frame.text}\n")
     assert len(deck.slides)==50
     OUT.mkdir(parents=True,exist_ok=True)
+    from commercial_tools import apply as add_commercial_evidence
+    add_commercial_evidence(deck, BASE/"documentation/commercial-ai-tools")
+    for folio in range(168,172):
+        slide=deck.slides[folio-151]
+        notes[folio-151]=f"## {folio} {slide.shapes[2].text}\n\n{slide.notes_slide.notes_text_frame.text}\n"
     deck.save(OUT/"Day_04_FinGuard_AI.pptx")
     (BASE/"presentation/SPEAKER_NOTES.md").write_text("# Day 04 speaker notes\n\n"+"\n".join(notes),encoding="utf-8")
 
