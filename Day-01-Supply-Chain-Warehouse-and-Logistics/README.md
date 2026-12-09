@@ -65,7 +65,7 @@ The deck distinguishes departmental theory, independent tool evidence and the cu
 
 ## Installation and reproduction
 
-From the repository root, use Python 3.12, uv and Node.js 22 or later. Install from the lockfiles where network access is approved.
+From the Day 1 departmental folder, use Python 3.12, uv and Node.js 22 or later. Install from the lockfiles where network access is approved.
 
 ```powershell
 uv sync --locked --python 3.12
