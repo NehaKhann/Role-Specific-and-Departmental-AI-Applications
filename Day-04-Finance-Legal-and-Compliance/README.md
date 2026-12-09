@@ -1,5 +1,37 @@
-﻿# Finance, Legal & Compliance
+# FinGuard AI
 
-Status: Planned. Development has not started.
+Day 04 of the departmental AI portfolio covers invoice processing, contract review, financial forecasting and compliance monitoring. The Financial Intelligence Terminal is a local full-stack application using fictional Malaysian ringgit (MYR) records. It does not send emails or execute payments.
 
-[Back to the portfolio](../README.md)
+- [Walkthrough, metrics and workflow](documentation/USER_WALKTHROUGH.md)
+- [Architecture, evaluation and source references](documentation/ARCHITECTURE.md)
+- [Batch 01 handover](documentation/BATCH_01_HANDOVER.md)
+- [HTTP workflow and AI evidence](documentation/TEST_EVIDENCE.json) and [browser verification](documentation/BROWSER_EVIDENCE.json)
+- [Editable PowerPoint](presentation/output/Day_04_FinGuard_AI.pptx) and [PDF](presentation/output/Day_04_FinGuard_AI.pdf)
+
+## Windows startup
+
+Run from the Day 04 folder in PowerShell. Use Python 3.12 and an Ollama instance with the Qwen 2.5 3B model already available. Setup installs the explicitly pinned local dependency set from your configured package index when you choose to run it.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe start.py
+```
+
+Open [the website](http://127.0.0.1:3104/) or [FastAPI documentation](http://127.0.0.1:8104/docs). Stop both services with Ctrl+C. The script checks both ports before launching. It does not install or launch Ollama. When reusing a prepared Python environment, run `python start.py` directly.
+
+The first launch creates `runtime/finguard.sqlite3` and seeds the three departments, supplier records, purchase orders, policies, budgets, monthly history and transactions. Set `FG_DATABASE` to an absolute alternate path for a separate demo. Existing data is preserved on restart. Upload the documents in [samples](samples) to populate the invoice and contract workspaces.
+
+Optional Windows OCR requires the English Windows OCR language capability and an approved runtime. The pinned bindings are in [requirements-ocr.txt](requirements-ocr.txt). This workstation blocked the binding under Windows Application Control. Digital PDFs worked. For an image-only PDF, the current upload path expects separately exported PNG/JPEG pages and an available OCR runtime.
+
+## Verification commands
+
+```powershell
+python -m unittest discover -s tests -p 'test_*.py'
+python tests/integration.py
+node tests/browser.cjs
+```
+
+The integration script starts an isolated API on port 8114, uses a temporary SQLite file, writes the captured results into the documentation folder and restarts that isolated service to verify persistence. The Playwright script expects the website and API on 3104 and 8104. It writes synthetic walkthrough records to whichever database that local instance is using, so give the services a fresh `FG_DATABASE` when repeating the browser walkthrough. Install Playwright separately if it is unavailable. Use `FG_CHROMIUM` to select an installed Chromium or Edge executable.
+
+Regenerate the synthetic samples with `python generate_samples.py` using Pillow and ReportLab. Rebuild the slide source with `python presentation/build.py` using python-pptx and Pillow, then export to PDF in PowerPoint. The generator reads the saved test evidence and captured browser screenshots.

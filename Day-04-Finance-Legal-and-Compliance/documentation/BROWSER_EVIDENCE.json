@@ -1,0 +1,40 @@
+{
+  "modules": [
+    "overview",
+    "invoices",
+    "approval",
+    "expenses",
+    "contracts",
+    "risks",
+    "forecast",
+    "budgets",
+    "compliance",
+    "anomalies",
+    "audit",
+    "assistant"
+  ],
+  "mobile": [
+    "overview",
+    "invoices",
+    "approval",
+    "expenses",
+    "contracts",
+    "risks",
+    "forecast",
+    "budgets",
+    "compliance",
+    "anomalies",
+    "audit",
+    "assistant"
+  ],
+  "checks": [
+    "Uploaded the sample digital invoice through the browser.",
+    "Approved the matched invoice through the browser.",
+    "Stored a pending expense and triggered its attachment policy.",
+    "Uploaded a supplier agreement and inspected numbered passages.",
+    "Changed the forecast horizon from four to three months.",
+    "The browser showed the contract analysis response and its source status.",
+    "Unsupported assistant question abstained in the browser.",
+    "The browser displayed the P01 source for a supported question."
+  ]
+}

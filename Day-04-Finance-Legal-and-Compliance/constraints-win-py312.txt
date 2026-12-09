@@ -1,0 +1,14 @@
+# Dependency versions observed on the verified Windows Python 3.12 runtime.
+starlette==1.10.0
+pydantic==2.14.4
+pydantic-core==2.50.5
+annotated-types==0.8.0
+typing-extensions==4.16.0
+typing-inspection==0.4.5
+anyio==4.16.0
+idna==3.21
+h11==0.16.0
+click==8.5.1
+scipy==1.18.1
+joblib==1.6.0
+threadpoolctl==3.8.0
