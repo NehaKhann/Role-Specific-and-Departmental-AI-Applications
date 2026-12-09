@@ -29,3 +29,7 @@ In Command Prompt, from the Day 2 folder, use START.cmd --install if dependencie
 The prototype uses synthetic records. Scanned PDFs require separate transcription. Notifications remain simulated and policy evidence is curated. Workflows retain targeted editing and controlled transitions. The media workflow uses generated still photography and genuine browser frames, with no live-action footage. Human review remains necessary for all employment decisions.
 
 [Private GitHub repository](https://github.com/NehaKhann/Role-Specific-and-Departmental-AI-Applications)
+
+## Release verification
+
+The [verified implementation commit](https://github.com/NehaKhann/Role-Specific-and-Departmental-AI-Applications/commit/15f58958095b8fc8d75d9b8a3127c5c70ed761bb) contains the application, presentation and evidence described above. Its three GitHub Actions workflows passed. [TalentMatch AI checks](https://github.com/NehaKhann/Role-Specific-and-Departmental-AI-Applications/actions/runs/48219313543) [Application checks](https://github.com/NehaKhann/Role-Specific-and-Departmental-AI-Applications/actions/runs/48219313477) [Presentation checks](https://github.com/NehaKhann/Role-Specific-and-Departmental-AI-Applications/actions/runs/48219313630).
