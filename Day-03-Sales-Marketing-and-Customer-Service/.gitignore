@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+*.local.zip
+.env
+recording-frames/
+presentation/previews/

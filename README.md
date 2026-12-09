@@ -1,4 +1,4 @@
-﻿# Role-Specific & Departmental AI Applications
+# Role-Specific & Departmental AI Applications
 
 A five-day panel portfolio pairing departmental business problems with practical AI demonstrations and custom applications. The programme allows 30 minutes of live presentation across all five days, with 50 reference slides per day.
 
@@ -6,7 +6,7 @@ A five-day panel portfolio pairing departmental business problems with practical
 |---|---|---|
 | 01 | [Supply Chain, Warehouse & Logistics](Day-01-Supply-Chain-Warehouse-and-Logistics/README.md) | **SupplyChain IQ**. Demonstrates demand forecasting, inventory replenishment, route optimisation and predictive maintenance. Day 1 release verified. |
 | 02 | [HR & Talent Acquisition](Day-02-HR-and-Talent-Acquisition/README.md) | **TalentMatch AI**. Demonstrates human-reviewed resume screening, job description drafting, onboarding and training needs analysis. Batch 01 ready for review. |
-| 03 | [Sales, Marketing & Customer Service](Day-03-Sales-Marketing-and-Customer-Service/README.md) | Planned. |
+| 03 | [Sales, Marketing & Customer Service](Day-03-Sales-Marketing-and-Customer-Service/README.md) | **Customer360 AI**. Fifteen interactive modules, four working AI workflows and a 50-slide presentation. Batch 01 ready for review. |
 | 04 | [Finance, Legal & Compliance](Day-04-Finance-Legal-and-Compliance/README.md) | Planned. |
 | 05 | [Conclusion and Cross-Department Integration](Day-05-Conclusion-and-Cross-Department-Integration/README.md) | Planned. |
 

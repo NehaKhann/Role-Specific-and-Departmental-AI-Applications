@@ -1,0 +1,7 @@
+test_citation_rejection (test_app.Customer360Test.test_citation_rejection) ... ok
+test_model_outputs (test_app.Customer360Test.test_model_outputs) ... ok
+test_modules_and_server_validation (test_app.Customer360Test.test_modules_and_server_validation) ... ok
+test_ollama_drafting_and_retrieval (test_app.Customer360Test.test_ollama_drafting_and_retrieval) ... ok
+----------------------------------------------------------------------
+Ran 4 tests in 3.001s
+OK
