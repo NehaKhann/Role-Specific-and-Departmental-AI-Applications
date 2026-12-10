@@ -1,0 +1,190 @@
+{
+    "case":  {
+                 "case_id":  "E360-001",
+                 "revision":  4,
+                 "state":  "APPROVED_SIMULATED",
+                 "sku":  "GLV-101",
+                 "quantity":  100,
+                 "order_sen":  1200000,
+                 "cost_sen":  800000,
+                 "mode":  "FIXTURE",
+                 "requested_date":  "2026-12-18",
+                 "contract_ref":  "DEMO-C-001",
+                 "required_staff":  3,
+                 "available_staff":  4,
+                 "scenario":  "staff_missing",
+                 "updated_at":  "2026-12-10T07:15:13+00:00"
+             },
+    "gates":  [
+                  {
+                      "gate_id":  "94e69534764e4b2da4c319fefb0d8773",
+                      "case_id":  "E360-001",
+                      "revision":  4,
+                      "gate_name":  "Sales order",
+                      "result":  "PASS",
+                      "reason":  "Required order details recorded and validated in Enterprise360."
+                  },
+                  {
+                      "gate_id":  "90947faa1ee94d0a805cd89b9f8507eb",
+                      "case_id":  "E360-001",
+                      "revision":  4,
+                      "gate_name":  "Stock",
+                      "result":  "PASS",
+                      "reason":  "120 available / 100 required (units on hand)."
+                  },
+                  {
+                      "gate_id":  "b8572327572942999e35aa7b89b956e3",
+                      "case_id":  "E360-001",
+                      "revision":  4,
+                      "gate_name":  "Staffing",
+                      "result":  "PASS",
+                      "reason":  "4 available / 3 required (people)."
+                  },
+                  {
+                      "gate_id":  "43d640cdade147b3ad99e733275aee24",
+                      "case_id":  "E360-001",
+                      "revision":  4,
+                      "gate_name":  "Budget",
+                      "result":  "PASS",
+                      "reason":  "1,000,000 available / 800,000 required (MYR sen)."
+                  },
+                  {
+                      "gate_id":  "3a72595e046d4b56afe1c64ebf12156a",
+                      "case_id":  "E360-001",
+                      "revision":  4,
+                      "gate_name":  "Contract",
+                      "result":  "PASS",
+                      "reason":  "Synthetic contract and compliance checked."
+                  }
+              ],
+    "reviews":  [
+                    {
+                        "review_id":  "7cbe138570ed47e98a8ed4ac67e29e15",
+                        "case_id":  "E360-001",
+                        "revision":  4,
+                        "gate_name":  "Contract",
+                        "actor":  "Demo contract reviewer",
+                        "outcome":  "PASS",
+                        "reason":  "Synthetic contract and compliance checked.",
+                        "reviewed_at":  "2026-12-10T07:15:13+00:00"
+                    }
+                ],
+    "evidence":  [
+                     {
+                         "evidence_id":  "eef84f84a719429cac136ca0c50b47cd",
+                         "case_id":  "E360-001",
+                         "revision":  4,
+                         "source":  "Sales",
+                         "endpoint":  null,
+                         "mode":  "FIXTURE",
+                         "observed_at":  "2026-12-10T07:15:10+00:00",
+                         "payload_json":  "{\"scope\": \"Synthetic order entered in hub\"}",
+                         "payload_hash":  "324e1c9c1c48e6076d553c36bdc0c5468e8068c42c7cfca39c46e5e0c0fd848f",
+                         "error":  null
+                     },
+                     {
+                         "evidence_id":  "34e9ee5d06394d1ab6ff9f17c73422ac",
+                         "case_id":  "E360-001",
+                         "revision":  4,
+                         "source":  "Supply Chain",
+                         "endpoint":  null,
+                         "mode":  "FIXTURE",
+                         "observed_at":  "2026-12-10T07:15:10+00:00",
+                         "payload_json":  "{\"on_hand\": 120, \"sku\": \"GLV-101\"}",
+                         "payload_hash":  "98d8cb3caec6126080d09927a8021234d7ea20f9bedbcf87d074d1bf64140775",
+                         "error":  null
+                     },
+                     {
+                         "evidence_id":  "ffe44c100e2044298621fe5ffb31d2d0",
+                         "case_id":  "E360-001",
+                         "revision":  4,
+                         "source":  "Human Resources",
+                         "endpoint":  null,
+                         "mode":  "FIXTURE",
+                         "observed_at":  "2026-12-10T07:15:10+00:00",
+                         "payload_json":  "{}",
+                         "payload_hash":  "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                         "error":  null
+                     },
+                     {
+                         "evidence_id":  "780b5c2527084e7fac97ab8b5bf12db8",
+                         "case_id":  "E360-001",
+                         "revision":  4,
+                         "source":  "Finance, Legal and Compliance",
+                         "endpoint":  null,
+                         "mode":  "FIXTURE",
+                         "observed_at":  "2026-12-10T07:15:10+00:00",
+                         "payload_json":  "{\"available_sen\": 1000000}",
+                         "payload_hash":  "485af21250ce4040653d5345805c5f9d77bd8f9393f44d731af6e12ba0f1690b",
+                         "error":  null
+                     }
+                 ],
+    "decisions":  [
+                      {
+                          "decision_id":  "84560bf85b1c4437a9e7f9c3b5f10a90",
+                          "case_id":  "E360-001",
+                          "revision":  4,
+                          "actor":  "Demo operations manager",
+                          "outcome":  "APPROVED_SIMULATED",
+                          "reason":  "All current readiness checks passed.",
+                          "decided_at":  "2026-12-10T07:15:13+00:00",
+                          "idempotency_key":  "4fc8fa03-8069-4a6a-9fd8-57a42113a63e"
+                      }
+                  ],
+    "audit_events":  [
+                         {
+                             "event_id":  "6904ff7bbfa341548706755b0f0b114c",
+                             "case_id":  "E360-001",
+                             "revision":  4,
+                             "actor":  "Demo operations manager",
+                             "action":  "APPROVED_SIMULATED",
+                             "event_at":  "2026-12-10T07:15:13+00:00",
+                             "detail_json":  "{\"reason\": \"All current readiness checks passed.\", \"simulated\": true}"
+                         },
+                         {
+                             "event_id":  "9ffab5c775d246318fee063c9d9266fa",
+                             "case_id":  "E360-001",
+                             "revision":  4,
+                             "actor":  "Demo contract reviewer",
+                             "action":  "CONTRACT_REVIEWED",
+                             "event_at":  "2026-12-10T07:15:13+00:00",
+                             "detail_json":  "{\"outcome\": \"PASS\", \"reason\": \"Synthetic contract and compliance checked.\"}"
+                         },
+                         {
+                             "event_id":  "5039dfb06a2c4b3a88a351192e5947c3",
+                             "case_id":  "E360-001",
+                             "revision":  4,
+                             "actor":  "Case operator",
+                             "action":  "ASSESSED",
+                             "event_at":  "2026-12-10T07:15:10+00:00",
+                             "detail_json":  "{\"sources\": [\"FIXTURE\", \"FIXTURE\", \"FIXTURE\", \"FIXTURE\"]}"
+                         },
+                         {
+                             "event_id":  "f084a5371d3440bda08188d6260addc7",
+                             "case_id":  "E360-001",
+                             "revision":  3,
+                             "actor":  "Case operator",
+                             "action":  "EDITED",
+                             "event_at":  "2026-12-10T07:15:09+00:00",
+                             "detail_json":  "{}"
+                         },
+                         {
+                             "event_id":  "96e0cc5f085f4a2eaddce699865cbeb5",
+                             "case_id":  "E360-001",
+                             "revision":  2,
+                             "actor":  "Case operator",
+                             "action":  "ASSESSED",
+                             "event_at":  "2026-12-10T07:15:09+00:00",
+                             "detail_json":  "{\"sources\": [\"FIXTURE\", \"FIXTURE\", \"FIXTURE\", \"FIXTURE\"]}"
+                         },
+                         {
+                             "event_id":  "3463754905f2444d93d607b3e77327ed",
+                             "case_id":  "E360-001",
+                             "revision":  1,
+                             "actor":  "Case operator",
+                             "action":  "CREATED",
+                             "event_at":  "2026-12-10T07:15:08+00:00",
+                             "detail_json":  "{}"
+                         }
+                     ]
+}

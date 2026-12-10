@@ -55,10 +55,16 @@ def save(case_id, fields, revision=None):
         return related(db, case)
 
 
-def assess(case_id, revision):
+def assess(case_id, revision, simulate_inventory_outage=False):
     with database() as db:
         case = current(db, case_id, revision)
+    if simulate_inventory_outage and case["mode"] != "FIXTURE":
+        raise Conflict("Use a practice case to simulate an inventory outage.")
     observations = integrations.collect(case)
+    if simulate_inventory_outage:
+        observations[1] = integrations.Observation(
+            "Supply Chain", "UNAVAILABLE", {}, error="Simulated inventory outage (practice only)"
+        )
     results = evaluate(case, observations)
     with database(write=True) as db:
         current(db, case_id, revision)

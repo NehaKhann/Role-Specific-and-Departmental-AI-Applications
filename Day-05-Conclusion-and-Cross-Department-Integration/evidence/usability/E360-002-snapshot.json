@@ -1,0 +1,172 @@
+{
+    "case":  {
+                 "case_id":  "E360-002",
+                 "revision":  3,
+                 "state":  "REJECTED",
+                 "sku":  "GLV-101",
+                 "quantity":  100,
+                 "order_sen":  1200000,
+                 "cost_sen":  800000,
+                 "mode":  "LIVE",
+                 "requested_date":  "2026-12-18",
+                 "contract_ref":  "DEMO-C-001",
+                 "required_staff":  3,
+                 "available_staff":  null,
+                 "scenario":  "baseline",
+                 "updated_at":  "2026-12-10T07:15:17+00:00"
+             },
+    "gates":  [
+                  {
+                      "gate_id":  "635aaf321353489fb155f225bb03f793",
+                      "case_id":  "E360-002",
+                      "revision":  3,
+                      "gate_name":  "Sales order",
+                      "result":  "PASS",
+                      "reason":  "Required order details recorded and validated in Enterprise360."
+                  },
+                  {
+                      "gate_id":  "51217576c44a4eb0a116e1337a295149",
+                      "case_id":  "E360-002",
+                      "revision":  3,
+                      "gate_name":  "Stock",
+                      "result":  "PASS",
+                      "reason":  "120 available / 100 required (units on hand)."
+                  },
+                  {
+                      "gate_id":  "d7cce99552f74f4b90496a165742fe19",
+                      "case_id":  "E360-002",
+                      "revision":  3,
+                      "gate_name":  "Staffing",
+                      "result":  "UNKNOWN",
+                      "reason":  "No case-specific people evidence."
+                  },
+                  {
+                      "gate_id":  "756785ee72354111850b1ab9687d8a59",
+                      "case_id":  "E360-002",
+                      "revision":  3,
+                      "gate_name":  "Budget",
+                      "result":  "FAIL",
+                      "reason":  "1,200 available / 800,000 required (MYR sen)."
+                  },
+                  {
+                      "gate_id":  "daafd4c98e294755a3d0bab3066a1c26",
+                      "case_id":  "E360-002",
+                      "revision":  3,
+                      "gate_name":  "Contract",
+                      "result":  "UNKNOWN",
+                      "reason":  "A human contract review is required for this revision."
+                  }
+              ],
+    "reviews":  [
+
+                ],
+    "evidence":  [
+                     {
+                         "evidence_id":  "dbd24f6f1e5f4d6eaa9bb71d0047985a",
+                         "case_id":  "E360-002",
+                         "revision":  3,
+                         "source":  "Sales",
+                         "endpoint":  "http://127.0.0.1:3103/api/integrations/sales",
+                         "mode":  "LIVE",
+                         "observed_at":  "2026-12-10T07:15:16+00:00",
+                         "payload_json":  "{\"account_count\": 12, \"context_only\": true, \"example\": {\"account_id\": \"C-301\", \"opportunity_id\": \"OP-201\", \"stage\": \"Discovery\"}, \"opportunity_count\": 12, \"stages\": {\"Discovery\": 2, \"Lost\": 2, \"Negotiation\": 2, \"Proposal\": 2, \"Qualified\": 2, \"Won\": 2}}",
+                         "payload_hash":  "069fe9ddb8f8d760d44522c92393af323f255b6004227937cb0c465af0bca395",
+                         "error":  null
+                     },
+                     {
+                         "evidence_id":  "6532022386eb4cecb5209e8e6a8b6b7e",
+                         "case_id":  "E360-002",
+                         "revision":  3,
+                         "source":  "Supply Chain",
+                         "endpoint":  "http://127.0.0.1:8101/inventory?search=GLV-101",
+                         "mode":  "LIVE",
+                         "observed_at":  "2026-12-10T07:15:16+00:00",
+                         "payload_json":  "{\"on_hand\": 120, \"sku\": \"GLV-101\"}",
+                         "payload_hash":  "98d8cb3caec6126080d09927a8021234d7ea20f9bedbcf87d074d1bf64140775",
+                         "error":  null
+                     },
+                     {
+                         "evidence_id":  "9a794db846fd46bc980862ea9a079f6c",
+                         "case_id":  "E360-002",
+                         "revision":  3,
+                         "source":  "Human Resources",
+                         "endpoint":  "http://127.0.0.1:3102/api/integrations/workforce?on=2026-12-18",
+                         "mode":  "LIVE",
+                         "observed_at":  "2026-12-10T07:15:16+00:00",
+                         "payload_json":  "{\"active_headcount\": 0, \"context_only\": true, \"date\": \"2026-12-18\", \"department\": \"Operations\", \"on_approved_leave\": 0, \"scope\": \"Aggregate headcount and approved leave. No case assignment or shift availability.\"}",
+                         "payload_hash":  "f3108dabac5f3a3d826ea4e3c52939e4a67c0cf8a457a0c0ef149e5e4f148933",
+                         "error":  null
+                     },
+                     {
+                         "evidence_id":  "f35cda8af6904e06ab3894360582a982",
+                         "case_id":  "E360-002",
+                         "revision":  3,
+                         "source":  "Finance, Legal and Compliance",
+                         "endpoint":  "http://127.0.0.1:8104/api/records?period=2026-12",
+                         "mode":  "LIVE",
+                         "observed_at":  "2026-12-10T07:15:16+00:00",
+                         "payload_json":  "{\"allocation_sen\": 5838965, \"available_sen\": 1200, \"contract_reference_matched\": false, \"currency\": \"MYR\", \"department\": \"Operations\", \"period\": \"2026-12\", \"posted_expense_sen\": 5837765}",
+                         "payload_hash":  "3778f80688393dbfeafc7deac1823733eb1781b48604518ae407eb71f14c8ac8",
+                         "error":  null
+                     }
+                 ],
+    "decisions":  [
+                      {
+                          "decision_id":  "4bcd8f28c8274db280a5584625dcb92e",
+                          "case_id":  "E360-002",
+                          "revision":  3,
+                          "actor":  "Demo operations manager",
+                          "outcome":  "REJECTED",
+                          "reason":  "Budget shortfall and no confirmed staff.",
+                          "decided_at":  "2026-12-10T07:15:17+00:00",
+                          "idempotency_key":  "6458e526-9dc2-4672-b89e-33cf522fc330"
+                      }
+                  ],
+    "audit_events":  [
+                         {
+                             "event_id":  "a02b932e7a044679b78fb61afc275080",
+                             "case_id":  "E360-002",
+                             "revision":  3,
+                             "actor":  "Demo operations manager",
+                             "action":  "REJECTED",
+                             "event_at":  "2026-12-10T07:15:17+00:00",
+                             "detail_json":  "{\"reason\": \"Budget shortfall and no confirmed staff.\", \"simulated\": true}"
+                         },
+                         {
+                             "event_id":  "4bf71a0fb4dd4ca78f29d85562902a6c",
+                             "case_id":  "E360-002",
+                             "revision":  3,
+                             "actor":  "Case operator",
+                             "action":  "ASSESSED",
+                             "event_at":  "2026-12-10T07:15:16+00:00",
+                             "detail_json":  "{\"sources\": [\"LIVE\", \"LIVE\", \"LIVE\", \"LIVE\"]}"
+                         },
+                         {
+                             "event_id":  "15134cf56a2a45b0b774929b6ff52ed7",
+                             "case_id":  "E360-002",
+                             "revision":  2,
+                             "actor":  "Demo legal reviewer",
+                             "action":  "CONTRACT_REVIEWED",
+                             "event_at":  "2026-12-10T07:15:16+00:00",
+                             "detail_json":  "{\"outcome\": \"PASS\", \"reason\": \"Synthetic contract reviewed; financial gates remain open.\"}"
+                         },
+                         {
+                             "event_id":  "92224a6619ce41e09f18f2352620953f",
+                             "case_id":  "E360-002",
+                             "revision":  2,
+                             "actor":  "Case operator",
+                             "action":  "ASSESSED",
+                             "event_at":  "2026-12-10T07:15:14+00:00",
+                             "detail_json":  "{\"sources\": [\"LIVE\", \"LIVE\", \"LIVE\", \"LIVE\"]}"
+                         },
+                         {
+                             "event_id":  "ce09bc193b0c483fb78f6c2d1ab207a3",
+                             "case_id":  "E360-002",
+                             "revision":  1,
+                             "actor":  "Case operator",
+                             "action":  "CREATED",
+                             "event_at":  "2026-12-10T07:15:14+00:00",
+                             "detail_json":  "{}"
+                         }
+                     ]
+}

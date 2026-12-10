@@ -1,0 +1,38 @@
+201|Enterprise360 AI|Follow a fictional customer order through four departments to a management decision.
+202|How an order becomes a management decision|Start with the business problem, see how the software connects the departments, then follow a verified order walkthrough.
+203|Can the warehouse supply the requested gloves?|SupplyChain IQ reports units recorded on hand. Managers use that figure to check fulfilment and inspect shortages.
+204|Who can staff the order?|TalentMatch reports workforce and leave context. A coordinator confirms the people assigned to this specific order.
+205|What do we know about the customer and sale?|Customer360 supplies synthetic prospect and pipeline context. The operator records the actual demo order in Enterprise360.
+206|Can Finance fund the order?|FinGuard reports the posted budget balance for the requested month. A reviewer separately clears the contract.
+208|Why customer orders stall between departments|Sales needs a reliable delivery commitment. When teams reply separately, missing facts and conflicting versions delay the decision.
+209|Who checks the order before management decides?|Each team owns a different fact about the order. Management decides after hearing from all five decision areas.
+210|The example order: 100 safety gloves|A fictional customer needs GLV-101 gloves. Revenue is MYR 12,000 and fulfilment costs MYR 8,000. The example below uses practice values.
+211|Before the hub: teams chase replies in separate inboxes|The manager must piece together stock, staffing, budget and contract information before promising delivery.
+212|Which information gaps must the hub close?|The hub keeps one version of the order, identifies missing facts and records why management decided.
+213|Where each department contributes to the order|The hub collects four read-only responses. Each department keeps its own records and the hub stores the evidence for this order.
+214|With the hub: gather evidence before deciding|The operator enters the order, checks supply and workforce, then sends the budget and contract to review. If a check fails, resolve it or reject.
+215|What needs to pass before approval?|Five checks answer whether the company can meet the order. A failed or unconfirmed check prevents approval.
+216|Who provides advice, review and approval?|Source teams provide facts, the software checks them, the assistant suggests an action, and people record the decision.
+217|How to measure whether decisions improve|In a future pilot, compare matched cases before and after using the hub. Fault checks completed in this release are separate from business benefits.
+219|How business needs become testable software|Trace four management needs to the code that supports them and the test that checks the behaviour.
+220|Why one application with separated responsibilities?|One deployable hub keeps local setup simple. Its interface, case rules, connections and storage are separated in code for testing.
+221|How business duties map to the software|Business assigns duties, applications share facts, data records the decision and technology runs the workflow.
+222|Who interacts with the hub and what leaves it?|People use the browser. The hub reads departmental facts, stores the order evidence locally and optionally asks Ollama for advice.
+223|How the website turns an entered order into a decision|The browser sends the order to the server. The server checks facts and uses one local database to save the outcome.
+224|Where each application responsibility lives|The browser collects inputs, the API validates them, application services coordinate checks, and the database preserves the result.
+225|Which tools run the website and why?|A browser, Python server and local database are enough for this prototype. Tests verify the workflow and AI remains optional.
+226|What each departmental API returns|An API is a defined way for one application to ask another for data. Each reply answers a bounded question about this order.
+227|How an external fact becomes decision evidence|The hub records where the fact came from, when it was read and which order revision it belongs to.
+228|How the database connects evidence to an order|Each order case can have several observations, checks, reviews, decisions and audit events. A case identifier ties them together.
+229|How the database keeps the decision consistent|A database transaction saves the decision, case status and audit entry together. If any write fails, it rolls back the group.
+230|What happens when the operator clicks Assess or Decide?|The browser sends a request, the hub records verified source facts, then a separate human decision request uses that revision.
+231|How the code handles different departmental replies|Adapters convert differing replies to usable facts, workflow services share approval rules and repositories manage saved records.
+232|How the assistant suggests a next action|The model reads the saved facts and selects an allowed action. The hub checks the citation and a human keeps decision authority.
+233|How edits and reassessment affect a decision|Each assessment creates a new version of the evidence. A reviewer must act on that version, and an older or repeated decision is refused.
+234|What the local security boundary protects|The browser and services run on this Windows machine. Read-only connections protect source records. Authenticated production roles are future work.
+235|What the hub does when a source fails|A missing response becomes an unavailable observation. A mandatory check stays unknown or failed, so management must reassess or reject.
+236|How the team built and tested the workflow|The work moved from business design and implementation to local browser evidence and GitHub checks. Python unittest ran the automated tests.
+237|Where the five applications run locally|The five websites and Ollama run independently on localhost. The hub uses four departmental data routes and its own case database.
+248|What the project demonstrates across six roles|The same order shows how stakeholder analysis, enterprise design, code, automation and grounded AI connect to inspectable evidence.
+249|What would change before production?|A future pilot would add authenticated roles, stronger source contracts and deployment controls, then measure reliability and decision quality.
+250|One order. One reviewable decision.|Four departments returned facts. A live case was held for budget and staffing, while a separate practice case passed human review.

@@ -13,6 +13,6 @@ The final PowerPoint uses native editable shapes, labels and connectors for the 
 | 228–230 | ERD, physical schema and assessment/decision sequence | Actual case, evidence, gate, review, decision and audit tables |
 | 231–235 | Code mapping, AI pipeline, case state, trust boundary and exceptions | Application implementation, live Ollama and controlled failure tests |
 | 236–237 | Development increments, toolchain and local deployment | Actual Windows, browser and service verification |
-| 238–244 | Command centre, creation, integrations, live blocker, finance, fixture and audit | [Browser and API evidence](FINAL_VERIFICATION_EVIDENCE.md) plus [canonical browser views](../evidence/panel/) |
+| 238–246 | Guided business walkthrough from Home to the decision and audit | [Ordered Chrome usability evidence](USABILITY_EVIDENCE.md) |
 | 245–247 | Test outcomes, verification methods and engineering challenges | Recorded regression output and final website verification |
 | 248–249 | Competency mapping and future architecture roadmap | Portfolio evidence and explicit future-state design |

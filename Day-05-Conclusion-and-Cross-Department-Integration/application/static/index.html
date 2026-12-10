@@ -1,20 +1,55 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Enterprise360 AI · Command Centre</title><link rel="stylesheet" href="/static/theme.css"><script defer src="/static/workspace.js"></script></head>
-<body><header><strong>Enterprise360 <span>AI</span></strong><nav><a href="#cases">Cases</a><a href="#integrations">Integrations</a><a href="/docs">API</a></nav></header>
-<main><section class="hero"><p class="tag">ENTERPRISE DECISION MANAGEMENT</p><h1>Order readiness command centre</h1><p>Review sales, stock, staffing, budget and contract evidence before recording a simulated decision.</p></section>
-<section id="metrics" class="metrics" aria-label="Case counts"></section><p id="message" role="status" aria-live="polite"></p>
-<section id="cases" class="panel"><h2>Business cases</h2><div id="case-list"></div><details><summary>Create synthetic case</summary><form id="case-form">
-<label>Case ID<input name="case_id" value="E360-001" required></label><label>Product code<input name="sku" value="GLV-101" required></label>
-<label>Units requested<input name="quantity" type="number" min="1" value="100" required></label><label>Order value (MYR)<input name="order" type="number" step=".01" min=".01" value="12000" required></label>
-<label>Estimated cost (MYR)<input name="cost" type="number" step=".01" min=".01" value="8000" required></label><label>Requested date<input name="requested_date" type="date" value="2026-12-18" required></label>
-<label>Contract reference<input name="contract_ref" value="DEMO-C-001" required></label><label>Staff required<input name="required_staff" type="number" min="1" value="3" required></label>
-<label>Staff availability confirmed for this case<input name="available_staff" type="number" min="0" placeholder="Optional"></label><label>Evidence mode<select name="mode"><option>FIXTURE</option><option>LIVE</option></select></label>
-<label>Fixture scenario<select name="scenario"><option value="baseline">Baseline</option><option value="stock_short">Insufficient stock</option><option value="budget_short">Insufficient budget</option><option value="staff_missing">Missing staffing</option></select></label>
-<div class="actions"><button>Save case</button><button id="new-case" type="button">New case</button></div></form></details></section>
-<section class="panel" id="integrations"><h2>Departmental integration centre</h2><p>Health checks measure reachability. Business evidence appears on assessed cases.</p><button id="probe">Check service health</button><div id="services"></div></section>
-<section class="panel" id="detail" hidden><h2 id="title"></h2><p id="case-info"></p><div class="actions"><button id="edit">Edit case</button><button id="assess">Collect and assess evidence</button><button id="summarise">Summarise evidence</button></div><p id="assistant"></p>
-<h3>Readiness checks</h3><div id="gates"></div><h3>Evidence</h3><div id="evidence"></div>
-<div class="columns"><form id="review"><h3>Human contract review</h3><label>Reviewer label<input name="actor" required></label><label>Review outcome<select name="outcome"><option value="PASS">Reviewed and cleared</option><option value="FAIL">Reviewed and failed</option></select></label><label>Review reason<textarea name="reason" required></textarea></label><button>Record contract review</button></form>
-<form id="decision"><h3>Management decision</h3><label>Manager label<input name="actor" required></label><label>Decision<select name="outcome"><option value="APPROVED_SIMULATED">Approve (simulation)</option><option value="REJECTED">Reject</option></select></label><label>Decision reason<textarea name="reason" required></textarea></label><button>Record decision</button></form></div>
-<h3>Audit history</h3><div id="audit"></div></section></main>
-<footer>Local demonstration · synthetic data · no external orders, payments or contracts</footer></body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Enterprise360 AI · Order decisions</title><link rel="stylesheet" href="/static/theme.css"><script defer src="/static/workspace.js"></script></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><a class="brand" href="#home"><span class="brand-icon" aria-hidden="true">E</span><span>Enterprise360 <b>AI</b><small>Operations workspace</small></span></a><span class="environment">Local demonstration · synthetic data</span></header>
+<div class="shell"><nav id="navigation" aria-label="Workspace">
+<a href="#home">Home</a><a href="#command">Command Centre</a><a href="#create">Create Business Case</a><a href="#scenarios">Business Scenarios</a><a href="#cases">Case Management</a><a href="#departments">Departmental Applications</a><a href="#workflow">Workflow Tracker</a><a href="#approvals">Approvals</a><a href="#assistant">AI Assistant</a><a href="#audit">Audit History</a><a href="#guide">User Guide</a>
+</nav>
+<main id="main" tabindex="-1">
+<p id="message" role="status" aria-live="polite" hidden></p>
+<section id="home" data-page>
+<div class="hero"><div><p class="tag">CROSS-DEPARTMENT ORDER DECISIONS</p><h1>Know whether an order is ready to fulfil.</h1><p>Enterprise360 AI brings sales context, stock, staffing, budget and contract review into one case. Operations managers and reviewers can spot gaps before making a commitment and record who decided, when and why.</p><div class="actions"><a class="button" href="#scenarios">Start a business scenario</a><a class="button secondary" href="#command">Open Command Centre</a></div></div>
+<div class="ecosystem" aria-label="Four source systems connect to Enterprise360 AI"><strong>Enterprise360 AI</strong><ol><li><b>Sales</b><span>Customer360 AI · pipeline context</span></li><li><b>Supply Chain</b><span>SupplyChain IQ · stock on hand</span></li><li><b>Human Resources</b><span>TalentMatch AI · workforce context</span></li><li><b>Finance, Legal &amp; Compliance</b><span>FinGuard AI · budget; human contract review</span></li></ol></div></div>
+<div class="intro-steps"><div><b>1 · Create an order case</b><p>Start with example data or enter a fictional order.</p></div><div><b>2 · Check readiness</b><p>See the sources, unresolved checks and next actions.</p></div><div><b>3 · Record a decision</b><p>Human reviewers clear the contract and record a simulated approval or rejection.</p></div></div>
+</section>
+<section id="command" data-page hidden><p class="tag">OVERVIEW</p><h1>Command Centre</h1><p>See what needs attention, what is ready for review and which simulated decisions have been recorded.</p><div id="metrics" class="metrics" aria-label="Case counts"></div><a href="#cases" class="button">Open Case Management</a></section>
+<section id="scenarios" data-page hidden><p class="tag">GUIDED PRACTICE</p><h1>Business Scenarios</h1><p>Choose an outcome to explore. Live cases query the four running departmental applications. Practice cases use explicit examples.</p><div id="scenario-list" class="scenario-list"></div></section>
+<section id="create" data-page hidden><p class="tag">STEP 1 · ORDER DETAILS</p><h1 id="form-title">Create Business Case</h1><p id="form-note">Enter a fictional order. A case reference is assigned automatically when you save.</p>
+<button id="load-example" type="button" class="secondary">Load example data</button>
+<form id="case-form" class="panel">
+<label>Product code<input name="sku" placeholder="GLV-101" maxlength="80" required><small>Use GLV-101 for safety gloves.</small></label>
+<label>Units requested<input name="quantity" type="number" min="1" required></label>
+<label>Order revenue (MYR)<input name="order" type="number" step=".01" min=".01" required><small>What the customer would pay.</small></label>
+<label>Estimated fulfilment cost (MYR)<input name="cost" type="number" step=".01" min=".01" required><small>Compared with available budget.</small></label>
+<label>Requested delivery date<input name="requested_date" type="date" required></label>
+<label>Fictional contract reference<input name="contract_ref" maxlength="80" required></label>
+<label>Staff required<input name="required_staff" type="number" min="1" required></label>
+<label>Staff confirmed for this order<input name="available_staff" type="number" min="0" placeholder="Leave blank if unconfirmed"><small>Enter a count only after human confirmation.</small></label>
+<label>Evidence mode<select name="mode"><option value="FIXTURE">Practice · example data</option><option value="LIVE">Live · departmental applications</option></select></label>
+<label id="scenario-field">Practice scenario<select name="scenario"><option value="baseline">Standard practice case</option><option value="stock_short">Insufficient inventory</option><option value="budget_short">Insufficient budget</option><option value="staff_missing">Missing workforce confirmation</option></select></label>
+<div class="actions form-actions"><button id="save" type="submit">Save business case</button><button id="new-case" type="button" class="secondary">Clear form</button></div></form></section>
+<section id="cases" data-page hidden><p class="tag">ORDER REGISTER</p><h1>Case Management</h1><p>Open a case by its purpose and current decision status.</p><div id="case-list" class="scenario-list"></div><a href="#create" class="button">Create a business case</a></section>
+<section id="departments" data-page hidden><p class="tag">SOURCE SYSTEMS</p><h1>Departmental Applications</h1><div class="panel source-links">
+<a href="http://127.0.0.1:3103/" target="_blank" rel="noopener">Customer360 AI <small>Sales pipeline and account context</small></a>
+<a href="http://127.0.0.1:3100/" target="_blank" rel="noopener">SupplyChain IQ <small>Item availability and fulfilment</small></a>
+<a href="http://127.0.0.1:3102/login" target="_blank" rel="noopener">TalentMatch AI <small>Headcount and approved leave</small></a>
+<a href="http://127.0.0.1:3104/" target="_blank" rel="noopener">FinGuard AI <small>Available budget and contract context</small></a></div>
+<p>Reachability tells you whether an application responded. Open an assessed case to see the business evidence returned for that particular order.</p><button id="probe">Check application availability</button><div id="services"></div></section>
+<section id="workflow" data-page hidden><p class="tag">ACTIVE CASE · ORDER READINESS</p><h1>Workflow Tracker</h1><p id="workflow-empty">Open a case from Case Management or create a new one to see its steps.</p>
+<div id="detail" hidden><h2 id="title"></h2><p id="case-info"></p><div class="next-step"><strong id="next-action"></strong><p id="next-detail"></p><div class="actions"><button id="assess">Assess readiness</button><button id="simulate-outage" class="secondary" hidden>Assess with practice outage</button><button id="edit" class="secondary">Edit case or confirm staffing</button><a href="#approvals" class="button secondary">Open approvals</a></div></div>
+<ol id="tracker" class="tracker"></ol><div class="columns"><section class="panel"><h3>Readiness checks</h3><div id="gates"></div></section><section class="panel"><h3>Departmental evidence</h3><div id="evidence"></div></section></div></div><a class="button secondary" href="#cases">Choose a case</a></section>
+<section id="approvals" data-page hidden><p class="tag">HUMAN DECISION</p><h1>Approvals</h1><p data-case-context>Choose a case first.</p>
+<div class="columns"><form id="review" class="panel"><h2>Contract and compliance review</h2><p id="review-help"></p><label>Reviewer name or label<input name="actor" maxlength="80" required></label><label>Review outcome<select name="outcome"><option value="PASS">Reviewed and cleared</option><option value="FAIL">Reviewed and failed</option></select></label><label>Reason<textarea name="reason" maxlength="500" required></textarea></label><button>Record contract review</button></form>
+<form id="decision" class="panel"><h2>Management decision</h2><p id="decision-help"></p><label>Manager name or label<input name="actor" maxlength="80" required></label><label>Decision<select name="outcome"><option value="APPROVED_SIMULATED">Approve (simulation)</option><option value="REJECTED">Reject</option></select></label><label>Reason<textarea name="reason" maxlength="500" required></textarea></label><button>Record decision</button></form></div><a class="button secondary" href="#cases">Choose a case</a> <a class="button secondary" href="#audit">View final report and audit</a></section>
+<section id="assistant" data-page hidden><p class="tag">EVIDENCE-BASED GUIDANCE</p><h1>AI Assistant</h1><p data-case-context>Choose a case first.</p><section class="panel"><h2>What should I do next?</h2><p>Ask for a next action based on the current case evidence. The response explains unresolved checks and names the source evidence. A human still records the decision.</p><button id="summarise" disabled>Summarise evidence</button><div id="assistant-result" aria-live="polite"></div></section><a class="button secondary" href="#cases">Choose a case</a></section>
+<section id="audit" data-page hidden><p class="tag">DECISION RECORD</p><h1>Case report and audit history</h1><p data-case-context>Choose a case first.</p><section class="panel"><h2>Final report</h2><div id="report"></div></section><section class="panel"><h2>Chronological audit history</h2><ol id="audit-list" class="tracker"></ol></section><a class="button secondary" href="#cases">Choose a case</a></section>
+<section id="guide" data-page hidden><p class="tag">GETTING STARTED</p><h1>User Guide</h1><ol class="guide">
+<li><a href="#scenarios">Choose a business scenario</a> to load a working example, or <a href="#create">create a case</a> with a fictional product and contract.</li>
+<li>Save the order, then select <b>Assess readiness</b>. Read the five checks and expand each department’s evidence for details.</li>
+<li>Use <b>Edit case or confirm staffing</b> to enter an authorised staff count, then reassess before review.</li>
+<li>Open the <a href="#assistant">AI Assistant</a> for a next action. Ollama and the deterministic fallback are labelled.</li>
+<li>In <a href="#approvals">Approvals</a>, record contract review, then approve only if every check passes. Reject with a reason when a case cannot proceed.</li>
+<li>Open <a href="#audit">Audit History</a> to see the final result, checks and decision reason.</li>
+</ol><p><b>Pass</b> means the check is satisfied. <b>Fail</b> means the evidence falls short. <b>Unknown</b> means there is insufficient evidence for approval.</p><a href="/docs">Technical API documentation</a></section>
+</main></div><footer>Enterprise360 AI · Local demonstration · approvals do not execute external orders, payments or contracts.</footer></body></html>

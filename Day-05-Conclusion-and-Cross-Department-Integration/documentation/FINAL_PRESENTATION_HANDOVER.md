@@ -1,21 +1,22 @@
-# Day 5 final presentation handover
+# Final Enterprise360 AI usability and presentation handover
 
-The redesigned Enterprise360 AI presentation uses the portfolio’s graphite, ivory, copper and accent-green theme. It includes 50 editable PowerPoint slides, numbered 201–250, and an equivalent 50-page PowerPoint-exported PDF. The audience dividers remain on 207 and 218. Native shapes and connectors carry the diagrams, swimlanes, comparison graphics and data relationships. Website images are genuine browser captures and remain raster images.
+[Enterprise360 AI](http://127.0.0.1:3105/) opens to a business introduction, four-department integration map and links to the Command Centre and guided Business Scenarios. All 11 destinations open working application views. The seven scenarios load example inputs into the actual case form. The practice outage deliberately withholds stock evidence for that assessment. It is labelled as a simulation and cannot be used on a live case.
 
-- [Final PowerPoint](../presentation/output/Day_05_Enterprise360_AI.pptx)
-- [Matching PDF](../presentation/output/Day_05_Enterprise360_AI.pdf)
-- [Speaker notes](SPEAKER_NOTES.md)
-- [Diagram-to-slide mapping](DIAGRAM_MAPPING.md)
-- [Selectable demo inputs and model prompt](LIVE_DEMO_PROMPTS.md)
-- [Final slide-by-slide QA](SLIDE_QUALITY_REVIEW.md)
-- [Actual website and integration verification](FINAL_WEBSITE_VERIFICATION.md)
+## Verified journeys
 
-## Evidence distinctions
+The acceptance run used its own database. **E360-001** in that database was the successful practice case. A human recorded four staff, reassessed, obtained Ollama guidance, completed the contract review and recorded a simulated approval. **E360-002** was the separate live order. All four sources returned business evidence over HTTP. Stock passed with 120 gloves for 100 requested. Staffing stayed unconfirmed and FinGuard returned MYR 12 against MYR 8,000 required. Contract review did not clear those blockers. Reassessment and simulated rejection were verified. Both decisions persisted after restarting the isolated server.
 
-All five websites returned HTTP 200. All four departmental business-data adapters returned synthetic facts over real HTTP. Canonical E360-004 remained blocked with staffing unknown and MYR 12 available against an MYR 8,000 cost. Canonical E360-001 is the separately approved fixture. The isolated approval screenshot on slide 243 shows E360-003 and is identified as such. Qwen 2.5 3B returned a cited allowed action. The rules and human reviewers retain decision authority.
+The existing canonical walkthrough database on port 3105 was preserved. Its approved fixture is E360-001, and its previously recorded live case is E360-004. Reference numbers are local to each database.
 
-Ten Enterprise360 tests passed. TalentMatch had four passes and one optional model test skipped. Customer360 had three passes and one optional model test skipped. Chrome and restart verification were completed. This presentation work reused those results and captured two canonical case views without changing records. Application code and the other four presentations were preserved.
+The 12-test automated suite passed. Chrome verified all navigation destinations, both complete workflows, evidence-backed Ollama guidance, input validation, disabled approval, the practice outage and a 390-pixel mobile viewport. Reassessment disables competing write actions until the new revision returns. The website uses the established read-only departmental connectors.
 
-## Reproduce the presentation
+## Deliverables
 
-The native PowerPoint generator and editable text source are under `presentation/source`. The baseline is the immediately preceding Day 5 deck available in repository history at commit `477c996`. Run the generator with the Day 5 directory, a scratch output directory and the baseline PPTX. It uses python-pptx and Pillow and reads the original departmental evidence. Export the reviewed PowerPoint from desktop PowerPoint for the PDF.
+- [Editable Day 5 PowerPoint](../presentation/output/Day_05_Enterprise360_AI.pptx) and [matching PDF](../presentation/output/Day_05_Enterprise360_AI.pdf)
+- [Business user guide with copyable inputs](ENTERPRISE360_USER_GUIDE.md)
+- [Ordered genuine Chrome capture manifest](USABILITY_EVIDENCE.md) and [verification report](USABILITY_VERIFICATION.md)
+- [Speaker notes](SPEAKER_NOTES.md), [first-time reader review](SLIDE_QUALITY_REVIEW.md) and [diagram mapping](DIAGRAM_MAPPING.md)
+
+The deck retains 50 slides, numbered 201–250, with dividers on 207 and 218. Slides 238–247 show the updated navigation, scenario inputs, evidence review, cited advice, human decisions and audit. The earlier slides were reviewed and clarified using business questions and plain-language explanations. The editable exhibits and source diagrams remain available. The previous release is preserved in Git history.
+
+To regenerate the usability walkthrough slides, run `presentation/source/update_usability_deck.py` with the Day 5 directory, staging directory containing the ordered browser captures under `evidence/`, and the baseline deck from commit `af6632f`. Export the resulting editable PowerPoint from desktop PowerPoint.

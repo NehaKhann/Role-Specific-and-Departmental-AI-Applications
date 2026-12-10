@@ -28,11 +28,12 @@ Fixture mode does not require services. For live assessment start each source in
 
 ## Verification and deliverables
 
-Install `requirements-test.txt` in the Day 5 environment for the automated tests. Run `python -m unittest discover -s tests -v`. With a fresh hub database and Chromium, run `node tests/browser.mjs "C:/Program Files/Google/Chrome/Application/chrome.exe" evidence-local`. This smoke test creates E360-001 in the running hub and expects a blank fixture namespace.
+Install `requirements-test.txt` in the Day 5 environment for the automated tests. Run `python -m unittest discover -s tests -v`. For fresh-database Chrome acceptance and the two journeys, see the [usability verification](documentation/USABILITY_VERIFICATION.md).
 
 - [Final website verification](documentation/FINAL_WEBSITE_VERIFICATION.md)
 - [Final presentation handover](documentation/FINAL_PRESENTATION_HANDOVER.md)
 - [Phase 2 handover](documentation/PHASE_02_HANDOVER.md)
+- [Business user guide](documentation/ENTERPRISE360_USER_GUIDE.md)
 - [Walkthrough](documentation/USER_WALKTHROUGH.md)
 - [Synthetic inputs and AI prompt](documentation/LIVE_DEMO_PROMPTS.md)
 - [Implemented architecture, API and database](documentation/IMPLEMENTED_ARCHITECTURE.md)

@@ -93,6 +93,21 @@ class WorkflowTest(unittest.TestCase):
             snap = self.assess()
         self.assertTrue(all(item["mode"] == "UNAVAILABLE" for item in snap["evidence"]))
 
+    def test_practice_outage_blocks_approval_without_touching_sources(self):
+        self.create()
+        with patch.object(integrations, "request_json") as http:
+            snap = self.action("assess", rev=1, simulate_inventory_outage=True).json()
+            http.assert_not_called()
+        stock = next(item for item in snap["evidence"] if item["source"] == "Supply Chain")
+        self.assertEqual(stock["mode"], "UNAVAILABLE")
+        self.assertIn("practice only", stock["error"])
+        self.assertEqual(next(g["result"] for g in snap["gates"] if g["gate_name"] == "Stock"), "UNKNOWN")
+        self.assertEqual(self.decide().status_code, 409)
+
+    def test_live_cannot_simulate_source_outage(self):
+        self.create(mode="LIVE")
+        self.assertEqual(self.action("assess", rev=1, simulate_inventory_outage=True).status_code, 409)
+
     def test_assistant_fallback_no_external_writes(self):
         with patch.object(integrations, "request_json") as http:
             self.create()

@@ -1,0 +1,136 @@
+{
+    "case":  {
+                 "case_id":  "E360-003",
+                 "revision":  2,
+                 "state":  "NEEDS_REVIEW",
+                 "sku":  "GLV-101",
+                 "quantity":  100,
+                 "order_sen":  1200000,
+                 "cost_sen":  800000,
+                 "mode":  "FIXTURE",
+                 "requested_date":  "2026-12-18",
+                 "contract_ref":  "DEMO-C-001",
+                 "required_staff":  3,
+                 "available_staff":  null,
+                 "scenario":  "baseline",
+                 "updated_at":  "2026-12-10T07:15:18+00:00"
+             },
+    "gates":  [
+                  {
+                      "gate_id":  "d38426823ff54147930e9bf4fa232f8e",
+                      "case_id":  "E360-003",
+                      "revision":  2,
+                      "gate_name":  "Sales order",
+                      "result":  "PASS",
+                      "reason":  "Required order details recorded and validated in Enterprise360."
+                  },
+                  {
+                      "gate_id":  "259bddd36a7d44ffbd3d2407df378b9b",
+                      "case_id":  "E360-003",
+                      "revision":  2,
+                      "gate_name":  "Stock",
+                      "result":  "UNKNOWN",
+                      "reason":  "No case-specific units on hand evidence."
+                  },
+                  {
+                      "gate_id":  "df79e9f2d37f4eeb8d2b3c665fafe652",
+                      "case_id":  "E360-003",
+                      "revision":  2,
+                      "gate_name":  "Staffing",
+                      "result":  "PASS",
+                      "reason":  "4 available / 3 required (people)."
+                  },
+                  {
+                      "gate_id":  "b145bcfa466341d688b118fe0a9708e6",
+                      "case_id":  "E360-003",
+                      "revision":  2,
+                      "gate_name":  "Budget",
+                      "result":  "PASS",
+                      "reason":  "1,000,000 available / 800,000 required (MYR sen)."
+                  },
+                  {
+                      "gate_id":  "c9c5fbf701f840a98da92a01b7704d74",
+                      "case_id":  "E360-003",
+                      "revision":  2,
+                      "gate_name":  "Contract",
+                      "result":  "UNKNOWN",
+                      "reason":  "A human contract review is required for this revision."
+                  }
+              ],
+    "reviews":  [
+
+                ],
+    "evidence":  [
+                     {
+                         "evidence_id":  "a6af4a18b20e45a5a643c02a26ceb211",
+                         "case_id":  "E360-003",
+                         "revision":  2,
+                         "source":  "Sales",
+                         "endpoint":  null,
+                         "mode":  "FIXTURE",
+                         "observed_at":  "2026-12-10T07:15:18+00:00",
+                         "payload_json":  "{\"scope\": \"Synthetic order entered in hub\"}",
+                         "payload_hash":  "324e1c9c1c48e6076d553c36bdc0c5468e8068c42c7cfca39c46e5e0c0fd848f",
+                         "error":  null
+                     },
+                     {
+                         "evidence_id":  "8ecb8198012b400aa1bcdc48e70a31ad",
+                         "case_id":  "E360-003",
+                         "revision":  2,
+                         "source":  "Supply Chain",
+                         "endpoint":  null,
+                         "mode":  "UNAVAILABLE",
+                         "observed_at":  "2026-12-10T07:15:18+00:00",
+                         "payload_json":  "{}",
+                         "payload_hash":  "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                         "error":  "Simulated inventory outage (practice only)"
+                     },
+                     {
+                         "evidence_id":  "709b31aba4e9453b976db7b93f2ceb65",
+                         "case_id":  "E360-003",
+                         "revision":  2,
+                         "source":  "Human Resources",
+                         "endpoint":  null,
+                         "mode":  "FIXTURE",
+                         "observed_at":  "2026-12-10T07:15:18+00:00",
+                         "payload_json":  "{\"available_staff\": 4}",
+                         "payload_hash":  "53a8e8ddc5a27a2452137169331bfa6f3dfcca35dfe64e93159742401e4e8f08",
+                         "error":  null
+                     },
+                     {
+                         "evidence_id":  "55bbc1b0fad74c2991f3348bd24fc2e8",
+                         "case_id":  "E360-003",
+                         "revision":  2,
+                         "source":  "Finance, Legal and Compliance",
+                         "endpoint":  null,
+                         "mode":  "FIXTURE",
+                         "observed_at":  "2026-12-10T07:15:18+00:00",
+                         "payload_json":  "{\"available_sen\": 1000000}",
+                         "payload_hash":  "485af21250ce4040653d5345805c5f9d77bd8f9393f44d731af6e12ba0f1690b",
+                         "error":  null
+                     }
+                 ],
+    "decisions":  [
+
+                  ],
+    "audit_events":  [
+                         {
+                             "event_id":  "e21a09b43a1941b4a8dbbbf66c46b7f6",
+                             "case_id":  "E360-003",
+                             "revision":  2,
+                             "actor":  "Case operator",
+                             "action":  "ASSESSED",
+                             "event_at":  "2026-12-10T07:15:18+00:00",
+                             "detail_json":  "{\"sources\": [\"FIXTURE\", \"UNAVAILABLE\", \"FIXTURE\", \"FIXTURE\"]}"
+                         },
+                         {
+                             "event_id":  "4a6ae2d836d74ebc82a8b2e77fad277f",
+                             "case_id":  "E360-003",
+                             "revision":  1,
+                             "actor":  "Case operator",
+                             "action":  "CREATED",
+                             "event_at":  "2026-12-10T07:15:17+00:00",
+                             "detail_json":  "{}"
+                         }
+                     ]
+}

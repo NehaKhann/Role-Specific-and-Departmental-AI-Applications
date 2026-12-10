@@ -55,6 +55,10 @@ class Revision(BaseModel):
     revision: PositiveCount
 
 
+class Assessment(Revision):
+    simulate_inventory_outage: bool = False
+
+
 class Edit(CaseFields, Revision):
     pass
 
@@ -113,8 +117,8 @@ def edit(case_id: CaseID, payload: Edit):
 
 
 @app.post("/api/cases/{case_id}/assess")
-def assess(case_id: CaseID, payload: Revision):
-    return service.assess(case_id, payload.revision)
+def assess(case_id: CaseID, payload: Assessment):
+    return service.assess(case_id, payload.revision, payload.simulate_inventory_outage)
 
 
 @app.post("/api/cases/{case_id}/reviews")
