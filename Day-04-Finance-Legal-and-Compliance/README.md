@@ -10,6 +10,11 @@ Day 04 of the departmental AI portfolio covers invoice processing, contract revi
 
 - [Prophet forecasting notebook](notebooks/FinGuard_AI_Financial_Forecasting.ipynb) | [Open in Colab (private GitHub access required)](https://colab.research.google.com/github/NehaKhann/Role-Specific-and-Departmental-AI-Applications/blob/main/Day-04-Finance-Legal-and-Compliance/notebooks/FinGuard_AI_Financial_Forecasting.ipynb) | [Experiment and manual upload instructions](documentation/commercial-ai-tools/03-prophet/README.md)
 
+- [Final implementation handover](documentation/FINAL_HANDOVER.md)
+- [Evidence manifest](documentation/commercial-ai-tools/EVIDENCE_MANIFEST.md) and [copy-ready live prompts](documentation/LIVE_DEMO_PROMPTS.md)
+- [PyOD notebook with saved outputs](notebooks/FinGuard_AI_Financial_Anomaly_Detection.ipynb)
+- [Implemented architecture, ERD and decision diagrams](documentation/DAY_04_ARCHITECTURE.md)
+
 ## Windows startup
 
 Run from the Day 04 folder in PowerShell. Use Python 3.12 and an Ollama instance with the Qwen 2.5 3B model already available. Setup installs the explicitly pinned local dependency set from your configured package index when you choose to run it.

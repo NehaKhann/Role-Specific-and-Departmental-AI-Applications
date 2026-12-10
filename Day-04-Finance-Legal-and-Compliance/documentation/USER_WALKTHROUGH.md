@@ -18,3 +18,7 @@ Start the services from the [Day 4 README](../README.md). All financial values a
 | [Finance assistant](screenshots/assistant.png) | Ask “What does policy P01 say about invoice approval?” Inspect the cited rule and configured amount. The system may display the source without generated text if a valid citation is unavailable. Ask an unrelated question to see abstention. The assistant has no record-write operations. |
 
 For the connected contract workflow, escalate the supplier agreement's unlimited-liability finding, open the resulting case under Compliance and resolve it with a note. Check the audit history and reload after a restart to verify persistence. For the invoice workflow, compare the Operations budget and posted expense before and after approval.
+
+## Independent experiments and demonstration inputs
+
+The five tool exercises use separate records from this local website. The [copy-ready input scripts](LIVE_DEMO_PROMPTS.md) document the scenarios and [the evidence manifest](commercial-ai-tools/EVIDENCE_MANIFEST.md) maps them to slides. To follow the implemented approval, accounting and compliance paths, see the [database and workflow diagrams](DAY_04_ARCHITECTURE.md).

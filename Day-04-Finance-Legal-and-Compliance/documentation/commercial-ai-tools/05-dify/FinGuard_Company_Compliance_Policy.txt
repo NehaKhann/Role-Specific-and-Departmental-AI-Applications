@@ -1,0 +1,13 @@
+FINGUARD AI — INTERNAL FINANCIAL COMPLIANCE POLICY
+Company: Meridian Retail Example Sdn Bhd
+Document Version: 1.0
+Purpose: Synthetic demonstration of internal compliance monitoring.
+POL-001 — Supplier Payment Approval: Supplier payments exceeding RM10,000 require finance manager approval before payment.
+POL-002 — Employee Expense Claims: Expense claims exceeding RM500 require a valid receipt and department manager approval.
+POL-003 — Supplier Verification: All suppliers must complete registration and verification before receiving payments.
+POL-004 — Contract Approval: Contracts exceeding RM50,000 require legal department review before signing.
+POL-005 — Duplicate Invoice Prevention: Suspected duplicate invoices must be placed on hold and investigated before payment.
+POL-006 — Compliance Escalation: Any identified policy violation must be referred to a compliance officer for investigation.
+POL-007 — Insufficient Information: If required approval or verification information is missing, the transaction must be referred for further review.
+POL-008 — Human Oversight: AI-generated compliance assessments are advisory. Final approval remains the responsibility of authorised personnel.
+Disclaimer: Fictional internal policies, not actual legal or regulatory requirements.

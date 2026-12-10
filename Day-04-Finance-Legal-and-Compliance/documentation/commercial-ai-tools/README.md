@@ -42,3 +42,9 @@ Screenshots are genuine crops. The PO, original invoice and CSV omit contact or 
 ## Prophet
 
 The standalone Prophet evaluation, forecast and crisis simulation are documented with the [original Colab notebook and eight captures](03-prophet/README.md).
+
+## PyOD and Dify
+
+- [PyOD notebook results and captures](04-pyod/README.md)
+- [Dify policy, configuration, prompts and captures](05-dify/README.md)
+- [File-by-file evidence manifest](EVIDENCE_MANIFEST.md)

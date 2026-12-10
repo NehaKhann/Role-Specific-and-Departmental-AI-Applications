@@ -1,0 +1,18 @@
+MISSED ANOMALIES — ROOT CAUSE INVESTIGATION
+Model anomaly threshold: -0.0
+
+               Transaction Amount  Transactions in 24 Hours Transaction Time  \
+Transaction ID
+TEST-TX094              RM 500.00                        25         12:00 PM
+TEST-TX095              RM 450.00                        30          3:00 PM
+TEST-TX096              RM 600.00                        20         10:00 AM
+TEST-TX097              RM 480.00                         2          3:00 AM
+TEST-TX098              RM 550.00                         3          2:00 AM
+
+                Anomaly Score
+Transaction ID
+TEST-TX094            -0.0925
+TEST-TX095            -0.0968
+TEST-TX096            -0.0749
+TEST-TX097            -0.0827
+TEST-TX098            -0.0711

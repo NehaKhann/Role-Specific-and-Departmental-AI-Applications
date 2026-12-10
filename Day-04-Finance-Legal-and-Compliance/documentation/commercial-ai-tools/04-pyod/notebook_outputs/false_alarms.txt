@@ -1,0 +1,15 @@
+FALSE ALARM INVESTIGATION REPORT
+Total false alarms: 3
+Model anomaly threshold: -0.0
+
+               Transaction Amount  Transactions in 24 Hours Transaction Time  \
+Transaction ID
+TEST-TX046              RM 240.04                         1          5:00 PM
+TEST-TX071              RM 223.82                         1          8:00 AM
+TEST-TX075              RM 805.19                         1          5:00 PM
+
+                Anomaly Score Actual Status System Prediction
+Transaction ID
+TEST-TX046             0.0097        Normal   Review Required
+TEST-TX071             0.0454        Normal   Review Required
+TEST-TX075             0.0065        Normal   Review Required

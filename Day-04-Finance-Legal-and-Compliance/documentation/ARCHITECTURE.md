@@ -2,6 +2,8 @@
 
 ## Data flow and access
 
+See the [final architecture diagrams](DAY_04_ARCHITECTURE.md) for the ERD, process and sequence views.
+
 ```mermaid
 flowchart LR
   B[Browser terminal 3104] --> F[FastAPI 8104]
@@ -54,4 +56,4 @@ See the [executed test evidence](TEST_EVIDENCE.json).
 
 [Ollama local API](https://docs.ollama.com/api/introduction) · [FastAPI](https://fastapi.tiangolo.com/) · [Windows OCR](https://learn.microsoft.com/en-us/uwp/api/windows.media.ocr.ocrengine) · [Isolation Forest](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.IsolationForest.html)
 
-[Nanonets Trail](https://trail.nanonets.com/) and [GO Review](https://go.law/review/) were exercised in independent workspaces. [Evidence and limitations](commercial-ai-tools/README.md). [The Prophet Colab run](commercial-ai-tools/03-prophet/README.md) is also complete. [PyOD](https://pyod.readthedocs.io/en/latest/) and [Dify](https://docs.dify.ai/en/home) remain pending. None of these external tools are integrated into FinGuard.
+[Nanonets Trail](https://trail.nanonets.com/) and [GO Review](https://go.law/review/) were exercised in independent workspaces. [Evidence and limitations](commercial-ai-tools/README.md). [The Prophet Colab run](commercial-ai-tools/03-prophet/README.md) is also complete. [PyOD](https://pyod.readthedocs.io/en/latest/) and [Dify](https://docs.dify.ai/en/home) are now documented as standalone experiments. None of these external tools are integrated into FinGuard.

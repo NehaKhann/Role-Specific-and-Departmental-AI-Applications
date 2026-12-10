@@ -250,7 +250,10 @@ def main():
     from prophet_slides import apply as add_prophet_evidence
     add_prophet_evidence(deck, BASE/"documentation/commercial-ai-tools/03-prophet",
                          BASE/"notebooks/FinGuard_AI_Financial_Forecasting.ipynb")
-    for folio in range(168,174):
+    from final_evidence import apply as add_final_evidence
+    add_final_evidence(deck, BASE/"documentation/commercial-ai-tools",
+                       "Final batch retest: 3 unit tests and HTTP integration passed, including a restart and single posting. Chromium checked all 12 workspaces at desktop and 390 px. Local Ollama provided the contract and policy responses and expense categorisation. Windows OCR remained blocked.")
+    for folio in (*range(168,178), 181, 184, 198, 199):
         slide=deck.slides[folio-151]
         notes[folio-151]=f"## {folio} {slide.shapes[2].text}\n\n{slide.notes_slide.notes_text_frame.text}\n"
     deck.save(OUT/"Day_04_FinGuard_AI.pptx")

@@ -1,0 +1,14 @@
+MISSED ANOMALY — HYBRID SYSTEM INVESTIGATION
+Model anomaly threshold: -0.0
+
+               Transaction Amount  Transactions in 24 Hours Transaction Time  \
+Transaction ID
+FRESH-TX096             RM 650.00                        12          4:00 PM
+
+                Anomaly Score Frequency Rule      Time Rule Actual Status  \
+Transaction ID
+FRESH-TX096           -0.0487  Not Triggered  Not Triggered       Anomaly
+
+               System Prediction
+Transaction ID
+FRESH-TX096               Normal

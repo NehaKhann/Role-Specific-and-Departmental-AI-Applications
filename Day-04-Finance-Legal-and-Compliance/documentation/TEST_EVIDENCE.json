@@ -831,7 +831,7 @@
   "live": {
     "contract": {
       "engine": "Ollama",
-      "answer": "[6] One potential issue in the Supplier Framework Agreement is that the automatic renewal clause (Article 3) does not include a provision for the buyer to terminate the agreement before the automatic renewal period. This could create a situation where the buyer might be locked into the agreement for an extended period without the ability to end it early, which could be an obligation or issue for the buyer.",
+      "answer": "[6] One potential issue in the Supplier Framework Agreement is that the automatic renewal clause (Article 3) does not include a provision for the buyer to terminate the agreement before the renewal period. This could lead to a situation where the buyer is locked into the agreement for an extended period without the option to end it early, which might not be in the buyer's best interest.",
       "sources": {
         "6": "3. The service automatically renews annually unless notice is given 60 days before expiry."
       }

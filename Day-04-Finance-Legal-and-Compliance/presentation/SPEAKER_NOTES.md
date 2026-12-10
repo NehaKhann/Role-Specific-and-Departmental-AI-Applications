@@ -113,6 +113,7 @@ The model can explain a source. The rule engine and human decision govern the re
 Companies in the sample: Cortland Beverage Group Inc. and Vantage Label & Print LLC. Opened the Invoice to Purchase Order Match example, processed CBG-PO-20449 and VLP-88214, downloaded the structured CSV and reviewed the comparison. The genuine comparison shows all seven items matched financially at USD 32,160. The initial output marked the invoice PO number absent, while the original invoice says Your PO number CBG-PO-20449. Finance should manually verify document references before approving. A PO sets the agreed items, quantities and prices; the invoice requests payment. In two-way matching these documents are compared before authorised approval. No payment was made. Evidence: original-po-capture.png, extraction-capture.png, initial-comparison-capture.png and sample-invoice-01.pdf.
 
 Official tool reference: https://trail.nanonets.com/
+Copy-ready tested prompt: Match this invoice against the purchase order, perform a two-way comparison, and highlight any discrepancies in quantities, prices, or line items.
 
 ## 169 Nanonets Trail | Detecting overcharges
 
@@ -160,31 +161,29 @@ The saved point forecasts and default 80% model-based uncertainty intervals are 
 
 Official tool reference: https://meta.github.io/prophet/
 
-## 174 PyOD anomaly detection methodology
+## 174 PyOD | Finding unusual payments
 
-PyOD provides outlier detectors for identifying unusual observations in tabular data.
+Run FinGuard_AI_Financial_Anomaly_Detection.ipynb in Colab. PyOD Isolation Forest fit 1,000 normal synthetic transactions (seed 42, amount mean about MYR 500, standard deviation 150, floor 50; frequency 1–5 per 24 hours; hours 8–18 inclusive). One hundred trees isolate points using random feature splits. The 0.05 contamination parameter sets the model cutoff and is not fraud prevalence. In original seed-100 holdout there were TN87 FP3 FN5 TP5. Accuracy denominator includes 90 normals. Recall 5/10 and precision 5/8. F1 is the harmonic mean of precision and recall. The missed cases were frequency-only or timing-only, with scores below the cutoff. The evidence does not isolate each feature’s causal contribution. See the genuine metrics and missed_original.txt.
 
-A separate experiment would test known injected cases on a holdout. FinGuard currently uses scikit-learn Isolation Forest.
-Official reference: https://pyod.readthedocs.io/en/latest/
+Official tool reference: https://pyod.readthedocs.io/
 
-## 175 PyOD hands-on results
+## 175 PyOD | Add rules, then test again
 
-Evidence pending. Reserve space for chosen detector, split, scores and labelled outcomes.
+Rules were designed after inspecting the original dataset. Original AI-only TN87 FP3 FN5 TP5 became TN87 FP3 FN0 TP10. Original accuracy 97%, recall 100% for hybrid is not independent validation. The original three false alarms TEST-TX046, TEST-TX071 and TEST-TX075 stayed flagged because OR rules cannot cancel an existing model alert. Fresh seed-200 holdout: AI TN85 FP5 FN5 TP5; hybrid TN85 FP5 FN1 TP9. Accuracy 90%→94%, precision 50%→64.29%, recall 50%→90%, F1 50%→75%. FRESH-TX096 was MYR650, 12 payments, 4 PM, model score −0.0487 versus approximately zero cutoff. Neither rule triggered. It was deliberately labelled unusual under synthetic assumptions, not proven fraudulent. See false_alarms.txt, missed_fresh.txt and the final chart. Fresh normal generation excluded legitimate after-hours and high-frequency behaviour, so false alarm comparisons do not generalise.
 
-Record false alerts and missed anomalies alongside detections.
+Official tool reference: https://pyod.readthedocs.io/
 
-## 176 Dify AI compliance workflow
+## 176 Dify | Check a decision against policy
 
-Planned experiment. Supply fictional policy documents and test a workflow that routes unfamiliar questions to review.
+FinGuard AI - Compliance Monitor used the fictional Meridian Retail Example Sdn Bhd policy register. Configure High Quality indexing, Vector Search, 1024 maximum chunk length, then connect User Input to Knowledge Retrieval to LLM to Answer. Bind the retrieved policy context to the system prompt and question to the user input. Set Answer to the single LLM text output. GPT-5 was selected during setup; runtime execution metadata was not independently verified. The first attempt had duplicate LLM nodes and incorrect output references. Recreated a four-node Chatflow retaining the existing knowledge base. Diagram is conceptual because no final canvas screenshot or DSL export was supplied. Policy file in the package is reconstructed from supplied instructions. None of it is statutory law or integrated in FinGuard.
 
-Record sources and the response boundary. FinGuard does not call Dify.
-Official reference: https://docs.dify.ai/en/home
+Official tool reference: https://dify.ai/
 
-## 177 Dify hands-on results
+## 177 Dify | Four policy checks you can repeat
 
-Evidence pending. Reserve space for policy retrieval, a supported answer and an unsupported question.
+Exact provided prompts and outcomes are recorded on this slide and in LIVE_DEMO_PROMPTS.md. The four answers were appropriate to these fictional scenarios, but some specific IDs were omitted. Test 2 was initially expected to be compliant, yet registration had not been supplied; test 4 added it explicitly. Test 3 had missing receipt and department approval. Test 1 lacked required finance-manager approval. A real payment was never approved, blocked or processed. These four cases do not establish general compliance accuracy. The SYSTEM prompt as instructed and original evidence README are in the Dify folder.
 
-Capture the actual workflow and handoff behaviour when the experiment is run.
+Official tool reference: https://dify.ai/
 
 ## 178 Introducing FinGuard AI
 
@@ -204,11 +203,9 @@ Twelve workspaces share one backend and storage layer.
 
 Operations use invoices, approvals and expenses. Legal uses contracts and findings. Planning, controls and audit read the same records.
 
-## 181 System architecture
+## 181 FinGuard system architecture
 
-The browser calls a local FastAPI server. SQLite stores documents, records and decisions; local model services read only a controlled source selection.
-
-No payment, email, bank or commercial-tool integration exists.
+Implemented architecture: HTML/CSS/JS frontend at 127.0.0.1:3104, FastAPI JSON API at 8104, SQLite business tables and document bytes, Ollama at 11434. pypdf parses digital documents; numpy estimates trends and scikit-learn scores anomalies. These run in the backend process. No SSO, external payments or five-tool integrations exist. Production identity and integration are future work.
 
 ## 182 Frontend, backend and REST API
 
@@ -223,11 +220,9 @@ Foreign keys identify which stored records belong to a document, contract or pol
 
 The ledger separately enforces a unique source and record identifier to prevent a second financial posting.
 
-## 184 AI services and end-to-end data flow
+## 184 From flagged item to human decision
 
-Extraction, rules, forecasting, anomaly scoring and cited generation perform separate jobs.
-
-Structured control results, cited model output and human decisions remain identifiable throughout the workflow.
+The independent commercial tools use separate workspaces and fixtures. In FinGuard invoice duplicates and mismatches block approval. Higher amounts require a different second reviewer. Contract clause review and anomaly investigation create or update internal review state and audit. Consult DAY_04_ARCHITECTURE.md for invoice sequence, compliance decision flow and the actual schema.
 
 ## 185 Executive financial command centre
 
@@ -319,12 +314,14 @@ The tests exercised digital extraction, duplicate blocking, approval controls, f
 Browser checks visited every module at desktop and mobile sizes. Forecast and anomaly scores were measured on fictional records only.
 
 Revenue MAE MYR 4,892.38 baseline vs 3,182.14 trend. Expense MAE MYR 4,624.52 vs 2,954.44. Isolation Forest: 11 true positives, 0 false positives, 0 false negatives, 25 true negatives.
+Final batch retest: 3 unit tests and HTTP integration passed, including a restart and single posting. Chromium checked all 12 workspaces at desktop and 390 px. Local Ollama provided the contract and policy responses and expense categorisation. Windows OCR remained blocked.
 
 ## 199 Limitations, responsible AI and future roadmap
 
 Production deployment would need identity, access control, external integrations, legal validation and representative evaluation data.
 
-Verify an approved OCR runtime on this workstation. Add missing tool experiment evidence in Batch 2.
+Verify an approved OCR runtime on this workstation. Evaluate models and controls on authorised representative cases.
+All five independent tool experiments now have evidence. Deployment controls and representative testing remain future work.
 
 ## 200 Day 4 conclusion
 
