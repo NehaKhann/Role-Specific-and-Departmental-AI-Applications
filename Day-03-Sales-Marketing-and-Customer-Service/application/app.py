@@ -122,6 +122,24 @@ def run_workflow(module,form):
 def health():
     return {"status":"ok","service":"customer360","local":True}
 
+
+@app.get("/api/integrations/sales")
+def integration_sales():
+    """Provide commercial context from the existing immutable synthetic fixtures."""
+    accounts = {name: account_id for account_id, name, *_ in CUSTOMERS}
+    return {
+        "synthetic": True,
+        "source": "prototype_fixtures",
+        "account_count": len(CUSTOMERS),
+        "opportunity_count": len(PIPE),
+        "stages": dict(Counter(stage for _, _, stage, _, _ in PIPE)),
+        "example": {
+            "opportunity_id": PIPE[0][0],
+            "account_id": accounts[PIPE[0][1]],
+            "stage": PIPE[0][2],
+        },
+    }
+
 @app.api_route("/",methods=["GET","POST"],response_class=HTMLResponse)
 async def page(request:Request,module:str="dashboard"):
     if module not in MODULES:

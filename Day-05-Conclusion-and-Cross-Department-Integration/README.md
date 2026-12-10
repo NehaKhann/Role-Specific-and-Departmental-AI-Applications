@@ -21,8 +21,8 @@ Fixture mode does not require services. For live assessment start each source in
 | Department | Startup command | Checked endpoint |
 | --- | --- | --- |
 | SupplyChain IQ | `uv run --no-sync python -m uvicorn application.backend.main:app --host 127.0.0.1 --port 8101` | GET /inventory |
-| TalentMatch AI | `.\START.ps1` or run `uvicorn app:app --app-dir application --host 127.0.0.1 --port 3102` from its prepared environment | GET /health |
-| Customer360 AI | `.\START.cmd` | GET /health |
+| TalentMatch AI | `.\START.ps1` or run `uvicorn app:app --app-dir application --host 127.0.0.1 --port 3102` from its prepared environment | GET /api/integrations/workforce |
+| Customer360 AI | `.\START.cmd` | GET /api/integrations/sales |
 | FinGuard AI | `.\.venv\Scripts\python.exe start.py` | GET /api/records |
 | Optional Ollama | `ollama list`, then `ollama serve` if stopped. Set `$env:E360_OLLAMA='1'` before starting Day 5. | POST /api/generate with installed qwen2.5:3b |
 
@@ -30,6 +30,7 @@ Fixture mode does not require services. For live assessment start each source in
 
 Install `requirements-test.txt` in the Day 5 environment for the automated tests. Run `python -m unittest discover -s tests -v`. With a fresh hub database and Chromium, run `node tests/browser.mjs "C:/Program Files/Google/Chrome/Application/chrome.exe" evidence-local`. This smoke test creates E360-001 in the running hub and expects a blank fixture namespace.
 
+- [Final website verification](documentation/FINAL_WEBSITE_VERIFICATION.md)
 - [Phase 2 handover](documentation/PHASE_02_HANDOVER.md)
 - [Walkthrough](documentation/USER_WALKTHROUGH.md)
 - [Synthetic inputs and AI prompt](documentation/LIVE_DEMO_PROMPTS.md)

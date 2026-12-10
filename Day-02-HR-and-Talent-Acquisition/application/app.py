@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 
 from fastapi import FastAPI, Request, HTTPException
+from datetime import date
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from jinja2 import Environment, FileSystemLoader, select_autoescape
@@ -39,6 +40,27 @@ def render(name,status=200,**context):
 @app.get("/health")
 def health():
     return {"status":"ok","scope":"synthetic local demonstration"}
+
+
+@app.get("/api/integrations/workforce")
+def integration_workforce(on: date):
+    """Expose aggregate Operations context without employee identifiers."""
+    with database() as db:
+        active, on_leave = db.execute(
+            """SELECT count(*), count(CASE WHEN EXISTS (
+                SELECT 1 FROM leave_requests AS leave
+                WHERE leave.employee = employee.id AND leave.status = 'Approved'
+                  AND leave.start <= ? AND leave.finish >= ?
+            ) THEN 1 END)
+            FROM employees AS employee
+            WHERE employee.department = 'Operations' AND employee.status = 'Active'""",
+            (on.isoformat(), on.isoformat()),
+        ).fetchone()
+    return {
+        "synthetic": True, "department": "Operations", "date": on.isoformat(),
+        "active_headcount": active, "on_approved_leave": on_leave,
+        "case_staffing_confirmed": False,
+    }
 
 
 @app.get("/login")

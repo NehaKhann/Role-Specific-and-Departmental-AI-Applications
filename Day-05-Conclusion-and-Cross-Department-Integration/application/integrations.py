@@ -45,6 +45,32 @@ def health(payload):
     return {"health": "ok", "scope": "Service reachability only"}
 
 
+def sales(payload):
+    accounts, opportunities = payload["account_count"], payload["opportunity_count"]
+    stages = payload["stages"]
+    example = payload["example"]
+    if (payload["synthetic"] is not True or payload["source"] != "prototype_fixtures"
+            or any(type(n) is not int or n < 0 for n in (accounts, opportunities))
+            or any(type(n) is not int or n < 0 for n in stages.values())
+            or sum(stages.values()) != opportunities
+            or not all(isinstance(example[k], str) and example[k] for k in ("opportunity_id", "account_id", "stage"))
+            or example["stage"] not in stages):
+        raise ValueError("Invalid commercial fixture summary")
+    return {"context_only": True, "account_count": accounts,
+            "opportunity_count": opportunities, "stages": stages, "example": example}
+
+
+def workforce(payload, on):
+    active, leave = payload["active_headcount"], payload["on_approved_leave"]
+    if (payload["synthetic"] is not True or payload["department"] != "Operations" or payload["date"] != on
+            or payload["case_staffing_confirmed"] is not False
+            or any(type(n) is not int or n < 0 for n in (active, leave)) or leave > active):
+        raise ValueError("Invalid workforce context")
+    return {"context_only": True, "department": "Operations", "date": on,
+            "active_headcount": active, "on_approved_leave": leave,
+            "scope": "Aggregate headcount and approved leave. No case assignment or shift availability."}
+
+
 def stock(payload, sku):
     if not isinstance(payload, list) or not all(isinstance(row, dict) for row in payload):
         raise ValueError("Expected inventory rows")
@@ -88,10 +114,11 @@ def collect(case):
         ]
     period = case["requested_date"][:7]
     return [
-        source("Sales", 3103, "/health", health),
+        source("Sales", 3103, "/api/integrations/sales", sales),
         source("Supply Chain", 8101, "/inventory?" + urlencode({"search": case["sku"]}),
                lambda rows: stock(rows, case["sku"])),
-        source("Human Resources", 3102, "/health", health),
+        source("Human Resources", 3102, "/api/integrations/workforce?" + urlencode({"on": case["requested_date"]}),
+               lambda data: workforce(data, case["requested_date"])),
         source("Finance, Legal and Compliance", 8104, "/api/records?" + urlencode({"period": period}),
                lambda data: budget(data, period, case["contract_ref"])),
     ]
@@ -107,12 +134,25 @@ def assistant(case, evidence, gates):
                 "citations": ids}
     if not facts or len(facts) < 4 or os.getenv("E360_OLLAMA") != "1":
         return fallback
-    options = ["Review the recorded case evidence.", "Escalate missing or failed readiness checks."] if gaps else [
-        "Review the passing evidence and ask a manager to decide."]
+    actions = {
+        "Stock": "Ask Supply Chain to confirm stock for the requested product.",
+        "Staffing": "Ask the workforce coordinator to confirm case-specific staffing.",
+        "Budget": "Ask Finance to reconcile the budget or revise the estimated cost.",
+        "Contract": "Ask Legal to record human contract review for this revision.",
+    }
+    options = [actions[gate] for gate in gaps if gate in actions]
+    if not options:
+        options = ["Review the passing evidence and ask a manager to decide."]
     try:
         response = request_json("http://127.0.0.1:11434/api/generate", timeout=20, body={
-            "model": "qwen2.5:3b", "format": "json", "stream": False,
-            "prompt": "Choose exactly one action and cite evidence IDs. Return JSON with action and citations. "
+            "model": "qwen2.5:3b", "stream": False, "options": {"temperature": 0, "num_predict": 240},
+            "format": {"type": "object", "properties": {
+                "action": {"type": "string", "enum": options},
+                "citations": {"type": "array", "items": {"type": "string", "enum": ids},
+                              "minItems": 1, "maxItems": 4}},
+                "required": ["action", "citations"], "additionalProperties": False},
+            "prompt": "Choose one next action for the recorded failed or unknown checks. "
+                      "Use only the supplied facts. Cite evidence IDs and return JSON with action and citations. "
                       + json.dumps({"options": options, "facts": facts, "gates": gates}),
         })
         answer = json.loads(response["response"])

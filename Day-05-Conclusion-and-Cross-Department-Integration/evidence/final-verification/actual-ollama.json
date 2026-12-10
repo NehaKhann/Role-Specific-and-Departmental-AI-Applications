@@ -1,0 +1,58 @@
+{
+  "endpoint": "http://127.0.0.1:11434/api/generate",
+  "request": {
+    "model": "qwen2.5:3b",
+    "stream": false,
+    "options": {
+      "temperature": 0,
+      "num_predict": 240
+    },
+    "format": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "Ask the workforce coordinator to confirm case-specific staffing.",
+            "Ask Finance to reconcile the budget or revise the estimated cost.",
+            "Ask Legal to record human contract review for this revision."
+          ]
+        },
+        "citations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "78500e7232d2485295482ba9ada1aca5",
+              "5e97e5babbce4fa8895fef32dc773053",
+              "4941e7f81e9540cf8e3f4e99c35991f5",
+              "bf0a3ffa362c44f7a462b2542f4e7276"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 4
+        }
+      },
+      "required": [
+        "action",
+        "citations"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Choose one next action for the recorded failed or unknown checks. Use only the supplied facts. Cite evidence IDs and return JSON with action and citations. {\"options\": [\"Ask the workforce coordinator to confirm case-specific staffing.\", \"Ask Finance to reconcile the budget or revise the estimated cost.\", \"Ask Legal to record human contract review for this revision.\"], \"facts\": [{\"evidence_id\": \"78500e7232d2485295482ba9ada1aca5\", \"source\": \"Sales\", \"mode\": \"LIVE\", \"payload_json\": \"{\\\"account_count\\\": 12, \\\"context_only\\\": true, \\\"example\\\": {\\\"account_id\\\": \\\"C-301\\\", \\\"opportunity_id\\\": \\\"OP-201\\\", \\\"stage\\\": \\\"Discovery\\\"}, \\\"opportunity_count\\\": 12, \\\"stages\\\": {\\\"Discovery\\\": 2, \\\"Lost\\\": 2, \\\"Negotiation\\\": 2, \\\"Proposal\\\": 2, \\\"Qualified\\\": 2, \\\"Won\\\": 2}}\"}, {\"evidence_id\": \"5e97e5babbce4fa8895fef32dc773053\", \"source\": \"Supply Chain\", \"mode\": \"LIVE\", \"payload_json\": \"{\\\"on_hand\\\": 120, \\\"sku\\\": \\\"GLV-101\\\"}\"}, {\"evidence_id\": \"4941e7f81e9540cf8e3f4e99c35991f5\", \"source\": \"Human Resources\", \"mode\": \"LIVE\", \"payload_json\": \"{\\\"active_headcount\\\": 0, \\\"context_only\\\": true, \\\"date\\\": \\\"2026-12-18\\\", \\\"department\\\": \\\"Operations\\\", \\\"on_approved_leave\\\": 0, \\\"scope\\\": \\\"Aggregate headcount and approved leave. No case assignment or shift availability.\\\"}\"}, {\"evidence_id\": \"bf0a3ffa362c44f7a462b2542f4e7276\", \"source\": \"Finance, Legal and Compliance\", \"mode\": \"LIVE\", \"payload_json\": \"{\\\"allocation_sen\\\": 5838965, \\\"available_sen\\\": 1200, \\\"contract_reference_matched\\\": false, \\\"currency\\\": \\\"MYR\\\", \\\"department\\\": \\\"Operations\\\", \\\"period\\\": \\\"2026-12\\\", \\\"posted_expense_sen\\\": 5837765}\"}], \"gates\": [{\"gate_id\": \"301cfe47b3d6476f84bb8e0a0a35561b\", \"case_id\": \"E360-001\", \"revision\": 2, \"gate_name\": \"Sales order\", \"result\": \"PASS\", \"reason\": \"Required order details recorded and validated in Enterprise360.\"}, {\"gate_id\": \"b24d1ace926540e68ceae3cf79790d1f\", \"case_id\": \"E360-001\", \"revision\": 2, \"gate_name\": \"Stock\", \"result\": \"PASS\", \"reason\": \"120 available / 100 required (units on hand).\"}, {\"gate_id\": \"f225d02849b74441873df85f89f3ca02\", \"case_id\": \"E360-001\", \"revision\": 2, \"gate_name\": \"Staffing\", \"result\": \"UNKNOWN\", \"reason\": \"No case-specific people evidence.\"}, {\"gate_id\": \"9944779fa51143c285b9aad98b766573\", \"case_id\": \"E360-001\", \"revision\": 2, \"gate_name\": \"Budget\", \"result\": \"FAIL\", \"reason\": \"1,200 available / 800,000 required (MYR sen).\"}, {\"gate_id\": \"8f6074c6a3b8459da3bc4daf5dd864eb\", \"case_id\": \"E360-001\", \"revision\": 2, \"gate_name\": \"Contract\", \"result\": \"UNKNOWN\", \"reason\": \"A human contract review is required for this revision.\"}]}"
+  },
+  "response": {
+    "model": "qwen2.5:3b",
+    "response": "{\n  \"action\": \"Ask Finance to reconcile the budget or revise the estimated cost.\",\n  \"citations\": [\n    \"bf0a3ffa362c44f7a462b2542f4e7276\"\n  ]\n}",
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 1123072500
+  },
+  "validated_summary": {
+    "mode": "Ollama",
+    "summary": "Review Staffing, Budget, Contract. Ask Finance to reconcile the budget or revise the estimated cost.",
+    "citations": [
+      "bf0a3ffa362c44f7a462b2542f4e7276"
+    ]
+  }
+}

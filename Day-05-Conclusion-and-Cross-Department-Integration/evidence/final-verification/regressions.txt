@@ -1,0 +1,31 @@
+=== talent ===
+test_baseline_and_fallback (test_workflows.TalentTest.test_baseline_and_fallback) ... ok
+test_live_models_when_requested (test_workflows.TalentTest.test_live_models_when_requested) ... skipped 'Live model suite explicitly opt-in'
+test_pages_and_roles (test_workflows.TalentTest.test_pages_and_roles) ... ok
+test_recruitment_onboarding_and_records (test_workflows.TalentTest.test_recruitment_onboarding_and_records) ... ok
+test_rich_demo_preserves_records_and_drives_views (test_workflows.TalentTest.test_rich_demo_preserves_records_and_drives_views) ... ok
+----------------------------------------------------------------------
+Ran 5 tests in 13.467s
+OK (skipped=1)
+=== customer ===
+test_citation_rejection (test_app.Customer360Test.test_citation_rejection) ... ok
+test_model_outputs (test_app.Customer360Test.test_model_outputs) ... ok
+test_modules_and_server_validation (test_app.Customer360Test.test_modules_and_server_validation) ... ok
+test_ollama_drafting_and_retrieval (test_app.Customer360Test.test_ollama_drafting_and_retrieval) ... skipped 'Local Ollama opt-in'
+----------------------------------------------------------------------
+Ran 4 tests in 0.121s
+OK (skipped=1)
+=== hub ===
+test_approve_duplicate_and_persistence (test_workflow.WorkflowTest.test_approve_duplicate_and_persistence) ... ok
+test_assistant_fallback_no_external_writes (test_workflow.WorkflowTest.test_assistant_fallback_no_external_writes) ... ok
+test_budget_short (test_workflow.WorkflowTest.test_budget_short) ... ok
+test_invalid_and_stale (test_workflow.WorkflowTest.test_invalid_and_stale) ... ok
+test_malformed_response (test_workflow.WorkflowTest.test_malformed_response) ... ok
+test_reject (test_workflow.WorkflowTest.test_reject) ... ok
+test_staff_missing (test_workflow.WorkflowTest.test_staff_missing) ... ok
+test_stock_short (test_workflow.WorkflowTest.test_stock_short) ... ok
+test_transaction_rollback_and_foreign_keys (test_workflow.WorkflowTest.test_transaction_rollback_and_foreign_keys) ... ok
+test_unavailable_timeout (test_workflow.WorkflowTest.test_unavailable_timeout) ... ok
+----------------------------------------------------------------------
+Ran 10 tests in 0.583s
+OK
