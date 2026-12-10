@@ -1,4 +1,4 @@
-﻿# Master presentation handover
+# Master presentation handover
 
 **Role-Specific & Departmental AI Applications** is the five-day reference presentation for **Neha Khan**, Software Engineering Graduate, Full-Stack Developer and Aspiring AI Engineer. The editable opening slide follows the supplied graphite, ivory, copper and green reference. The full-size proof confirms the presenter profile, technical stack, five applications and complete topic list are visible on slide 001.
 
@@ -27,3 +27,12 @@ The separate introductions for Days 2 and 5 are available. Days 1, 3 and 4 are p
 ## Release status
 
 The master PowerPoint is 39,940,464 bytes and the PDF is 63,234,542 bytes. The [verification record](MASTER_PRESENTATION_VERIFICATION.md) details slide-by-slide render fidelity, editable content, navigation, playback checks and the remaining verification limits. The distribution revision is the Git commit that introduces this folder. [Repository Actions](https://github.com/NehaKhann/Role-Specific-and-Departmental-AI-Applications/actions)
+
+The [master delivery commit](https://github.com/NehaKhann/Role-Specific-and-Departmental-AI-Applications/commit/1c5ef61ff8f0386c39575bb1a5bafd267ea3df00) is $sha. GitHub confirmed the branch and the seven uploaded file hashes. Repository visibility remained private.
+
+- [Customer360 AI checks](https://github.com/NehaKhann/Role-Specific-and-Departmental-AI-Applications/actions/runs/48573242120) — success.
+- [Application checks](https://github.com/NehaKhann/Role-Specific-and-Departmental-AI-Applications/actions/runs/48573242233) — success.
+- [TalentMatch AI checks](https://github.com/NehaKhann/Role-Specific-and-Departmental-AI-Applications/actions/runs/48573242024) — success.
+- [Presentation checks](https://github.com/NehaKhann/Role-Specific-and-Departmental-AI-Applications/actions/runs/48573242020) — success.
+
+Enterprise360 AI CI is scoped to departmental changes and did not run for this master-only release. Its passing Day 5 verification remains recorded in the departmental handover and release history.
