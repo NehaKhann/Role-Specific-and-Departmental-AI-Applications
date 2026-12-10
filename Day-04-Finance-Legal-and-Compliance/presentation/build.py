@@ -247,7 +247,10 @@ def main():
     OUT.mkdir(parents=True,exist_ok=True)
     from commercial_tools import apply as add_commercial_evidence
     add_commercial_evidence(deck, BASE/"documentation/commercial-ai-tools")
-    for folio in range(168,172):
+    from prophet_slides import apply as add_prophet_evidence
+    add_prophet_evidence(deck, BASE/"documentation/commercial-ai-tools/03-prophet",
+                         BASE/"notebooks/FinGuard_AI_Financial_Forecasting.ipynb")
+    for folio in range(168,174):
         slide=deck.slides[folio-151]
         notes[folio-151]=f"## {folio} {slide.shapes[2].text}\n\n{slide.notes_slide.notes_text_frame.text}\n"
     deck.save(OUT/"Day_04_FinGuard_AI.pptx")

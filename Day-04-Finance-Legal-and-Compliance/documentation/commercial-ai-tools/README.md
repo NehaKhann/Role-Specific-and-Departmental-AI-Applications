@@ -38,3 +38,7 @@ At MYR 10,000, the original daily penalty gives MYR 500 per day or MYR 5,000 aft
 ## Evidence handling
 
 Screenshots are genuine crops. The PO, original invoice and CSV omit contact or remittance fields. The conversation export omits its account-specific review identifier while preserving both turns. The operator's supplied experiment record contains the exact second Trail response quoted in the slide notes. A raw export of that response was not supplied.
+
+## Prophet
+
+The standalone Prophet evaluation, forecast and crisis simulation are documented with the [original Colab notebook and eight captures](03-prophet/README.md).

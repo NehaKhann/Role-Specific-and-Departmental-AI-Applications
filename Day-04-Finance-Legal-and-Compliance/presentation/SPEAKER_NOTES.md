@@ -148,18 +148,17 @@ Illustration only: MYR 10,000 × 5% = MYR 500 per day; 10 days = MYR 5,000 witho
 
 Official tool reference: https://go.law/review/
 
-## 172 Prophet forecasting methodology
+## 172 Prophet | Backtesting financial forecasts
 
-Prophet is a forecasting library that can model trend and seasonal patterns in timestamped observations.
+Ran in Python on Google Colab: Prophet for the model, pandas for tables, NumPy for simulated data and arithmetic, Matplotlib for charts, scikit-learn for error metrics. The initial 36-month run (2023–2025, 24 training months) had a reported yearly-seasonality warning and automatically reduced candidate changepoints. The final notebook preserves the successful 60-month run; it does not contain the original warning log. Revised data: MYR 100,000 + MYR 2,500 per month + annual sine pattern with MYR 15,000 amplitude + normal noise with MYR 5,000 standard deviation, seed 42. The historical notebook chart has a stale title; only that title is cropped on the slide. The x-axis and executed table confirm 2021–2025. Training uses 48 months, holding out all 12 months of 2025. Daily and weekly components are disabled, yearly Fourier order is 3 and the model may change trend at up to 10 candidate points. Baseline uses 2024 values for their matching months. Prophet fit the intentionally planted trend and seasonality; the result is not general performance evidence. See screenshots 02–04 and the notebook.
 
-A separate experiment would compare held-out monthly errors with a simple baseline. FinGuard uses a linear trend in this batch.
-Official reference: https://meta.github.io/prophet/docs/quick_start.html
+Official tool reference: https://meta.github.io/prophet/
 
-## 173 Prophet hands-on results
+## 173 Prophet | Forecast and crisis simulation
 
-Evidence pending. Reserve space for a chronological split, forecast chart and error comparison.
+The saved point forecasts and default 80% model-based uncertainty intervals are shown. The interval is not a guarantee; reruns may change bounds because uncertainty is simulated. January forecast MYR 248,982.53; at 70% the simulated revenue is MYR 174,287.77 and shortfall MYR 74,694.76. Lower estimate MYR 243,989.74. This hypothetical customer loss is not an observed event or financial loss. Prophet generates the estimate; a deterministic Python condition prints the warning. Managers may adjust spending and cash-flow plans after investigation. No deployed alert system, integration into FinGuard, or protection from unforeseeable disruptions was demonstrated. Results depend on historical quality and assumptions. See screenshots 06–08 and the notebook.
 
-Any result must specify dataset, horizon and error units. No standalone Prophet run is claimed.
+Official tool reference: https://meta.github.io/prophet/
 
 ## 174 PyOD anomaly detection methodology
 

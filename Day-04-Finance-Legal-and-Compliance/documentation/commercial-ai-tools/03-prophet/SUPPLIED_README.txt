@@ -1,0 +1,1 @@
+Slide 172: screenshots 02–04; 01 is the initial 36-month experiment, not the final 60-month dataset. Slide 173: screenshots 06–08; 05 is the raw table. Preserve all evidence; select readable crops for slides. All data synthetic. Crisis warning is a Python rule, not a Prophet prediction.
