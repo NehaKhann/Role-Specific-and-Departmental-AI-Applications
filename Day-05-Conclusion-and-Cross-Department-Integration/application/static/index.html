@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Enterprise360 AI · Command Centre</title><link rel="stylesheet" href="/static/theme.css"><script defer src="/static/workspace.js"></script></head>
+<body><header><strong>Enterprise360 <span>AI</span></strong><nav><a href="#cases">Cases</a><a href="#integrations">Integrations</a><a href="/docs">API</a></nav></header>
+<main><section class="hero"><p class="tag">ENTERPRISE DECISION MANAGEMENT</p><h1>Order readiness command centre</h1><p>Review sales, stock, staffing, budget and contract evidence before recording a simulated decision.</p></section>
+<section id="metrics" class="metrics" aria-label="Case counts"></section><p id="message" role="status" aria-live="polite"></p>
+<section id="cases" class="panel"><h2>Business cases</h2><div id="case-list"></div><details><summary>Create synthetic case</summary><form id="case-form">
+<label>Case ID<input name="case_id" value="E360-001" required></label><label>Product code<input name="sku" value="GLV-101" required></label>
+<label>Units requested<input name="quantity" type="number" min="1" value="100" required></label><label>Order value (MYR)<input name="order" type="number" step=".01" min=".01" value="12000" required></label>
+<label>Estimated cost (MYR)<input name="cost" type="number" step=".01" min=".01" value="8000" required></label><label>Requested date<input name="requested_date" type="date" value="2026-12-18" required></label>
+<label>Contract reference<input name="contract_ref" value="DEMO-C-001" required></label><label>Staff required<input name="required_staff" type="number" min="1" value="3" required></label>
+<label>Staff availability confirmed for this case<input name="available_staff" type="number" min="0" placeholder="Optional"></label><label>Evidence mode<select name="mode"><option>FIXTURE</option><option>LIVE</option></select></label>
+<label>Fixture scenario<select name="scenario"><option value="baseline">Baseline</option><option value="stock_short">Insufficient stock</option><option value="budget_short">Insufficient budget</option><option value="staff_missing">Missing staffing</option></select></label>
+<div class="actions"><button>Save case</button><button id="new-case" type="button">New case</button></div></form></details></section>
+<section class="panel" id="integrations"><h2>Departmental integration centre</h2><p>Health checks measure reachability. Business evidence appears on assessed cases.</p><button id="probe">Check service health</button><div id="services"></div></section>
+<section class="panel" id="detail" hidden><h2 id="title"></h2><p id="case-info"></p><div class="actions"><button id="edit">Edit case</button><button id="assess">Collect and assess evidence</button><button id="summarise">Summarise evidence</button></div><p id="assistant"></p>
+<h3>Readiness checks</h3><div id="gates"></div><h3>Evidence</h3><div id="evidence"></div>
+<div class="columns"><form id="review"><h3>Human contract review</h3><label>Reviewer label<input name="actor" required></label><label>Review outcome<select name="outcome"><option value="PASS">Reviewed and cleared</option><option value="FAIL">Reviewed and failed</option></select></label><label>Review reason<textarea name="reason" required></textarea></label><button>Record contract review</button></form>
+<form id="decision"><h3>Management decision</h3><label>Manager label<input name="actor" required></label><label>Decision<select name="outcome"><option value="APPROVED_SIMULATED">Approve (simulation)</option><option value="REJECTED">Reject</option></select></label><label>Decision reason<textarea name="reason" required></textarea></label><button>Record decision</button></form></div>
+<h3>Audit history</h3><div id="audit"></div></section></main>
+<footer>Local demonstration · synthetic data · no external orders, payments or contracts</footer></body></html>

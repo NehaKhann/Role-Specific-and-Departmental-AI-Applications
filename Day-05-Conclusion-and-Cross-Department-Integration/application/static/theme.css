@@ -1,0 +1,16 @@
+:root{color-scheme:dark;--base:#121b27;--panel:#1a2938;--ink:#eff7fb;--accent:#7bd8c4;--muted:#bfcedb;--line:#395066}
+*{box-sizing:border-box}body{margin:0;background:var(--base);color:var(--ink);font:16px system-ui,sans-serif}
+header,footer{padding:1rem max(4vw,1rem);display:flex;justify-content:space-between;background:#101822;border-bottom:1px solid var(--line)}
+header strong{font-size:1.25rem}header span,a,.tag{color:var(--accent)}nav{display:flex;gap:1.3rem}
+main{max-width:1250px;margin:auto;padding:1rem 4vw 3rem}.hero{padding:1rem 0 1.4rem;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(2rem,5vw,3.55rem);margin:.25rem 0}h2{margin:.1rem 0 1rem}h3{margin-bottom:.6rem}p{color:var(--muted)}.tag{letter-spacing:.16em;font-size:.78rem;font-weight:700}
+.panel,.metric{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:1.2rem;margin:1rem 0}
+.metrics,.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}.metric strong{display:block;font-size:1.9rem;color:var(--accent)}
+button,select,input,textarea{font:inherit;border-radius:6px;border:1px solid #59718a;padding:.52rem .72rem}
+button{background:var(--accent);color:#102334;font-weight:650;cursor:pointer;margin:.2rem .3rem .2rem 0}button:hover{background:#abebdc}
+input,select,textarea{background:#132034;color:var(--ink);width:100%}textarea{min-height:4rem}label{display:grid;gap:.24rem;margin:.48rem 0}
+#case-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:.2rem 1rem}
+summary{cursor:pointer;color:var(--accent);padding:.55rem 0}.actions{display:flex;flex-wrap:wrap;align-items:end}.row{padding:.55rem 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.badge{display:inline-block;font-size:.82rem;letter-spacing:.02em;border:1px solid #66879c;border-radius:99px;padding:.12rem .5rem;color:#ddf9f3}.warn{color:#ffd295}#message{color:#ffd295;min-height:1.2rem}
+:focus-visible{outline:3px solid #ffdaa2;outline-offset:3px}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:650px){.columns,.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.columns{grid-template-columns:1fr}}

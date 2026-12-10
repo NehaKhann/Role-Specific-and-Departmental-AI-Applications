@@ -1,6 +1,6 @@
-# Day 5 Phase 1 speaker notes
+# Day 5 Phase 2 speaker notes
 
-## 201 · Enterprise360 AI
+## 201 - Enterprise360 AI
 
 One customer order requires four departmental checks before a manager can commit to delivery.
 
@@ -14,29 +14,29 @@ Read the departmental recap, the business vision, the technical design and the e
 
 ## 203 · Day 1 · SupplyChain IQ
 
-The supply chain application estimates demand, flags replenishment, plans routes and detects unusual equipment readings.
+Demand, inventory, routing and maintenance share one operating workspace.
 
-For the Day 5 case, the relevant question is stock availability for the exact item. A forecast does not reserve stock.
+The Day 5 adapter used the inventory API to verify 120 GLV-101 units on hand. A read does not reserve those units.
 
 ## 204 · Day 2 · TalentMatch AI
 
-The HR application supports résumé review, job drafting, onboarding and training needs analysis using synthetic records.
+The HR application supports hiring, onboarding and training with synthetic records.
 
-A workforce forecast informs planning. Readiness for a promised date requires a supervisor to confirm available people.
+Day 5 treats HR health as reachability. Staffing readiness requires a confirmed case-specific count.
 
 ## 205 · Day 3 · Customer360 AI
 
-The functional prototype demonstrates lead scoring, sentiment analysis, content generation and grounded support chat.
+This working AI prototype covers lead scoring, sentiment, content generation and support chat.
 
-It uses synthetic file-based fixtures. Its health endpoint can report service availability. Order completeness needs separate evidence.
+The records are file-based fixtures. Day 5 validates the order entered in its own case and does not claim a transactional CRM connection.
 
 ## 206 · Day 4 · FinGuard AI
 
-The finance application demonstrates invoice, expense, contract and compliance review workflows.
+The finance and compliance workspace supports invoices, budgets and contract review.
 
-The proposed Day 5 connection would read scoped budget and contract records. Budget approval and legal sign-off remain human decisions.
+Day 5 reads the posted budget balance. Legal clearance still requires human review.
 
-## 207 · Business Vision & Solution Strategy
+## 207 - Business Vision & Solution Strategy
 
 For Business Leaders and Non-Technical Stakeholders.
 
@@ -120,7 +120,7 @@ Use equivalent case types and the same definitions before and after a pilot. The
 
 Design source: Enterprise360_Business_Vision/06_value_measurement.png. The figure is a proposed view. The slide caption defines its intended use.
 
-## 218 · Solution Architecture & Engineering Strategy
+## 218 - Solution Architecture & Engineering Strategy
 
 For Architects, Engineers and Technical Stakeholders.
 
@@ -136,224 +136,198 @@ Design source: Enterprise360_Technical_Architecture/14_traceability.png. The fig
 
 ## 220 · Why a modular monolith?
 
-A traditional monolith can couple UI, data and rules. A modular monolith separates responsibilities inside one deployable application. Microservices deploy those responsibilities independently.
+One coupled deployable application keeps deployment simple but can tangle UI, domain rules and integrations.
 
-One Day 5 process keeps local setup simple. Existing departmental apps remain independent systems reached via HTTP.
+Enterprise360 separates routes, services, adapters and storage inside one process. Independently deployed microservices would add network and operational overhead.
 
 ## 221 · Enterprise architecture
 
-The enterprise view assigns an owner to sales, stock, staffing, finance and the final decision.
+The hub owns case evidence and decisions. Each department remains the source of its own records.
 
-The hub coordinates across boundaries and retains its own evidence. Departmental applications continue serving their original workflows.
-
-Design source: Enterprise360_Technical_Architecture/05_enterprise_architecture.png. The figure is a proposed view. The slide caption defines its intended use.
+Supply and Finance returned business data via HTTP. Sales and HR remain health-only adapters and were unavailable in the recorded live case.
+The supplied design view remains a reference. The editable text describes verified behavior.
 
 ## 222 · System context
 
-People enter or review a case in Enterprise360 AI. The hub requests available departmental records through read-only interfaces.
+A local operator opens the command centre and provides synthetic order facts. The hub queries departmental sources via HTTP.
 
-Local Ollama is an optional text-generation dependency. Missing services remain visible to the reviewer.
-
-Design source: Enterprise360_Technical_Architecture/04_context.png. The figure is a proposed view. The slide caption defines its intended use.
+Contract reviewers and managers record decisions against the current revision. Optional Ollama can advise from stored case evidence.
+The supplied design view remains a reference. The editable text describes verified behavior.
 
 ## 223 · Solution architecture
 
-The interface submits a case to the application layer. The case workflow obtains evidence, evaluates readiness and stores decision history.
+The browser calls FastAPI. The service coordinates case revisions and analysis over SQLite and read-only source adapters.
 
-Separate adapters isolate departmental schema changes from the case rules. The hub is one deployment.
-
-Design source: Enterprise360_Technical_Architecture/06_solution_architecture.png. The figure is a proposed view. The slide caption defines its intended use.
+This modular monolith binds to loopback in the verified setup. Departmental apps run separately and keep their own storage.
+The supplied design view remains a reference. The editable text describes verified behavior.
 
 ## 224 · Application layers and responsibilities
 
-Templates collect and show data. Routes validate HTTP requests. Use cases enforce workflow rules. Adapters and repositories handle external reads and local storage.
+The browser renders the command centre using HTML, CSS and JavaScript. FastAPI validates its JSON requests.
 
-Putting rules in the use-case layer lets UI and API requests share the same checks.
-
-Design source: Enterprise360_Technical_Architecture/21_application_layers.png. The figure is a proposed view. The slide caption defines its intended use.
+service.py coordinates revisions and approvals. domain.py evaluates gates. integrations.py reads sources. repository.py owns transactions.
 
 ## 225 · Technology choices
 
-FastAPI validates web requests, Jinja renders HTML on the server, and SQLite stores the hub’s case records.
+FastAPI validates input, the browser renders the workspace, and SQLite stores cases and audits.
 
-Loopback deployment and local storage suit the demo. Multi-user access, enterprise identity and high availability need separate design.
+Native browser rendering uses no template-engine dependency. Local SQLite supports atomic decisions and keeps demo deployment simple.
 
-Design source: Enterprise360_Technical_Architecture/22_technology_decisions.png. The figure is a proposed view. The slide caption defines its intended use.
+## 226 · Verified departmental API contracts
 
-## 226 · Departmental web API contracts
+GET 127.0.0.1:8101/inventory?search=GLV-101 → matching inventory row with stock 120.
 
-A REST API is an HTTP interface for working with resources. Use existing read-only routes after verifying their response schemas.
+GET 127.0.0.1:8104/api/records?period=2026-12 → Operations amount 5,838,965 sen; actual expense 5,837,765 sen; variance 1,200 sen.
 
-Supply has GET /inventory. Sales and HR have GET /health only for readiness. Finance exposes GET /api/records. A health check supplies no gate data.
+## 227 · Evidence flow and source status
 
-## 227 · Data movement and source status
+Each assessment stores an endpoint, timestamp, mode, normalised payload and SHA-256 payload hash.
 
-A case revision triggers departmental reads. Store their source, time, hash and payload with the case, then evaluate each gate.
-
-LIVE describes transport, FIXTURE describes an explicit example and UNAVAILABLE preserves an error. A live synthetic service still returns synthetic data.
-
-Design source: Enterprise360_Technical_Architecture/07_data_flow.png. The figure is a proposed view. The slide caption defines its intended use.
+LIVE describes HTTP retrieval. FIXTURE denotes a selected synthetic scenario. UNAVAILABLE preserves the failure and any missing facts remain unknown.
+The supplied design view remains a reference. The editable text describes verified behavior.
 
 ## 228 · Entity–relationship diagram
 
-A case owns many evidence, gate, review, decision and audit records. A revision distinguishes the facts and reviews used for one decision.
+SQLite stores each case and its evidence snapshots, gates, reviews, decisions and audit events.
 
-Primary keys identify rows. Foreign keys bind child records to a case. The accompanying SQL lists actual proposed fields and constraints.
+Each child has a case foreign key. Revision identifies the assessment. The deployed SQL is application/schema.sql.
+The supplied design view remains a reference. The editable text describes verified behavior.
 
-Design source: Enterprise360_Technical_Architecture/16_erd.png. The figure is a proposed view. The slide caption defines its intended use.
+## 229 · Physical schema and transactions
 
-## 229 · Physical database design
+All six tables store text IDs. Quantities and monetary amounts use integers. SQLite enforces positive counts and decision uniqueness.
 
-Proposed SQLite tables use TEXT identifiers and INTEGER sen for monetary amounts. A foreign key joins each linked record to its case.
+The decision, state change and audit insert share an immediate transaction. An injected audit failure rolled back the earlier changes.
 
-A unique case-and-revision decision prevents duplicates. The decision and its audit event belong in one transaction.
+## 230 · Sequence of an assessment
 
-## 230 · Sequence of a proposed assessment
+The browser posts the current case revision. The hub collects observations, confirms that the revision has not changed, and records a new assessment.
 
-The browser sends an assessment request. The hub reads departmental services, stores evidence, calculates readiness and sends the result back.
+A separate request records the human contract review. Approval checks this same revision and refuses repeated decisions.
+The supplied design view remains a reference. The editable text describes verified behavior.
 
-The manager then submits a separate decision request tied to that revision. A failed read leads to an unknown gate.
+## 231 · Patterns in the source code
 
-Design source: Enterprise360_Technical_Architecture/17_sequence.png. The figure is a proposed view. The slide caption defines its intended use.
+The source adapter transforms inventory and budget replies. The repository handles transactions and snapshot queries.
 
-## 231 · Patterns that isolate change
+The service layer applies the same decisions for a browser action and a direct API call. Mocked HTTP exceptions exercise real domain rules.
+The supplied design view remains a reference. The editable text describes verified behavior.
 
-An Adapter converts departmental responses to hub facts. A Repository handles persistence. A Service owns the order workflow.
+## 232 · AI architecture and verified fallback
 
-These boundaries let a test substitute a source failure while exercising real decision rules and SQLite transactions.
+The assistant lists unresolved readiness checks and cites stored evidence. The verified run returned a labelled deterministic summary.
 
-Design source: Enterprise360_Technical_Architecture/19_patterns.png. The figure is a proposed view. The slide caption defines its intended use.
-
-## 232 · AI architecture and its boundary
-
-Ollama may summarise recorded evidence. Pass only the needed synthetic facts and require evidence identifiers in the result.
-
-Rules and reviewers decide. With sparse evidence or Ollama unavailable, the summary abstains or uses a labelled deterministic explanation.
-
-Design source: Enterprise360_Technical_Architecture/08_ai_architecture.png. The figure is a proposed view. The slide caption defines its intended use.
+Optional Ollama can select a bounded review action and cite known evidence IDs. It cannot modify facts, gates or decisions.
+The supplied design view remains a reference. The editable text describes verified behavior.
 
 ## 233 · Automation and case state
 
-Rules check the evidence and move an assessed case to review, blocked or ready. The final transition follows a manager decision.
+A case starts as a draft. Assessment produces needs review, blocked or ready. Human decisions record an approval or rejection.
 
-Edits or a refreshed assessment require the readiness checks and reviews to be applied to the new revision.
-
-Design source: Enterprise360_Technical_Architecture/12_state.png. The figure is a proposed view. The slide caption defines its intended use.
+Editing or reassessment creates a new revision. The confirmed workflow rejected a stale decision request.
+The supplied design view remains a reference. The editable text describes verified behavior.
 
 ## 234 · Security and human governance
 
-Keep the prototype on loopback and use read-only integrations. Avoid secrets, personal data and write access to departmental systems.
+Tests ran on loopback with synthetic records. Departmental exchanges were read-only and actor labels were fictional.
 
-Demonstration actor labels describe the workflow. Production requires authenticated roles, managed credentials and permission testing.
-
-Design source: Enterprise360_Technical_Architecture/10_security.png. The figure is a proposed view. The slide caption defines its intended use.
+A production rollout would require authenticated roles, protected service identities and authorisation checks for reviewers.
+The supplied design view remains a reference. The editable text describes verified behavior.
 
 ## 235 · Failure handling and recovery
 
-If a source times out, returns invalid data or gives an old revision, record the error and show what cannot be assessed.
+Source timeout or malformed JSON is recorded as unavailable. Missing evidence remains unknown and prevents approval.
 
-A reviewer can retry explicitly. Missing evidence remains unknown and approval stays blocked.
+Explicit reassessment retries the sources. Automated tests verified timeout, malformed response and duplicate decisions.
+The supplied design view remains a reference. The editable text describes verified behavior.
 
-Design source: Enterprise360_Technical_Architecture/11_exception.png. The figure is a proposed view. The slide caption defines its intended use.
+## 236 · Five engineering increments
 
-## 236 · Incremental engineering and toolchain
+Built the schema, adapters, case service, browser workspace and evidence checks in that order. Git tracks the design and release.
 
-Deliver the case model, then adapters, then reviews and finally the evidence interface in small testable increments.
+Used local Python and Chrome for verification. VS Code and Codex supported development. GitHub Actions is a separate remote check.
 
-Use Visual Studio Code to inspect and run code, Codex to assist, Git for reviewed changes, and GitHub Actions for repeatable checks.
+## 237 · Verified local deployment
 
-Design source: Enterprise360_Technical_Architecture/20_delivery_toolchain.png. The figure is a proposed view. The slide caption defines its intended use.
+Enterprise360 served on 127.0.0.1:3105. Its SQLite database persisted after stopping and starting the API process.
 
-## 237 · Deployment and engineering risks
+Verified business sources were SupplyChain IQ on 8101 and FinGuard on 8104. Sales 3103 and HR 3102 were unavailable during the live case.
 
-The proposed hub runs on 127.0.0.1:3105 with local SQLite. Departmental services run independently on their existing ports.
+## 238 · Executive command centre
 
-Port conflicts, changing source schemas and gaps in staffing evidence are expected risks. Verify reachability and test adverse cases.
+Counts are calculated from cases stored in SQLite. The test session contained a blocked live case and an approved fixture case.
 
-Design source: Enterprise360_Technical_Architecture/09_deployment.png. The figure is a proposed view. The slide caption defines its intended use.
+Open a case to inspect its revision and business evidence.
 
-## 238 · Planned website · Executive dashboard
+## 239 · Readiness checks for E360-001
 
-The dashboard is designed to show counts of stored cases, source health, open exceptions and simulated decisions.
+Enter GLV-101, 100 units, MYR 12,000 revenue and MYR 8,000 cost. Select the baseline fixture.
 
-Acceptance requires counts derived from persisted records and an explicit empty state. Phase 1 contains design evidence.
+The approved fixture used 120 units, four people and MYR 10,000. Initially the contract had no recorded approval.
 
-## 239 · Planned website · Create a case
+## 240 · Live supply and finance evidence
 
-Enter E360-001, GLV-101, quantity 100, order value MYR 12,000, estimated cost MYR 8,000, a delivery date and a fictional contract reference.
+The live case retrieved 120 units for GLV-101 and December Operations budget evidence from FinGuard.
 
-Acceptance requires validation for invalid quantities and a reload showing the same saved case. Inputs shown here are synthetic.
+Sales and HR requests were unavailable. The evidence badges report HTTP transport separately from the synthetic data.
 
-## 240 · Planned integration · Sales and stock
+## 241 · When evidence stops an order
 
-The hub plans to capture order facts in the case, check Customer360 service health and read the exact stock-keeping unit via SupplyChain IQ inventory.
+Live stock passed. Staffing remained unknown. Budget failed because MYR 12 was available against MYR 8,000 required.
 
-Acceptance requires a real HTTP capture for stock and a clear distinction between Sales service health and sales order data.
+The overall case remained blocked. A missing staffing count cannot be filled in from a workforce forecast.
 
-## 241 · Planned integration · Staffing
+## 242 · Why available budget matters
 
-TalentMatch health can indicate that the app is reachable. Case-level staffing readiness needs a separately recorded staffing count.
+FinGuard reported an Operations allocation of MYR 58,389.65 and posted expenses of MYR 58,377.65 for December 2026.
 
-Test whether four available staff cover a requirement of three. Missing dated staffing evidence should leave the check unknown.
+The MYR 12 variance is a posted-expense balance. It does not represent cash, revenue, a reservation or a payment approval.
 
-## 242 · Planned integration · Budget and contract
+## 243 · Human review and management approval
 
-FinGuard exposes records for investigation. Phase 2 must verify the currency, period and field semantics before deriving a budget check.
+Chrome exercised the fixture flow from creation through contract review to simulated approval.
 
-In fixture mode, compare MYR 10,000 available with MYR 8,000 needed. Contract approval still requires explicit human review.
+The API refused approval while the contract was pending and refused a second decision on the same revision.
 
-## 243 · Planned website · Review and decision
+## 244 · Persistent audit history
 
-The manager would review the current revision, its five gates and the contract attestation before approving or rejecting.
+After restarting the Enterprise360 server, the fixture case was still approved with one recorded decision.
 
-Test stale revisions, missing review and repeated submits. A successful approval changes only the synthetic hub case.
+The audit records the case revision, action, actor and reason. No external transaction was executed.
 
-## 244 · Planned website · Evidence and audit
+## 245 · Automated tests
 
-Capture the source, retrieval time, revision and payload hash. A reviewer should be able to see which evidence supported a decision.
+Ten cases passed, covering success, rejection, low stock, budget shortfall, missing staffing, validation and stale updates.
 
-Verify after restart that the current case, prior evidence and recorded decision remain accessible.
+Additional assertions verified duplicate handling, rollback, foreign keys, simulated side effects, timeout and malformed response.
 
-## 245 · Planned testing · Success and failure
+## 246 · Actual verification vs test simulation
 
-Test the ordinary approval path and failures for low stock, budget shortfall, no staffing, timeout and malformed input.
+Two business-data connections were verified over real HTTP and the successful fixture workflow ran in Chrome.
 
-Keep mocked HTTP tests separate from tests against real departmental applications and browser interactions.
+Timeout and malformed response use controlled mocks. The AI release check verified deterministic fallback. Live Ollama remains unverified.
 
-Design source: Enterprise360_Technical_Architecture/24_testing_strategy.png. The figure is a proposed view. The slide caption defines its intended use.
+## 247 · Challenges resolved during integration
 
-## 246 · Planned verification · Release evidence
+The Sales and HR health contracts were unsuitable for order or staffing data. Their adapters report reachability only.
 
-Collect actual screenshots, request and response examples, database constraints and GitHub Actions outcomes after development.
+FinGuard returns integer sen for monthly budget and expenses. The adapter verifies allocation minus posted expenses equals variance.
 
-Each increment needs demonstrable acceptance criteria and recorded results before release.
+## 248 · Business value and engineering competencies
 
-Design source: Enterprise360_Technical_Architecture/18_lifecycle.png. The figure is a proposed view. The slide caption defines its intended use.
+The manager can inspect evidence, stop a decision, record review and reopen the persisted history.
 
-## 247 · Engineering risks and open decisions
+Business analysis defined ownership. Architecture bounded data flows. Engineering connected systems and tested the decision rules. Business improvements remain unmeasured.
 
-Case-level staffing data, financial field semantics, and adapter behaviour during outages are the main verification risks.
+## 249 · Roadmap from verified prototype
 
-Resolve them with contract tests, explicit source labels and reviewer controls. Day 3 remains a prototype.
+Next validate authenticated reviewers, wider source coverage and production security. Evaluate cycle time and incomplete decisions in a pilot.
 
-Design source: Enterprise360_Technical_Architecture/25_engineering_risks.png. The figure is a proposed view. The slide caption defines its intended use.
-
-## 248 · Value and competencies demonstrated
-
-The business analysis defines ownership and outcomes. The architecture defines boundaries and evidence. The engineering plan links rules, tests and deployment.
-
-The design makes decision quality measurable through completeness, time to decision and evidence coverage. A pilot would establish any improvement.
-
-## 249 · Roadmap from prototype to enterprise
-
-First validate local integration and exception scenarios. Then consider authenticated roles, operational monitoring and production data controls.
-
-A later pilot should assess performance and security before any enterprise system receives write access.
-
-Design source: Enterprise360_Technical_Architecture/13_roadmap.png. The figure is a proposed view. The slide caption defines its intended use.
+A staffing feed would require case-specific capacity data. A sales feed would require a durable order interface.
+The supplied design view remains a reference. The editable text describes verified behavior.
 
 ## 250 · A decision people can explain
 
-Follow Sales → Supply Chain → Human Resources → Finance, Legal and Compliance → Enterprise Decision Management.
+Sales → Supply Chain → Human Resources → Finance, Legal and Compliance → Enterprise Decision Management.
 
-Enterprise360 AI proposes one place to see the facts, understand what is missing and record who made the simulated decision.
+Enterprise360 connected stock and budget evidence and verified a simulated decision with a persistent audit.

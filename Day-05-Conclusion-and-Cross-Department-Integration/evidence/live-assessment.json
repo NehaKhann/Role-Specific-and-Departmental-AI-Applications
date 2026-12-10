@@ -1,0 +1,97 @@
+{
+  "case_id": "E360-002",
+  "state": "BLOCKED",
+  "revision": 2,
+  "sources": [
+    {
+      "evidence_id": "7894abfb15974081a11a6f6ccd2687a4",
+      "case_id": "E360-002",
+      "revision": 2,
+      "source": "Sales",
+      "endpoint": "http://127.0.0.1:3103/health",
+      "mode": "UNAVAILABLE",
+      "observed_at": "2026-12-10T05:56:29+00:00",
+      "payload_json": "{}",
+      "payload_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "error": "URLError"
+    },
+    {
+      "evidence_id": "8a310aa7ee8c453cb818207af6239bf0",
+      "case_id": "E360-002",
+      "revision": 2,
+      "source": "Supply Chain",
+      "endpoint": "http://127.0.0.1:8101/inventory?search=GLV-101",
+      "mode": "LIVE",
+      "observed_at": "2026-12-10T05:56:29+00:00",
+      "payload_json": "{\"on_hand\": 120, \"sku\": \"GLV-101\"}",
+      "payload_hash": "98d8cb3caec6126080d09927a8021234d7ea20f9bedbcf87d074d1bf64140775",
+      "error": null
+    },
+    {
+      "evidence_id": "052351530b6c4cf1bbd13a17a59300c8",
+      "case_id": "E360-002",
+      "revision": 2,
+      "source": "Human Resources",
+      "endpoint": "http://127.0.0.1:3102/health",
+      "mode": "UNAVAILABLE",
+      "observed_at": "2026-12-10T05:56:29+00:00",
+      "payload_json": "{}",
+      "payload_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "error": "URLError"
+    },
+    {
+      "evidence_id": "17a5c51901f54896af6c7b5e5ae71ff7",
+      "case_id": "E360-002",
+      "revision": 2,
+      "source": "Finance, Legal and Compliance",
+      "endpoint": "http://127.0.0.1:8104/api/records?period=2026-12",
+      "mode": "LIVE",
+      "observed_at": "2026-12-10T05:56:29+00:00",
+      "payload_json": "{\"allocation_sen\": 5838965, \"available_sen\": 1200, \"contract_reference_matched\": false, \"currency\": \"MYR\", \"department\": \"Operations\", \"period\": \"2026-12\", \"posted_expense_sen\": 5837765}",
+      "payload_hash": "3778f80688393dbfeafc7deac1823733eb1781b48604518ae407eb71f14c8ac8",
+      "error": null
+    }
+  ],
+  "gates": [
+    {
+      "gate_id": "14b367a8347b445a8583cb157d6b908d",
+      "case_id": "E360-002",
+      "revision": 2,
+      "gate_name": "Sales order",
+      "result": "PASS",
+      "reason": "Required order details recorded and validated in Enterprise360."
+    },
+    {
+      "gate_id": "32ab57a384a14172900a5717e3cdd366",
+      "case_id": "E360-002",
+      "revision": 2,
+      "gate_name": "Stock",
+      "result": "PASS",
+      "reason": "120 available / 100 required (units on hand)."
+    },
+    {
+      "gate_id": "6c3b2974c04348369b0ecff6386dee4c",
+      "case_id": "E360-002",
+      "revision": 2,
+      "gate_name": "Staffing",
+      "result": "UNKNOWN",
+      "reason": "No case-specific people evidence."
+    },
+    {
+      "gate_id": "f50f1b8f8b3240ea902cad7232f22eb6",
+      "case_id": "E360-002",
+      "revision": 2,
+      "gate_name": "Budget",
+      "result": "FAIL",
+      "reason": "1,200 available / 800,000 required (MYR sen)."
+    },
+    {
+      "gate_id": "4f667440e92a40d6899a8c519c36d878",
+      "case_id": "E360-002",
+      "revision": 2,
+      "gate_name": "Contract",
+      "result": "UNKNOWN",
+      "reason": "A human contract review is required for this revision."
+    }
+  ]
+}

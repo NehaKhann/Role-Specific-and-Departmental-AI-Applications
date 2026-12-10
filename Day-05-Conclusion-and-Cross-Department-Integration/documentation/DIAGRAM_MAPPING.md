@@ -33,3 +33,7 @@ Slide graphics reuse the supplied images. SVG sources and detailed notation rema
 | 246 | [18_lifecycle](../Enterprise360_Technical_Architecture/18_lifecycle.svg) |
 | 247 | [25_engineering_risks](../Enterprise360_Technical_Architecture/25_engineering_risks.svg) |
 | 249 | [13_roadmap](../Enterprise360_Technical_Architecture/13_roadmap.svg) |
+
+## Phase 2 adjustments
+
+Slides 203–206 now show genuine departmental captures. Slide 220 uses an editable architecture comparison. The existing diagrams on 221–223, 227–228, 230–235 and 249 are retained as design references alongside verified descriptions. The conceptual diagrams formerly shown on 224–225, 236–237 and 245–247 remain in the technical design package. Slides 238–241 and 243 show genuine browser evidence. The [implemented architecture](IMPLEMENTED_ARCHITECTURE.md) is authoritative for technology choices, source routes, storage and deployment.
