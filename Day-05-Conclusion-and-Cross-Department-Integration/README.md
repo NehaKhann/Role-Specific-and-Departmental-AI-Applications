@@ -43,3 +43,11 @@ Install `requirements-test.txt` in the Day 5 environment for the automated tests
 - [Editable PowerPoint](presentation/output/Day_05_Enterprise360_AI.pptx) and [PDF](presentation/output/Day_05_Enterprise360_AI.pdf)
 
 [Back to the portfolio](../README.md)
+
+## Cinematic introduction
+
+[Download the cinematic introduction](presentation/videos/Enterprise360_AI_Cinematic_Introduction.mp4). Generated and edited with **CapCut and Seedance 1.5**. The corrected export runs for 45 seconds at 1280 × 720 with stereo audio.
+
+After slide **201**, open the downloaded MP4 in a local media player with sound enabled. When playback finishes, return to PowerPoint and continue at slide **202**. This is a separate introduction file played outside PowerPoint.
+
+The corrected export burns the subtitles into the picture so they travel with the MP4. Subtitle text was checked in multiple scenes and on the closing title. Specific generation difficulties and edit iterations could not be verified from the available materials.
