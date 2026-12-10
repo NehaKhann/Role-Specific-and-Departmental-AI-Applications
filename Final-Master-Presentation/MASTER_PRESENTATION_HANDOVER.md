@@ -28,7 +28,7 @@ The separate introductions for Days 2 and 5 are available. Days 1, 3 and 4 are p
 
 The master PowerPoint is 39,940,464 bytes and the PDF is 63,234,542 bytes. The [verification record](MASTER_PRESENTATION_VERIFICATION.md) details slide-by-slide render fidelity, editable content, navigation, playback checks and the remaining verification limits. The distribution revision is the Git commit that introduces this folder. [Repository Actions](https://github.com/NehaKhann/Role-Specific-and-Departmental-AI-Applications/actions)
 
-The [master delivery commit](https://github.com/NehaKhann/Role-Specific-and-Departmental-AI-Applications/commit/1c5ef61ff8f0386c39575bb1a5bafd267ea3df00) is $sha. GitHub confirmed the branch and the seven uploaded file hashes. Repository visibility remained private.
+The [master delivery commit](https://github.com/NehaKhann/Role-Specific-and-Departmental-AI-Applications/commit/1c5ef61ff8f0386c39575bb1a5bafd267ea3df00) is `1c5ef61ff8f0386c39575bb1a5bafd267ea3df00`. GitHub confirmed the branch and the seven uploaded file hashes. Repository visibility remained private.
 
 - [Customer360 AI checks](https://github.com/NehaKhann/Role-Specific-and-Departmental-AI-Applications/actions/runs/48573242120) — success.
 - [Application checks](https://github.com/NehaKhann/Role-Specific-and-Departmental-AI-Applications/actions/runs/48573242233) — success.
