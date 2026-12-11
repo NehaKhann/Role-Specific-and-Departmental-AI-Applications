@@ -119,4 +119,4 @@ For the latest website evidence and slide changes, see the [presentation synchro
 
 ## Cinematic introduction
 
-Play the [Day 1 cinematic introduction](presentation/videos/SupplyChain_IQ_Cinematic_Introduction.mp4) separately after slide 001, then continue on slide 002. The [production and playback notes](documentation/CINEMATIC_INTRODUCTION.md) document the eight source scenes, subtitle and audio checks, and the route footage upscale.
+Play the [approved Day 1 cinematic introduction](presentation/videos/SupplyChain_IQ_Cinematic_Introduction.mp4) separately after slide 001, then continue on slide 002. The [production and playback notes](documentation/CINEMATIC_INTRODUCTION.md) document the eight source scenes, branding and original audio checks, and the route footage upscale.

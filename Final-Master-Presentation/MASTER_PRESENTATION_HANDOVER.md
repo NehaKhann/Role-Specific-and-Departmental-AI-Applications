@@ -22,7 +22,7 @@ The master uses the departmental files at repository revision `fd8b3fb924a30c861
 
 The [Days 1–4 handover](../DAYS_01_TO_04_FINAL_PRESENTATION_HANDOVER.md) records the earlier review scope and source evidence. The [Day 5 handover](../Day-05-Conclusion-and-Cross-Department-Integration/documentation/FINAL_PRESENTATION_HANDOVER.md) records browser and integration results. Slides 239–246 carry the separate successful practice and blocked live-source workflows forward, including the human approval boundary. Selectable prompts and inputs remain in the original exhibits and in the departmental demo documentation.
 
-The separate introductions for Days 2 and 5 are available. Days 1, 3 and 4 are pending at their designated paths. The existing embedded media are carried forward per the verification record.
+The separate introductions for Days 1, 2 and 5 are available. Days 3 and 4 are pending at their designated paths. The existing embedded media are carried forward per the verification record.
 
 ## Release status
 

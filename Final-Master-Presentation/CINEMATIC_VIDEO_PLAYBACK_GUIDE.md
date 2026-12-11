@@ -4,7 +4,7 @@ Open each available MP4 in a local media player after reaching the slide listed 
 
 | Day | After slide | Departmental introduction file | Availability |
 | --- | --- | --- | --- |
-| 01 | 001 | [SupplyChain IQ cinematic introduction](../Day-01-Supply-Chain-Warehouse-and-Logistics/presentation/videos/SupplyChain_IQ_Cinematic_Introduction.mp4) | Available. Google Flow footage, 61.958 s, 1280 × 720, H.264 at 24 fps, stereo AAC, 25,059,969 bytes. Burned-in English subtitles. |
+| 01 | 001 | [SupplyChain IQ cinematic introduction](../Day-01-Supply-Chain-Warehouse-and-Logistics/presentation/videos/SupplyChain_IQ_Cinematic_Introduction.mp4) | Available. Google Flow footage, 57.877 s, 1280 × 720, H.264, original stereo AAC, 47,848,961 bytes. Corrected closing branding. |
 | 02 | 051 | [TalentMatch AI cinematic introduction](../Day-02-HR-and-Talent-Acquisition/presentation/videos/TalentMatch_AI_Cinematic_Introduction.mp4) | Available. Fliki AI, 38.912 s, 1280 × 720, H.264, stereo AAC, 5,471,475 bytes. |
 | 03 | 101 | `Customer360_AI_Cinematic_Introduction.mp4` | Pending in the Day 3 `presentation/videos/` folder |
 | 04 | 151 | `FinGuard_AI_Cinematic_Introduction.mp4` | Pending in the Day 4 `presentation/videos/` folder |
