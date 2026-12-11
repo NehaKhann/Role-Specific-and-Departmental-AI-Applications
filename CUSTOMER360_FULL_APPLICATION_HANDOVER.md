@@ -31,6 +31,8 @@ Desktop PowerPoint reopened all three staged decks and exported the matching PDF
 
 Previous published versions are retained in Git history. The staged drafts were preserved locally. Application source and deployment were outside this release.
 
+Presentation artifact commit [eaa0db6de5b151a80116472ff980f4cb8cd278b8](https://github.com/NehaKhann/Role-Specific-and-Departmental-AI-Applications/commit/eaa0db6de5b151a80116472ff980f4cb8cd278b8). GitHub confirmed that private main matched the local presentation commit after the push. GitHub accepted the 60.79 MiB master PDF and warned that it exceeds the recommended 50 MiB threshold.
+
 ## Application release
 
 [Application release commit f52bd09c76307fd7ea8fe8eb3bce99d52053b649](https://github.com/NehaKhann/Role-Specific-and-Departmental-AI-Applications/commit/f52bd09c76307fd7ea8fe8eb3bce99d52053b649). Local and remote main matched and repository visibility remained private. Application, Presentation, TalentMatch AI, Customer360 AI and Enterprise360 AI GitHub Actions checks passed for this commit.
