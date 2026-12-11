@@ -1,0 +1,852 @@
+{
+  "invoice_id": 1,
+  "contract_id": 1,
+  "budget_spend_delta_cents": 118800,
+  "exceptions": [
+    {
+      "id": 6,
+      "policy": "P07",
+      "entity": "Finding",
+      "record_id": "1",
+      "severity": "High",
+      "detail": "Unlimited liability",
+      "status": "Open",
+      "comment": ""
+    },
+    {
+      "id": 5,
+      "policy": "P05",
+      "entity": "Contract",
+      "record_id": "1",
+      "severity": "Medium",
+      "detail": "Expiry is 2026-12-28; reference date 2026-12-09.",
+      "status": "Open",
+      "comment": ""
+    },
+    {
+      "id": 4,
+      "policy": "P03",
+      "entity": "Expense",
+      "record_id": "1",
+      "severity": "Medium",
+      "detail": "Supporting evidence missing.",
+      "status": "Open",
+      "comment": ""
+    },
+    {
+      "id": 3,
+      "policy": "P06",
+      "entity": "Budget",
+      "record_id": "2026-12 Technology",
+      "severity": "High",
+      "detail": "Posted spending exceeded the configured percentage above budget.",
+      "status": "Open",
+      "comment": ""
+    },
+    {
+      "id": 2,
+      "policy": "P02",
+      "entity": "Invoice",
+      "record_id": "2",
+      "severity": "High",
+      "detail": "Invoice number already exists for this supplier.",
+      "status": "Open",
+      "comment": ""
+    },
+    {
+      "id": 1,
+      "policy": "P06",
+      "entity": "Budget",
+      "record_id": "2026-12 Operations",
+      "severity": "High",
+      "detail": "Posted spending exceeded the configured percentage above budget.",
+      "status": "Open",
+      "comment": ""
+    }
+  ],
+  "forecast": {
+    "history": [
+      {
+        "period": "2024-01",
+        "revenue": 18730656,
+        "expenses": 13496793
+      },
+      {
+        "period": "2024-02",
+        "revenue": 19567636,
+        "expenses": 12885535
+      },
+      {
+        "period": "2024-03",
+        "revenue": 19905581,
+        "expenses": 13411249
+      },
+      {
+        "period": "2024-04",
+        "revenue": 20313970,
+        "expenses": 13081296
+      },
+      {
+        "period": "2024-05",
+        "revenue": 20858684,
+        "expenses": 13385493
+      },
+      {
+        "period": "2024-06",
+        "revenue": 20732774,
+        "expenses": 13891933
+      },
+      {
+        "period": "2024-07",
+        "revenue": 20604301,
+        "expenses": 14024759
+      },
+      {
+        "period": "2024-08",
+        "revenue": 21050657,
+        "expenses": 13727656
+      },
+      {
+        "period": "2024-09",
+        "revenue": 21500913,
+        "expenses": 14312122
+      },
+      {
+        "period": "2024-10",
+        "revenue": 21882560,
+        "expenses": 14265338
+      },
+      {
+        "period": "2024-11",
+        "revenue": 22052747,
+        "expenses": 14623241
+      },
+      {
+        "period": "2024-12",
+        "revenue": 22522614,
+        "expenses": 14663162
+      },
+      {
+        "period": "2025-01",
+        "revenue": 22309881,
+        "expenses": 14618176
+      },
+      {
+        "period": "2025-02",
+        "revenue": 22923286,
+        "expenses": 14632413
+      },
+      {
+        "period": "2025-03",
+        "revenue": 23095902,
+        "expenses": 14321578
+      },
+      {
+        "period": "2025-04",
+        "revenue": 23649143,
+        "expenses": 14806301
+      },
+      {
+        "period": "2025-05",
+        "revenue": 24123084,
+        "expenses": 15743717
+      },
+      {
+        "period": "2025-06",
+        "revenue": 24108800,
+        "expenses": 15351470
+      },
+      {
+        "period": "2025-07",
+        "revenue": 24251789,
+        "expenses": 15864627
+      },
+      {
+        "period": "2025-08",
+        "revenue": 25593165,
+        "expenses": 15323906
+      },
+      {
+        "period": "2025-09",
+        "revenue": 24720551,
+        "expenses": 15281737
+      },
+      {
+        "period": "2025-10",
+        "revenue": 24926560,
+        "expenses": 15934932
+      },
+      {
+        "period": "2025-11",
+        "revenue": 25996449,
+        "expenses": 16154270
+      },
+      {
+        "period": "2025-12",
+        "revenue": 25151050,
+        "expenses": 15782740
+      },
+      {
+        "period": "2026-01",
+        "revenue": 26487045,
+        "expenses": 16610118
+      },
+      {
+        "period": "2026-02",
+        "revenue": 26603504,
+        "expenses": 16247342
+      },
+      {
+        "period": "2026-03",
+        "revenue": 27605502,
+        "expenses": 16865494
+      },
+      {
+        "period": "2026-04",
+        "revenue": 27356061,
+        "expenses": 16821675
+      },
+      {
+        "period": "2026-05",
+        "revenue": 27541657,
+        "expenses": 16899260
+      },
+      {
+        "period": "2026-06",
+        "revenue": 27471031,
+        "expenses": 16755927
+      },
+      {
+        "period": "2026-07",
+        "revenue": 27809280,
+        "expenses": 17530108
+      },
+      {
+        "period": "2026-08",
+        "revenue": 27785192,
+        "expenses": 17239825
+      },
+      {
+        "period": "2026-09",
+        "revenue": 28783966,
+        "expenses": 17155765
+      },
+      {
+        "period": "2026-10",
+        "revenue": 28863210,
+        "expenses": 17598826
+      },
+      {
+        "period": "2026-11",
+        "revenue": 28346669,
+        "expenses": 17485330
+      },
+      {
+        "period": "2026-12",
+        "revenue": 29325199,
+        "expenses": 18554961
+      }
+    ],
+    "series": {
+      "revenue": {
+        "future": [
+          296549.44,
+          299447.74,
+          302346.04,
+          305244.34
+        ],
+        "baseline_mae": 4892.376666666659,
+        "model_mae": 3182.139070835469,
+        "baseline_rmse": 6249.209680615611,
+        "model_rmse": 4268.565816664435,
+        "backtest": [
+          [
+            278092.8,
+            274710.31,
+            280651.2713103448
+          ],
+          [
+            277851.92,
+            278092.8,
+            283295.68922580633
+          ],
+          [
+            287839.66,
+            277851.92,
+            285574.2866935485
+          ],
+          [
+            288632.1,
+            287839.66,
+            288777.0155113635
+          ],
+          [
+            283466.69,
+            288632.1,
+            291700.21903743315
+          ],
+          [
+            293251.99,
+            283466.69,
+            293698.7660336135
+          ]
+        ]
+      },
+      "expenses": {
+        "future": [
+          180031.08,
+          181423.92,
+          182816.75,
+          184209.59
+        ],
+        "baseline_mae": 4624.520000000004,
+        "model_mae": 2954.4391202183956,
+        "baseline_rmse": 5836.639147585993,
+        "model_rmse": 3873.5698568691405,
+        "backtest": [
+          [
+            175301.08,
+            167559.27,
+            170882.91977011494
+          ],
+          [
+            172398.25,
+            175301.08,
+            172804.9296774193
+          ],
+          [
+            171557.65,
+            172398.25,
+            174132.74217741948
+          ],
+          [
+            175988.26,
+            171557.65,
+            175196.94657196963
+          ],
+          [
+            174853.3,
+            175988.26,
+            176652.6085026738
+          ],
+          [
+            185549.61,
+            174853.3,
+            177813.52929411764
+          ]
+        ]
+      }
+    },
+    "operating": [
+      116518.36,
+      118023.82,
+      119529.29,
+      121034.75
+    ],
+    "holdout": 6
+  },
+  "anomalies": {
+    "records": [
+      {
+        "id": 91,
+        "amount": 103644,
+        "hour": 7,
+        "frequency": 2,
+        "repeated": 0,
+        "label": 0,
+        "split": "Evaluation",
+        "status": "Open",
+        "comment": "",
+        "score": -0.18799,
+        "flag": 0
+      },
+      {
+        "id": 92,
+        "amount": 124249,
+        "hour": 12,
+        "frequency": 2,
+        "repeated": 0,
+        "label": 0,
+        "split": "Evaluation",
+        "status": "Open",
+        "comment": "",
+        "score": -0.16701,
+        "flag": 0
+      },
+      {
+        "id": 93,
+        "amount": 156010,
+        "hour": 18,
+        "frequency": 4,
+        "repeated": 0,
+        "label": 0,
+        "split": "Evaluation",
+        "status": "Open",
+        "comment": "",
+        "score": -0.1823,
+        "flag": 0
+      },
+      {
+        "id": 94,
+        "amount": 152021,
+        "hour": 18,
+        "frequency": 5,
+        "repeated": 0,
+        "label": 0,
+        "split": "Evaluation",
+        "status": "Open",
+        "comment": "",
+        "score": -0.13863,
+        "flag": 0
+      },
+      {
+        "id": 95,
+        "amount": 44871,
+        "hour": 12,
+        "frequency": 4,
+        "repeated": 0,
+        "label": 0,
+        "split": "Evaluation",
+        "status": "Open",
+        "comment": "",
+        "score": -0.18106,
+        "flag": 0
+      },
+      {
+        "id": 96,
+        "amount": 46443,
+        "hour": 8,
+        "frequency": 3,
+        "repeated": 0,
+        "label": 0,
+        "split": "Evaluation",
+        "status": "Open",
+        "comment": "",
+        "score": -0.1572,
+        "flag": 0
+      },
+      {
+        "id": 97,
+        "amount": 128302,
+        "hour": 17,
+        "frequency": 3,
+        "repeated": 0,
+        "label": 0,
+        "split": "Evaluation",
+        "status": "Open",
+        "comment": "",
+        "score": -0.22593,
+        "flag": 0
+      },
+      {
+        "id": 98,
+        "amount": 55400,
+        "hour": 9,
+        "frequency": 4,
+        "repeated": 0,
+        "label": 0,
+        "split": "Evaluation",
+        "status": "Open",
+        "comment": "",
+        "score": -0.18532,
+        "flag": 0
+      },
+      {
+        "id": 99,
+        "amount": 89600,
+        "hour": 15,
+        "frequency": 4,
+        "repeated": 0,
+        "label": 0,
+        "split": "Evaluation",
+        "status": "Open",
+        "comment": "",
+        "score": -0.21766,
+        "flag": 0
+      },
+      {
+        "id": 100,
+        "amount": 89444,
+        "hour": 9,
+        "frequency": 1,
+        "repeated": 0,
+        "label": 0,
+        "split": "Evaluation",
+        "status": "Open",
+        "comment": "",
+        "score": -0.14594,
+        "flag": 0
+      },
+      {
+        "id": 101,
+        "amount": 146194,
+        "hour": 16,
+        "frequency": 5,
+        "repeated": 0,
+        "label": 0,
+        "split": "Evaluation",
+        "status": "Open",
+        "comment": "",
+        "score": -0.16232,
+        "flag": 0
+      },
+      {
+        "id": 102,
+        "amount": 43150,
+        "hour": 15,
+        "frequency": 2,
+        "repeated": 0,
+        "label": 0,
+        "split": "Evaluation",
+        "status": "Open",
+        "comment": "",
+        "score": -0.15676,
+        "flag": 0
+      },
+      {
+        "id": 103,
+        "amount": 34770,
+        "hour": 16,
+        "frequency": 2,
+        "repeated": 0,
+        "label": 0,
+        "split": "Evaluation",
+        "status": "Open",
+        "comment": "",
+        "score": -0.13973,
+        "flag": 0
+      },
+      {
+        "id": 104,
+        "amount": 154109,
+        "hour": 14,
+        "frequency": 2,
+        "repeated": 0,
+        "label": 0,
+        "split": "Evaluation",
+        "status": "Open",
+        "comment": "",
+        "score": -0.15826,
+        "flag": 0
+      },
+      {
+        "id": 105,
+        "amount": 136627,
+        "hour": 18,
+        "frequency": 5,
+        "repeated": 0,
+        "label": 0,
+        "split": "Evaluation",
+        "status": "Open",
+        "comment": "",
+        "score": -0.15623,
+        "flag": 0
+      },
+      {
+        "id": 106,
+        "amount": 141576,
+        "hour": 11,
+        "frequency": 1,
+        "repeated": 0,
+        "label": 0,
+        "split": "Evaluation",
+        "status": "Open",
+        "comment": "",
+        "score": -0.14234,
+        "flag": 0
+      },
+      {
+        "id": 107,
+        "amount": 34129,
+        "hour": 11,
+        "frequency": 4,
+        "repeated": 0,
+        "label": 0,
+        "split": "Evaluation",
+        "status": "Open",
+        "comment": "",
+        "score": -0.16558,
+        "flag": 0
+      },
+      {
+        "id": 108,
+        "amount": 132041,
+        "hour": 9,
+        "frequency": 5,
+        "repeated": 0,
+        "label": 0,
+        "split": "Evaluation",
+        "status": "Open",
+        "comment": "",
+        "score": -0.17371,
+        "flag": 0
+      },
+      {
+        "id": 109,
+        "amount": 109607,
+        "hour": 15,
+        "frequency": 3,
+        "repeated": 0,
+        "label": 0,
+        "split": "Evaluation",
+        "status": "Open",
+        "comment": "",
+        "score": -0.22152,
+        "flag": 0
+      },
+      {
+        "id": 110,
+        "amount": 156513,
+        "hour": 8,
+        "frequency": 2,
+        "repeated": 0,
+        "label": 0,
+        "split": "Evaluation",
+        "status": "Open",
+        "comment": "",
+        "score": -0.17293,
+        "flag": 0
+      },
+      {
+        "id": 111,
+        "amount": 66207,
+        "hour": 10,
+        "frequency": 3,
+        "repeated": 0,
+        "label": 0,
+        "split": "Evaluation",
+        "status": "Open",
+        "comment": "",
+        "score": -0.18095,
+        "flag": 0
+      },
+      {
+        "id": 112,
+        "amount": 26744,
+        "hour": 9,
+        "frequency": 3,
+        "repeated": 0,
+        "label": 0,
+        "split": "Evaluation",
+        "status": "Open",
+        "comment": "",
+        "score": -0.12112,
+        "flag": 0
+      },
+      {
+        "id": 113,
+        "amount": 33494,
+        "hour": 16,
+        "frequency": 2,
+        "repeated": 0,
+        "label": 0,
+        "split": "Evaluation",
+        "status": "Open",
+        "comment": "",
+        "score": -0.13797,
+        "flag": 0
+      },
+      {
+        "id": 114,
+        "amount": 136204,
+        "hour": 12,
+        "frequency": 2,
+        "repeated": 0,
+        "label": 0,
+        "split": "Evaluation",
+        "status": "Open",
+        "comment": "",
+        "score": -0.17574,
+        "flag": 0
+      },
+      {
+        "id": 115,
+        "amount": 40372,
+        "hour": 17,
+        "frequency": 5,
+        "repeated": 0,
+        "label": 0,
+        "split": "Evaluation",
+        "status": "Open",
+        "comment": "",
+        "score": -0.15775,
+        "flag": 0
+      },
+      {
+        "id": 116,
+        "amount": 955094,
+        "hour": 2,
+        "frequency": 11,
+        "repeated": 1,
+        "label": 1,
+        "split": "Evaluation",
+        "status": "Open",
+        "comment": "",
+        "score": 0.0687,
+        "flag": 1
+      },
+      {
+        "id": 117,
+        "amount": 1433484,
+        "hour": 23,
+        "frequency": 10,
+        "repeated": 1,
+        "label": 1,
+        "split": "Evaluation",
+        "status": "Open",
+        "comment": "",
+        "score": 0.0687,
+        "flag": 1
+      },
+      {
+        "id": 118,
+        "amount": 1812879,
+        "hour": 3,
+        "frequency": 14,
+        "repeated": 1,
+        "label": 1,
+        "split": "Evaluation",
+        "status": "Open",
+        "comment": "",
+        "score": 0.0687,
+        "flag": 1
+      },
+      {
+        "id": 119,
+        "amount": 1789213,
+        "hour": 2,
+        "frequency": 10,
+        "repeated": 1,
+        "label": 1,
+        "split": "Evaluation",
+        "status": "Open",
+        "comment": "",
+        "score": 0.0687,
+        "flag": 1
+      },
+      {
+        "id": 120,
+        "amount": 1814663,
+        "hour": 3,
+        "frequency": 14,
+        "repeated": 1,
+        "label": 1,
+        "split": "Evaluation",
+        "status": "Open",
+        "comment": "",
+        "score": 0.0687,
+        "flag": 1
+      },
+      {
+        "id": 121,
+        "amount": 945070,
+        "hour": 2,
+        "frequency": 18,
+        "repeated": 1,
+        "label": 1,
+        "split": "Evaluation",
+        "status": "Open",
+        "comment": "",
+        "score": 0.0687,
+        "flag": 1
+      },
+      {
+        "id": 122,
+        "amount": 1298996,
+        "hour": 2,
+        "frequency": 14,
+        "repeated": 1,
+        "label": 1,
+        "split": "Evaluation",
+        "status": "Open",
+        "comment": "",
+        "score": 0.0687,
+        "flag": 1
+      },
+      {
+        "id": 123,
+        "amount": 1233335,
+        "hour": 2,
+        "frequency": 12,
+        "repeated": 1,
+        "label": 1,
+        "split": "Evaluation",
+        "status": "Open",
+        "comment": "",
+        "score": 0.0687,
+        "flag": 1
+      },
+      {
+        "id": 124,
+        "amount": 901133,
+        "hour": 1,
+        "frequency": 15,
+        "repeated": 1,
+        "label": 1,
+        "split": "Evaluation",
+        "status": "Open",
+        "comment": "",
+        "score": 0.0687,
+        "flag": 1
+      },
+      {
+        "id": 125,
+        "amount": 1935136,
+        "hour": 3,
+        "frequency": 17,
+        "repeated": 1,
+        "label": 1,
+        "split": "Evaluation",
+        "status": "Open",
+        "comment": "",
+        "score": 0.0687,
+        "flag": 1
+      },
+      {
+        "id": 126,
+        "amount": 1234655,
+        "hour": 2,
+        "frequency": 12,
+        "repeated": 1,
+        "label": 1,
+        "split": "Evaluation",
+        "status": "Open",
+        "comment": "",
+        "score": 0.0687,
+        "flag": 1
+      }
+    ],
+    "train": 90,
+    "tp": 11,
+    "fp": 0,
+    "fn": 0,
+    "tn": 25,
+    "precision": 1.0,
+    "recall": 1.0
+  },
+  "ocr": {
+    "status": "blocked",
+    "detail": "Native Windows OCR is unavailable or blocked by Application Control. Use a digital PDF or configure an approved OCR runtime."
+  },
+  "live": {
+    "contract": {
+      "engine": "Ollama",
+      "answer": "[6] One potential issue in the Supplier Framework Agreement is that the automatic renewal clause (Article 3) does not specify a clear notice period. This could lead to confusion and potential disputes if either party wishes to terminate the agreement before the automatic renewal. The lack of a defined notice period could result in one party being surprised by the renewal and potentially requiring a longer notice period to terminate the agreement, which could cause inconvenience or financial strain.",
+      "sources": {
+        "6": "3. The service automatically renews annually unless notice is given 60 days before expiry."
+      }
+    },
+    "assistant": {
+      "engine": "Ollama",
+      "answer": "[P01] Secondary invoice approval: Invoices above MYR 5,000.00 require a second distinct synthetic reviewer.",
+      "sources": {
+        "P01": "Secondary invoice approval: Invoices above this amount in MYR cents require a second distinct synthetic reviewer. Configured amount: MYR 5,000.00."
+      }
+    },
+    "category": {
+      "category": "Travel",
+      "engine": "Ollama"
+    }
+  },
+  "persistence": "Invoice status, compliance resolution and extraction audit survived service restart."
+}

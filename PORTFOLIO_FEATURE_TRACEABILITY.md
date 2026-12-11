@@ -13,8 +13,8 @@ The evidence uses fictional business records. A Chrome capture confirms the inte
 | 1 | Maintenance | Flag unusual conveyor readings for a technician | Chrome and monitoring regression | supply-7.png | 045 | Simulated sensors |
 | 1 | Suppliers | Compare delivery and quality records | Chrome module capture | supply-8.png | 043 | Historical sample records |
 | 1 | Shipments | Track delivery milestones and exceptions | Chrome module capture | supply-9.png | 047 | Simulated tracking |
-| 1 | Operations assistant | Retrieve scoped operational facts, optionally with Ollama | Chrome module capture, previous live execution retained | supply-10.png | 046 | Live response not replayed in this final sweep |
-| 1 | Standalone n8n | Demonstrate dynamic replenishment and human approval | Existing export and evidence retained | See Day 1 demos/n8n | 021–024 | Current standalone approval not replayed |
+| 1 | Operations assistant | Retrieve scoped operational facts, optionally with Ollama | Chrome module capture and live API response with Ollama | supply-10.png | 046 | Recommendations require manager review |
+| 1 | Standalone n8n | Demonstrate dynamic replenishment and human approval | Export replay passed, including live Ollama reconciliation | See Day 1 demos/n8n | 021–024 | Interactive approval form not retested |
 | 2 | Executive dashboard | Compare staffing and recruitment totals from SQLite | Chrome desktop and mobile | talent-1.png | 081 | Synthetic HR records |
 | 2 | Workforce planning | Compare a forecast with observed staffing and save demand | Linked Chrome journey | talent-2.png | 082 | Aggregate synthetic forecast |
 | 2 | Jobs and vacancies | Draft editable role text with local Ollama and obtain human review | Chrome workflow and live Qwen | talent-3.png | 083 | Human reviews draft |

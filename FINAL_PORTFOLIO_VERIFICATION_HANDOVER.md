@@ -1,4 +1,4 @@
-﻿# Final portfolio verification handover
+# Final portfolio verification handover
 
 Verification date 11 December 2026. The public deployment phase is cancelled. All five applications were launched concurrently on loopback with isolated synthetic SQLite databases. The private GitHub repository remains the delivery source.
 
@@ -6,7 +6,7 @@ Verification date 11 December 2026. The public deployment phase is cancelled. Al
 
 | Application | Local website | Verified in this pass | Open limitation |
 | --- | --- | --- | --- |
-| SupplyChain IQ | [3100](http://127.0.0.1:3100/) | API 8101, all 10 modules opened in Chrome, one 390 px width check, 13 regression tests passed | One native solver test failed and one skipped because of Windows Application Control. Genuine enumeration still passed fallback tests. Standalone n8n approval and the website assistant's live response were not replayed. |
+| SupplyChain IQ | [3100](http://127.0.0.1:3100/) | API 8101, all 10 modules opened in Chrome, one 390 px width check, 13 regression tests passed | One native solver test failed and one skipped because of Windows Application Control. Genuine enumeration still passed fallback tests. The website assistant returned live Ollama inference for GLV-101. The standalone n8n export passed approval/rejection branch replay and actual Ollama reconciliation. The interactive n8n server was unavailable. |
 | TalentMatch AI | [3102](http://127.0.0.1:3102/) | 15 modules at desktop and mobile, 5 tests including live Qwen and embeddings, linked Chrome workflow with vacancy 14, applicant 49, approved offer 21 and employee 53 | The Attendance and Leave workspace manages leave. Time-clock attendance is unimplemented. |
 | Customer360 AI | [3103](http://127.0.0.1:3103/) | Current SQLite CRM, 15 Chrome workspaces, 7 tests with live Ollama, opportunity conversion, reviewed campaign draft, resolved support ticket, cited reply and unsupported-question escalation | Forecast trend and preset segmentation are deterministic. No communications are sent. |
 | FinGuard AI | [3104](http://127.0.0.1:3104/) | API 8104, 12 Chrome modules and narrow layouts, 3 tests and HTTP workflow/restart checks. Contract, assistant and expense paths returned Ollama output. | Digital PDF extraction works. Uploading the scanned MYR 1,188.00 invoice returned HTTP 422. A direct WinRT import was blocked by Application Control. No extraction value could be verified for the scan. |
@@ -47,4 +47,4 @@ Standalone introductions retained in the private repository are [Day 1](Day-01-S
 
 ## Release status
 
-The five applications are working local portfolio applications. Scanned-image OCR, attendance clock-in coverage, standalone n8n approval retesting and the Day 4 introduction are unresolved. Historical deployment planning does not apply to the local release. GitHub revision and CI results are reported with the release.
+The five applications are working local portfolio applications. Scanned-image OCR, attendance clock-in coverage, interactive n8n approval-form retesting and the Day 4 introduction are unresolved. Historical deployment planning does not apply to the local release. Private main was verified at [release b3c5c931dcf40c01746628fc045738b5364f9733](https://github.com/NehaKhann/Role-Specific-and-Departmental-AI-Applications/commit/b3c5c931dcf40c01746628fc045738b5364f9733). CI at handover: Application checks (success), Customer360 AI checks (success), Enterprise360 AI checks (success), Presentation checks (success), TalentMatch AI checks (success).

@@ -1,0 +1,17 @@
+{
+  "endpoint": "http://127.0.0.1:11434/api/generate",
+  "model": "qwen2.5:3b",
+  "output": "{\n  \"totalProducts\": 5,\n  \"lowStockProducts\": 3,\n  \"healthyProducts\": 2,\n  \"totalOrderQuantity\": 435,\n  \"orders\": [\n    {\n      \"sku\": \"SKU-001\",\n      \"quantity\": 160\n    },\n    {\n      \"sku\": \"SKU-003\",\n      \"quantity\": 155\n    },\n    {\n      \"sku\": \"SKU-005\",\n      \"quantity\": 120\n    }\n  ],\n  \"urgentSkus\": [\n    \"SKU-001\",\n    \"SKU-003\"\n  ],\n  \"managementAction\": \"Prioritise urgent stock\"\n}",
+  "validation": "VERIFIED",
+  "authoritative": {
+    "totalProducts": 5,
+    "lowStockProducts": 3,
+    "healthyProducts": 2,
+    "totalOrderQuantity": 435
+  },
+  "urgentSkus": [
+    "SKU-001",
+    "SKU-003"
+  ],
+  "durationMs": 6634
+}

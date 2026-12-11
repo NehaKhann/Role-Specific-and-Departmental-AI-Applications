@@ -1,0 +1,18 @@
+﻿{
+    "mode":  "live_inference",
+    "provider":  "ollama",
+    "facts":  [
+                  {
+                      "id":  "inventory:GLV-101:0",
+                      "as_of":  "2026-10-01",
+                      "sku":  "GLV-101",
+                      "name":  "Industrial Safety Gloves",
+                      "stock":  120,
+                      "trigger":  200,
+                      "coverage_days":  6.86,
+                      "risk":  "Shortage",
+                      "suggested_units":  150
+                  }
+              ],
+    "recommendation":  "Review the recorded shortage and its simulated replenishment proposal."
+}
