@@ -1,4 +1,4 @@
-﻿# Customer360 AI full application handover
+# Customer360 AI full application handover
 
 ## Application and integration
 
@@ -22,3 +22,11 @@ Customer360 AI uses FastAPI, Jinja and SQLite to operate 15 commercial workspace
 Targeted editable Day 3, Day 5 and master deck drafts were prepared using genuine screenshots. Published decks remain at their last verified revisions while desktop PowerPoint is unavailable. It shows an Office repair prompt before opening any document. Desktop open, visual inspection and matching PDF exports are required before replacing the published pairs.
 
 Existing independent commercial AI evidence and original multimedia remain available.
+
+## Application release
+
+[Application release commit f52bd09c76307fd7ea8fe8eb3bce99d52053b649](https://github.com/NehaKhann/Role-Specific-and-Departmental-AI-Applications/commit/f52bd09c76307fd7ea8fe8eb3bce99d52053b649). Local and remote main matched and repository visibility remained private. Application, Presentation, TalentMatch AI, Customer360 AI and Enterprise360 AI GitHub Actions checks passed for this commit.
+
+Customer360 AI serves http://127.0.0.1:3103/. Enterprise360 AI serves http://127.0.0.1:3105/ and reopened the existing canonical database. Browser replay used separate databases.
+
+FinGuard responded to its live API and participated in the cross-department replay. A standalone FinGuard test attempt could not import scikit-learn in the selected verification interpreter.
