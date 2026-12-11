@@ -116,3 +116,7 @@ The datasets and purchasing actions are simulated. Route distances exclude road 
 The repository is private. The owner must grant access before panel members can open GitHub or its linked Colab notebooks.
 
 For the latest website evidence and slide changes, see the [presentation synchronization report](documentation/PRESENTATION_SYNCHRONIZATION.md) and the [visual evidence manifest](documentation/VISUAL_ASSET_MANIFEST.md).
+
+## Cinematic introduction
+
+Play the [Day 1 cinematic introduction](presentation/videos/SupplyChain_IQ_Cinematic_Introduction.mp4) separately after slide 001, then continue on slide 002. The [production and playback notes](documentation/CINEMATIC_INTRODUCTION.md) document the eight source scenes, subtitle and audio checks, and the route footage upscale.
