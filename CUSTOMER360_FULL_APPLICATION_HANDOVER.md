@@ -17,11 +17,19 @@ Customer360 AI uses FastAPI, Jinja and SQLite to operate 15 commercial workspace
 - An isolated Enterprise360 Chrome run retrieved all four LIVE departmental feeds. Approving the separate FIXTURE case succeeded after human checks. The LIVE case remained blocked by budget and staffing, and the manager recorded rejection. The user-facing browser evidence carries synthetic records and shows the actual test outcomes.
 - SupplyChain IQ, TalentMatch AI and FinGuard AI responded on their existing local frontend or service health endpoints. The integration replay read their business endpoints. The unaffected applications were not redeveloped.
 
-## Presentation status
+## Presentation release
 
-Targeted editable Day 3, Day 5 and master deck drafts were prepared using genuine screenshots. Published decks remain at their last verified revisions while desktop PowerPoint is unavailable. It shows an Office repair prompt before opening any document. Desktop open, visual inspection and matching PDF exports are required before replacing the published pairs.
+| Deliverable | Editable PowerPoint | PDF |
+| --- | --- | --- |
+| Day 3, slides 101–150 | [PowerPoint](Day-03-Sales-Marketing-and-Customer-Service/presentation/output/Day_03_Customer360_AI.pptx) | [50 pages](Day-03-Sales-Marketing-and-Customer-Service/presentation/output/Day_03_Customer360_AI.pdf) |
+| Day 5, slides 201–250 | [PowerPoint](Day-05-Conclusion-and-Cross-Department-Integration/presentation/output/Day_05_Enterprise360_AI.pptx) | [50 pages](Day-05-Conclusion-and-Cross-Department-Integration/presentation/output/Day_05_Enterprise360_AI.pdf) |
+| Master, slides 001–250 | [PowerPoint](Final-Master-Presentation/Role_Specific_and_Departmental_AI_Applications_250_Slides.pptx) | [250 pages](Final-Master-Presentation/Role_Specific_and_Departmental_AI_Applications_250_Slides.pdf) |
 
-Existing independent commercial AI evidence and original multimedia remain available.
+Day 3 now documents the SQLite-backed CRM, its database relationships, APIs and saved workflows with genuine Chrome captures. Day 5 shows the actual read-only CRM feed and distinguishes the approved practice case from the live case blocked by budget and staffing. Live refers to actual local API responses carrying synthetic business records. The master cover retains Neha Khan's professional profile and all five departmental topics and subtopics.
+
+Desktop PowerPoint reopened all three staged decks and exported the matching PDFs. The earlier startup failure cleared after troubleshooting. The Quick Repair command returned an error and the underlying cause remains unconfirmed. All 100 departmental pages were rendered individually and visually reviewed. Slide numbers and speaker notes were checked across the 250-slide master. Three master-page renders differed from the departmental exports by a few pixels while retaining identical extracted text. Existing embedded video, audio and GIF payloads and external hyperlink targets matched the previous release. A fresh slideshow playback test with audible sound and live testing of external links remain unverified.
+
+Previous published versions are retained in Git history. The staged drafts were preserved locally. Application source and deployment were outside this release.
 
 ## Application release
 
