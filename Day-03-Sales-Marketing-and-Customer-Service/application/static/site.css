@@ -3,3 +3,15 @@
 @media(max-width:720px){.shell{display:block}aside{padding:12px;max-width:100%}nav{display:flex;overflow:auto;gap:5px}nav a{flex:0 0 max-content}main{padding:12px}.metrics{gap:5px}.metrics div{padding:7px}.metrics strong{font-size:20px}.panel{padding:12px}.tools{display:block}}
 
 .explain{border-left:3px solid #b77950;padding:7px 12px;margin:10px 0;color:#5a584e;font-size:13px}.explain p{margin:4px 0}.explain strong{color:#191d20}
+.record-list {display:grid;gap:.5rem;margin-top:.8rem}
+.record {border:1px solid #d7cbbb;padding:.65rem;border-radius:.4rem}
+.record summary {cursor:pointer;overflow-wrap:anywhere}
+.record-form,.linked-action {margin-block:1rem}
+.record dl {display:flex;flex-wrap:wrap;gap:.5rem 1.1rem}
+.record dt {font-weight:700}.record dd {margin:0;overflow-wrap:anywhere}
+.inline {display:inline-block;margin-left:.5rem}
+.notice {background:#eaf1d4;color:#263919;padding:.65rem}
+.guide-links {display:flex;gap:1rem;flex-wrap:wrap}
+button:disabled {opacity:.65;cursor:wait}
+
+[data-sort]{background:none;color:inherit;font:inherit;text-align:left;padding:0;border:0;cursor:pointer}

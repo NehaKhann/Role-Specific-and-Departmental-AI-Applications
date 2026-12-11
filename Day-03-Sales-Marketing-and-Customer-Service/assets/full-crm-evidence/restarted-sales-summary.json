@@ -1,0 +1,19 @@
+﻿{
+    "synthetic":  true,
+    "source":  "crm_sqlite",
+    "account_count":  13,
+    "opportunity_count":  13,
+    "stages":  {
+                   "Discovery":  2,
+                   "Lost":  2,
+                   "Negotiation":  2,
+                   "Proposal":  3,
+                   "Qualified":  2,
+                   "Won":  2
+               },
+    "example":  {
+                    "opportunity_id":  "OP-01284bbbf8",
+                    "account_id":  "C-85c42628ae",
+                    "stage":  "Proposal"
+                }
+}

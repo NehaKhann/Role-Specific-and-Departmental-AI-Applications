@@ -189,7 +189,7 @@ async function dashboard() {
 function evidenceDescription(source,p) {
   if (source === "Sales") return p.account_count === undefined
     ? "Order fields recorded in the hub."
-    : p.account_count+" accounts and "+p.opportunity_count+" opportunities. "+p.example.opportunity_id+" is in "+p.example.stage+". Pipeline context only.";
+    : p.account_count+" stored CRM accounts and "+p.opportunity_count+" opportunities. "+(p.example ? p.example.opportunity_id+" is in "+p.example.stage+". " : "")+"Read-only sales context.";
   if (source === "Supply Chain") return p.on_hand === undefined ? "No stock quantity returned." : p.on_hand+" units of "+p.sku+" on hand. No stock reserved.";
   if (source === "Human Resources") return p.active_headcount === undefined
     ? (p.available_staff === undefined ? "No staffing count returned." : p.available_staff+" staff in the practice example.")

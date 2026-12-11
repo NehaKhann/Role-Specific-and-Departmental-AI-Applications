@@ -1,6 +1,6 @@
 # Day 3 · Copy-ready Customer360 walkthrough
 
-Use the [Customer360 prototype](http://127.0.0.1:3103/) and [local startup instructions](../README.md). The prototype uses synthetic files. Working model features return real outputs on those inputs. Campaign, outreach and support workflow previews do not make external changes.
+Use the [Customer360 CRM](http://127.0.0.1:3103/) and [local startup instructions](../README.md). The records are fictional and saved in SQLite. The commands below include historical executed AI examples. Campaign approval and escalation are local simulations.
 
 ## Lead score, feedback and chatbot
 

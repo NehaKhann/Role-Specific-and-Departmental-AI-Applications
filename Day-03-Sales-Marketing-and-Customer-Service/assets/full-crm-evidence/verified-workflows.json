@@ -1,0 +1,76 @@
+{
+    "account":  {
+                    "id":  "C-85c42628ae",
+                    "name":  "Browser Demo Alder",
+                    "segment":  "Growth",
+                    "value":  25000,
+                    "health":  "Active",
+                    "next_step":  "Review demo order"
+                },
+    "lead":  {
+                 "id":  "L-c8359a89e5",
+                 "account_id":  "C-85c42628ae",
+                 "channel":  "Webinar",
+                 "stage":  "Qualified",
+                 "engagement":  92,
+                 "visits":  18,
+                 "fit":  91,
+                 "days_idle":  2,
+                 "score":  "{\"probability\": 0.9970316149031426, \"effects\": [[\"Business fit score\", 1.7946056593383957], [\"Engagement score\", 1.7707790486835253], [\"Days since last activity\", 1.56250759064939], [\"Site visits\", 0.5501236206519254]]}"
+             },
+    "opportunity":  {
+                        "id":  "OP-01284bbbf8",
+                        "account_id":  "C-85c42628ae",
+                        "name":  "Browser linked opportunity",
+                        "stage":  "Proposal",
+                        "value":  4300.0,
+                        "close_month":  "2027-01",
+                        "lead_id":  "L-c8359a89e5"
+                    },
+    "campaign":  {
+                     "id":  "CP-a02a55fbdf",
+                     "name":  "Browser demo webinar",
+                     "channel":  "Email",
+                     "status":  "Approved (simulation)",
+                     "impressions":  0,
+                     "clicks":  0,
+                     "conversions":  0,
+                     "spend":  0.0
+                 },
+    "feedback":  {
+                     "id":  "F-b8b46d9034",
+                     "account_id":  "C-85c42628ae",
+                     "channel":  "Email",
+                     "comment":  "The update broke our exports. Support was slow and frustrating.",
+                     "analysis":  "{\"label\": \"Negative\", \"probability\": 0.30303187218940525, \"terms\": [[\"slow\", -0.47710354870123634], [\"and\", 0.28750370886150867], [\"broke\", -0.17046269073952602], [\"was\", -0.1527963135306392], [\"support\", -0.14416015744326213]]}"
+                 },
+    "ticket":  {
+                   "id":  "T-b6f9962c13",
+                   "account_id":  "C-85c42628ae",
+                   "issue":  "Browser export issue",
+                   "status":  "Resolved",
+                   "priority":  "High",
+                   "notes":  "Checked a fictional workaround.",
+                   "age":  0,
+                   "feedback_id":  "F-b8b46d9034"
+               },
+    "summary":  {
+                    "synthetic":  true,
+                    "source":  "crm_sqlite",
+                    "account_count":  13,
+                    "opportunity_count":  13,
+                    "stages":  {
+                                   "Discovery":  2,
+                                   "Lost":  2,
+                                   "Negotiation":  2,
+                                   "Proposal":  3,
+                                   "Qualified":  2,
+                                   "Won":  2
+                               },
+                    "example":  {
+                                    "opportunity_id":  "OP-01284bbbf8",
+                                    "account_id":  "C-85c42628ae",
+                                    "stage":  "Proposal"
+                                }
+                }
+}

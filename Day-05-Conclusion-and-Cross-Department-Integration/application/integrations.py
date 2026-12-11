@@ -49,14 +49,20 @@ def sales(payload):
     accounts, opportunities = payload["account_count"], payload["opportunity_count"]
     stages = payload["stages"]
     example = payload["example"]
-    if (payload["synthetic"] is not True or payload["source"] != "prototype_fixtures"
+    if (payload["synthetic"] is not True or payload["source"] != "crm_sqlite"
             or any(type(n) is not int or n < 0 for n in (accounts, opportunities))
-            or any(type(n) is not int or n < 0 for n in stages.values())
-            or sum(stages.values()) != opportunities
-            or not all(isinstance(example[k], str) and example[k] for k in ("opportunity_id", "account_id", "stage"))
-            or example["stage"] not in stages):
-        raise ValueError("Invalid commercial fixture summary")
-    return {"context_only": True, "account_count": accounts,
+            or not isinstance(stages, dict)
+            or any(type(n) is not int or n <= 0 for n in stages.values())
+            or sum(stages.values()) != opportunities):
+        raise ValueError("Invalid stored CRM summary")
+    if opportunities:
+        if (not isinstance(example, dict)
+                or not all(isinstance(example.get(k), str) and example[k] for k in ("opportunity_id", "account_id", "stage"))
+                or example["stage"] not in stages):
+            raise ValueError("Invalid stored opportunity")
+    elif example is not None:
+        raise ValueError("Expected no example for an empty pipeline")
+    return {"context_only": True, "source": "crm_sqlite", "account_count": accounts,
             "opportunity_count": opportunities, "stages": stages, "example": example}
 
 
@@ -114,7 +120,7 @@ def collect(case):
         ]
     period = case["requested_date"][:7]
     return [
-        source("Sales", 3103, "/api/integrations/sales", sales),
+        source("Sales", int(os.environ.get("E360_CRM_PORT", "3103")), "/api/integrations/sales", sales),
         source("Supply Chain", 8101, "/inventory?" + urlencode({"search": case["sku"]}),
                lambda rows: stock(rows, case["sku"])),
         source("Human Resources", 3102, "/api/integrations/workforce?" + urlencode({"on": case["requested_date"]}),

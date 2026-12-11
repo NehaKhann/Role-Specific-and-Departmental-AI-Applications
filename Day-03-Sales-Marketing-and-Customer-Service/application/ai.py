@@ -3,11 +3,11 @@ from collections import Counter
 from functools import lru_cache
 from math import exp,sqrt
 from pathlib import Path
+import os
 import json
 import re
 from urllib.request import Request,urlopen
 
-from sklearn.metrics.pairwise import cosine_similarity
 from data import FEATURE_LABELS,POLICIES
 
 DATA=Path(__file__).resolve().parents[1]/"data"
@@ -40,7 +40,7 @@ def sentiment(text):
     return {"label":label,"probability":p,"terms":sorted(contributions,key=lambda x:abs(x[1]),reverse=True)[:5]}
 
 def ollama(endpoint,payload):
-    request=Request("http://127.0.0.1:11434/api/"+endpoint,data=json.dumps(payload).encode(),
+    request=Request(os.environ.get("C360_OLLAMA_URL","http://127.0.0.1:11434").rstrip("/")+"/api/"+endpoint,data=json.dumps(payload).encode(),
                     headers={"Content-Type":"application/json"})
     with urlopen(request,timeout=35) as response:
         return json.load(response)
@@ -56,10 +56,18 @@ def embed(values):
     response=ollama("embed",{"model":"all-minilm","input":values,"options":{"num_gpu":0},"keep_alive":0})
     return response["embeddings"]
 
-def support(question):
-    articles=[(code,title,text) for code,(title,text) in POLICIES.items()]
+def support(question, articles=None):
+    if articles is None:
+        articles=[(code,title,text) for code,(title,text) in POLICIES.items()]
+    if not articles:
+        return {"text":"The knowledge base is empty. Ask a support specialist.","sources":[],"generated":False}
     vectors=embed([question]+[title+". "+body for _,title,body in articles])
-    scores=cosine_similarity(vectors[:1],vectors[1:])[0]
+    question_vector,*article_vectors=vectors
+    qnorm=sqrt(sum(v*v for v in question_vector))
+    def similarity(vector):
+        denominator=qnorm*sqrt(sum(v*v for v in vector))
+        return sum(a*b for a,b in zip(question_vector,vector,strict=True))/denominator if denominator else 0
+    scores=[similarity(vector) for vector in article_vectors]
     selected=sorted(zip(articles,scores),key=lambda r: r[1],reverse=True)
     sources=[(*article,float(score)) for article,score in selected[:2] if score>=.35]
     if not sources:

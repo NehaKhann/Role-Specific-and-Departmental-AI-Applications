@@ -1,27 +1,20 @@
 ﻿# Customer360 AI
 
-Day 03 of the [departmental AI portfolio](../README.md) covers Sales, Marketing and Customer Service. Customer360 AI is a local interactive prototype across 15 modules. Its four working AI workflows are local content generation, pretrained sentiment classification, explainable lead scoring, and a support chatbot with semantic retrieval and citations.
-
-- [Module guide](documentation/MODULES.md) and [architecture](documentation/ARCHITECTURE.md)
-- [Presentation](presentation/output/Day_03_Customer360_AI.pptx), [PDF](presentation/output/Day_03_Customer360_AI.pdf), [contact sheet](presentation/output/CONTACT_SHEET.jpg) and [speaker notes](presentation/SPEAKER_NOTES.md)
-- [Prototype screenshots and film artwork](assets/images), [embedded film sources](assets/videos) and [captured outputs](data/verified_demo.json)
-- [Independent Apollo, HubSpot and Tidio evidence](documentation/commercial-ai-tools/README.md)
-- [Batch 01 handover](documentation/BATCH_01_HANDOVER.md)
+Customer360 AI is a local SQLite-backed customer relationship management application for sales, marketing and service. Its 15 workspaces share synthetic records. The four AI workflows score leads, classify feedback, draft marketing content and answer questions from approved support articles. Human reviewers record qualification, simulated campaign approval and service decisions.
 
 ## Run locally
 
-Use Python 3.12 with the pinned packages in requirements.txt. From this folder in Command Prompt:
+Use Python 3.12 and the pinned dependencies in [requirements.txt](requirements.txt). From the departmental folder, run `START.cmd`. For an existing compatible Python environment, set `C360_PYTHON` before starting. Open http://127.0.0.1:3103/.
 
-~~~cmd
-py -3.12 -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements.txt
-START.cmd
-~~~
+- Local Ollama provides `qwen2.5:3b` and `all-minilm`. Lead scoring and sentiment use the stored learned weights without Ollama.
+- The application creates and seeds `runtime/customer360.sqlite3` on first use. Set `C360_DB` to select another file, `C360_PORT` for the local port and `C360_OLLAMA_URL` for the model service.
+- Customer data is fictional. Campaign approval is simulated and sends no email. Specialist escalation adds a local record. This local demonstration has no sign-in and should stay on loopback.
+- From the departmental folder run `python -m unittest discover -s tests -v`. Set `C360_LIVE=1` for the test that calls installed Ollama models. Browser evidence uses an isolated server and Chrome.
 
-Open http://127.0.0.1:3103/. Override C360_PORT or C360_PYTHON to reuse another local runtime. Qwen 2.5 3B and all-minilm must be available in local Ollama for the two live AI workflows. The stored classification weights run locally without Ollama. No account is required because the server is a loopback-only prototype using fictional business records.
+## Portfolio materials
 
-Run `python -m unittest discover -s tests -v`. Set C360_LIVE=1 for the two live Ollama checks. The browser capture script uses an isolated local server, a local Chromium executable and Playwright from an installed runtime. It writes screenshots and verified responses. Recordings and runtime caches stay outside Git.
-
-For local capture, set C360_URL, C360_CHROMIUM and the installed Playwright module path. Run tests/browser.cjs to refresh the high-resolution screenshots and genuine browser recording frames. The presentation source uses the generated evidence, local PowerPoint tools and an installed ffmpeg with H.264 and AAC support. Set TALENT_FFMPEG to that ffmpeg path when running presentation/source/media.py opening product. Run presentation/source/build.py, then apply `presentation/source/commercial_tools.py input.pptx documentation/commercial-ai-tools output.pptx` to the generated deck before running export-previews.cjs and quality.py to verify the deck and produce the PDF.
-
-- [Batch 02 handover](documentation/BATCH_02_HANDOVER.md) and [complete executed AI examples](data/batch02_evidence.json).
+- [Modules and walkthrough](documentation/MODULES.md), [architecture and API](documentation/ARCHITECTURE.md), [connected workflow evidence](assets/full-crm-evidence/verified-workflows.json)
+- [PowerPoint](presentation/output/Day_03_Customer360_AI.pptx) and [PDF](presentation/output/Day_03_Customer360_AI.pdf)
+- [Independent Apollo, HubSpot and Tidio evidence](documentation/commercial-ai-tools/README.md)
+- [Earlier prototype development and original inference evidence](documentation/BATCH_02_HANDOVER.md)
+- [Full application handover](../CUSTOMER360_FULL_APPLICATION_HANDOVER.md)

@@ -51,3 +51,5 @@ Install `requirements-test.txt` in the Day 5 environment for the automated tests
 After slide **201**, open the downloaded MP4 in a local media player with sound enabled. When playback finishes, return to PowerPoint and continue at slide **202**. This is a separate introduction file played outside PowerPoint.
 
 The corrected export burns the subtitles into the picture so they travel with the MP4. Subtitle text was checked in multiple scenes and on the closing title. Specific generation difficulties and edit iterations could not be verified from the available materials.
+
+- [Customer360 CRM integration and verification](documentation/CRM_INTEGRATION.md)

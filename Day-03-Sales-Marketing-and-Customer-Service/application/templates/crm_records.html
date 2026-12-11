@@ -1,0 +1,58 @@
+﻿{% for entity, items in workspace.items() %}
+<section class="panel">
+<h2>{{entity|replace('_',' ')|capitalize}}</h2>
+{% if entity in fields %}
+{% set current=edit if edit_entity == entity else {} %}
+<form method="post" autocomplete="off" class="record-form">
+<input type="hidden" name="entity" value="{{entity}}"><input type="hidden" name="record_id" value="{{current.get('id','')}}">
+<div class="fields">
+{% for key, rule in fields[entity].items() %}
+<label>{{key|replace('_',' ')|capitalize}}
+{% if rule == 'accounts' %}
+<select name="{{key}}" required><option value="">Select an account</option>{% for id,name in accounts %}<option value="{{id}}" {% if current.get(key)==id %}selected{% endif %}>{{name}}</option>{% endfor %}</select>
+{% elif rule is not string and rule is not number %}
+<select name="{{key}}">{% for choice in rule %}<option {% if current.get(key)==choice %}selected{% endif %}>{{choice}}</option>{% endfor %}</select>
+{% elif rule in ('long','long_optional') %}
+<textarea name="{{key}}" maxlength="1000" {% if rule=='long' %}required{% endif %}>{{current.get(key,'')}}</textarea>
+{% else %}
+<input name="{{key}}" value="{{current.get(key,'')}}" {% if rule is number or rule=='money' %}type="number" min="0" step="{{'0.01' if rule=='money' else '1'}}" {% elif rule=='month' %}type="month"{% else %}maxlength="200"{% endif %} required>
+{% endif %}
+</label>
+{% endfor %}
+</div>
+<button name="action" value="save">{{'Save changes' if current else 'Create record'}}</button>
+{% if current %}<a href="/?module={{module}}">Cancel editing</a>{% endif %}
+</form>
+{% endif %}
+{% if not items %}<p>No records yet. Add a record or enter a synthetic example.</p>{% endif %}
+{% if items %}<label>Search {{entity}}<input type="search" placeholder="Type a record name or status" data-record-search></label>{% endif %}
+<div class="record-list">
+{% for row in items %}
+<details class="record" {% if entity=='drafts' and result and result.get('record_id')==row.id %}open{% endif %}>
+<summary><strong>{{row.name or row.title or row.issue or row.question or row.comment or row.description or row.period or row.id}}</strong> · {{row.id}}{% if row.status or row.stage %} · {{row.status or row.stage}}{% endif %}</summary>
+{% if entity in fields %}
+<dl>{% for key in fields[entity] %}<div><dt>{{key|replace('_',' ')|capitalize}}</dt><dd>{{row[key]}}</dd></div>{% endfor %}</dl>
+{% if row.score %}<p>Stored conversion likelihood {{row.score|probability}}. Review alongside the sales evidence.</p>{% endif %}
+{% if row.analysis %}<p>Stored sentiment {{row.analysis|analysis_label}}. The probability is for positive sentiment.</p>{% endif %}
+<a href="/?module={{module}}&entity={{entity}}&edit={{row.id}}">Edit {{entity}}</a>
+<form method="post" class="inline"><input type="hidden" name="entity" value="{{entity}}"><input type="hidden" name="record_id" value="{{row.id}}"><button name="action" value="delete" data-confirm>Delete record</button></form>
+{% endif %}
+{% if entity=='leads' and row.stage=='Qualified' and module in ('leads','scoring') %}
+<form method="post" class="linked-action"><input type="hidden" name="record_id" value="{{row.id}}"><div class="fields"><label>Opportunity name<input name="name" required></label><label>Estimated value (USD)<input type="number" min="0" step=".01" name="value" required></label><label>Close month<input type="month" name="close_month" required></label></div><button name="action" value="convert">Create linked opportunity</button></form>
+{% endif %}
+{% if entity=='feedback' and module in ('feedback','sentiment') %}
+<form method="post" class="linked-action"><input type="hidden" name="record_id" value="{{row.id}}"><label>Support issue<input name="issue" required maxlength="200"></label><button name="action" value="ticket">Open linked support ticket</button></form>
+{% endif %}
+{% if entity=='drafts' %}
+<form method="post"><input type="hidden" name="record_id" value="{{row.id}}"><label>Editable draft<textarea name="body" rows="8" required>{{row.body}}</textarea></label><label>Review status<select name="status"><option>Draft</option><option {% if row.status=='Reviewed' %}selected{% endif %}>Reviewed</option></select></label><button name="action" value="edit_draft">Save draft changes</button></form>
+{% if row.status=='Reviewed' %}<form method="post"><input type="hidden" name="record_id" value="{{row.id}}"><button name="action" value="approve_campaign">Approve linked campaign (simulation)</button></form>{% endif %}
+{% endif %}
+{% if entity=='conversations' %}
+<p>{{row.result|answer_text}}</p>
+{% if row.status!='Escalated' %}<form method="post"><input type="hidden" name="record_id" value="{{row.id}}"><button name="action" value="escalate">Queue specialist review (simulation)</button></form>{% endif %}
+{% endif %}
+</details>
+{% endfor %}
+</div>
+</section>
+{% endfor %}
