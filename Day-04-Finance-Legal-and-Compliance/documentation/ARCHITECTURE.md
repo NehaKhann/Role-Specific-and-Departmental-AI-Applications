@@ -8,7 +8,7 @@ See the [final architecture diagrams](DAY_04_ARCHITECTURE.md) for the ERD, proce
 flowchart LR
   B[Browser terminal 3104] --> F[FastAPI 8104]
   F --> D[(SQLite records and document blobs)]
-  F --> P[PDF parser and optional Windows OCR]
+  F --> P[PDF text parser or image OCR]
   F --> M[Trend and Isolation Forest]
   F --> O[Local Ollama Qwen 2.5 3B]
   F --> C[Deterministic internal controls]
@@ -16,7 +16,7 @@ flowchart LR
 
 The browser is a static HTML, CSS and JavaScript client with interactive SVG charts and a separately bound API. FastAPI, Pydantic and SQLite replace a larger frontend stack and an object-relational mapper. The implementation reuses working Python 3.12 and scikit-learn dependencies. NumPy linear regression and scikit-learn Isolation Forest are the tested alternatives to Prophet and PyOD. The latter remain planned independent experiments.
 
-The app binds only to loopback. The API restricts the host and browser origin and caps uploads at 8 MB. PDF uploads have a 25-page limit; scanned images have the native Windows image limit. Documents are stored as SQLite BLOBs under numeric IDs. User-provided names are sanitised for display. There is no authentication service or identity proofing. The synthetic reviewer dropdowns exercise business rules and do not provide real authorisation. Keep the service local and use fictional data.
+The app binds only to loopback. The API restricts the host and browser origin and caps uploads at 8 MB. PDF uploads have a 25-page limit. Native OCR applies the Windows image limit, and the offline fallback has a 35-second execution timeout. Documents are stored as SQLite BLOBs under numeric IDs. User-provided names are sanitised for display. There is no authentication service or identity proofing. The synthetic reviewer dropdowns exercise business rules and do not provide real authorisation. Keep the service local and use fictional data.
 
 Text and document excerpts are sent as untrusted data to the local model. The model receives no tools or mutation access. Browser rendering escapes returned text. Citation checks confirm retrieved identifiers rather than proving semantic entailment. A reviewer checks facts, clauses and model suggestions against the supplied sources.
 
@@ -31,7 +31,7 @@ The seeded dataset uses seed 404, three fictional departments, 36 months between
 | Route | Behaviour |
 |---|---|
 | GET /api/records | Reporting period records, invoice controls, budget views and recent audit |
-| POST /api/upload/{kind} | Size and type checks, extract digital text or native image OCR where available, persist original |
+| POST /api/upload/{kind} | Size and type checks, extract digital text, or perform image OCR using Windows OCR or offline Tesseract.js, persist original |
 | PUT /api/invoices/{id} | Correct pending invoice fields using the current revision |
 | POST /api/invoices/{id}/decision | Human decision and controlled ledgers; 409 prevents repeated final decisions |
 | POST /api/expenses and PUT /api/expenses/{id} | Create or edit a pending departmental expense |
@@ -57,3 +57,16 @@ See the [executed test evidence](TEST_EVIDENCE.json).
 [Ollama local API](https://docs.ollama.com/api/introduction) · [FastAPI](https://fastapi.tiangolo.com/) · [Windows OCR](https://learn.microsoft.com/en-us/uwp/api/windows.media.ocr.ocrengine) · [Isolation Forest](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.IsolationForest.html)
 
 [Nanonets Trail](https://trail.nanonets.com/) and [GO Review](https://go.law/review/) were exercised in independent workspaces. [Evidence and limitations](commercial-ai-tools/README.md). [The Prophet Colab run](commercial-ai-tools/03-prophet/README.md) is also complete. [PyOD](https://pyod.readthedocs.io/en/latest/) and [Dify](https://docs.dify.ai/en/home) are now documented as standalone experiments. None of these external tools are integrated into FinGuard.
+
+## Scanned-image extraction
+
+```mermaid
+flowchart LR
+    Upload[Validated PNG or JPEG] --> Win[Try Windows OCR]
+    Win -->|Native runtime unavailable| Offline[Offline Tesseract.js English model]
+    Win -->|Recognised text| Fields[Parse and persist editable fields]
+    Offline -->|Recognised text| Fields
+    Fields --> Review[Human compares fields with source image]
+```
+
+The extraction result identifies the actual engine. The Tesseract.js runtime uses locally installed English model data and makes no OCR network requests. It does not alter Windows Application Control.

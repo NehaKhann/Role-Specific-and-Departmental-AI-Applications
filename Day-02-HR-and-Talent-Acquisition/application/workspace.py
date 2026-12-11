@@ -11,7 +11,7 @@ PAGES = {
  "offers": ("Offer Management","Prepare a simulated offer and route it for a human hiring decision."),
  "onboarding": ("Employee Onboarding","Track ownership, due dates, simulated reminders and task completion."),
  "employees": ("Employee Management","Create a synthetic employee from a human-approved offer."),
- "leave": ("Attendance and Leave","Record planned leave and review dates before deciding."),
+ "leave": ("Attendance and Leave","Record attendance, review past shifts and manage planned leave."),
  "performance": ("Performance Management","Record human-authored feedback and development goals."),
  "learning": ("Learning and Development","Compare documented skills with expectations and choose training for review."),
  "analytics": ("Workforce Analytics","Compare counts by recruitment and onboarding stage."),

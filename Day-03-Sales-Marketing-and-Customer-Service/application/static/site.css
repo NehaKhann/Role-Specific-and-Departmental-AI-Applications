@@ -15,3 +15,24 @@
 button:disabled {opacity:.65;cursor:wait}
 
 [data-sort]{background:none;color:inherit;font:inherit;text-align:left;padding:0;border:0;cursor:pointer}
+
+/* Commercial workspaces group record actions by the team that owns them. */
+:root{--graphite:#192b44;--slate:#215395;--ivory:#f0f5fb;--paper:#fff;--copper:#277aa6;--bronze:#2d5079;--lime:#bce7f7;--line:#cfdaea;--muted:#425673}
+.shell>aside{background:#17365b;color:#fff}
+aside p{color:#c5d9ef}
+.brand,h1,h2,h3{font-family:system-ui,sans-serif;font-weight:720}
+.nav-group{display:grid;gap:2px;margin:0 0 10px}
+.nav-group-label{padding:4px 8px;color:#bad6f1;font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.07em}
+nav a:hover,nav a[aria-current=page]{background:#28598d;color:#fff}
+.metrics div{background:#e5f0fb;color:var(--graphite);border-top-color:#4287b7;border-radius:7px}
+.metrics strong,.result-number{font-family:system-ui,sans-serif;color:#214d81}
+.panel{border-radius:9px}
+.scroll th,.heading span{background:#eaf1fb;color:#2d5079}
+input,select,textarea,.record{border-color:#becfe3}
+.result,.notice{background:#e7f4f9;color:var(--graphite)}
+.explain{border-color:#418ab4;color:var(--muted)}
+meter{accent-color:#256eab}
+@media(max-width:720px){
+ .nav-group{display:flex;align-items:center;flex:none;gap:5px;margin:0 10px 0 0}
+ .nav-group-label{white-space:nowrap}
+}

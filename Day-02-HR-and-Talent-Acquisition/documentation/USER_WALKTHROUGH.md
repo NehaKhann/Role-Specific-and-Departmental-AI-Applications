@@ -62,3 +62,13 @@ Set TALENT_DB to an isolated SQLite path to reproduce the catalogue independentl
 The seed adds 51 employee profiles, 12 vacancies, 48 candidates, 33 interviews, 20 offers, 36 onboarding tasks, 34 leave requests, 45 performance records, 78 training assignments, 12 courses and 24 monthly staffing observations. Role permissions apply throughout. The existing synthetic applicant account can see its demonstration submissions, and the Administrator can see all 15 modules.
 
 In Learning and Development, search for Overdue, Upcoming, Required, a department or an employee. Use Compare skills and recommend courses to match missing documented skills to the stored course catalogue. The completion rate counts completed assignments divided by total assignments. Individual progress reflects stored completed units, with completed assignments displayed as 100 percent. Forecasting uses stored monthly observations, while the dashboard and analytics aggregate the current operational database.
+
+## Attendance and leave
+
+A manager or administrator can select an employee, click **Clock in**, and later click **Clock out**. Employees can record and see only the shifts belonging to their linked record. To provision a separate employee sign-in, find its record number in Employee Management and use the existing Python environment:
+
+```powershell
+python application/app.py --provision Employee --email attendance@example.test --employee-id 1
+```
+
+Enter the synthetic password at the prompt. Use an unused synthetic email and an active employee record. Clock-in requires an active employee, no open shift and no approved leave on the local date. Clock-out closes the existing shift. The server records UTC timestamps, and the workspace displays up to 100 recent shifts. Both actions write to the audit trail. The workflow does not calculate payroll.

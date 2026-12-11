@@ -1,5 +1,5 @@
 """Atomic human decisions and the connected recruitment workflow."""
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 import sqlite3
 from fastapi import HTTPException
 
@@ -24,6 +24,8 @@ ACTIONS = {
     "offer-status": ("offers", {ADMIN, MANAGER}),
     "employee": ("employees", {ADMIN, MANAGER}),
     "task": ("onboarding", {ADMIN, MANAGER}),
+    "clock-in": ("leave", {ADMIN, MANAGER, "Employee"}),
+    "clock-out": ("leave", {ADMIN, MANAGER, "Employee"}),
     "leave": ("leave", {ADMIN, MANAGER}),
     "leave-status": ("leave", {ADMIN, MANAGER}),
     "performance": ("performance", {ADMIN, MANAGER}),
@@ -84,6 +86,32 @@ def change(db, table, key, status, transitions):
     return key
 
 
+def record_attendance(db, user, action, employee_id):
+    if user["role"] == "Employee" and not db.execute(
+            "SELECT 1 FROM employee_accounts WHERE user_id=? AND employee=?", (user["id"],employee_id)).fetchone():
+        raise HTTPException(403, "You can record attendance only for your linked employee record.")
+    employee = get(db, "employees", employee_id)
+    shift = db.execute("SELECT id,clock_in FROM attendance WHERE employee=? AND clock_out IS NULL",
+                       (employee_id,)).fetchone()
+    now = datetime.now(timezone.utc).isoformat(timespec="milliseconds")
+    if action == "clock-in":
+        if employee["status"] != "Active":
+            raise HTTPException(409, "Only active employees can clock in.")
+        if shift:
+            raise HTTPException(409, "This employee already has an open shift. Clock out first.")
+        today = date.today().isoformat()
+        if db.execute("""SELECT 1 FROM leave_requests WHERE employee=? AND status='Approved'
+                         AND start<=? AND finish>=?""", (employee_id,today,today)).fetchone():
+            raise HTTPException(409, "This employee has approved leave today.")
+        return db.execute("INSERT INTO attendance(employee,clock_in) VALUES (?,?)", (employee_id,now)).lastrowid
+    if not shift:
+        raise HTTPException(409, "There is no open shift to clock out from.")
+    if now < shift["clock_in"]:
+        raise HTTPException(409, "The system clock is earlier than the recorded clock-in.")
+    db.execute("UPDATE attendance SET clock_out=? WHERE id=?", (now,shift["id"]))
+    return shift["id"]
+
+
 def execute(db, user, form, resume=None):
     action = form.get("action", "")
     if action not in ACTIONS or user["role"] not in ACTIONS[action][1]:
@@ -99,6 +127,8 @@ def execute(db, user, form, resume=None):
                     "SELECT 1 FROM employees WHERE candidate=(SELECT candidate FROM offers WHERE id=?)",(key,)).fetchone():
                 raise HTTPException(409,"An employee record already exists for this offer.")
             change(db,table,key,status,transitions)
+        elif action in {"clock-in", "clock-out"}:
+            key = record_attendance(db,user,action,number(form,"employee"))
         elif action == "plan":
             key = insert("INSERT INTO plans(department,positions,rationale) VALUES(?,?,?)",
                          (field(form,"department"),number(form,"positions",1,200),field(form,"rationale",1000)))
@@ -170,7 +200,7 @@ def execute(db, user, form, resume=None):
                 key = insert("INSERT INTO learning(employee,skill,activity) VALUES(?,?,?)",
                              (employee["id"],field(form,"skill"),field(form,"activity")))
         db.execute("INSERT INTO audit(actor,action,entity,record) VALUES(?,?,?,?)",
-                   (user["id"],action,ACTIONS[action][0],key))
+                   (user["id"],action,"attendance" if action in {"clock-in","clock-out"} else ACTIONS[action][0],key))
         return key
     except sqlite3.IntegrityError as error:
         raise HTTPException(409, "This record already exists or conflicts with another record.") from error

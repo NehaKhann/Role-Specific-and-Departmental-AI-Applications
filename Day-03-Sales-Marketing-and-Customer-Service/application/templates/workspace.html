@@ -1,7 +1,9 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{modules[module][0]}} | Customer360 AI</title><link rel="stylesheet" href="/static/site.css"></head>
 <body><div class="shell"><aside><a href="/" class="brand">Customer360<span> AI</span></a><p>Sales, marketing and service</p><nav aria-label="Workspace">
-{% for key, entry in modules.items() %}
-<a href="/?module={{key}}" {% if key==module %}aria-current="page"{% endif %}>{{entry[0]}}</a>{% endfor %}</nav></aside>
+{% for group, keys in (("Overview", ("dashboard",)), ("Sales", ("leads","scoring","pipeline","crm","forecast")), ("Marketing", ("campaigns","studio","segments","campaign-analytics")), ("Customer service", ("feedback","sentiment","tickets","chatbot","experience"))) %}
+<div class="nav-group" role="group" aria-label="{{group}}"><span class="nav-group-label">{{group}}</span>
+{% for key in keys %}<a href="/?module={{key}}" {% if key==module %}aria-current="page"{% endif %}>{{modules[key][0]}}</a>{% endfor %}
+</div>{% endfor %}</nav></aside>
 <main><header><div class="heading">{{modules[module][1]}} <span>{{"AI-assisted records" if working else "SQLite records"}}</span></div><h1>{{modules[module][0]}}</h1><p>{{modules[module][2]}}</p></header>
 {% if notice %}<p class="notice" role="status">{{notice}}</p>{% endif %}
 {% if error %}<p class="error" role="alert">{{error}}</p>{% endif %}

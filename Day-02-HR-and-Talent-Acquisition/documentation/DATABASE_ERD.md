@@ -42,6 +42,19 @@ erDiagram
         integer candidate FK
     }
     candidates |o--o| employees : "candidate"
+    employee_accounts {
+        integer user_id PK,FK
+        integer employee FK,UK
+    }
+    attendance {
+        integer id PK
+        integer employee FK
+        text clock_in
+        text clock_out
+    }
+    users ||--o| employee_accounts : "user_id"
+    employees ||--o| employee_accounts : "employee"
+    employees ||--o{ attendance : "employee"
     tasks {
         integer id PK
         integer employee FK

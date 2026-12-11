@@ -12,7 +12,7 @@ import numpy as np
 from pypdf import PdfReader
 from sklearn.ensemble import IsolationForest
 
-from ocr import extract
+from ocr import read_scan
 from store import rows
 
 MONEY = r"(\d[\d,]*\.\d{2})"
@@ -36,7 +36,7 @@ def read_document(data, name):
             raise ValueError("Use an unencrypted PDF with up to 25 pages.")
         body = "\n".join(page.extract_text() or "" for page in reader.pages).strip()
         if not body:
-            raise ValueError("Image-only PDFs must be uploaded as individual PNG or JPEG images for Windows OCR.")
+            raise ValueError("Image-only PDFs must be uploaded as individual PNG or JPEG images for OCR.")
         return body[:50_000], "Digital PDF text", "application/pdf"
     if suffix == ".txt":
         return data.decode("utf-8-sig")[:50_000], "UTF-8 text", "text/plain"
@@ -45,13 +45,11 @@ def read_document(data, name):
         with tempfile.TemporaryDirectory(prefix="finguard-ocr-") as folder:
             image = Path(folder) / ("scan" + suffix)
             image.write_bytes(data)
-            try:
-                result = extract(image).strip()
-            except (ImportError,OSError) as error:
-                raise ValueError("Native Windows OCR is unavailable or blocked by Application Control. Use a digital PDF or configure an approved OCR runtime.") from error
+            text, engine = read_scan(image)
+        result = text.strip()
         if not result:
-            raise ValueError("Windows OCR could not read this image. Check the English OCR capability or upload a clearer scan.")
-        return result[:50_000], "Windows OCR", "image/png" if suffix == ".png" else "image/jpeg"
+            raise ValueError("OCR found no readable text. Upload a clearer scan.")
+        return result[:50_000], engine, "image/png" if suffix == ".png" else "image/jpeg"
     raise ValueError("Use a supported PDF, PNG, JPEG or UTF-8 text file with a matching file signature.")
 
 

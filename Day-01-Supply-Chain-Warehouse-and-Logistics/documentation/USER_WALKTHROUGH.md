@@ -84,3 +84,7 @@ The shipment summary counts latest milestones. Delay is measured against the sim
 Ask “Why are Industrial Safety Gloves flagged?” with the optional glove stock-keeping unit selected. Verify the 120 on-hand units and 200-unit trigger against Inventory in a fresh fixture. Ask an unsupported question to check that the response avoids unsupported facts. `GET /assistant/status` and `POST /assistant` expose the state and grounded response. Without a configured local model the response is labelled application data. The model selects a review action; operational quantities come from records. **Panel question:** How does the assistant remain useful when the local model is unavailable?
 
 For the authenticated n8n boundary and acceptance evidence, see the [final handover](BATCH_03_FINAL_HANDOVER.md).
+
+## Routing engines and evidence
+
+Check the solver label on the route or fleet output. This Windows laptop blocks the native OR-Tools binary through Application Control. The website can use its exact enumeration fallback for the bounded synthetic fixtures. Enumeration checks candidate routes against capacity and shift constraints before comparing feasible results. The independent notebook uses native OR-Tools and a separate distance matrix. Its 45.17 km manual route and 36.20 km optimised solution belong to the Colab case. Record the dataset and runtime solver together when reporting a result.

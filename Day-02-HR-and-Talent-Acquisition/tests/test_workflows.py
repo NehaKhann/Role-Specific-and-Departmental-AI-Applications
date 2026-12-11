@@ -1,4 +1,5 @@
 import os
+from datetime import date
 import re
 import sys
 import tempfile
@@ -49,6 +50,30 @@ class TalentTest(unittest.TestCase):
         self.assertEqual(self.client.get("/?module=employees").status_code,403)
         self.sign_in("employee")
         self.assertEqual(self.client.get("/?module=applications").status_code,403)
+
+    def test_attendance_permissions_validation_and_persistence(self):
+        provision("Employee","linked@example.test",PASSWORD,employee_id=1)
+        self.sign_in("linked")
+        self.send("leave","clock-out",employee="1",expected=409)
+        self.send("leave","clock-in",employee="2",expected=403)
+        self.send("leave","clock-in",employee="1")
+        self.send("leave","clock-in",employee="1",expected=409)
+        self.assertIn("Open",self.client.get("/?module=leave").text)
+        self.send("leave","clock-out",employee="1")
+        self.send("leave","clock-out",employee="1",expected=409)
+        with TestClient(app):
+            with database() as db:
+                shift=db.execute("SELECT clock_in,clock_out FROM attendance").fetchone()
+                self.assertTrue(shift["clock_out"] >= shift["clock_in"])
+                self.assertEqual(db.execute("SELECT COUNT(*) FROM audit WHERE entity='attendance'").fetchone()[0],2)
+                today=date.today().isoformat()
+                db.execute("INSERT INTO leave_requests(employee,start,finish,status) VALUES (1,?,?,'Approved')",(today,today))
+        self.send("leave","clock-in",employee="1",expected=409)
+        self.sign_in("employee")
+        self.assertNotIn("Synthetic Employee 01",self.client.get("/?module=leave").text)
+        self.send("leave","clock-in",employee="1",expected=403)
+        self.sign_in("manager")
+        self.assertIn("Closed",self.client.get("/?module=leave").text)
 
     def test_recruitment_onboarding_and_records(self):
         self.sign_in("admin")

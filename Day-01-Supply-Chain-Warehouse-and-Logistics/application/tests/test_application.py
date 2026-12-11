@@ -136,7 +136,7 @@ class ApplicationTest(unittest.TestCase):
     def test_native_ortools_required_for_solver_acceptance(self):
         try:
             from ortools.constraint_solver import pywrapcp
-        except ImportError as error:
+        except (ImportError, OSError) as error:
             self.skipTest(f"Native OR-Tools unavailable: {error}")
         self.assertTrue(hasattr(pywrapcp, "RoutingModel"))
         self.assertEqual(self.get("/routes")["engine"], "ortools")

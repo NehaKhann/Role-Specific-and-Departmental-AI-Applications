@@ -21,6 +21,12 @@ CREATE TABLE IF NOT EXISTS offers(id INTEGER PRIMARY KEY, candidate INTEGER NOT 
  terms TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'Pending review');
 CREATE TABLE IF NOT EXISTS employees(id INTEGER PRIMARY KEY, candidate INTEGER UNIQUE REFERENCES candidates, name TEXT NOT NULL,
  department TEXT NOT NULL, skills TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'Active');
+CREATE TABLE IF NOT EXISTS employee_accounts(
+ user_id INTEGER PRIMARY KEY REFERENCES users, employee INTEGER NOT NULL UNIQUE REFERENCES employees);
+CREATE TABLE IF NOT EXISTS attendance(
+ id INTEGER PRIMARY KEY, employee INTEGER NOT NULL REFERENCES employees,
+ clock_in TEXT NOT NULL, clock_out TEXT CHECK(clock_out >= clock_in));
+CREATE UNIQUE INDEX IF NOT EXISTS attendance_one_open_shift ON attendance(employee) WHERE clock_out IS NULL;
 CREATE TABLE IF NOT EXISTS tasks(id INTEGER PRIMARY KEY, employee INTEGER NOT NULL REFERENCES employees, title TEXT NOT NULL,
  owner TEXT NOT NULL, due TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'Pending', UNIQUE(employee,title));
 CREATE TABLE IF NOT EXISTS notifications(id INTEGER PRIMARY KEY, task INTEGER NOT NULL UNIQUE REFERENCES tasks, message TEXT NOT NULL);

@@ -107,7 +107,7 @@ def get_view(db, user, module, query="", submitted=None, result=None, error=None
     opts=lambda sql: db.execute(sql).fetchall()
     permitted = [key for key in PAGES if can_view(user,key)]
     rows, heads = [], []
-    if module in QUERIES:
+    if module in QUERIES and (module != "leave" or staff):
         sql,labels=QUERIES[module]
         heads=labels.split("|")
         rows=[row for row in db.execute(sql) if not query or query.casefold() in " ".join(str(value) for value in row).casefold()]
@@ -141,7 +141,21 @@ def get_view(db, user, module, query="", submitted=None, result=None, error=None
         if module=="onboarding":
             counts.append(("Completed tasks",db.execute("SELECT COUNT(*) FROM tasks WHERE status='Completed'").fetchone()[0]))
     audit=db.execute("SELECT created,actor,action,entity,record FROM audit ORDER BY id DESC LIMIT 8").fetchall() if module=="analytics" and staff else []
-    return dict(module=module,pages=PAGES,permitted=permitted,user=user,rows=rows,heads=heads,query=query,forms=available,
+    attendance_options, attendance_history = [], []
+    if module=="leave":
+        if staff:
+            attendance_options = opts("""SELECT id,name FROM employees WHERE status='Active'
+                OR EXISTS (SELECT 1 FROM attendance a WHERE a.employee=employees.id AND a.clock_out IS NULL)
+                ORDER BY name""")
+            attendance_history = opts("""SELECT e.name,a.clock_in,a.clock_out FROM attendance a
+                JOIN employees e ON e.id=a.employee ORDER BY a.id DESC LIMIT 100""")
+        else:
+            attendance_options = db.execute("""SELECT e.id,e.name FROM employee_accounts ea
+                JOIN employees e ON e.id=ea.employee WHERE ea.user_id=?""",(user["id"],)).fetchall()
+            attendance_history = db.execute("""SELECT e.name,a.clock_in,a.clock_out FROM employee_accounts ea
+                JOIN employees e ON e.id=ea.employee JOIN attendance a ON a.employee=e.id
+                WHERE ea.user_id=? ORDER BY a.id DESC LIMIT 100""",(user["id"],)).fetchall()
+    return dict(attendance_options=attendance_options,attendance_history=attendance_history,module=module,pages=PAGES,permitted=permitted,user=user,rows=rows,heads=heads,query=query,forms=available,
                 charts=walkthrough_charts(db,module) if staff else (),
                 onboarding_progress=onboarding_checklist(db) if module=="onboarding" and staff else (),
                 training=learning_view(db,query) if module=="learning" and staff else None,
@@ -248,10 +262,11 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("--provision",choices=ROLES)
     parser.add_argument("--email")
+    parser.add_argument("--employee-id", type=int, help="Link a new Employee account to an existing synthetic employee.")
     args=parser.parse_args()
     if args.provision:
         from getpass import getpass
-        provision(args.provision,args.email or "",getpass("Synthetic account password: "))
+        provision(args.provision,args.email or "",getpass("Synthetic account password: "),args.employee_id)
     else:
         import uvicorn
         uvicorn.run(app,host="127.0.0.1",port=int(os.getenv("TALENT_PORT","3102")))

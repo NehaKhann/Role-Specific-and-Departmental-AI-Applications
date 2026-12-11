@@ -14,19 +14,25 @@ def hash_password(password, salt=None):
     return salt + ":" + key.hex()
 
 
-def provision(role, email, password):
+def provision(role, email, password, employee_id=None):
     initialise()
     if not email.endswith("@example.test") or len(password) < 12 or role not in ROLES:
         raise ValueError("Use a synthetic @example.test account and a password with at least 12 characters.")
     with database() as db:
-        db.execute("INSERT INTO users(email,password,role) VALUES(?,?,?)", (email, hash_password(password), role))
+        if employee_id is not None and (role != "Employee" or not db.execute(
+                "SELECT 1 FROM employees WHERE id=? AND status='Active'", (employee_id,)).fetchone()):
+            raise ValueError("Link only an Employee account to an active employee record.")
+        user_id = db.execute("INSERT INTO users(email,password,role) VALUES(?,?,?)",
+                             (email, hash_password(password), role)).lastrowid
+        if employee_id is not None:
+            db.execute("INSERT INTO employee_accounts(user_id,employee) VALUES(?,?)", (user_id,employee_id))
 
 
 ROLES = {
     "Administrator": None,
     "Recruiter": {"dashboard","jobs","applications","skills","interviews","offers","assistant"},
     "Hiring manager": {"dashboard","planning","applications","interviews","offers","employees","onboarding","leave","performance","learning","analytics","assistant"},
-    "Employee": {"dashboard","assistant"},
+    "Employee": {"dashboard","leave","assistant"},
     "Applicant": {"portal"},
 }
 

@@ -59,6 +59,21 @@
 <ul>{% for title,skill,units in result.courses %}<li><strong>{{title}}</strong> / {{skill}} / {{units}} units</li>{% else %}<li>No catalogue course matches the identified gaps.</li>{% endfor %}</ul>{% endif %}
 {% if result.sources %}<h3>Retrieved passages</h3>{% for code,title,passage in result.sources %}<p><strong>[{{code}}] {{title}}</strong> · {{passage}}</p>{% endfor %}{% endif %}</section>
 {% endif %}
+{% if module=="leave" %}
+<section aria-labelledby="attendance-heading"><h2 id="attendance-heading">Employee attendance</h2>
+<p>Record the beginning and end of a shift using the current system time. The server stores timestamps in UTC. Employees can record their own shifts after an administrator links their account. Administrators and hiring managers can record a shift on an employee's behalf.</p>
+{% if attendance_options %}<form method="post" class="inline">
+<input type="hidden" name="csrf" value="{{csrf}}">
+<label>Synthetic employee for attendance<select name="employee" required>{% for id,name in attendance_options %}<option value="{{id}}">{{name}}</option>{% endfor %}</select></label>
+<button name="action" value="clock-in">Clock in</button>
+<button name="action" value="clock-out" class="secondary">Clock out</button>
+</form>{% else %}<p>No employee record is available for this account. Ask the administrator to provision a linked synthetic employee account.</p>{% endif %}
+<h3>Attendance history</h3>
+<p>An open shift has a saved clock-in and is waiting for a clock-out. The most recent 100 shifts are shown.</p>
+<div class="scroll"><table><thead><tr><th>Employee</th><th>Clock-in (UTC)</th><th>Clock-out (UTC)</th><th>Status</th></tr></thead>
+<tbody>{% for employee,clock_in,clock_out in attendance_history %}<tr><td>{{employee}}</td><td>{{clock_in[:19]|replace("T"," ")}}</td><td>{{clock_out[:19]|replace("T"," ") if clock_out else "Pending"}}</td><td>{{"Closed" if clock_out else "Open"}}</td></tr>
+{% else %}<tr><td colspan="4">No attendance shifts recorded yet.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endif %}
 {% for action,button,fields in forms %}
 <section id="{{action}}"><h2>{{button}}</h2>{% if action=="match" %}<p>Direct matches count explicit skill mentions in each stored resume. Read the evidence and use semantic comparisons for related wording. Review is always human-led.</p>{% endif %}<form method="post" {% if action=="apply" %}enctype="multipart/form-data"{% endif %}>
 <input type="hidden" name="csrf" value="{{csrf}}">
@@ -82,7 +97,7 @@
 "offers":"Terms are simulated. A hiring manager or administrator records approval, rejection or withdrawal. Acceptance records the candidate decision before confirming onboarding.",
 "employees":"Documented skills are human-confirmed. Active profiles can be updated without changing their recruitment history.",
 "onboarding":"The responsible role owns the task. Due dates are generated from the employee start date. Reminder entries are local records.",
-"leave":"Start and end dates define the request. This table does not track attendance punches.",
+"leave":"Start and end dates define the leave request. Approved leave prevents clock-in on that local calendar date.",
 "performance":"Feedback and goals are entered by a person. Reviewed indicates a recorded human review.",
 "learning":"A training record links an agreed activity to a skill. Status tracks participation without assigning an AI performance rating.",
 "portal":"This table contains submissions owned by your account. Status reflects the recruitment workflow."

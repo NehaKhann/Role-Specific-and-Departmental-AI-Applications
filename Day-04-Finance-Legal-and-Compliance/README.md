@@ -29,7 +29,7 @@ Open [the website](http://127.0.0.1:3104/) or [FastAPI documentation](http://127
 
 The first launch creates `runtime/finguard.sqlite3` and seeds the three departments, supplier records, purchase orders, policies, budgets, monthly history and transactions. Set `FG_DATABASE` to an absolute alternate path for a separate demo. Existing data is preserved on restart. Upload the documents in [samples](samples) to populate the invoice and contract workspaces.
 
-Optional Windows OCR requires the English Windows OCR language capability and an approved runtime. The pinned bindings are in [requirements-ocr.txt](requirements-ocr.txt). This workstation blocked the binding under Windows Application Control. Digital PDFs worked. For an image-only PDF, the current upload path expects separately exported PNG/JPEG pages and an available OCR runtime.
+FinGuard uses Windows OCR when the native runtime is available. On this workstation Application Control blocks that binding, so FinGuard falls back to the offline Tesseract.js English engine. With Node.js installed, provision the pinned runtime once from this folder using `npm.cmd ci --prefix ocr-runtime --ignore-scripts`. Both the engine and language data load from local packages during extraction. Image-only PDFs still need separately exported PNG or JPEG pages. Review extracted values before approving any synthetic invoice.
 
 ## Verification commands
 

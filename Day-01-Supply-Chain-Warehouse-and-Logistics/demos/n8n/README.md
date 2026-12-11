@@ -46,3 +46,9 @@ The following screenshots were cropped and the reviewer name was masked where pr
 - [Rejected JSON](../../presentation/evidence/n8n_live_rejection_final_report.png)
 
 The approval and rejection screenshots are from the standalone workflow. See the [final handover](../../documentation/BATCH_03_FINAL_HANDOVER.md) for website feed verification.
+
+## Local closure replay
+
+An isolated, authenticated n8n 2.50.8 profile executed the repository workflow in Chrome. The signed Wait form accepted both synthetic manager decisions. Execution 1 produced SIM-INV-1 and a 435-unit SIM-PO-1. Execution 2 produced SIM-INV-2 with a null order. Both used live qwen2.5:3b, passed numerical reconciliation and reported no external order.
+
+[Two execution reports](../../../portfolio-verification/closure/n8n-terminal-reports.json)

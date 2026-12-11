@@ -1,0 +1,374 @@
+[
+  {
+    "choice": "Approve",
+    "executionId": 1,
+    "model": "qwen2.5:3b",
+    "report": {
+      "executionId": "1",
+      "reportId": "SIM-INV-1",
+      "executionTimestamp": "2026-12-11T15:39:59.589Z",
+      "reportDate": "2026-12-11T15:38:40.588Z",
+      "inventorySummary": {
+        "totalProducts": 5,
+        "lowStockProducts": 3,
+        "healthyProducts": 2
+      },
+      "calculatedInventory": [
+        {
+          "sku": "SKU-001",
+          "product": "Industrial Safety Gloves",
+          "stock": 120,
+          "dailyDemand": 20,
+          "leadTime": 7,
+          "safetyStock": 40,
+          "reviewPeriod": 5,
+          "reorderPoint": 180,
+          "targetStock": 280,
+          "daysOfStockRemaining": 6,
+          "isLowStock": true,
+          "orderQuantity": 160,
+          "riskStatus": "LOW STOCK"
+        },
+        {
+          "sku": "SKU-002",
+          "product": "Safety Helmets",
+          "stock": 350,
+          "dailyDemand": 25,
+          "leadTime": 4,
+          "safetyStock": 50,
+          "reviewPeriod": 10,
+          "reorderPoint": 150,
+          "targetStock": 400,
+          "daysOfStockRemaining": 14,
+          "isLowStock": false,
+          "orderQuantity": 0,
+          "riskStatus": "HEALTHY STOCK"
+        },
+        {
+          "sku": "SKU-003",
+          "product": "Protective Goggles",
+          "stock": 45,
+          "dailyDemand": 10,
+          "leadTime": 7,
+          "safetyStock": 30,
+          "reviewPeriod": 10,
+          "reorderPoint": 100,
+          "targetStock": 200,
+          "daysOfStockRemaining": 4.5,
+          "isLowStock": true,
+          "orderQuantity": 155,
+          "riskStatus": "LOW STOCK"
+        },
+        {
+          "sku": "SKU-004",
+          "product": "Safety Boots",
+          "stock": 220,
+          "dailyDemand": 15,
+          "leadTime": 6,
+          "safetyStock": 30,
+          "reviewPeriod": 12,
+          "reorderPoint": 120,
+          "targetStock": 300,
+          "daysOfStockRemaining": 14.67,
+          "isLowStock": false,
+          "orderQuantity": 0,
+          "riskStatus": "HEALTHY STOCK"
+        },
+        {
+          "sku": "SKU-005",
+          "product": "Reflective Vests",
+          "stock": 60,
+          "dailyDemand": 10,
+          "leadTime": 6,
+          "safetyStock": 30,
+          "reviewPeriod": 9,
+          "reorderPoint": 90,
+          "targetStock": 180,
+          "daysOfStockRemaining": 6,
+          "isLowStock": true,
+          "orderQuantity": 120,
+          "riskStatus": "LOW STOCK"
+        }
+      ],
+      "recommendations": [
+        {
+          "sku": "SKU-001",
+          "product": "Industrial Safety Gloves",
+          "stock": 120,
+          "dailyDemand": 20,
+          "leadTime": 7,
+          "safetyStock": 40,
+          "reviewPeriod": 5,
+          "reorderPoint": 180,
+          "targetStock": 280,
+          "daysOfStockRemaining": 6,
+          "isLowStock": true,
+          "orderQuantity": 160,
+          "riskStatus": "LOW STOCK"
+        },
+        {
+          "sku": "SKU-003",
+          "product": "Protective Goggles",
+          "stock": 45,
+          "dailyDemand": 10,
+          "leadTime": 7,
+          "safetyStock": 30,
+          "reviewPeriod": 10,
+          "reorderPoint": 100,
+          "targetStock": 200,
+          "daysOfStockRemaining": 4.5,
+          "isLowStock": true,
+          "orderQuantity": 155,
+          "riskStatus": "LOW STOCK"
+        },
+        {
+          "sku": "SKU-005",
+          "product": "Reflective Vests",
+          "stock": 60,
+          "dailyDemand": 10,
+          "leadTime": 6,
+          "safetyStock": 30,
+          "reviewPeriod": 9,
+          "reorderPoint": 90,
+          "targetStock": 180,
+          "daysOfStockRemaining": 6,
+          "isLowStock": true,
+          "orderQuantity": 120,
+          "riskStatus": "LOW STOCK"
+        }
+      ],
+      "totalRecommendedQuantity": 435,
+      "aiAnalysis": {
+        "totalProducts": 5,
+        "lowStockProducts": 3,
+        "healthyProducts": 2,
+        "totalOrderQuantity": 435,
+        "orders": [
+          {
+            "sku": "SKU-001",
+            "quantity": 160
+          },
+          {
+            "sku": "SKU-003",
+            "quantity": 155
+          },
+          {
+            "sku": "SKU-005",
+            "quantity": 120
+          }
+        ],
+        "urgentSkus": [
+          "SKU-001",
+          "SKU-003"
+        ],
+        "managementAction": "Prioritise urgent stock"
+      },
+      "aiModel": "qwen2.5:3b",
+      "aiStatus": "VERIFIED",
+      "managerDecision": "APPROVED",
+      "managerName": "Synthetic Manager",
+      "decisionTimestamp": "2026-12-11T15:39:59.581Z",
+      "comments": "Closure verification: Approve",
+      "simulatedPurchaseOrder": {
+        "orderId": "SIM-PO-1",
+        "totalQuantity": 435,
+        "lines": [
+          {
+            "sku": "SKU-001",
+            "product": "Industrial Safety Gloves",
+            "quantity": 160
+          },
+          {
+            "sku": "SKU-003",
+            "product": "Protective Goggles",
+            "quantity": 155
+          },
+          {
+            "sku": "SKU-005",
+            "product": "Reflective Vests",
+            "quantity": 120
+          }
+        ]
+      },
+      "finalExecutionStatus": "APPROVED_SIMULATED",
+      "simulationMode": true,
+      "externalOrderSent": false
+    }
+  },
+  {
+    "choice": "Reject",
+    "executionId": 2,
+    "model": "qwen2.5:3b",
+    "report": {
+      "executionId": "2",
+      "reportId": "SIM-INV-2",
+      "executionTimestamp": "2026-12-11T15:40:06.549Z",
+      "reportDate": "2026-12-11T15:40:03.162Z",
+      "inventorySummary": {
+        "totalProducts": 5,
+        "lowStockProducts": 3,
+        "healthyProducts": 2
+      },
+      "calculatedInventory": [
+        {
+          "sku": "SKU-001",
+          "product": "Industrial Safety Gloves",
+          "stock": 120,
+          "dailyDemand": 20,
+          "leadTime": 7,
+          "safetyStock": 40,
+          "reviewPeriod": 5,
+          "reorderPoint": 180,
+          "targetStock": 280,
+          "daysOfStockRemaining": 6,
+          "isLowStock": true,
+          "orderQuantity": 160,
+          "riskStatus": "LOW STOCK"
+        },
+        {
+          "sku": "SKU-002",
+          "product": "Safety Helmets",
+          "stock": 350,
+          "dailyDemand": 25,
+          "leadTime": 4,
+          "safetyStock": 50,
+          "reviewPeriod": 10,
+          "reorderPoint": 150,
+          "targetStock": 400,
+          "daysOfStockRemaining": 14,
+          "isLowStock": false,
+          "orderQuantity": 0,
+          "riskStatus": "HEALTHY STOCK"
+        },
+        {
+          "sku": "SKU-003",
+          "product": "Protective Goggles",
+          "stock": 45,
+          "dailyDemand": 10,
+          "leadTime": 7,
+          "safetyStock": 30,
+          "reviewPeriod": 10,
+          "reorderPoint": 100,
+          "targetStock": 200,
+          "daysOfStockRemaining": 4.5,
+          "isLowStock": true,
+          "orderQuantity": 155,
+          "riskStatus": "LOW STOCK"
+        },
+        {
+          "sku": "SKU-004",
+          "product": "Safety Boots",
+          "stock": 220,
+          "dailyDemand": 15,
+          "leadTime": 6,
+          "safetyStock": 30,
+          "reviewPeriod": 12,
+          "reorderPoint": 120,
+          "targetStock": 300,
+          "daysOfStockRemaining": 14.67,
+          "isLowStock": false,
+          "orderQuantity": 0,
+          "riskStatus": "HEALTHY STOCK"
+        },
+        {
+          "sku": "SKU-005",
+          "product": "Reflective Vests",
+          "stock": 60,
+          "dailyDemand": 10,
+          "leadTime": 6,
+          "safetyStock": 30,
+          "reviewPeriod": 9,
+          "reorderPoint": 90,
+          "targetStock": 180,
+          "daysOfStockRemaining": 6,
+          "isLowStock": true,
+          "orderQuantity": 120,
+          "riskStatus": "LOW STOCK"
+        }
+      ],
+      "recommendations": [
+        {
+          "sku": "SKU-001",
+          "product": "Industrial Safety Gloves",
+          "stock": 120,
+          "dailyDemand": 20,
+          "leadTime": 7,
+          "safetyStock": 40,
+          "reviewPeriod": 5,
+          "reorderPoint": 180,
+          "targetStock": 280,
+          "daysOfStockRemaining": 6,
+          "isLowStock": true,
+          "orderQuantity": 160,
+          "riskStatus": "LOW STOCK"
+        },
+        {
+          "sku": "SKU-003",
+          "product": "Protective Goggles",
+          "stock": 45,
+          "dailyDemand": 10,
+          "leadTime": 7,
+          "safetyStock": 30,
+          "reviewPeriod": 10,
+          "reorderPoint": 100,
+          "targetStock": 200,
+          "daysOfStockRemaining": 4.5,
+          "isLowStock": true,
+          "orderQuantity": 155,
+          "riskStatus": "LOW STOCK"
+        },
+        {
+          "sku": "SKU-005",
+          "product": "Reflective Vests",
+          "stock": 60,
+          "dailyDemand": 10,
+          "leadTime": 6,
+          "safetyStock": 30,
+          "reviewPeriod": 9,
+          "reorderPoint": 90,
+          "targetStock": 180,
+          "daysOfStockRemaining": 6,
+          "isLowStock": true,
+          "orderQuantity": 120,
+          "riskStatus": "LOW STOCK"
+        }
+      ],
+      "totalRecommendedQuantity": 435,
+      "aiAnalysis": {
+        "totalProducts": 5,
+        "lowStockProducts": 3,
+        "healthyProducts": 2,
+        "totalOrderQuantity": 435,
+        "orders": [
+          {
+            "sku": "SKU-001",
+            "quantity": 160
+          },
+          {
+            "sku": "SKU-003",
+            "quantity": 155
+          },
+          {
+            "sku": "SKU-005",
+            "quantity": 120
+          }
+        ],
+        "urgentSkus": [
+          "SKU-001",
+          "SKU-003"
+        ],
+        "managementAction": "Prioritise urgent stock"
+      },
+      "aiModel": "qwen2.5:3b",
+      "aiStatus": "VERIFIED",
+      "managerDecision": "REJECTED",
+      "managerName": "Synthetic Manager",
+      "decisionTimestamp": "2026-12-11T15:40:06.541Z",
+      "comments": "Closure verification: Reject",
+      "simulatedPurchaseOrder": null,
+      "finalExecutionStatus": "REJECTED",
+      "simulationMode": true,
+      "externalOrderSent": false
+    }
+  }
+]

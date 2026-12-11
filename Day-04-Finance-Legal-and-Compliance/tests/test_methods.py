@@ -46,5 +46,19 @@ class FinGuardMethods(unittest.TestCase):
                 db.close()
 
 
+class OfflineScanTest(unittest.TestCase):
+    @unittest.skipUnless((Path(__file__).resolve().parents[1] / "ocr-runtime/node_modules/tesseract.js").is_dir(),
+                         "Optional offline OCR runtime is not installed")
+    def test_scanned_invoice_reads_expected_fields(self):
+        from unittest.mock import patch
+        from intelligence import read_document
+        scan = Path(__file__).resolve().parents[1] / "samples/meridian-scan.png"
+        with patch("ocr.extract", side_effect=ImportError("Native binding unavailable")):
+            text, engine, content_type = read_document(scan.read_bytes(), scan.name)
+        self.assertEqual(engine, "Tesseract.js OCR (offline)")
+        self.assertEqual(content_type, "image/png")
+        for value in ("FG-2401", "PO4401", "1188.00"):
+            self.assertIn(value,text)
+
 if __name__=="__main__":
     unittest.main()

@@ -72,7 +72,7 @@ class SupportingToolsTest(unittest.TestCase):
     def test_native_solver_when_supported(self):
         try:
             from ortools.constraint_solver import pywrapcp
-        except ImportError:
+        except (ImportError, OSError):
             if os.environ.get("SCIQ_REQUIRE_NATIVE_ROUTING") == "1":
                 self.fail("Native OR-Tools is required for this job.")
             self.skipTest("Native OR-Tools unavailable on this host.")

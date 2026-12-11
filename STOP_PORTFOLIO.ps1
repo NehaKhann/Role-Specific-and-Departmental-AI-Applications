@@ -7,7 +7,8 @@ $owned = @((Get-Content -Raw -LiteralPath $manifest | ConvertFrom-Json).Entries)
 foreach ($entry in $owned) {
     $process = Get-Process -Id $entry.Id -ErrorAction SilentlyContinue
     if ($process -and $process.StartTime.ToUniversalTime().Ticks.ToString() -eq $entry.Started) {
-        Stop-Process -Id $entry.Id
+        try { Stop-Process -Id $entry.Id -ErrorAction Stop }
+        catch { if ($_.FullyQualifiedErrorId -notlike "NoProcessFoundForGivenId,*") { throw } }
         Wait-Process -Id $entry.Id -Timeout 6 -ErrorAction SilentlyContinue
         Write-Host "Stopped $($entry.Name)"
     }
