@@ -1,6 +1,7 @@
 """FastAPI entry points. The browser and API use the same case service."""
 from contextlib import asynccontextmanager
 from datetime import date
+import os
 from pathlib import Path
 from typing import Annotated, Literal
 
@@ -145,7 +146,7 @@ def summary(case_id: CaseID):
 @app.get("/api/sources")
 def sources():
     endpoints = [
-        ("Sales", 3103, "/health"), ("Supply Chain", 8101, "/health"),
+        ("Sales", int(os.environ.get("E360_CRM_PORT", "3103")), "/health"), ("Supply Chain", 8101, "/health"),
         ("Human Resources", 3102, "/health"), ("Finance, Legal and Compliance", 8104, "/api/health"),
     ]
     return [integrations.source(name, port, path, integrations.health) for name, port, path in endpoints]

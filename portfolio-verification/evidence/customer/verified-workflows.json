@@ -1,0 +1,76 @@
+{
+  "account": {
+    "id": "C-4c74d18039",
+    "name": "Browser Demo Alder",
+    "segment": "Growth",
+    "value": 25000,
+    "health": "Active",
+    "next_step": "Review demo order"
+  },
+  "lead": {
+    "id": "L-af2bf928c7",
+    "account_id": "C-4c74d18039",
+    "channel": "Webinar",
+    "stage": "Qualified",
+    "engagement": 92,
+    "visits": 18,
+    "fit": 91,
+    "days_idle": 2,
+    "score": "{\"probability\": 0.9970316149031426, \"effects\": [[\"Business fit score\", 1.7946056593383957], [\"Engagement score\", 1.7707790486835253], [\"Days since last activity\", 1.56250759064939], [\"Site visits\", 0.5501236206519254]]}"
+  },
+  "opportunity": {
+    "id": "OP-6a67aa99d5",
+    "account_id": "C-4c74d18039",
+    "name": "Browser linked opportunity",
+    "stage": "Qualified",
+    "value": 4300,
+    "close_month": "2027-01",
+    "lead_id": "L-af2bf928c7"
+  },
+  "campaign": {
+    "id": "CP-38922791bb",
+    "name": "Browser demo webinar",
+    "channel": "Email",
+    "status": "Planned",
+    "impressions": 0,
+    "clicks": 0,
+    "conversions": 0,
+    "spend": 0
+  },
+  "feedback": {
+    "id": "F-b9d491c46b",
+    "account_id": "C-4c74d18039",
+    "channel": "Email",
+    "comment": "The update broke our exports. Support was slow and frustrating.",
+    "analysis": "{\"label\": \"Negative\", \"probability\": 0.30303187218940525, \"terms\": [[\"slow\", -0.47710354870123634], [\"and\", 0.28750370886150867], [\"broke\", -0.17046269073952602], [\"was\", -0.1527963135306392], [\"support\", -0.14416015744326213]]}"
+  },
+  "ticket": {
+    "id": "T-dc4d1943f8",
+    "account_id": "C-4c74d18039",
+    "issue": "Browser export issue",
+    "status": "Open",
+    "priority": "High",
+    "notes": "Created during human feedback review.",
+    "age": 0,
+    "feedback_id": "F-b9d491c46b"
+  },
+  "summary": {
+    "synthetic": true,
+    "source": "crm_sqlite",
+    "account_count": 13,
+    "opportunity_count": 13,
+    "stages": {
+      "Discovery": 2,
+      "Lost": 2,
+      "Negotiation": 2,
+      "Proposal": 3,
+      "Qualified": 2,
+      "Won": 2
+    },
+    "example": {
+      "opportunity_id": "OP-201",
+      "account_id": "C-301",
+      "stage": "Discovery"
+    }
+  }
+}

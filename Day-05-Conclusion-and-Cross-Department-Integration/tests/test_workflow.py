@@ -51,6 +51,15 @@ class WorkflowTest(unittest.TestCase):
             self.assertEqual(len(snap["decisions"]), 1)
             self.assertEqual(snap["audit_events"][0]["action"], "APPROVED_SIMULATED")
 
+    def test_source_probe_uses_configured_customer_port(self):
+        with patch.dict("os.environ", {"E360_CRM_PORT": "3113"}):
+            with patch.object(integrations, "request_json", return_value={"status": "ok"}) as request:
+                result = self.client.get("/api/sources")
+        self.assertEqual(result.status_code, 200)
+        checked = [call.args[0] for call in request.call_args_list]
+        self.assertIn("http://127.0.0.1:3113/health", checked)
+        self.assertNotIn("http://127.0.0.1:3103/health", checked)
+
     def test_reject(self):
         self.create()
         self.assess()

@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>{{pages[module][0]}} · TalentMatch AI</title><link rel="stylesheet" href="/static/style.css"></head>
-<body class="workspace"><aside><a class="brand" href="/">TalentMatch AI</a><p class="muted">Industrial Intelligence<br>Day 02 · Human resources</p>
+<body class="workspace"><aside><a class="brand" href="/">TalentMatch AI</a><p class="muted">People and talent workspace</p>
 <nav aria-label="HR modules">{% for key in permitted %}<a href="?module={{key}}" {% if key==module %}aria-current="page"{% endif %}>{{pages[key][0]}}</a>{% endfor %}</nav>
 <form method="post" action="/logout"><input type="hidden" name="csrf" value="{{csrf}}"><button class="secondary">Sign out</button></form></aside>
 <main><header><span class="eyebrow">Synthetic workplace · Local workspace</span><span class="role">{{user.role}}</span>
