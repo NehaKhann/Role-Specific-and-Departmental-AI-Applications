@@ -162,7 +162,7 @@ Panel cue — Reference slide. Open if the panel asks for detail on Intelligent 
 
 Transition — Next, introduce Logistics and Vehicle Route Optimisation.
 
-Reference — https://blueyonder.com/solutions/warehouse-management/warehouse-management-operations
+Reference — https://blueyonder.com/solutions/warehouse-management/adapt-in-real-time/warehouse-management-operations
 
 ## 17. Logistics and Vehicle Route Optimisation
 

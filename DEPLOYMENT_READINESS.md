@@ -1,6 +1,6 @@
-﻿# Deployment readiness for five local applications
+# Deployment readiness for five local applications
 
-This assessment covers a future deployment. No public endpoints, hosting accounts or paid resources were created.
+**Historical planning record.** Public deployment was cancelled. For the current local setup and panel access, see the [panel review guide](PANEL_REVIEW_GUIDE.md). No public endpoints, hosting accounts or paid resources were created.
 
 | Application | Local setup and services | Persistent data and configuration | Before production |
 | --- | --- | --- | --- |
@@ -11,3 +11,12 @@ This assessment covers a future deployment. No public endpoints, hosting account
 | Enterprise360 AI | FastAPI on 3105 with read-only HTTP departmental adapters and optional Ollama. | Preserve `E360_DB_PATH`. `E360_CRM_PORT` selects the local CRM port. Other departmental adapter addresses remain loopback-specific. | Add deployment-time service addresses and service authentication, restrict network egress and verify timeouts, provenance, approval controls and recovery. |
 
 For a multi-service host, use private service networking, scoped ingress, explicit service health checks and secrets mounted outside source control. Start each application with its documented runtime, check migrations and seed behaviour on isolated storage, and benchmark concurrent local inference on the proposed host. SQLite is suitable for these local demos. Validate concurrent writes and recovery before choosing production storage.
+
+## Genuine AI deployment acceptance
+
+1. Before deployment, record a verified local baseline for every working AI feature. Identify the model or processing pipeline, version, dependencies, sample inputs, outputs and hosting resources it requires.
+2. Preserve trained weights, inference pipelines and services. Evaluate compatible hosting alternatives when constrained. Obtain Neha Khan's explicit approval before changing any model, provider or inference architecture.
+3. Expose unavailable services with an explicit status. Label deterministic rules, precomputed results and approved practice fixtures according to their actual source. Never present them as live AI, OCR, forecasting, retrieval, citations or live departmental responses.
+4. At the deployed URL, test every required AI feature with multiple previously unseen inputs. Retain model identifiers, relevant API responses, inference logs and genuine browser screenshots. Compare deployed results and functionality with the local baseline.
+5. Verify the backend, database persistence and connected business workflows. Confirm Enterprise360 reads actual deployed departmental data over HTTP. Exercise source unavailability and demonstrate that fixture data appears only in explicitly labelled practice scenarios.
+6. Document every deployment-related architectural change and its impact. If verification fails or genuine functionality exceeds available free resources, report the exact blocker and pause the affected deployment for approval. Mark an application fully deployed only after all acceptance checks pass.

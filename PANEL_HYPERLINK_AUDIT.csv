@@ -1,8 +1,8 @@
 Target,Probe,Result or destination
 https://archive.ics.uci.edu/dataset/331/sentiment+labelled+sentences,HTTP 200,https://archive.ics.uci.edu/dataset/331/sentiment+labelled+sentences
-https://blueyonder.com/solutions/warehouse-management/warehouse-management-operations,HTTP 404,Destination reachability unconfirmed
+https://blueyonder.com/solutions/warehouse-management/adapt-in-real-time/warehouse-management-operations,GET 200,https://blueyonder.com/solutions/warehouse-management/adapt-in-real-time/warehouse-management-operations
 https://cloud.dify.ai/,HTTP 200,https://cloud.dify.ai/signin?redirect_url=%2F
-https://colab.research.google.com/,HTTP 405,Destination reachability unconfirmed
+https://colab.research.google.com/,GET 200,https://colab.research.google.com/
 https://developers.google.com/optimization/routing,HTTP 200,https://developers.google.com/optimization/routing
 https://dify.ai/,HTTP 200,https://dify.ai/
 https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.wait/,HTTP 200,https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.wait
@@ -15,15 +15,15 @@ https://github.com/NehaKhann/Role-Specific-and-Departmental-AI-Applications/blob
 https://github.com/NehaKhann/Role-Specific-and-Departmental-AI-Applications/tree/main/Day-01-Supply-Chain-Warehouse-and-Logistics/demos/n8n,HTTP 404,Destination reachability unconfirmed
 https://go.law/review/,HTTP 200,https://go.law/review
 https://help.tidio.com/articles/lyro-data-sources/,HTTP 200,https://help.tidio.com/articles/lyro-data-sources/
-https://knowledge.apollo.io/hc/en-us/articles/30893173191309-Configure-the-AI-Context-Center-to-Optimize-Apollo-AI,HTTP 403,Destination reachability unconfirmed
+https://knowledge.apollo.io/hc/en-us/articles/30893173191309-Configure-the-AI-Context-Center-to-Optimize-Apollo-AI,GET 403,Public request restricted or unavailable
 https://learn.microsoft.com/en-us/uwp/api/windows.media.ocr.ocrengine,HTTP 200,https://learn.microsoft.com/en-us/uwp/api/windows.media.ocr.ocrengine
 https://meta.github.io/prophet/,HTTP 200,https://meta.github.io/prophet/
-https://ollama.com/library/qwen2.5/tags,HTTP 405,Destination reachability unconfirmed
+https://ollama.com/library/qwen2.5/tags,GET 200,https://ollama.com/library/qwen2.5/tags
 https://pyod.readthedocs.io/,HTTP 200,https://pyod.readthedocs.io/en/latest/
 https://scikit-learn.org/1.8/auto_examples/applications/plot_time_series_lagged_features.html,HTTP 200,https://scikit-learn.org/1.8/auto_examples/applications/plot_time_series_lagged_features.html
 https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.IsolationForest.html,HTTP 200,https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.IsolationForest.html
-https://trail.nanonets.com/,URLError,Destination reachability unconfirmed
+https://trail.nanonets.com/,URLError,URLError during GET; destination unconfirmed
 https://www.hubspot.com/products/marketing/ai-email-writer,HTTP 200,https://www.hubspot.com/products/marketing/ai-email-writer
-https://www.ibm.com/docs/en/ma-pmis?topic=analyzing-predictive-maintenance-data,HTTP 403,Destination reachability unconfirmed
-https://www.project44.com/,HTTP 403,Destination reachability unconfirmed
-https://www.sap.com/products/scm/integrated-business-planning.html,HTTP 403,Destination reachability unconfirmed
+https://www.ibm.com/docs/en/ma-pmis?topic=analyzing-predictive-maintenance-data,GET 403,Public request restricted or unavailable
+https://www.project44.com/,GET 403,Public request restricted or unavailable
+https://www.sap.com/products/scm/integrated-business-planning.html,GET 403,Public request restricted or unavailable

@@ -43,3 +43,5 @@ There was no actual loss, deployed notification, automatic budget change or demo
 
 - [01 Initial 36-month chart](screenshots/01_initial_2023_2025_chart.png), [02 all holdout predictions](screenshots/02_holdout_predictions.png), [03 holdout plot](screenshots/03_holdout_chart.png), [04 model comparison](screenshots/04_model_comparison.png)
 - [05 raw forecast](screenshots/05_raw_future_forecast.png), [06 formatted forecast](screenshots/06_formatted_future_forecast.png), [07 forecast chart](screenshots/07_future_forecast_chart.png), [08 crisis output](screenshots/08_crisis_simulation.png)
+
+The original evidence index identifies screenshots 02–04 for slide 172 and 06–08 for slide 173. Screenshot 01 illustrates the earlier 36-month trial. Screenshot 05 shows the raw table for the final experiment.

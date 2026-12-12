@@ -5,7 +5,7 @@ Official descriptions support industry and tool context. Verified synthetic appl
 - SAP Integrated Business Planning. Demand and inventory planning (slide 34). [SAP](https://www.sap.com/products/scm/integrated-business-planning.html)
 - Oracle Fusion Cloud Supply Chain Planning. Demand and supply planning (slide 34). [Oracle](https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25d/faips/scp-about-oracle-fusion-cloud-supply-chain-planning.html)
 - Oracle Supplier Qualification Management. Qualification dashboard and configurable KPI visualisation (slide 34). [Oracle](https://docs.oracle.com/en/cloud/saas/readiness/scm/25d/proc25d/25D-procurement-wn-f39514.htm)
-- Blue Yonder Warehouse Management. Picking and sequenced loading (slides 16, 34). [Blue Yonder](https://blueyonder.com/solutions/warehouse-management/warehouse-management-operations)
+- Blue Yonder Warehouse Management. Picking and sequenced loading (slides 16, 34). [Blue Yonder](https://blueyonder.com/solutions/warehouse-management/adapt-in-real-time/warehouse-management-operations)
 - project44. Visibility for goods in transit (slides 18, 34). [project44](https://www.project44.com/)
 - IBM Maximo. Asset health and maintenance follow-up (slides 19, 34). [IBM](https://www.ibm.com/docs/en/ma-pmis?topic=analyzing-predictive-maintenance-data)
 - OR-Tools. Capacitated vehicle routing and time constraints (slides 17, 28–30). [Google](https://developers.google.com/optimization/routing)

@@ -19,7 +19,7 @@ All 250 pages were rendered and checked for numbering and page geometry at the c
 | 013 | Forecasting Data Pipeline and Evaluation | No finding recorded | — | Individual manual review pending |
 | 014 | Inventory Intelligence: Stockouts and Overstock | No finding recorded | — | Individual manual review pending |
 | 015 | Dynamic Reorder Points, Safety Stock and Replenishment | No finding recorded | — | Individual manual review pending |
-| 016 | Intelligent Warehouse Management and Automation | No finding recorded | — | Individual manual review pending |
+| 016 | Intelligent Warehouse Management and Automation | Blue Yonder reference returned 404 | Replaced slide and note URL with official destination | GET 200 and render parity verified. Full content review pending. |
 | 017 | Logistics and Vehicle Route Optimisation | No finding recorded | — | Individual manual review pending |
 | 018 | Real-Time Logistics Visibility and Supplier Risk | No finding recorded | — | Individual manual review pending |
 | 019 | Predictive Maintenance and Anomaly Detection | No finding recorded | — | Individual manual review pending |

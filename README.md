@@ -16,6 +16,14 @@ This five-department portfolio traces business problems from requirements and ar
 | 151–200 | Finance, Legal & Compliance · **FinGuard AI** | Invoice processing, contract review, financial forecasting and compliance monitoring | [Project](Day-04-Finance-Legal-and-Compliance/README.md) · [PowerPoint](Day-04-Finance-Legal-and-Compliance/presentation/output/Day_04_FinGuard_AI.pptx) · [PDF](Day-04-Finance-Legal-and-Compliance/presentation/output/Day_04_FinGuard_AI.pdf) |
 | 201–250 | Conclusion & Cross-Department Integration · **Enterprise360 AI** | Business analysis, enterprise and solution architecture, software engineering, intelligent automation and integrated AI decision support | [Project](Day-05-Conclusion-and-Cross-Department-Integration/README.md) · [PowerPoint](Day-05-Conclusion-and-Cross-Department-Integration/presentation/output/Day_05_Enterprise360_AI.pptx) · [PDF](Day-05-Conclusion-and-Cross-Department-Integration/presentation/output/Day_05_Enterprise360_AI.pdf) · [Cinematic introduction](Day-05-Conclusion-and-Cross-Department-Integration/presentation/videos/Enterprise360_AI_Cinematic_Introduction.mp4) |
 
+## Standalone cinematic introductions
+
+- [SupplyChain IQ](Day-01-Supply-Chain-Warehouse-and-Logistics/presentation/videos/SupplyChain_IQ_Cinematic_Introduction.mp4)
+- [TalentMatch AI](Day-02-HR-and-Talent-Acquisition/presentation/videos/TalentMatch_AI_Cinematic_Introduction.mp4)
+- [Customer360 AI](Day-03-Sales-Marketing-and-Customer-Service/presentation/videos/Customer360_AI_Cinematic_Introduction.mp4)
+- [FinGuard AI](Day-04-Finance-Legal-and-Compliance/presentation/videos/FinGuard_AI_Cinematic_Introduction.mp4)
+- [Enterprise360 AI](Day-05-Conclusion-and-Cross-Department-Integration/presentation/videos/Enterprise360_AI_Cinematic_Introduction.mp4)
+
 ## Start the panel review
 
 [Panel review guide](PANEL_REVIEW_GUIDE.md) · [Final panel audit](FINAL_PANEL_READINESS_REPORT.md) · [Feature-to-slide matrix](PORTFOLIO_FEATURE_TRACEABILITY.md)
