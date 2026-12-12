@@ -6,7 +6,7 @@ Open each available MP4 in a local media player after reaching the slide listed 
 | --- | --- | --- | --- |
 | 01 | 001 | [SupplyChain IQ cinematic introduction](../Day-01-Supply-Chain-Warehouse-and-Logistics/presentation/videos/SupplyChain_IQ_Cinematic_Introduction.mp4) | Available. Google Flow footage, 57.877 s, 1280 × 720, H.264, original stereo AAC, 47,848,961 bytes. Corrected closing branding. |
 | 02 | 051 | [TalentMatch AI cinematic introduction](../Day-02-HR-and-Talent-Acquisition/presentation/videos/TalentMatch_AI_Cinematic_Introduction.mp4) | Available. Fliki AI, 38.912 s, 1280 × 720, H.264, stereo AAC, 5,471,475 bytes. |
-| 03 | 101 | `Customer360_AI_Cinematic_Introduction.mp4` | Pending in the Day 3 `presentation/videos/` folder |
+| 03 | 101 | [Customer360 AI cinematic introduction](../Day-03-Sales-Marketing-and-Customer-Service/presentation/videos/Customer360_AI_Cinematic_Introduction.mp4) | Available. Chrome decoded video and audio. 62.571 s, 1280 × 720, 7,701,894 bytes. |
 | 04 | 151 | `FinGuard_AI_Cinematic_Introduction.mp4` | Pending in the Day 4 `presentation/videos/` folder |
 | 05 | 201 | [Enterprise360 AI cinematic introduction](../Day-05-Conclusion-and-Cross-Department-Integration/presentation/videos/Enterprise360_AI_Cinematic_Introduction.mp4) | Available. CapCut with Seedance 1.5, 45.000 s, 1280 × 720, H.264, stereo AAC, 12,337,605 bytes. Subtitles are burned in. |
 
