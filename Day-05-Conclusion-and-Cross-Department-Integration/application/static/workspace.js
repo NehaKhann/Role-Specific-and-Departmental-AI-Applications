@@ -351,10 +351,25 @@ el("edit").onclick=()=>{
 };
 el("probe").onclick=run(async()=>{
   el("services").replaceChildren();
-  for (const s of await request("/api/sources")) cardRow(el("services"),s.source,
-    s.error?"Service did not respond to the availability check.":"Service is reachable; case-specific data is checked during assessment.",
-    s.error?"Unavailable":"Reachable",s.error?"unavailable":"pass");
-},"Checking departmental availability…");
+  for (const s of await request("/api/system-health")) {
+    let detail = "API responded. Run a case assessment to check order evidence.";
+    let status = "Reachable";
+    if (s.error) {
+      status = "Unavailable";
+      detail = s.source === "n8n"
+        ? "Standalone automation service did not respond on port 5678. Case assessment can still run."
+        : "The local service failed its status check. Check that it is running, then retry.";
+    } else if (s.source === "Ollama") {
+      status = !s.payload.model_installed ? "Model missing" : !s.payload.assistant_enabled ? "Assistant disabled" : "Model available";
+      detail = s.payload.model + " is " + (s.payload.model_installed ? "installed" : "missing")
+        + ". This check does not run inference.";
+    } else if (s.source === "n8n") {
+      detail = "Standalone automation service responded. This does not execute a workflow.";
+    }
+    cardRow(el("services"),s.source,detail,status,
+      ["Reachable","Model available"].includes(status) ? "pass" : "unavailable");
+  }
+},"Checking local service availability…");
 el("assess").onclick=run(()=>mutate("/assess"),"Collecting and evaluating evidence…",true);
 el("simulate-outage").onclick=run(()=>mutate("/assess",{simulate_inventory_outage:true}),"Assessing a simulated inventory outage…",true);
 el("summarise").onclick=run(async()=>{

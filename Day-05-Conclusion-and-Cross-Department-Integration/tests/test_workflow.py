@@ -60,6 +60,23 @@ class WorkflowTest(unittest.TestCase):
         self.assertIn("http://127.0.0.1:3113/health", checked)
         self.assertNotIn("http://127.0.0.1:3103/health", checked)
 
+    def test_system_health_distinguishes_reachability_and_model_readiness(self):
+        def request(url):
+            if url.endswith("/api/tags"):
+                return {"models": []}
+            if url.endswith("/healthz"):
+                raise OSError("Unavailable")
+            return {"status": "ok"}
+
+        with patch.object(integrations, "request_json", side_effect=request):
+            response = self.client.get("/api/system-health")
+        self.assertEqual(response.status_code, 200)
+        statuses = {item["source"]: item for item in response.json()}
+        self.assertEqual(len(statuses), 6)
+        self.assertEqual(statuses["Sales"]["mode"], "LIVE")
+        self.assertFalse(statuses["Ollama"]["payload"]["model_installed"])
+        self.assertEqual(statuses["n8n"]["mode"], "UNAVAILABLE")
+
     def test_reject(self):
         self.create()
         self.assess()

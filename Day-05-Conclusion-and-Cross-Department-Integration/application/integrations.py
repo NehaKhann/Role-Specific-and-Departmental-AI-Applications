@@ -13,6 +13,7 @@ class NoRedirect(HTTPRedirectHandler):
 
 
 HTTP = build_opener(ProxyHandler({}), NoRedirect())
+ASSISTANT_MODEL = "qwen2.5:3b"
 
 
 @dataclass(frozen=True)
@@ -151,7 +152,7 @@ def assistant(case, evidence, gates):
         options = ["Review the passing evidence and ask a manager to decide."]
     try:
         response = request_json("http://127.0.0.1:11434/api/generate", timeout=20, body={
-            "model": "qwen2.5:3b", "stream": False, "options": {"temperature": 0, "num_predict": 240},
+            "model": ASSISTANT_MODEL, "stream": False, "options": {"temperature": 0, "num_predict": 240},
             "format": {"type": "object", "properties": {
                 "action": {"type": "string", "enum": options},
                 "citations": {"type": "array", "items": {"type": "string", "enum": ids},

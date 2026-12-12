@@ -150,3 +150,20 @@ def sources():
         ("Human Resources", 3102, "/health"), ("Finance, Legal and Compliance", 8104, "/api/health"),
     ]
     return [integrations.source(name, port, path, integrations.health) for name, port, path in endpoints]
+
+@app.get("/api/system-health")
+def system_health():
+    """Probe local dependencies without writing case evidence or running inference."""
+    def ollama_health(payload):
+        names = {item.get("name") for item in payload["models"]}
+        return {
+            "model": integrations.ASSISTANT_MODEL,
+            "model_installed": integrations.ASSISTANT_MODEL in names,
+            "assistant_enabled": os.environ.get("E360_OLLAMA") == "1",
+        }
+
+    return [
+        *sources(),
+        integrations.source("Ollama", 11434, "/api/tags", ollama_health),
+        integrations.source("n8n", 5678, "/healthz", integrations.health),
+    ]

@@ -11,7 +11,7 @@
 <section class="metrics" aria-label="Key metrics">{% for name,value in measures %}<div><span>{{name}}</span><strong>{{value}}</strong></div>{% endfor %}</section>
 <section class="explain" aria-label="How to read this module"><strong>How to read this view</strong><p>{{guide[0]}}</p><p><strong>Example decision</strong> {{guide[1]}}</p></section>
 {% if working %}<section class="panel lab"><h2>AI workspace</h2>
-<form method="post">
+<form method="post" data-pending-message=" Processing your request. Local model responses may take a moment.">
 {% if module=="scoring" %}
 <label>Score a stored lead<select name="record_id"><option value="">Use the standalone model inputs below</option>{% for r in leads %}<option value="{{r[0]}}" {% if form.get("record_id")==r[0] %}selected{% endif %}>{{r[1]}} · {{r[0]}}</option>{% endfor %}</select></label>
 <label>Load a synthetic lead<select id="lead-source"><option value="">Select an account</option>{% for r in leads %}<option value="{{r[4]}},{{r[5]}},{{r[6]}},{{r[7]}}">{{r[1]}}</option>{% endfor %}</select></label>

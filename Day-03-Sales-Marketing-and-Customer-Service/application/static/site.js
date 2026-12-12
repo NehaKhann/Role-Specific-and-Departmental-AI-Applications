@@ -49,7 +49,7 @@ for (const form of document.querySelectorAll('main form')) {
     form.setAttribute('aria-busy', 'true');
     const status = document.createElement('span');
     status.setAttribute('role', 'status');
-    status.textContent = ' Processing…';
+    status.textContent = form.dataset.pendingMessage || ' Processing…';
     button.after(status);
   });
 }
