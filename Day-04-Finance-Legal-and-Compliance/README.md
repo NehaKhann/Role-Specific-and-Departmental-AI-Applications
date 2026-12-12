@@ -42,3 +42,7 @@ node tests/browser.cjs
 The integration script starts an isolated API on port 8114, uses a temporary SQLite file, writes the captured results into the documentation folder and restarts that isolated service to verify persistence. The Playwright script expects the website and API on 3104 and 8104. It writes synthetic walkthrough records to whichever database that local instance is using, so give the services a fresh `FG_DATABASE` when repeating the browser walkthrough. Install Playwright separately if it is unavailable. Use `FG_CHROMIUM` to select an installed Chromium or Edge executable.
 
 Regenerate the synthetic samples with `python generate_samples.py` using Pillow and ReportLab. Rebuild the slide source with `python presentation/build.py` using python-pptx and Pillow, then export to PDF in PowerPoint. The generator reads the saved test evidence and captured browser screenshots.
+
+### Cinematic introduction
+
+Play the [FinGuard AI cinematic introduction](presentation/videos/FinGuard_AI_Cinematic_Introduction.mp4) separately after slide 151. The MP4 runs for 55.5 seconds at 1280 × 720. Chrome confirmed video playback and audio decoding.

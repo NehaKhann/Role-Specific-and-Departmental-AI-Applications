@@ -1,4 +1,4 @@
-﻿# Final panel readiness report
+# Final panel readiness report
 
 Audit baseline [a3e50c5](https://github.com/NehaKhann/Role-Specific-and-Departmental-AI-Applications/commit/a3e50c58ae0a0dfbb930c12aceb4f56b37db2447). The portfolio runs locally on Windows. GitHub remains private.
 
@@ -16,7 +16,7 @@ The consolidated launcher confirmed all seven canonical application listeners. T
 
 The published baseline contains five editable 50-slide decks and the 250-slide master, with matching desktop PowerPoint PDF exports. The baseline check rendered every page, verified numbering and notes, and compared against the previous release. The new [250-entry review register](SLIDE_REVIEW_REGISTER.md) records the current sample and the individual manual review still outstanding. The [feature-to-slide map](PORTFOLIO_FEATURE_TRACEABILITY.md) remains the entry point to source evidence. An exhaustive feature and slide reconciliation remains open.
 
-See the [playback guide](Final-Master-Presentation/CINEMATIC_VIDEO_PLAYBACK_GUIDE.md) and [closure verification](FINAL_PORTFOLIO_VERIFICATION_HANDOVER.md#presentations-and-playback). The Day 4 standalone film is pending at `Day-04-Finance-Legal-and-Compliance/presentation/videos/FinGuard_AI_Cinematic_Introduction.mp4`. Some PowerPoint player calls failed at the baseline. Video and audio decoding was verified for the available introductions in Chrome, with physical-speaker audibility still unverified.
+See the [playback guide](Final-Master-Presentation/CINEMATIC_VIDEO_PLAYBACK_GUIDE.md) and [closure verification](FINAL_PORTFOLIO_VERIFICATION_HANDOVER.md#presentations-and-playback). The [Day 4 standalone introduction](Day-04-Finance-Legal-and-Compliance/presentation/videos/FinGuard_AI_Cinematic_Introduction.mp4) is available for playback after slide 151. Some PowerPoint player calls failed at the baseline. Video and audio decoding was verified for the available introductions in Chrome, with physical-speaker audibility still unverified.
 
 ## Repository review
 

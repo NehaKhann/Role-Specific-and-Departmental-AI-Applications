@@ -17,7 +17,7 @@ Start with the [portfolio overview](README.md), then open the [250-slide PDF](Fi
 - The root portfolio table links to each departmental PowerPoint and PDF. Download large PowerPoint and PDF files for offline viewing.
 - Compare the [five Chrome workspaces](portfolio-verification/closure/side-by-side.jpg) and open the [workflow screenshots and execution reports](portfolio-verification/closure/).
 - Review the [TalentMatch data model](Day-02-HR-and-Talent-Acquisition/documentation/DATABASE_ERD.md), [SupplyChain notebooks and workflow export](Day-01-Supply-Chain-Warehouse-and-Logistics/demos/), [FinGuard notebooks](Day-04-Finance-Legal-and-Compliance/notebooks/), and [Enterprise360 implemented integration](Day-05-Conclusion-and-Cross-Department-Integration/documentation/IMPLEMENTED_ARCHITECTURE.md).
-- Use the [cinematic playback guide](Final-Master-Presentation/CINEMATIC_VIDEO_PLAYBACK_GUIDE.md). The Day 4 standalone film is pending at `Day-04-Finance-Legal-and-Compliance/presentation/videos/FinGuard_AI_Cinematic_Introduction.mp4`.
+- Use the [cinematic playback guide](Final-Master-Presentation/CINEMATIC_VIDEO_PLAYBACK_GUIDE.md). The [Day 4 standalone introduction](Day-04-Finance-Legal-and-Compliance/presentation/videos/FinGuard_AI_Cinematic_Introduction.mp4) is available for playback after slide 151.
 - Consult the [closure test results](FINAL_PORTFOLIO_VERIFICATION_HANDOVER.md) and [panel audit](FINAL_PANEL_READINESS_REPORT.md) for completed checks and limits.
 
 ## Private repository access
