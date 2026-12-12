@@ -7,7 +7,7 @@ const {screenshots,pairs,showcase,category,essential} = require('./refinement.cj
 const root = path.resolve(__dirname, '../..');
 const sources = {
   13: ['scikit-learn lagged features','https://scikit-learn.org/1.8/auto_examples/applications/plot_time_series_lagged_features.html'],
-  16: ['Blue Yonder Warehouse Management','https://blueyonder.com/solutions/warehouse-management/warehouse-management-operations'],
+  16: ['Blue Yonder Warehouse Management','https://blueyonder.com/solutions/warehouse-management/adapt-in-real-time/warehouse-management-operations'],
   18: ['project44','https://www.project44.com/'],
   19: ['IBM Maximo predictive maintenance','https://www.ibm.com/docs/en/ma-pmis?topic=analyzing-predictive-maintenance-data'],
   21: ['n8n Wait node','https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.wait/'],
