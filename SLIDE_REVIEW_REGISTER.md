@@ -4,7 +4,7 @@ All 250 pages were rendered and checked for numbering and page geometry at the c
 
 | Slide | Title | Issue identified | Correction in audit | Status |
 | --- | --- | --- | --- | --- |
-| 001 | Role-Specific & Departmental AI Applications | No finding recorded | — | Contact-sheet sample viewed; full-size review pending |
+| 001 | Role-Specific & Departmental AI Applications | Profile and all five topics visible | — | Full-size render reviewed for stated finding |
 | 002 | Four decisions from demand to delivery | No finding recorded | — | Contact-sheet sample viewed; full-size review pending |
 | 003 | End-to-End Supply Chain Ecosystem | No finding recorded | — | Contact-sheet sample viewed; full-size review pending |
 | 004 | Operational Challenges and Business Impact | No finding recorded | — | Contact-sheet sample viewed; full-size review pending |
@@ -47,7 +47,7 @@ All 250 pages were rendered and checked for numbering and page geometry at the c
 | 041 | Do 120 gloves cover demand until the next delivery? | No finding recorded | — | Individual manual review pending |
 | 042 | Review the 150-glove proposal before approving | No finding recorded | — | Individual manual review pending |
 | 043 | Warehouse Analytics and Supplier Performance | No finding recorded | — | Individual manual review pending |
-| 044 | Recover a delivery plan when a vehicle is too small | No finding recorded | — | Individual manual review pending |
+| 044 | Recover a delivery plan when a vehicle is too small | Windows fallback and native fleet evidence distinguishable | — | Full-size render reviewed for stated finding |
 | 045 | Turn an unusual conveyor reading into an inspection | No finding recorded | — | Individual manual review pending |
 | 046 | AI Operations Assistant | No finding recorded | — | Individual manual review pending |
 | 047 | Four Verified Application Actions | No finding recorded | — | Individual manual review pending |
@@ -94,7 +94,7 @@ All 250 pages were rendered and checked for numbering and page geometry at the c
 | 088 | Offer management | No finding recorded | — | Individual manual review pending |
 | 089 | Employee onboarding | No finding recorded | — | Individual manual review pending |
 | 090 | Employee management | No finding recorded | — | Individual manual review pending |
-| 091 | Record shifts and review planned leave | No finding recorded | — | Individual manual review pending |
+| 091 | Record shifts and review planned leave | Clock actions and saved shift visible | — | Full-size render reviewed for stated finding |
 | 092 | Performance management | No finding recorded | — | Individual manual review pending |
 | 093 | Learning and development | No finding recorded | — | Individual manual review pending |
 | 094 | Workforce analytics | No finding recorded | — | Individual manual review pending |
@@ -189,7 +189,7 @@ All 250 pages were rendered and checked for numbering and page geometry at the c
 | 183 | How source documents connect to finance and legal records | No finding recorded | — | Individual manual review pending |
 | 184 | From flagged item to human decision | No finding recorded | — | Individual manual review pending |
 | 185 | Start on the FinGuard command centre | No finding recorded | — | Individual manual review pending |
-| 186 | Upload a scanned invoice and verify the amount | No finding recorded | — | Individual manual review pending |
+| 186 | Upload a scanned invoice and verify the amount | Scan evidence and editable verification fields visible | — | Full-size render reviewed for stated finding |
 | 187 | Review invoice checks before recording approval | No finding recorded | — | Individual manual review pending |
 | 188 | Expense management | No finding recorded | — | Individual manual review pending |
 | 189 | Read the contract clause behind the warning | No finding recorded | — | Individual manual review pending |
@@ -244,7 +244,7 @@ All 250 pages were rendered and checked for numbering and page geometry at the c
 | 238 | Start on Home and choose a business scenario | No finding recorded | — | Individual manual review pending |
 | 239 | Create the customer order before checking readiness | No finding recorded | — | Individual manual review pending |
 | 240 | Check sales context and stock for the order | No finding recorded | — | Individual manual review pending |
-| 241 | Can the company fulfil an order for 100 safety gloves? | No finding recorded | — | Individual manual review pending |
+| 241 | Can the company fulfil an order for 100 safety gloves? | Budget shortfall matches the MYR 12 example | — | Full-size render reviewed for stated finding |
 | 242 | Resolve a missing staffing check before approval | No finding recorded | — | Individual manual review pending |
 | 243 | Ask the assistant what to do next | No finding recorded | — | Individual manual review pending |
 | 244 | Complete contract review and simulated approval | No finding recorded | — | Individual manual review pending |

@@ -27,3 +27,9 @@ The [panel guide](PANEL_REVIEW_GUIDE.md) links source, technical material, slide
 A fresh Chrome session opened all five sites and confirmed that the four Enterprise360 departmental links and live connection indicators respond. The [hyperlink probe](PANEL_HYPERLINK_AUDIT.csv) lists 28 distinct external master-deck targets. Fifteen responded with HTTP 200 to the HEAD probe. Five anonymous 404s point into the private repository. Other responses include a public 404, 403, 405 and a connection error. A HEAD failure alone is insufficient to classify restricted or unsupported endpoints as broken.
 
 The separate Day 3 film was published under its canonical filename. The original local duplicate remains available as an archival copy.
+
+## Publication
+
+[Panel materials commit 02f5c85](https://github.com/NehaKhann/Role-Specific-and-Departmental-AI-Applications/commit/02f5c856e5e1c5e09352041279a233a28280b484) was verified against private GitHub main. Application, Presentation, TalentMatch and Customer360 checks passed for this commit. The Enterprise360 workflow did not trigger for this change. Its suite passed locally and its workflow passed on the closure release.
+
+All five private GitHub deck links resolved using the authorised GitHub session. All relative destinations in the root README, playback guide, panel guide and audit report existed locally. The public Blue Yonder link returned 404 and requires a confirmed replacement. No tracked filenames matched the scoped check for common credential files. This filename check does not establish that the repository history or binaries are free of secrets.
