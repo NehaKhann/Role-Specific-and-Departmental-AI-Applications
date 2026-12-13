@@ -112,6 +112,7 @@ The datasets and purchasing actions are simulated. Route distances exclude road 
 | [Hands-on evidence](demos/) | Notebooks, datasets, charts, workflow and inference outputs |
 | [Presentation](presentation/) | Editable source, final files, notes and evidence |
 | [Documentation](documentation/) | Technical architecture, [ten-module walkthrough](documentation/USER_WALKTHROUGH.md) and [audit](documentation/FINAL_GITHUB_AUDIT.md) |
+- [Practical execution guide](../Practical-Execution-Guides/SupplyChain_IQ_Practical_Execution_Guide.pdf) for copyable Day 1 rehearsal scenarios.
 
 The repository is private. The owner must grant access before panel members can open GitHub or its linked Colab notebooks.
 

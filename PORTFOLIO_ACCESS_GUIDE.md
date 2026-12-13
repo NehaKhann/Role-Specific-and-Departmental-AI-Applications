@@ -20,7 +20,7 @@ The API base identifies the server origin. Use the health or Swagger links for a
 
 SupplyChain IQ, Customer360 AI, FinGuard AI and Enterprise360 AI open directly and have no application sign-in, demo credentials or account roles to switch. Use the default workspace in each. Enterprise360 case approvals are simulated business actions.
 
-TalentMatch AI uses synthetic accounts, server-side role checks and password-backed sessions. Use **Administrator** for the full module walkthrough, **Recruiter** for recruiting, **Hiring manager** for workforce and decision workflows, **Employee** for self-service or **Applicant** for the application portal. Switch roles by signing out and signing in to the corresponding account. Passwords were not verified for the installed database. Obtain the current local demo passwords from the owner. Synthetic account names do not imply production identities.
+TalentMatch AI uses synthetic accounts, server-side role checks and password-backed sessions. Use **Administrator** for the full module walkthrough, **Recruiter** for recruiting, **Hiring manager** for workforce and decision workflows, **Employee** for self-service or **Applicant** for the application portal. Switch roles by signing out and signing in to the corresponding account. Use the password provisioned for the selected local database. Obtain it through the local-only handover or provision a synthetic account using the departmental setup instructions. Synthetic account names do not imply production identities.
 
 | TalentMatch role | Local synthetic email |
 | --- | --- |
@@ -39,6 +39,8 @@ TalentMatch AI uses synthetic accounts, server-side role checks and password-bac
 | Enterprise360 monitor | [Departmental Applications](http://127.0.0.1:3105/#departments) | [System-health API](http://127.0.0.1:3105/api/system-health). Reachability is distinct from successful model inference. |
 
 The applications use local data files, including SQLite databases, and require no separate database listener. Keep demonstration inputs synthetic.
+
+For copyable synthetic inputs, role-specific steps and verified outcomes, open the [practical application guides](Practical-Execution-Guides/README.md).
 
 ## Start and stop on Windows
 

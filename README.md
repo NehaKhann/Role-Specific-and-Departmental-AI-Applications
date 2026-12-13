@@ -30,9 +30,15 @@ This five-department portfolio traces business problems from requirements and ar
 
 ![Five application interfaces captured in Chrome](portfolio-verification/closure/side-by-side.jpg)
 
-## Application walkthroughs and evidence
+## Practical Application Walkthroughs
 
-- [TalentMatch AI practical execution guide](Practical-Execution-Guides/TalentMatch_AI_Practical_Execution_Guide.pdf) with copyable inputs and verified Technology recruitment steps.
+Use these step-by-step guides to reproduce the demonstrated business scenarios with copyable synthetic inputs and check the observed results.
+
+- [Practical execution guide index](Practical-Execution-Guides/README.md)
+- [SupplyChain IQ practical execution guide](Practical-Execution-Guides/SupplyChain_IQ_Practical_Execution_Guide.pdf)
+- [TalentMatch AI practical execution guide](Practical-Execution-Guides/TalentMatch_AI_Practical_Execution_Guide.pdf)
+
+## Application walkthroughs and evidence
 
 - SupplyChain IQ [user walkthrough](Day-01-Supply-Chain-Warehouse-and-Logistics/documentation/USER_WALKTHROUGH.md)
 - TalentMatch AI [user walkthrough](Day-02-HR-and-Talent-Acquisition/documentation/USER_WALKTHROUGH.md)
