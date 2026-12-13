@@ -5,6 +5,7 @@ from datetime import datetime
 from hmac import compare_digest
 import json
 import os
+import re
 from typing import Literal
 
 from fastapi import FastAPI, Header, HTTPException, Query
@@ -321,21 +322,36 @@ def assistant_status():
 
 @app.post("/assistant")
 def ask(request: Question):
+    question = request.question.casefold()
+    if re.search(r"\b(approve|place|submit|send|execute)\b", question) and re.search(
+        r"\b(order|orders|replenishment|proposal)\b", question
+    ):
+        return {"mode": "advisory_boundary", "facts": [], "recommendation": None,
+                "message": "The assistant is read-only. A person must review and decide on proposals in "
+                           "Reorder Recommendations. That workflow is simulated and sends no purchase orders."}
+    if re.search(r"\b(price|pricing|market value)\b", question):
+        return {"mode": "missing_data", "facts": [], "recommendation": None,
+                "message": "The assistant has no market pricing or future price data. An exact future "
+                           "price cannot be established from application inventory records."}
     with database() as db:
         db.execute("BEGIN")
-        question = request.question.casefold()
         inventory_rows = inventory(db)
         matched = [item for item in inventory_rows
-                   if item["sku"] == request.sku or item["sku"].casefold() in question
-                   or item["name"].casefold() in question]
-        if not matched and any(word in question for word in ("running out", "stock risk", "shortage")):
+                   if (item["sku"] == request.sku if request.sku else
+                       item["sku"].casefold() in question or item["name"].casefold() in question)]
+        if not matched and not request.sku and any(word in question for word in ("running out", "stock risk", "shortage")):
             matched = [item for item in inventory_rows if item["risk"] == "Shortage"]
         facts = [{"id": f"inventory:{item['sku']}:{item['revision']}", "as_of": AS_OF,
                   "sku": item["sku"], "name": item["name"], "stock": item["stock"],
                   "trigger": item["reorder_point"], "coverage_days": item["coverage"],
-                  "risk": item["risk"], "suggested_units": item["suggested"]} for item in matched]
+                  "risk": item["risk"], "suggested_units": item["suggested"],
+                  "position": item["position"], "incoming": item["inbound"],
+                  "backorders": item["backorders"], "daily_demand": item["rate"],
+                  "lead_days": item["lead_days"], "safety_stock": item["safety"], "target": item["target"]} for item in matched]
         if not facts and request.sku is None:
-            if "warehouse" in question or "utilisation" in question:
+            if ("warehouse" in question or "utilisation" in question) and not any(
+                term in question for term in ("equipment", "maintenance", "inspect")
+            ):
                 facts = [{"id": f"warehouse:{row['name']}", "name": f"Zone {row['name']}",
                           "stock_units": row["stock"], "capacity_units": row["capacity"],
                           "utilisation": row["utilisation"]} for row in warehouse(db)]
@@ -359,5 +375,9 @@ def ask(request: Question):
                 )]
                 if not facts:
                     facts = [{"id": f"equipment:{row['asset']}", "name": row["asset"], "risk": row["risk"],
-                              "recommendation": row["recommendation"]} for row in maintenance(db)]
+                              "recommendation": row["recommendation"]} for row in maintenance(db)
+                             if "inspect" not in question or row["risk"] == "Inspect"]
+                if not facts and "inspect" in question:
+                    return {"mode": "missing_data", "facts": [], "recommendation": None,
+                            "message": "No equipment is flagged for inspection in the available records."}
     return Assistant().answer(request.question, facts[:4])

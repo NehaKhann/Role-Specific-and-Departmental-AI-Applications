@@ -150,6 +150,32 @@ class ApplicationTest(unittest.TestCase):
         self.assertEqual(client.post("/assistant", json={"question": "How many unknown widgets?"}).json()["mode"],
                          "missing_data")
 
+    def test_assistant_inventory_evidence_and_read_only_boundaries(self):
+        client = self.client
+        stock = self.item()
+        evidence = client.post("/assistant", json={
+            "question": "Explain the replenishment quantity step by step.", "sku": stock["sku"]
+        }).json()
+        self.assertEqual(evidence["facts"][0]["target"], stock["target"])
+        self.assertEqual(evidence["facts"][0]["position"], stock["position"])
+        self.assertIn(f"= {stock['suggested']} units", evidence["evidence"][0])
+
+        for question, mode in (
+            ("Can you approve and place the replenishment order automatically?", "advisory_boundary"),
+            ("What is the exact market price of Industrial Safety Gloves next month?", "missing_data"),
+        ):
+            reply = client.post("/assistant", json={"question": question, "sku": stock["sku"]}).json()
+            self.assertEqual(reply["mode"], mode)
+            self.assertEqual(reply["facts"], [])
+            self.assertTrue(reply["message"])
+
+        equipment = client.post("/assistant", json={
+            "question": "Which warehouse equipment requires maintenance inspection?"
+        }).json()["facts"]
+        self.assertTrue(equipment)
+        self.assertTrue(all(row["id"].startswith("equipment:") and row["risk"] == "Inspect"
+                            for row in equipment))
+
     def test_rejects_unsupported_model_source(self):
         class InvalidProvider:
             name = "fixture"

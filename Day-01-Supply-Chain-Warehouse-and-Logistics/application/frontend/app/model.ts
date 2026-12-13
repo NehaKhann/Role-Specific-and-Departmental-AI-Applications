@@ -47,6 +47,7 @@ export type Dashboard = {
 };
 export type AssistantAnswer = {
   mode: string; provider?: string; recommendation: string | null;
+  message?: string; evidence?: string[]; source_ids?: string[];
   facts: { id: string; name: string; [key: string]: string | number | boolean | null }[];
 };
-export type ProviderStatus = { provider: string | null; status: string; cloud: string };
+export type ProviderStatus = { provider: string | null; model: string | null; status: string; cloud: string };
