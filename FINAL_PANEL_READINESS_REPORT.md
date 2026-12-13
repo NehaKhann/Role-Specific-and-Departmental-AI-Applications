@@ -19,16 +19,20 @@ Reviewed the canonical baseline at commit `816419d`. All 250 master pages were i
 | Slide | Verified correction |
 | --- | --- |
 | 003 | Expanded the supplier label to Purchase Order due date. |
+| 073–074 | Removed the module-label overlap and restored the employee Attendance and Leave permission. |
+| 085, 087, 090 | Clarified when a screenshot illustrates the form and a separate saved record supports the outcome. |
 | 093 | Reconciled the training callout to the shown snapshot of 28 overdue and 34 upcoming assignments. |
+| 141 | Replaced the Content Studio image with the saved Campaign Management capture showing the simulated approval. |
 | 185 | Corrected the invoice walkthrough navigation label to Payables. |
+| 190 | Clarified the screenshot shows indemnification, while the linked case escalated unlimited liability. |
 | 206 | Distinguished the Operations API balance from the dashboard's overall figure. |
 | 239 | Made the delivery date, contract reference and staffing requirement selectable. |
 
-The revised Day 1, 2, 4 and 5 decks reopened with 50 slides each in desktop PowerPoint. The revised master reopened with 250. Matching PDFs were exported and the affected pages in both the departmental and master PDFs were inspected individually. PPTX package checks found changes limited to the intended slide XML parts. No multimedia or hyperlinks were edited. Direct desktop PNG exports of slides 013 and 016 showed clean footers, although small marks remain visible in the PDF render.
+The revised five departmental decks reopened with 50 slides each in desktop PowerPoint. The revised master reopened with 250. Matching PDFs were exported and the affected pages in both the departmental and master PDFs were inspected individually. PPTX package checks found changes limited to the intended slide XML parts and the campaign screenshot. No multimedia or hyperlinks were edited. Direct desktop PNG exports of slides 013 and 016 showed clean footers, although small marks remain visible in the PDF render.
 
 Chrome captured all five current entry pages. Each had a distinct visual presentation. Fresh authenticated TalentMatch workspace checks remain blocked by unverified local passwords. The four read-only integration URLs on slide 226 and the Enterprise360 system-health API returned HTTP 200. The [access guide](PORTFOLIO_ACCESS_GUIDE.md) records startup and access requirements.
 
-Open items include the Attendance and Leave permission cell on slide 074, example-record screenshot mismatches such as 085, 087, 090, 141 and 190, full source-to-slide reconciliation, and verification of desktop playback and external hyperlinks. Existing authenticated screenshots and prior test evidence remain attributable to their original captures.
+Open items include the remaining source-to-slide reconciliation and full desktop media playback. The first visual pass has no outstanding slide number. Resume using the unresolved observations in the review register. The desktop player advanced on slide 057. The playback calls for 051, 080, 101 and 134 returned COM errors during this run. Physical-speaker audibility remains unverified. Three previously restricted destinations were independently reachable: [Apollo](https://knowledge.apollo.io/hc/en-us/articles/30893173191309-Configure-the-AI-Context-Center-to-Optimize-Apollo-AI), [project44](https://www.project44.com/) and [SAP](https://www.sap.com/products/scm/integrated-business-planning.html). The IBM and Nanonets destinations remain unconfirmed. Existing authenticated screenshots and prior test evidence remain attributable to their original captures.
 
 ## Slides and media
 

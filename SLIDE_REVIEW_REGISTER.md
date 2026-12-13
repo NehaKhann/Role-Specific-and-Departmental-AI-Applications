@@ -1,6 +1,6 @@
 # Slide review register
 
-All 250 pages were rendered and checked for numbering and page geometry at the closure baseline. This register distinguishes the current contact-sheet sample from the outstanding individual manual review. A pending entry makes no finding about content quality.
+The closure baseline provided the original renders and evidence. The individual review below records what was seen and which issues still require source or runtime verification.
 
 Slides 001–250 have been inspected individually at readable resolution across the audit sessions. The first visual pass is complete. Source reconciliation and corrections remain open where indicated.
 
@@ -78,8 +78,8 @@ Slides 001–250 have been inspected individually at readable resolution across 
 | 070 | Fairness, privacy and responsible AI | Human and model responsibilities separate. | — | Individual visual review recorded. |
 | 071 | Use TalentMatch AI to follow one hiring case | Linked sequence explained. | — | Individual visual review recorded. |
 | 072 | Business and software requirements | Functional and operational requirements clear. | — | Individual visual review recorded. |
-| 073 | Fifteen connected HR modules | Final first-column label wraps into divider. Needs spacing correction. | — | Individual visual review recorded. |
-| 074 | User roles and access permissions | Employee Attendance and Leave cell is blank, contrary to current auth.py and slide 091. Correct. | — | Individual visual review recorded. |
+| 073 | Fifteen connected HR modules | Final first-column label wraps into divider. Needs spacing correction. | Shortened the label to fit its row. | Correction exported and visually verified. |
+| 074 | User roles and access permissions | Employee Attendance and Leave cell is blank, contrary to current auth.py and slide 091. Correct. | Added Employee module access, as defined in auth.py. | Correction exported and visually verified. |
 | 075 | Complete system architecture | Browser/FastAPI/SQLite/Ollama paths legible. | — | Individual visual review recorded. |
 | 076 | Frontend, backend and HTTP responses | 200/403/409 examples clear. Confirm POST path and exact error provenance. | — | Individual visual review recorded. |
 | 077 | SQLite entity relationships | Recruitment entities readable. Attendance tables absent from the diagram. Clarify scope or add companion mapping. | — | Individual visual review recorded. |
@@ -90,12 +90,12 @@ Slides 001–250 have been inspected individually at readable resolution across 
 | 082 | Workforce planning | 1.50, 1.05 and 53.26 visible in screenshot, with planning caveat. | — | Individual visual review recorded. |
 | 083 | Jobs and vacancies | Screenshotted description column reads only at high zoom, while the callout preserves main result. | — | Individual visual review recorded. |
 | 084 | Candidate application portal | Applicant's own submission and case identifiers visible. | — | Individual visual review recorded. |
-| 085 | Applicant tracking system | Screenshot illustrates form but selected candidate appears different from #49. Distinguish example interface from case evidence. | — | Individual visual review recorded. |
+| 085 | Applicant tracking system | Screenshot illustrates form but selected candidate appears different from #49. Distinguish example interface from case evidence. | Separated the review form capture from evidence for application 49. | Correction exported and visually verified. |
 | 086 | Résumé screening and skills matching | Genuine skill scores visible and advisory. | — | Individual visual review recorded. |
-| 087 | Interview management | Screenshot illustrates scheduling and does not show completed #34. Caption needs precise evidence distinction. | — | Individual visual review recorded. |
+| 087 | Interview management | Screenshot illustrates scheduling and does not show completed #34. Caption needs precise evidence distinction. | Separated the scheduling form from the completed interview result. | Correction exported and visually verified. |
 | 088 | Offer management | Screenshot shows creation form rather than accepted #21. Result appears visibly on slide 096. | — | Individual visual review recorded. |
 | 089 | Employee onboarding | Dashboard shows generic progress. Task date evidence visible on 068 and 096. | — | Individual visual review recorded. |
-| 090 | Employee management | Screenshot form selects offer #2, while slide describes employee #53 and linked case offer #21. Clarify or use linked evidence. | — | Individual visual review recorded. |
+| 090 | Employee management | Screenshot form selects offer #2, while slide describes employee #53 and linked case offer #21. Clarify or use linked evidence. | Identified the different offer visible in the form. | Correction exported and visually verified. |
 | 091 | Record shifts and review planned leave | Attendance clock-in/out and closed shift visible. UTC is unexpanded. | — | Individual visual review recorded. |
 | 092 | Performance management | Screenshot illustrates form. Reviewed result described separately. | — | Individual visual review recorded. |
 | 093 | Learning and development | Screenshot says 28 overdue and 34 upcoming. Narrative says 24 overdue and 38 upcoming. Correct to screenshot snapshot or clearly distinguish dated snapshots. | Aligned caption to screenshot: 28 overdue and 34 upcoming. | Correction exported and visually verified. |
@@ -146,7 +146,7 @@ Slides 001–250 have been inspected individually at readable resolution across 
 | 138 | Sales Pipeline | $4300 planned opportunity and persisted proposal stage. | — | Individual visual review recorded. |
 | 139 | Customer Relationship Management | Current account, contacts, and interaction scope legible. | — | Individual visual review recorded. |
 | 140 | Sales Forecasting | $158000 and $160212 clearly illustrative without validation. | — | Individual visual review recorded. |
-| 141 | Marketing Campaign Management | Campaign slide capture shows the AI Content Generation Studio selected. Use actual campaign workspace capture or clarify shared interface. | — | Individual visual review recorded. |
+| 141 | Marketing Campaign Management | Campaign slide capture shows the AI Content Generation Studio selected. Use actual campaign workspace capture or clarify shared interface. | Replaced the image with the genuine Campaign Management capture. | Correction exported and visually verified. |
 | 142 | AI Content Generation Studio | Brief, local editable response and simulated approval explained. | — | Individual visual review recorded. |
 | 143 | Customer Segmentation | Assigned groups clearly labelled deterministic. | — | Individual visual review recorded. |
 | 144 | Campaign Performance Analytics | $2250 divided by 58 rounds to $39. Chart counts clearly distinguished from rates. | — | Individual visual review recorded. |
@@ -195,7 +195,7 @@ Slides 001–250 have been inspected individually at readable resolution across 
 | 187 | Review invoice checks before recording approval | 1188 single-review screenshot and 8500 second-review example both shown in prose. Keep fixtures explicit. | — | Individual visual review recorded. |
 | 188 | Expense management | Expenses screenshot illustrates a different example than fictional taxi callout. | — | Individual visual review recorded. |
 | 189 | Read the contract clause behind the warning | Contract passage and actual citation visible. | — | Individual visual review recorded. |
-| 190 | Turn a contract finding into a tracked compliance case | Screenshot selects indemnification while callout describes unlimited liability. Clarify or replace screenshot. | — | Individual visual review recorded. |
+| 190 | Turn a contract finding into a tracked compliance case | Screenshot selects indemnification while callout describes unlimited liability. Clarify or replace screenshot. | Separated the indemnification capture from the unlimited-liability escalation. | Correction exported and visually verified. |
 | 191 | Compare a financial forecast before budgeting | App forecast numbers distinguished from Prophet results. | — | Individual visual review recorded. |
 | 192 | See how the approved invoice changes the budget | 1188 posted delta with planned and historical values differentiated. | — | Individual visual review recorded. |
 | 193 | Investigate exceptions raised by internal policy | Internal controls, configurable policy and human review explained. | — | Individual visual review recorded. |

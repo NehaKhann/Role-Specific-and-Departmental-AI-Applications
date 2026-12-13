@@ -80,7 +80,7 @@ def module_map(slide):
         rule(slide,x,3.04,x+3.68,3.04,COPPER)
         box(slide,x,3.17,3.68,.4,name,24,DARK,"Georgia")
         for j,key in enumerate(keys):
-            box(slide,x+0.04,3.80+j*.39,3.62,.34,PAGES[key][0],15,MUTED)
+            box(slide,x+0.04,3.80+j*.39,3.62,.34,("Résumé and skills matching" if key == "skills" else PAGES[key][0]),15,MUTED)
             rule(slide,x,4.17+j*.39,x+3.68,4.17+j*.39)
 
 def permissions(slide):
