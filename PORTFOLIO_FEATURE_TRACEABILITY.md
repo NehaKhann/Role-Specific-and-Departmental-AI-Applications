@@ -12,7 +12,7 @@ The evidence uses fictional business records. A Chrome capture confirms the inte
 | 1 | Route planning | Compare feasible routes under capacity and shift limits | Exact enumeration returned 29 km versus baseline 30 km on Windows | [Fallback screenshot](portfolio-verification/closure/routing-fallback.png) | 030, 044 | The separate native OR-Tools notebook uses a different distance matrix. |
 | 1 | Maintenance | Flag unusual conveyor readings for a technician | Chrome and monitoring regression | supply-7.png | 045 | Simulated sensors |
 | 1 | Suppliers | Compare delivery and quality records | Chrome module capture | supply-8.png | 043 | Historical sample records |
-| 1 | Shipments | Track delivery milestones and exceptions | Chrome module capture | supply-9.png | 047 | Simulated tracking |
+| 1 | Shipments | Track delivery milestones and exceptions | Chrome module capture | supply-9.png | 044 | Simulated tracking |
 | 1 | Operations assistant | Retrieve scoped operational facts, optionally with Ollama | Chrome module capture and live API response with Ollama | supply-10.png | 046 | Recommendations require manager review |
 | 1 | Standalone n8n | Dynamic reorder calculations and an interactive manager decision | Both Wait forms passed with verified Qwen; 435-unit approval and rejection with no order | [Final reports](portfolio-verification/closure/n8n-terminal-reports.json) | 021–024 | Standalone only. Simulated order. |
 | 2 | Executive dashboard | Compare staffing and recruitment totals from SQLite | Chrome desktop and mobile | talent-1.png | 081 | Synthetic HR records |
@@ -62,7 +62,7 @@ The evidence uses fictional business records. A Chrome capture confirms the inte
 | 5 | Create Case | Validate and store order inputs | Chrome workflow passed | enterprise/05-fixture-saved.png | 239 | Live HTTP carries synthetic data. The human makes the decision. |
 | 5 | Scenarios | Choose a practice or live scenario | Chrome workflow passed | enterprise/03-scenarios.png | 238 | Live HTTP carries synthetic data. The human makes the decision. |
 | 5 | Case Management | Reopen a case and its latest revision | Chrome workflow passed | enterprise/02-command-centre.png | 239 | Live HTTP carries synthetic data. The human makes the decision. |
-| 5 | Departmental Applications | Open the four local apps and inspect API availability | Chrome workflow passed | enterprise-services.png | 205,226 | Live HTTP carries synthetic data. The human makes the decision. |
+| 5 | Departmental Applications | Open the four local apps and inspect API availability | Chrome workflow passed | enterprise-services.png | 226, 237, 238 | Live HTTP carries synthetic data. The human makes the decision. |
 | 5 | Workflow Tracker | Assess an order and record evidence and readiness gates | Chrome workflow passed | enterprise/15-live-readiness.png | 240–242 | Live HTTP carries synthetic data. The human makes the decision. |
 | 5 | Approvals | Record contract review and simulated management decision | Chrome workflow passed | enterprise/10-fixture-management-approval.png | 244,246 | Live HTTP carries synthetic data. The human makes the decision. |
 | 5 | AI Assistant | Retrieve grounded advice from the current case evidence | Chrome workflow passed | enterprise/16-live-ai.png | 243 | Live HTTP carries synthetic data. The human makes the decision. |

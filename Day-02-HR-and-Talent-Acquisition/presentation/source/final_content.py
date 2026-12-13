@@ -128,7 +128,7 @@ def final_content(slides):
       90:("Linked employee",f"Employee #{emp[0]} retains the case's confirmed Python skill and department."),
       91:("Two days requested","1 to 2 March 2027. The manager approved the submitted synthetic leave request."),
       92:("Human review","The manager recorded a goal to complete a SQL validation exercise and moved the record to Reviewed."),
-      93:("16 of 78 complete","The seeded catalogue has 12 courses. At capture, 24 assignments were overdue and 38 upcoming."),
+      93:("16 of 78 complete","The seeded catalogue has 12 courses. At capture, 28 assignments were overdue and 34 upcoming."),
       94:("Trace the decision",f"The audit records actor, action, area and ID. Follow recent interactions for candidate #{candidate}."),
       95:("P01 / security onboarding","The policy requires security training within seven days. Inspect the cited source before acting."),
     })

@@ -12,9 +12,27 @@ Audit baseline [a3e50c5](https://github.com/NehaKhann/Role-Specific-and-Departme
 
 The consolidated launcher confirmed all seven canonical application listeners. The earlier stopped-state test verified shutdown and restart. State-changing browser workflows use the [closure evidence](portfolio-verification/closure/). This audit did not repeat every browser mutation or every business scenario. The [visual comparison](portfolio-verification/closure/side-by-side.jpg) shows the distinct product layouts, including TalentMatch's light violet top navigation and SupplyChain's industrial sidebar.
 
+## Individual presentation audit · 13 December 2026
+
+Reviewed the canonical baseline at commit `816419d`. All 250 master pages were individually viewed at 1280 × 720 across the audit sessions. The [review register](SLIDE_REVIEW_REGISTER.md) records the visual pass, corrections and open evidence checks. This is an audit checkpoint rather than release sign-off.
+
+| Slide | Verified correction |
+| --- | --- |
+| 003 | Expanded the supplier label to Purchase Order due date. |
+| 093 | Reconciled the training callout to the shown snapshot of 28 overdue and 34 upcoming assignments. |
+| 185 | Corrected the invoice walkthrough navigation label to Payables. |
+| 206 | Distinguished the Operations API balance from the dashboard's overall figure. |
+| 239 | Made the delivery date, contract reference and staffing requirement selectable. |
+
+The revised Day 1, 2, 4 and 5 decks reopened with 50 slides each in desktop PowerPoint. The revised master reopened with 250. Matching PDFs were exported and the affected pages in both the departmental and master PDFs were inspected individually. PPTX package checks found changes limited to the intended slide XML parts. No multimedia or hyperlinks were edited. Direct desktop PNG exports of slides 013 and 016 showed clean footers, although small marks remain visible in the PDF render.
+
+Chrome captured all five current entry pages. Each had a distinct visual presentation. Fresh authenticated TalentMatch workspace checks remain blocked by unverified local passwords. The four read-only integration URLs on slide 226 and the Enterprise360 system-health API returned HTTP 200. The [access guide](PORTFOLIO_ACCESS_GUIDE.md) records startup and access requirements.
+
+Open items include the Attendance and Leave permission cell on slide 074, example-record screenshot mismatches such as 085, 087, 090, 141 and 190, full source-to-slide reconciliation, and verification of desktop playback and external hyperlinks. Existing authenticated screenshots and prior test evidence remain attributable to their original captures.
+
 ## Slides and media
 
-The published baseline contains five editable 50-slide decks and the 250-slide master, with matching desktop PowerPoint PDF exports. The baseline check rendered every page, verified numbering and notes, and compared against the previous release. The new [250-entry review register](SLIDE_REVIEW_REGISTER.md) records the current sample and the individual manual review still outstanding. The [feature-to-slide map](PORTFOLIO_FEATURE_TRACEABILITY.md) remains the entry point to source evidence. An exhaustive feature and slide reconciliation remains open.
+The published baseline contains five editable 50-slide decks and the 250-slide master, with matching desktop PowerPoint PDF exports. The baseline check rendered every page, verified numbering and notes, and compared against the previous release. The new [250-entry review register](SLIDE_REVIEW_REGISTER.md) records the individual page reviews and remaining follow-up. The [feature-to-slide map](PORTFOLIO_FEATURE_TRACEABILITY.md) remains the entry point to source evidence. An exhaustive feature and slide reconciliation remains open.
 
 See the [playback guide](Final-Master-Presentation/CINEMATIC_VIDEO_PLAYBACK_GUIDE.md) and [closure verification](FINAL_PORTFOLIO_VERIFICATION_HANDOVER.md#presentations-and-playback). The [Day 4 standalone introduction](Day-04-Finance-Legal-and-Compliance/presentation/videos/FinGuard_AI_Cinematic_Introduction.mp4) is available for playback after slide 151. Some PowerPoint player calls failed at the baseline. Video and audio decoding was verified for the available introductions in Chrome, with physical-speaker audibility still unverified.
 

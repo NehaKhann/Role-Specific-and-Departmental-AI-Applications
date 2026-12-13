@@ -22,7 +22,7 @@ STORY = {
     239: ("Create the customer order before checking readiness",
           "Select Successful simulated business approval in Business Scenarios. Start Scenario loads a fictional order.",
           "04-fixture-order", (235, 120, 1410, 815),
-          [("Enter the example","GLV-101 safety gloves · 100 units."),
+          [("Enter the example","GLV-101 · 100 units · 18 Dec 2026. DEMO-C-001 · 3 staff required."),
            ("Separate revenue and cost","MYR 12,000 customer value · MYR 8,000 fulfilment cost."),
            ("Save business case","The hub validates the inputs, assigns a reference and opens Workflow Tracker.")]),
     240: ("Check sales context and stock for the order",

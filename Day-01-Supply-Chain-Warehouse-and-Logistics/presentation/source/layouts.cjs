@@ -95,7 +95,7 @@ function layouts(deck) {
     });
   }
   function handoffs(s,item) {
-    const roles=['PO and due date','Shipment ID','Receipt scan','Location and lot','Pick and pack','Dispatch event','Proof of delivery'];
+    const roles=['Purchase Order due date','Shipment ID','Receipt scan','Location and lot','Pick and pack','Dispatch event','Proof of delivery'];
     const step=1.69;
     rule(s,1.35,4.51,12.10,4.51,copper,1.65,true);
     item.entries.forEach((stage,i)=>{
