@@ -88,11 +88,18 @@
 {% if module in ("interviews","onboarding","assistant") %}<section><h2>Draft a communication</h2><p>Local drafts require review. Use only fictional context.</p><form method="post"><input type="hidden" name="csrf" value="{{csrf}}">
 <label>Context<textarea name="context" rows="3" maxlength="1000" required></textarea></label>
 <button name="action" value="{{'interview-draft' if module=='interviews' else 'onboarding-draft' if module=='onboarding' else 'communication'}}">Draft with Ollama</button></form></section>{% endif %}
+{% if candidate_profile %}<section><h2>Confirm candidate details</h2>
+<p>Application {{candidate_profile.id}} · {{candidate_profile.name}}. Review the submitted résumé text or ask the candidate for clarification. Save only details you can verify. Leave the record unrecorded while either field is unclear. Zero means no confirmed experience, rather than an unknown value.</p>
+<details><summary>Read the submitted résumé text</summary><textarea rows="10" readonly aria-label="Submitted résumé text">{{candidate_profile.resume}}</textarea></details>
+<form method="post"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="id" value="{{candidate_profile.id}}">
+<label>Confirmed qualification<input name="qualification" required maxlength="200" value="{{submitted.get('qualification',candidate_profile.qualification or '')}}"></label>
+<label>Confirmed whole years of experience<input name="years" type="number" required min="0" max="80" value="{{submitted.get('years',candidate_profile.years if candidate_profile.years is not none else '')}}"></label>
+<button name="action" value="candidate-details">Save confirmed details</button></form></section>{% endif %}
 {% if heads %}<section><h2>Stored records</h2>
 <p>{{ {
 "planning":"A requested position is a proposed staffing need. The business reason supports human review.",
-"jobs":"Required skills guide review. Update a draft before opening it. Open and closed vacancies retain the reviewed text.",
-"applications":"Human reviewed means a recruiter has checked the evidence. A review does not make a hiring decision.",
+"jobs":"Required skills guide review. Update a draft before opening it. Correct the skills of an open vacancy when needed. New screening checks for linked applications will use the corrected criteria.",
+"applications":"Human reviewed means a recruiter has checked the evidence. Use Confirm details to record qualification and experience after checking the résumé or asking the candidate. This does not make a hiring decision.",
 "interviews":"The stored date and interviewer describe the appointment. Record completion before drafting an offer.",
 "offers":"Terms are simulated. A hiring manager or administrator records approval, rejection or withdrawal. Acceptance records the candidate decision before confirming onboarding.",
 "employees":"Documented skills are human-confirmed. Active profiles can be updated without changing their recruitment history.",
@@ -103,8 +110,9 @@
 "portal":"This table contains submissions owned by your account. Status reflects the recruitment workflow."
 }.get(module,"") }}</p>
 {% if module!='portal' %}<form class="inline" method="get"><input type="hidden" name="module" value="{{module}}"><label>Search current records<input name="q" value="{{query}}" maxlength="100"></label><button>Search</button></form>{% endif %}
-<div class="scroll"><table><thead><tr>{% for label in heads %}<th>{{label}}</th>{% endfor %}{% if status_actions %}<th>Human update</th>{% endif %}</tr></thead>
+<div class="scroll"><table><thead><tr>{% for label in heads %}<th>{{label}}</th>{% endfor %}{% if status_actions or (module=="applications" and can_edit_candidate) %}<th>Human update</th>{% endif %}</tr></thead>
 <tbody>{% for row in rows %}<tr>{% for cell in row %}<td>{{cell}}</td>{% endfor %}
+{% if module=="applications" and can_edit_candidate %}<td><a href="/?module=applications&profile={{row[0]}}">Confirm details</a></td>{% endif %}
 {% if status_actions %}<td>{% set current_status=row[-2] if module=="onboarding" else row[-1] %}{% if (can_edit_job and module=="jobs" and current_status=="Draft") or (can_edit_employee and module=="employees" and current_status=="Active") %}
 <details class="record-edit"><summary>Edit stored details</summary>
 <form method="post"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="id" value="{{row[0]}}">
@@ -119,10 +127,17 @@
 <button name="action" value="employee-edit">Update work details</button>
 {% endif %}
 </form></details>{% endif %}
+{% if module=="jobs" and can_edit_criteria and current_status=="Open" %}
+<details class="record-edit"><summary>Correct required skills</summary>
+<p>This updates the criteria used by future screening checks for every linked application.</p>
+<form method="post"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="id" value="{{row[0]}}">
+<label>Corrected required skills, separated by commas<input name="skills" required maxlength="200" value="{{row[2]}}"></label>
+<button name="action" value="job-criteria">Save corrected skills</button></form></details>
+{% endif %}
 {% for action,transitions in status_actions %}{% if current_status in transitions %}
 <form method="post" class="inline"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="id" value="{{row[0]}}">
 <label>Next status<select name="status">{% for status in transitions[current_status]|sort %}<option>{{status}}</option>{% endfor %}</select></label>
 <button name="action" value="{{action}}">Record status</button></form>{% else %}<span class="muted">No next action</span>{% endif %}{% endfor %}</td>{% endif %}
-</tr>{% else %}<tr><td colspan="{{heads|length+(1 if status_actions else 0)}}">No matching records.</td></tr>{% endfor %}</tbody></table></div></section>{% endif %}
+</tr>{% else %}<tr><td colspan="{{heads|length+(1 if status_actions or (module=="applications" and can_edit_candidate) else 0)}}">No matching records.</td></tr>{% endfor %}</tbody></table></div></section>{% endif %}
 {% if module=="dashboard" %}<section><h2>Human decisions and local scope</h2><p>Confirm source evidence before acting. The dashboard displays records available to your role. Use fictional records only.</p></section>{% endif %}
 </main></body></html>

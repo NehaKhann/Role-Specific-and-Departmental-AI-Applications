@@ -72,3 +72,9 @@ python application/app.py --provision Employee --email attendance@example.test -
 ```
 
 Enter the synthetic password at the prompt. Use an unused synthetic email and an active employee record. Clock-in requires an active employee, no open shift and no approved leave on the local date. Clock-out closes the existing shift. The server records UTC timestamps, and the workspace displays up to 100 recent shifts. Both actions write to the audit trail. The workflow does not calculate payroll.
+
+## Correcting recruitment records
+
+In **Jobs and Vacancies**, find the open vacancy and expand **Correct required skills**. Enter the individual skills separated by commas and select **Save corrected skills**. Future screening for linked applications uses the corrected criteria. Draft vacancies use **Edit stored details**.
+
+In **Applicant Tracking System**, locate the application and choose **Confirm details**. Read the submitted résumé or obtain clarification first. Enter the verified qualification and whole years of experience and select **Save confirmed details**. Leave both unrecorded while either field is unclear. This does not change the recruitment status. Use **Record human review** to record your separate assessment. Pasted text and readable PDF uploads use the same review workflow.

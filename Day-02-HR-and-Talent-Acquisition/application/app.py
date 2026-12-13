@@ -101,7 +101,7 @@ def verify_form(token, form):
         raise HTTPException(403,"Reload the page before submitting.")
 
 
-def get_view(db, user, module, query="", submitted=None, result=None, error=None):
+def get_view(db, user, module, query="", submitted=None, result=None, error=None, profile=None):
     staff=user["role"] in {"Administrator","Recruiter","Hiring manager"}
     allowed=lambda action: action in ACTIONS and user["role"] in ACTIONS[action][1]
     opts=lambda sql: db.execute(sql).fetchall()
@@ -114,6 +114,15 @@ def get_view(db, user, module, query="", submitted=None, result=None, error=None
     if module=="portal":
         heads=["Number","Vacancy","Status"]
         rows=db.execute("SELECT c.id,j.title,c.status FROM candidates c JOIN jobs j ON c.job_id=j.id WHERE c.owner=?",(user["id"],)).fetchall()
+    candidate_profile=None
+    if module=="applications" and profile is not None:
+        if not allowed("candidate-details"):
+            raise HTTPException(403,"Only recruiters and administrators can confirm candidate details.")
+        candidate_profile=db.execute("""SELECT c.id,c.name,c.resume,d.qualification,d.years
+            FROM candidates c LEFT JOIN candidate_details d ON d.candidate=c.id WHERE c.id=?""",
+            (profile,)).fetchone()
+        if candidate_profile is None:
+            raise HTTPException(404,"Application not found.")
     candidates=opts("SELECT id,name FROM candidates ORDER BY id DESC") if staff else []
     if module=="skills" and staff:
         evidence_rows=db.execute("""SELECT c.id,c.name,j.title,j.skills,c.resume
@@ -161,6 +170,8 @@ def get_view(db, user, module, query="", submitted=None, result=None, error=None
                 training=learning_view(db,query) if module=="learning" and staff else None,
                 policies=db.execute("SELECT code,title,text FROM hr_policies ORDER BY code").fetchall() if module=="assistant" else (),
                 status_actions=status_actions,can_edit_job=allowed("job-edit"),
+                can_edit_criteria=allowed("job-criteria"),can_edit_candidate=allowed("candidate-details"),
+                candidate_profile=candidate_profile,
                 can_edit_employee=allowed("employee-edit"),counts=counts,audit=audit,result=result,error=error,submitted=submitted or {},
                 forecast=workforce_forecast() if module=="planning" else None)
 
@@ -195,7 +206,7 @@ async def assist(module, form):
         literal=skill_evidence(field(form,"required"),employee["skills"])
         with database() as db:
             courses=recommended_courses(db,literal)
-        return {"text":"Text evidence comparison. A missing match suggests a training discussion. Confirm evidence with the employee.",
+        return {"text":"This comparison uses the human-confirmed employee skills record. A missing entry prompts a conversation with the employee. Résumé screening does not set training gaps.",
                 "literal":literal,"courses":courses,"show_courses":True}
     if action=="ask" and module=="assistant":
         answer,sources=await run_in_threadpool(policy_answer,field(form,"question",500))
@@ -204,7 +215,7 @@ async def assist(module, form):
 
 
 @app.api_route("/",methods=["GET","POST"],response_class=HTMLResponse)
-async def home(request:Request,module:str="",q:str=""):
+async def home(request:Request,module:str="",q:str="",profile:int|None=None):
     try:
         user,token=require_user(request)
     except HTTPException:
@@ -245,15 +256,18 @@ async def home(request:Request,module:str="",q:str=""):
                         except ValueError as exc:
                             raise HTTPException(422,str(exc)) from exc
                     with database() as db:
-                        execute(db,user,form,text)
-                    return RedirectResponse("/?module="+module+"&saved=1",303)
+                        record=execute(db,user,form,text)
+                    destination="/?module="+module+"&saved=1"
+                    if action=="candidate-details":
+                        destination+=f"&profile={record}"
+                    return RedirectResponse(destination,303)
                 result=await assist(module,form)
                 if action=="draft":
                     submitted["description"]=result["draft"]
             except HTTPException as exc:
                 error,status=exc.detail,exc.status_code
     with database() as db:
-        data=get_view(db,user,module,q[:100],submitted,result,error)
+        data=get_view(db,user,module,q[:100],submitted,result,error,profile)
     return render("workspace.html",status,**data,csrf=digest("form:"+token),
                   saved=request.query_params.get("saved")=="1")
 

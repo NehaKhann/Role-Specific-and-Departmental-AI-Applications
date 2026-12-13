@@ -114,6 +114,25 @@ class TalentTest(unittest.TestCase):
             self.assertEqual(db.execute("SELECT status FROM tasks WHERE id=1").fetchone()[0],"Completed")
             self.assertGreaterEqual(db.execute("SELECT count(*) FROM audit").fetchone()[0],15)
 
+    def test_recruiter_can_confirm_details_and_correct_open_criteria(self):
+        self.sign_in("person")
+        self.send("portal","apply",name="Synthetic applicant",job="1",resume="Python and REST APIs")
+        self.assertEqual(self.client.get("/?module=applications&profile=1").status_code,403)
+        self.sign_in("manager")
+        self.assertEqual(self.client.get("/?module=applications&profile=1").status_code,403)
+        self.send("applications","candidate-details",id="1",qualification="Degree",years="2",expected=403)
+        self.sign_in("recruiter")
+        profile=self.client.get("/?module=applications&profile=1")
+        self.assertIn("Python and REST APIs",profile.text)
+        self.send("applications","candidate-details",id="1",qualification="Degree",years="",expected=422)
+        self.send("applications","candidate-details",id="1",qualification="Degree",years="2")
+        self.send("jobs","job-criteria",id="1",skills="Python, REST APIs, Git")
+        with database() as db:
+            self.assertEqual(tuple(db.execute("SELECT qualification,years FROM candidate_details WHERE candidate=1").fetchone()),("Degree",2))
+            self.assertEqual(db.execute("SELECT status FROM candidates WHERE id=1").fetchone()[0],"Submitted")
+            self.assertEqual(tuple(db.execute("SELECT title,skills,status FROM jobs WHERE id=1").fetchone()),("Operations Analyst","Python, REST APIs, Git","Open"))
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM audit WHERE action IN ('job-criteria','candidate-details')").fetchone()[0],2)
+
     def test_baseline_and_fallback(self):
         evaluations,errors,estimate,_=workforce_forecast()
         self.assertEqual(len(evaluations),4)

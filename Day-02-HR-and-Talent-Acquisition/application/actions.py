@@ -14,6 +14,8 @@ ACTIONS = {
     "plan": ("planning", {ADMIN, MANAGER}),
     "job": ("jobs", {ADMIN, RECRUITER}),
     "job-edit": ("jobs", {ADMIN, RECRUITER}),
+    "job-criteria": ("jobs", {ADMIN, RECRUITER}),
+    "candidate-details": ("applications", {ADMIN, RECRUITER}),
     "employee-edit": ("employees", {ADMIN, MANAGER}),
     "job-status": ("jobs", {ADMIN, RECRUITER}),
     "apply": ("portal", {"Applicant"}),
@@ -143,6 +145,18 @@ def execute(db, user, form, resume=None):
                 raise HTTPException(409,"Only draft vacancies can be edited.")
             db.execute("UPDATE jobs SET title=?,skills=?,description=? WHERE id=?",
                        (field(form,"title"),field(form,"skills"),field(form,"description",5000),key))
+        elif action == "job-criteria":
+            key = number(form,"id")
+            if get(db,"jobs",key)["status"] != "Open":
+                raise HTTPException(409,"Only open vacancies can use the criteria correction form.")
+            db.execute("UPDATE jobs SET skills=? WHERE id=?", (field(form,"skills"),key))
+        elif action == "candidate-details":
+            key = number(form,"id")
+            get(db,"candidates",key)
+            db.execute("""INSERT INTO candidate_details(candidate,qualification,years) VALUES(?,?,?)
+                          ON CONFLICT(candidate) DO UPDATE SET
+                              qualification=excluded.qualification,years=excluded.years""",
+                       (key,field(form,"qualification"),number(form,"years",0,80)))
         elif action == "employee-edit":
             key = number(form,"id")
             if get(db,"employees",key)["status"] != "Active":
