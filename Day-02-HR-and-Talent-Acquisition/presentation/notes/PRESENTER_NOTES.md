@@ -138,7 +138,7 @@ The applicant sees their own submissions. The case uploads a text-based PDF and 
 
 ## 085. Applicant tracking system
 
-The review is a human action, recorded after looking at the source. Human reviewed does not mean hired.
+The application extracts source text from digital PDFs. Literal matching finds explicit skill mentions, while semantic similarity locates related passages. A recruiter read the fictional Alex Morgan résumé and confirmed the qualification and two whole years of experience. Saving those details leaves the recruitment status alone. Record the human review separately.
 
 ## 086. Résumé screening and skills matching
 

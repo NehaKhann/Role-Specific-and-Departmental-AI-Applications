@@ -32,6 +32,8 @@ This five-department portfolio traces business problems from requirements and ar
 
 ## Application walkthroughs and evidence
 
+- [TalentMatch AI practical execution guide](Practical-Execution-Guides/TalentMatch_AI_Practical_Execution_Guide.pdf) with copyable inputs and verified Technology recruitment steps.
+
 - SupplyChain IQ [user walkthrough](Day-01-Supply-Chain-Warehouse-and-Logistics/documentation/USER_WALKTHROUGH.md)
 - TalentMatch AI [user walkthrough](Day-02-HR-and-Talent-Acquisition/documentation/USER_WALKTHROUGH.md)
 - Customer360 AI [implementation and verification](Day-03-Sales-Marketing-and-Customer-Service/documentation/BATCH_02_HANDOVER.md)

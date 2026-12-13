@@ -32,7 +32,7 @@ Executive HR dashboard|The live dashboard counts open vacancies, stored applicat
 Workforce planning|Compare the last-observation baseline with linear regression on known historical totals. Next-period figures are estimates.|image|02-planning
 Jobs and vacancies|Link a vacancy to a staffing requirement, save a human-edited description and open it to synthetic applications.|image|03-jobs
 Candidate application portal|Select an open vacancy and submit fictional résumé text or a text-based PDF. Repeat submissions to the same vacancy are blocked.|image|04-portal
-Applicant tracking system|Record review notes and check the resulting application status before scheduling an interview.|image|05-applications
+Applicant tracking system|Résumé extraction supplies the source text. Literal matching finds exact skill mentions. Semantic similarity suggests related passages for review.|image|talent-085-confirm-details
 Résumé screening and skills matching|The captured PDF includes Python and SQL evidence. See literal passages and related semantic passages without using a score to decide hiring.|image|06-skills
 Interview management|Only reviewed applications can be scheduled. A human records completion or cancellation.|image|07-interviews
 Offer management|Create a simulated offer after the completed interview. Only a manager or administrator can approve or withdraw it.|image|08-offers

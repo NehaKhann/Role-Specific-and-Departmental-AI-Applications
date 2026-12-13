@@ -75,6 +75,8 @@ Enter the synthetic password at the prompt. Use an unused synthetic email and an
 
 ## Correcting recruitment records
 
+Use the [practical execution guide](../../Practical-Execution-Guides/TalentMatch_AI_Practical_Execution_Guide.pdf) for the seven-skill example, observed scores and exact workflow steps. Learning and Development can record agreed activities against an employee. It has no course-authoring interface. The verified Machine Learning gap had no matching catalogue course.
+
 In **Jobs and Vacancies**, find the open vacancy and expand **Correct required skills**. Enter the individual skills separated by commas and select **Save corrected skills**. Future screening for linked applications uses the corrected criteria. Draft vacancies use **Edit stored details**.
 
 In **Applicant Tracking System**, locate the application and choose **Confirm details**. Read the submitted résumé or obtain clarification first. Enter the verified qualification and whole years of experience and select **Save confirmed details**. Leave both unrecorded while either field is unclear. This does not change the recruitment status. Use **Record human review** to record your separate assessment. Pasted text and readable PDF uploads use the same review workflow.

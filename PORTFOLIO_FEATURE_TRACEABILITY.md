@@ -17,9 +17,9 @@ The evidence uses fictional business records. A Chrome capture confirms the inte
 | 1 | Standalone n8n | Dynamic reorder calculations and an interactive manager decision | Both Wait forms passed with verified Qwen; 435-unit approval and rejection with no order | [Final reports](portfolio-verification/closure/n8n-terminal-reports.json) | 021–024 | Standalone only. Simulated order. |
 | 2 | Executive dashboard | Compare staffing and recruitment totals from SQLite | Chrome desktop and mobile | talent-1.png | 081 | Synthetic HR records |
 | 2 | Workforce planning | Compare a forecast with observed staffing and save demand | Linked Chrome journey | talent-2.png | 082 | Aggregate synthetic forecast |
-| 2 | Jobs and vacancies | Draft editable role text with local Ollama and obtain human review | Chrome workflow and live Qwen | talent-3.png | 083 | Human reviews draft |
+| 2 | Jobs and vacancies | Draft editable role text with local Ollama and correct the skills of open vacancies | Chrome verified live Qwen preserves title and all seven criteria | talent-3.png | 083 | Human reviews draft |
 | 2 | Candidate portal | Store role-specific résumé submissions and validate file format | Chrome PDF upload | talent/assets/images/04-portal.png | 084 | Synthetic applicants only |
-| 2 | Applicant tracking | Review recorded evidence and choose the next recruitment step | Linked Chrome journey | talent-5.png | 085 | Human review |
+| 2 | Applicant tracking | Verify the source, save human-confirmed qualification and experience, then record a separate recruitment review | Chrome verified the fields across PDF and pasted applications | [Confirmation controls](Day-02-HR-and-Talent-Acquisition/assets/images/talent-085-confirm-details.png) | 085 | Qualification and experience require human confirmation |
 | 2 | Résumé and skills | Extract text and compare cosine similarity with job criteria | Chrome and live all-minilm | talent/assets/images/06-skills.png | 086 | Advisory only |
 | 2 | Interviews | Schedule interviews and record completion | Linked Chrome journey | talent-7.png | 087 | No external calendar invitation |
 | 2 | Offers | Record human approval and simulated acceptance | Linked Chrome journey | talent-8.png | 088 | No real hiring decision |
@@ -27,7 +27,7 @@ The evidence uses fictional business records. A Chrome capture confirms the inte
 | 2 | Employees | Create an employee from an approved offer | Linked Chrome journey | talent-10.png | 090 | Synthetic employee records |
 | 2 | Attendance and leave | Persist clock-in and clock-out, or submit and review planned leave | Linked employee Chrome check and six-test suite | [Closed shift](portfolio-verification/closure/attendance-closed.png) | 091 | UTC timestamps. Role-scoped attendance and human leave decisions. No payroll. |
 | 2 | Performance | Record feedback and development goals in SQLite | Chrome module and regression checks | talent-12.png | 092 | Human-authored feedback |
-| 2 | Learning | Compare documented skills and retrieve suitable stored courses | Chrome skills-gap workflow | talent-13.png | 093 | Manager confirms training |
+| 2 | Learning | Compare human-confirmed employee skills and retrieve matching catalogue courses | Chrome distinguished confirmed Git from the Machine Learning development area | talent-13.png | 093 | No course-authoring interface and no Machine Learning catalogue match |
 | 2 | Workforce analytics | Aggregate stored recruitment and onboarding stages | Chrome module capture | talent-14.png | 094 | Descriptive counts |
 | 2 | HR assistant | Retrieve policy evidence and generate a cited answer | Chrome and live model checks | talent/assets/images/15-assistant.png | 095 | Abstains when policy evidence is weak |
 | 3 | Executive dashboard | Compare stored commercial queues. SQLite aggregation | Chrome visited workspace, linked workflows recorded separately | [Current CRM capture](portfolio-verification/closure/customer/01-dashboard.png) | 135 | Synthetic business records |

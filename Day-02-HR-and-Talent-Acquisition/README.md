@@ -4,6 +4,7 @@ Day 02 of Role-Specific & Departmental AI Applications. This local synthetic HR 
 
 - [Batch 01 handover](documentation/BATCH_01_HANDOVER.md)
 - [Windows setup and user walkthrough](documentation/USER_WALKTHROUGH.md)
+- [Practical execution guide](../Practical-Execution-Guides/TalentMatch_AI_Practical_Execution_Guide.pdf) for the verified Technology recruitment case.
 - [Architecture, data model and AI methods](documentation/ARCHITECTURE.md)
 - [Evidence and reproduction](documentation/EVIDENCE.md)
 - [PowerPoint](presentation/output/Day_02_TalentMatch_AI.pptx) and [PDF](presentation/output/Day_02_TalentMatch_AI.pdf)

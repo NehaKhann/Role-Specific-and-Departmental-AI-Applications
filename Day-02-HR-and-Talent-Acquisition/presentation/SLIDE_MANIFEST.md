@@ -36,7 +36,7 @@
 | 082 | Workforce planning | image: 02-planning |
 | 083 | Jobs and vacancies | image: 03-jobs |
 | 084 | Candidate application portal | image: 04-portal |
-| 085 | Applicant tracking system | image: 05-applications |
+| 085 | Applicant tracking system | [Chrome capture of the saved human confirmation](../assets/images/talent-085-confirm-details.png) |
 | 086 | Résumé screening and skills matching | image: 06-skills |
 | 087 | Interview management | image: 07-interviews |
 | 088 | Offer management | image: 08-offers |
