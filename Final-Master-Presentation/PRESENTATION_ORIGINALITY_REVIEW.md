@@ -34,3 +34,16 @@ PowerPoint automation opened the candidate decks and exported their PDFs. Its sl
 
 This targeted review used the prior register and repository evidence. The exact vendor permissions for retained third-party screenshots were not independently established. The review provides no independent plagiarism certification or similarity score. The private presentation was not submitted to any external checking service.
 
+
+## Final panel refinement
+
+- **008** — Renamed the taxonomy to distinguish AI methods, optimisation and automation.
+- **023–024** — Enlarged the workflow capture and gave the simulated 435-unit approval and rejection outcomes separate, prominent callouts.
+- **096** — Identified the recruitment records as a recorded synthetic test scenario.
+- **121–126, 170–171, 176–177** — Replaced the retained Apollo, HubSpot, Tidio, GO Review and Dify screenshots in these slides with editable summaries. Slide 171 already used an editable evidence table and now links to the saved trial. Official sources and trial evidence remain linked.
+- **198** — Presented the verified revenue and expense mean absolute error comparisons and the synthetic Isolation Forest outcomes in separate metric cards.
+- **240** — Identified the 13 accounts and 13 opportunities as a recorded snapshot whose counts can vary on a later run.
+- **250** — Closed with the engineering work on integrations, readiness checks and audit history, alongside the human decisions observed in the live and practice cases.
+
+The original vendor evidence remains privately archived. Removing the displayed screenshots does not establish redistribution rights for the underlying evidence. No new slideshow playback test or independent plagiarism scan was performed in this refinement.
+
