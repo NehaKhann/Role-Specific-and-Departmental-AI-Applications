@@ -37,6 +37,8 @@ Use these step-by-step guides to reproduce the demonstrated business scenarios w
 - [Practical execution guide index](Practical-Execution-Guides/README.md)
 - [SupplyChain IQ practical execution guide](Practical-Execution-Guides/SupplyChain_IQ_Practical_Execution_Guide.pdf)
 - [TalentMatch AI practical execution guide](Practical-Execution-Guides/TalentMatch_AI_Practical_Execution_Guide.pdf)
+- [Customer360 AI practical execution guide](Practical-Execution-Guides/Customer360_AI_Practical_Execution_Guide.pdf)
+- [FinGuard AI practical execution guide](Practical-Execution-Guides/FinGuard_AI_Practical_Execution_Guide.pdf) and [sample uploads](Practical-Execution-Guides/FinGuard-Sample-Inputs/README.md)
 
 ## Application walkthroughs and evidence
 

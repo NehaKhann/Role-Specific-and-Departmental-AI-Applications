@@ -40,7 +40,7 @@ TalentMatch AI uses synthetic accounts, server-side role checks and password-bac
 
 The applications use local data files, including SQLite databases, and require no separate database listener. Keep demonstration inputs synthetic.
 
-For copyable synthetic inputs, role-specific steps and verified outcomes, open the [practical application guides](Practical-Execution-Guides/README.md).
+For copyable synthetic inputs, role-specific steps and verified outcomes, open the [Day 1–4 practical application guides](Practical-Execution-Guides/README.md). FinGuard practice uses the [document samples](Practical-Execution-Guides/FinGuard-Sample-Inputs/README.md).
 
 ## Start and stop on Windows
 

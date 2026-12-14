@@ -6,8 +6,8 @@ Open a guide alongside its local website in Chrome. Copy the shaded inputs into 
 | --- | --- | --- | --- |
 | 01 | Supply Chain, Warehouse & Logistics · SupplyChain IQ | [Open SupplyChain IQ](http://127.0.0.1:3100/) | [Practical execution PDF](SupplyChain_IQ_Practical_Execution_Guide.pdf) |
 | 02 | HR & Talent Acquisition · TalentMatch AI | [Open TalentMatch AI](http://127.0.0.1:3102/login) | [Practical execution PDF](TalentMatch_AI_Practical_Execution_Guide.pdf) |
-| 03 | Sales, Marketing & Customer Service · Customer360 AI | [Open Customer360 AI](http://127.0.0.1:3103/) | Forthcoming |
-| 04 | Finance, Legal & Compliance · FinGuard AI | [Open FinGuard AI](http://127.0.0.1:3104/) | Forthcoming |
+| 03 | Sales, Marketing & Customer Service · Customer360 AI | [Open Customer360 AI](http://127.0.0.1:3103/) | [Practical execution PDF](Customer360_AI_Practical_Execution_Guide.pdf) |
+| 04 | Finance, Legal & Compliance · FinGuard AI | [Open FinGuard AI](http://127.0.0.1:3104/) | [Practical execution PDF](FinGuard_AI_Practical_Execution_Guide.pdf) · [Sample uploads](FinGuard-Sample-Inputs/README.md) |
 | 05 | Conclusion & Cross-Department Integration · Enterprise360 AI | [Open Enterprise360 AI](http://127.0.0.1:3105/) | Forthcoming |
 
 ## Prepare the local environment
@@ -21,10 +21,12 @@ Use an isolated synthetic database for any rehearsal that changes records. Suppl
 1. Check the two website URLs and Ollama availability. Download the PDF you plan to use, then open it beside the site.
 2. Rehearse Day 1 first. Follow demand forecasting into the inventory calculation and simulated approval. Use the route, maintenance and logistics cases as follow-ups. Test the assistant's source references and response labels before the panel.
 3. Rehearse Day 2 next. Create an isolated staffing request and vacancy, apply as a synthetic applicant, then switch to a recruiter and hiring manager for review, the offer and onboarding.
-4. Add Days 3–5 to the rehearsal sequence when their guides arrive.
+4. Rehearse Day 3 from account and lead through campaign review and service resolution. Continue with Day 4 invoice intake, approval, contract review and finance assistant. Add Day 5 when its guide arrives.
 
 ## Verification and limitations
 
 - **SupplyChain IQ.** The guide preserves results from the isolated Chrome walkthrough and identifies optional practice that was not executed there. Page 8 reflects the subsequent Chrome verification of live assistant responses, unavailable pricing, the human approval boundary and labelled application-data fallback. Stock and forecast values depend on the selected synthetic database. The Windows routing example uses the verified exact-enumeration fallback. The optional 435-unit n8n case uses separate records.
 - **TalentMatch AI.** The Technology case was verified in isolated Chrome. The PDF and pasted résumé each returned five explicit matches out of seven and the same displayed semantic scores. A recruiter confirmed qualification and experience. Similarity scores help locate passages. The course catalogue returned no Machine Learning match and has no course-authoring interface.
+- **Customer360 AI.** Chrome verified the connected sales, marketing and service scenario with live drafting and cited retrieval. Assigned segments and the sales trend are illustrative.
+- **FinGuard AI.** Chrome verified PDF intake, simulated approval, offline image OCR, contract observations, forecasting and cited policy retrieval. Optional high-value and escalation exercises are labelled as practice. Use the [existing synthetic samples](FinGuard-Sample-Inputs/README.md).
 - The guides contain selectable text and fictional examples. Production results, external communications and real business decisions are outside the rehearsal scope.

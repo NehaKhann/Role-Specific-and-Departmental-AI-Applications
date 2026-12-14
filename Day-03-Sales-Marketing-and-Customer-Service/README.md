@@ -13,6 +13,8 @@ Use Python 3.12 and the pinned dependencies in [requirements.txt](requirements.t
 
 ## Portfolio materials
 
+- [Practical execution guide](../Practical-Execution-Guides/Customer360_AI_Practical_Execution_Guide.pdf) for the verified sales, marketing and service scenario.
+
 - [Modules and walkthrough](documentation/MODULES.md), [architecture and API](documentation/ARCHITECTURE.md), [connected workflow evidence](assets/full-crm-evidence/verified-workflows.json)
 - [PowerPoint](presentation/output/Day_03_Customer360_AI.pptx) and [PDF](presentation/output/Day_03_Customer360_AI.pdf)
 - [Independent Apollo, HubSpot and Tidio evidence](documentation/commercial-ai-tools/README.md)

@@ -2,6 +2,7 @@
 
 Day 04 of the departmental AI portfolio covers invoice processing, contract review, financial forecasting and compliance monitoring. The Financial Intelligence Terminal is a local full-stack application using fictional Malaysian ringgit (MYR) records. It does not send emails or execute payments.
 
+- [Practical execution guide](../Practical-Execution-Guides/FinGuard_AI_Practical_Execution_Guide.pdf) and [synthetic sample uploads](../Practical-Execution-Guides/FinGuard-Sample-Inputs/README.md)
 - [Walkthrough, metrics and workflow](documentation/USER_WALKTHROUGH.md)
 - [Architecture, evaluation and source references](documentation/ARCHITECTURE.md)
 - [Batch 01 handover](documentation/BATCH_01_HANDOVER.md)
