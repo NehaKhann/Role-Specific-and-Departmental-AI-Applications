@@ -11,3 +11,15 @@ Open each available MP4 in a local media player after reaching the slide listed 
 | 05 | 201 | [Enterprise360 AI cinematic introduction](../Day-05-Conclusion-and-Cross-Department-Integration/presentation/videos/Enterprise360_AI_Cinematic_Introduction.mp4) | Available. CapCut with Seedance 1.5, 45.000 s, 1280 × 720, H.264, stereo AAC, 12,337,605 bytes. Subtitles are burned in. |
 
 The Day 2 and Day 5 exports passed end-to-end audio and video stream decoding during the release verification at commit `fd8b3fb924a30c86104d4d5e6d1e1ddaab7b9919`. Frame inspection confirmed the Day 5 subtitles.
+
+## Timing for the hiring panel
+
+Give each department up to one minute for its separate film. Start it manually from a local player and return to the context slide.
+
+- Day 1: after 001, stop the separate film at 60 seconds or skip it to keep the five-minute block.
+- Day 2: after 051, play the 38.912-second separate film or choose the distinct embedded opener. The embedded opener advanced after clicking Play in a prior desktop check.
+- Day 3: after 101, stop the 62.571-second separate film at 60 seconds or use the distinct 24-second embedded opener. The embedded opener started automatically in a prior desktop check.
+- Day 4: after 151, play the complete 55.509-second separate film.
+- Day 5: after 201, play the complete 45.000-second separate film.
+
+The embedded 90-second product films on 080 and 134 are optional reference material. Slide 057 also carries embedded ambient media. Check speaker volume and screen-sharing audio before presenting. See the [panel anchor slide map](../FINAL_PANEL_ANCHOR_SLIDE_MAP.md).
