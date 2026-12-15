@@ -102,6 +102,12 @@ try {
   await screenshot("10-fixture-management-approval"); await click("#decision button");
   await wait(visible("audit")); await wait(txt("report","Approved (simulation)")); await screenshot("11-fixture-report");
   await screenshot("12-fixture-audit","#audit-list");
+  const approvedCase = await evaluate('document.querySelector("#case-info").textContent');
+  await send("Page.reload");
+  await wait(txt("report","Approved (simulation)"));
+  await wait(txt("case-info",approvedCase));
+  await page("workflow");
+  assert.equal(await evaluate('document.querySelector("#assess").disabled'), true);
   await page("home"); await page("scenarios");
   await click('[data-scenario="order"]'); await wait(visible("create")); await screenshot("13-live-order");
   await click("#save"); await wait(visible("workflow")); await click("#assess");

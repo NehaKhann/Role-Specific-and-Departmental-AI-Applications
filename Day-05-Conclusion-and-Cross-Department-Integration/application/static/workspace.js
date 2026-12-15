@@ -31,6 +31,7 @@ const statusName = {
 };
 const sourceName = {LIVE:"Live HTTP", FIXTURE:"Practice data", UNAVAILABLE:"Unavailable"};
 const gateName = {PASS:"Pass", FAIL:"Fail", UNKNOWN:"Unknown"};
+const activeCaseKey = "enterprise360.activeCase";
 let cases = [];
 let snapshot;
 let editing;
@@ -55,13 +56,14 @@ async function request(path, method = "GET", body) {
   const response = await fetch(path, body ? {
     method, headers: {"Content-Type":"application/json"}, body: JSON.stringify(body)
   } : {method});
-  const result = await response.json();
+  const result = await response.json().catch(() => null);
   if (!response.ok) {
-    const detail = result.detail;
+    const detail = result?.detail;
     throw new Error(Array.isArray(detail)
       ? detail.map(item => item.loc.at(-1).replaceAll("_"," ") + " · " + item.msg).join("; ")
-      : detail || "Request failed.");
+      : detail || "Request failed (HTTP " + response.status + "). Please try again.");
   }
+  if (!result) throw new Error("The server returned an unreadable response. Refresh and reopen the case.");
   return result;
 }
 function run(action, busyText, exclusive = false) {
@@ -212,6 +214,7 @@ function show(data) {
     snapshot.case.revision===data.case.revision &&
     JSON.stringify(snapshot.gates)===JSON.stringify(data.gates);
   snapshot = data;
+  sessionStorage.setItem(activeCaseKey, data.case.case_id);
   if (!keepAdvice) {
     assistantResult = undefined;
     el("assistant-result").replaceChildren();
@@ -260,7 +263,7 @@ function nextStep() {
     : c.state==="READY_FOR_APPROVAL"
       ? ["Ready for a human management decision","Review the evidence and record a simulated approval or rejection."]
       : ["APPROVED_SIMULATED","REJECTED"].includes(c.state)
-        ? ["Decision recorded","Open Audit History to see the decision reason and prior steps."]
+        ? ["Decision recorded","Open Audit History to see the decision reason and prior steps. To amend the order, edit the case first."]
         : ["Resolve the outstanding checks",unresolved.join(", ")+". Confirm staffing or review the contract as applicable. Reject if the business cannot proceed."];
   el("next-action").textContent=title;
   el("next-detail").textContent=selectedScenario==="outage"&&!snapshot.gates.length
@@ -313,7 +316,8 @@ function syncControls() {
   selector.options[0].disabled=!canApprove;
   if (!canApprove) selector.value="REJECTED";
   el("summarise").disabled=!assessed;
-  for (const id of ["assess","simulate-outage","edit","save"]) el(id).disabled=working;
+  for (const id of ["assess","simulate-outage"]) el(id).disabled=working || !snapshot || closed;
+  for (const id of ["edit","save"]) el(id).disabled=working;
   el("simulate-outage").hidden=snapshot?.case.mode!=="FIXTURE";
 }
 async function mutate(suffix,fields={}) {
@@ -391,4 +395,8 @@ el("decision").onsubmit=run(async fields=>{
 drawScenarios();
 syncControls();
 router();
-run(dashboard,"Loading case register…")();
+run(async () => {
+  const caseId = sessionStorage.getItem(activeCaseKey);
+  if (caseId) show(await request("/api/cases/" + encodeURIComponent(caseId)));
+  await dashboard();
+}, "Loading the current case and case register…")();
